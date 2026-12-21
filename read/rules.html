@@ -1,0 +1,3609 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>玩法规则与结算表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../">♠ <b>TZPoker</b></a><nav><a href="../">资料首页</a><a href="../play/">玩家版</a><a href="../lab/">测试版</a><a href="../docs/TZPoker-十三水玩法规则与结算表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-锁牌条件">1 锁牌条件</a><a href="#2-普通牌型与同牌判定">2 普通牌型与同牌判定</a><a href="#3-逐墩计分与翻倍">3 逐墩计分与翻倍</a><a href="#4-特殊牌与报到">4 特殊牌与报到</a><a href="#5-普通局与异常摆牌">5 普通局与异常摆牌</a><a href="#6-奖励叠加与上界">6 奖励叠加与上界</a><a href="#7-报到牌局结算">7 报到牌局结算</a><a href="#8-积分预留与结算核对">8 积分预留与结算核对</a><a href="#9-验收速查表">9 验收速查表</a><a href="#10-四人基准账本">10 四人基准账本</a><a href="#11-补充牌局">11 补充牌局</a><a href="#12-界面与回归核对">12 界面与回归核对</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a class="current" href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">参考资料　/　玩法规则与结算表</div><div class="tip">本文保留原稿及相应历史版本。当前交互见 <a href="prd.html">完整版 PRD</a> 和 <a href="../play/">V1.3.3 玩家版</a>。</div><h1 id="tzpoker-十三水玩法规则与结算表">TZPoker 十三水玩法规则与结算表</h1>
+<p><strong>第 5 项 · 计分与账务核对稿 · 对应 H5 V1.3.1 · 2026-12-21</strong></p>
+<p>本表用于复算 2、3、4 人系统房。以<a href="../docs/TZPoker-十三水核心交互原型-H5版-V1.3.1.html">H5 核心交互原型 V1.3.1</a>和<a href="prd.html">完整版 PRD</a> §4、§7.9、§9 为依据。原型文件 SHA-256 前 12 位为 af35ad78d38d。以下为模拟数据与验收预期，正式房参数、账户流水和业务签收待核。</p>
+<p><strong>先看一局</strong>　四人 A 局，底注 1，费率 5.00%。甲对三位对手各赢 16 水，合计 +48 水。费前 +48.00 分，费用 2.40 分，费后实记 <strong>+45.60 分</strong>。甲的 78 分预留全部释放。乙虽赢丙、丁各 6 水，但输给甲 16 水，整局净输 4 水，免收费用。</p>
+<p><strong>结算顺序</strong>　逐席预留 → 确认开局并登记参局下注 → 锁牌或确认报到 → 逐组判断胜负 → 核实打枪和全垒打 → 叠加赢墩奖励 → 按席汇总净水 → 乘底注 → 仅对每席整局正净赢计费一次 → 核对实记、平台费用与预留释放 → 正常结清后原桌续局。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>需要核对的内容</th>
+<th>查看位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>哪个摆法可以进入结算</td>
+<td><a href="#1-%E9%94%81%E7%89%8C%E6%9D%A1%E4%BB%B6">1　锁牌条件</a> · <a href="#2-%E6%99%AE%E9%80%9A%E7%89%8C%E5%9E%8B%E4%B8%8E%E5%90%8C%E7%89%8C%E5%88%A4%E5%AE%9A">2　普通牌型与同牌判定</a></td>
+</tr>
+<tr>
+<td>一组对手之间怎么算</td>
+<td><a href="#3-%E9%80%90%E5%A2%A9%E8%AE%A1%E5%88%86%E4%B8%8E%E7%BF%BB%E5%80%8D">3　逐墩计分与翻倍</a> · <a href="#4-%E7%89%B9%E6%AE%8A%E7%89%8C%E4%B8%8E%E6%8A%A5%E5%88%B0">4　特殊牌与报到</a></td>
+</tr>
+<tr>
+<td>正常牌、同牌和倒水超时各得几分</td>
+<td><a href="#5-%E6%99%AE%E9%80%9A%E5%B1%80%E4%B8%8E%E5%BC%82%E5%B8%B8%E6%91%86%E7%89%8C">5　普通局与异常摆牌</a></td>
+</tr>
+<tr>
+<td>奖励如何叠加，最高能赢多少</td>
+<td><a href="#6-%E5%A5%96%E5%8A%B1%E5%8F%A0%E5%8A%A0%E4%B8%8E%E4%B8%8A%E7%95%8C">6　奖励叠加与上界</a></td>
+</tr>
+<tr>
+<td>特殊与普通混合、多家报到如何对账</td>
+<td><a href="#7-%E6%8A%A5%E5%88%B0%E7%89%8C%E5%B1%80%E7%BB%93%E7%AE%97">7　报到牌局结算</a></td>
+</tr>
+<tr>
+<td>积分不足、漏算、重算或作废如何处理</td>
+<td><a href="#8-%E7%A7%AF%E5%88%86%E9%A2%84%E7%95%99%E4%B8%8E%E7%BB%93%E7%AE%97%E6%A0%B8%E5%AF%B9">8　积分预留与结算核对</a></td>
+</tr>
+<tr>
+<td>各场景的预期结果及对应 PRD 编号</td>
+<td><a href="#9-%E9%AA%8C%E6%94%B6%E9%80%9F%E6%9F%A5%E8%A1%A8">9　验收速查表</a></td>
+</tr>
+<tr>
+<td>17 局的组分、每席费用、实扣和释放</td>
+<td><a href="#10-%E5%9B%9B%E4%BA%BA%E5%9F%BA%E5%87%86%E8%B4%A6%E6%9C%AC">10　四人基准账本</a></td>
+</tr>
+<tr>
+<td>同牌不同人数、三套方案、报到和调费变体</td>
+<td><a href="#11-%E8%A1%A5%E5%85%85%E7%89%8C%E5%B1%80">11　补充牌局</a></td>
+</tr>
+<tr>
+<td>大厅与牌桌如何读分、三项修复如何复核</td>
+<td><a href="#12-%E7%95%8C%E9%9D%A2%E4%B8%8E%E5%9B%9E%E5%BD%92%E6%A0%B8%E5%AF%B9">12　界面与回归核对</a></td>
+</tr>
+</tbody></table></div>
+<p><strong>读表约定</strong>　甲、乙、丙、丁是四个席位。“甲乙”或“甲对乙”均从甲的视角记数，正为得、负为失，乙的结果取相反数。0 表示已比较且得失为零，横线表示不适用。未完成的结算不填 0。</p>
+<p>牌面按“点数 + 花色”书写。T 表示 10，S、H、D、C 分别代表黑桃、红桃、方块、梅花。各牌例独立，除另有标注外均按底注 1、场次费率 5.00% 试算。分组表单位为水。底注 1 时，净水数值与费前净分相等，玩家输赢取费后实记。</p>
+<h2 id="1-锁牌条件">1 锁牌条件</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>时点</th>
+<th>确认规则</th>
+<th>对结算的影响</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>开局</td>
+<td>2 至 4 名不同玩家全员同版准备，准入与预留通过，服务端确认开局。单副 52 张无大小王牌，每席 13 张。</td>
+<td>锁定局号、实际名单、玩法版本、开关与水数、底注、预留、费率及独立费率版本。原始牌序与留底可复核。</td>
+</tr>
+<tr>
+<td>开始计时</td>
+<td>先完成全部参局者的特殊牌检测，再统一开放操作并开始 60 秒倒计时。</td>
+<td>检测命中不等于报到。揭牌前其他玩家只见公开状态。</td>
+</tr>
+<tr>
+<td>普通确认</td>
+<td>头 3、中 5、尾 5 张，原牌不重不漏，头 ≤ 中 ≤ 尾。</td>
+<td>校验通过后锁牌。倒水只阻止提交并标明冲突墩，不直接扣水。</td>
+</tr>
+<tr>
+<td>特殊确认</td>
+<td>仅可确认系统选出的唯一可报项，成功即锁定。</td>
+<td>免摆牌，所有涉及本人的组合按报到处理。</td>
+</tr>
+<tr>
+<td>截止</td>
+<td>以系统收件时间为准，手动操作须严格早于截止时刻。断线不暂停。</td>
+<td>到点尚未锁定时，只看最新已接收草稿。完整合法则沿用，未齐、倒水或无稿则代摆，不回退到早先合法稿。绝不自动报到。</td>
+</tr>
+<tr>
+<td>全员锁定</td>
+<td>每人仅允许普通确认、报到确认、超时处理中的首个成功结果生效。</td>
+<td>所有实际参局者锁定即统一揭牌，可提前结束倒计时。重连、迟到确认和重复请求不改结果。</td>
+</tr>
+</tbody></table></div>
+<p>草稿可未摆齐或倒水，手牌区与三墩合起来必须仍是本人原始 13 张。旧版、重牌、缺牌、外来牌、同版不同内容、旧连接迟到操作都不能覆盖当前草稿。重连沿用原局、剩余时间、已放弃或已锁定状态。</p>
+<h3 id="11-人数与下注">1.1 人数与下注</h3>
+<p>N 是开局确认时的实际人数，每人有 N − 1 名对手。全桌无序对手组数 K = N × (N − 1) ÷ 2。以下按默认配置列示。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="right">人数</th>
+<th>发出 / 留底</th>
+<th align="right">参局下注</th>
+<th align="right">对手组</th>
+<th align="right">每人组数</th>
+<th align="right">每席预留，底注 1</th>
+<th>全垒打</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">2</td>
+<td>26 / 26 张</td>
+<td align="right">2 笔</td>
+<td align="right">1</td>
+<td align="right">1</td>
+<td align="right">26 分</td>
+<td>不触发</td>
+</tr>
+<tr>
+<td align="right">3</td>
+<td>39 / 13 张</td>
+<td align="right">3 笔</td>
+<td align="right">3</td>
+<td align="right">2</td>
+<td align="right">52 分</td>
+<td>不触发</td>
+</tr>
+<tr>
+<td align="right">4</td>
+<td>52 / 0 张</td>
+<td align="right">4 笔</td>
+<td align="right">6</td>
+<td align="right">3</td>
+<td align="right">78 分</td>
+<td>全普通且同一人打枪其余三家时触发</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>选场与准备</strong>　选场确定每水分值。房间服务按实际在座名单更新人数，牌桌只读展示，玩家无须选择。选场、入座、准备不扣分。只有一人时等待，所有实际在座者同版准备并达到 2 人才启动首局倒计时，原型为 3 秒。若第三人已入座但未准备，不能只取两人开局。</li>
+<li><strong>确认开局</strong>　锁定候选名单，以桌次、名单版本、尝试号核验全员资格并逐席预留。全部成功且开局条件仍有效时，服务端生成唯一局号并同时成立 N 份下注。每席每局一份，预留、选方案、打枪、报到和跳过动效均不另下注。留底密封不参比，不给空位记账。</li>
+<li><strong>失败与重试</strong>　确认前有人取消、离座、预留不足或配置失效，整轮中止并核清撤回。回执未知先查原尝试，不能重占。失败尝试不产生参局下注或有效局。确认后离线或关房不变更 N、K、下注与原配置。恢复回到原局，禁止补人、重发或撤注。</li>
+</ul>
+<h3 id="12-方案与截止">1.2 方案与截止</h3>
+<p>普通牌最多显示三列，选列只预览。点“确定”直接锁定当前列。点“手动摆牌”首次从空墩开始，已有草稿则恢复。手动区点“确认摆牌”才主动锁定实际三墩。两种主动确认成功后均记手动普通。可报到时优先由本人选择。只有服务端在共同截止前收到并接受的确认有效。到点未锁定按最新已同步稿处理，查看规则、断线、重新打开页面和切换方案均不延长 60 秒。三套方案及不同截止路径的实算见 §11.2。</p>
+<h2 id="2-普通牌型与同牌判定">2 普通牌型与同牌判定</h2>
+<h3 id="21-牌力从弱到强">2.1 牌力从弱到强</h3>
+<p>点数从 2 至 10，再到 J、Q、K、A。表中牌型由弱到强。每墩按整墩的点数分布与花色唯一判型。分布中的“3+2”指一个点数出现三次，另一个点数出现两次。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>牌型</th>
+<th>三张头墩</th>
+<th>五张中墩或尾墩</th>
+<th>同型从左到右依次比较</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>乌龙（散牌、高牌）</td>
+<td>1+1+1，含同花、连续</td>
+<td>点数全异，不连续且花色不全同</td>
+<td>所有点数降序</td>
+</tr>
+<tr>
+<td>对子</td>
+<td>2+1</td>
+<td>2+1+1+1</td>
+<td>对子点数、余牌降序</td>
+</tr>
+<tr>
+<td>两对</td>
+<td>不成立</td>
+<td>2+2+1</td>
+<td>大对、小对、单张</td>
+</tr>
+<tr>
+<td>三条</td>
+<td>3，称冲三</td>
+<td>3+1+1</td>
+<td>三条点数、余牌降序</td>
+</tr>
+<tr>
+<td>顺子</td>
+<td>不成立</td>
+<td>五张连续，花色不全同</td>
+<td>顺子最高点</td>
+</tr>
+<tr>
+<td>同花</td>
+<td>不成立</td>
+<td>五张同花色且不连续</td>
+<td>所有点数降序</td>
+</tr>
+<tr>
+<td>葫芦</td>
+<td>不成立</td>
+<td>3+2</td>
+<td>三条点数、对子点数</td>
+</tr>
+<tr>
+<td>铁支（四条）</td>
+<td>不成立</td>
+<td>4+1</td>
+<td>四条点数、单张</td>
+</tr>
+<tr>
+<td>同花顺</td>
+<td>不成立</td>
+<td>五张连续且同一花色</td>
+<td>顺子最高点</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>五张顺子和同花顺均以 A2345 最小，按 5 高处理，TJQKA 最大。K、A、2 不能跨接。其余牌型中 A 最大。</li>
+<li>同型从表中第一项依次比到首次出现差异。两家同一位置须比较全部必要项，完全相同为平墩，不比花色。</li>
+<li>头墩同花 678 按散牌，AA7 按对子，888 按冲三。五张 99922 只认葫芦，9999A 只认铁支。</li>
+</ul>
+<h3 id="22-跨墩校验与对手比较">2.2 跨墩校验与对手比较</h3>
+<p>校验本人头、中两墩时，同型只比较共有项。散牌比最高三张，对子比对子点数和最大单张，三条比三条点数。相等可提交。中、尾均为五张，按完整牌力比较。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>输入</th>
+<th>预期</th>
+<th>判定依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>本人头 88K，中 88K73</td>
+<td>允许</td>
+<td>共有项相同，中墩多出的两张不参与这次校验</td>
+</tr>
+<tr>
+<td>本人头 88K，中 88Q73</td>
+<td>倒水</td>
+<td>对子相同，头墩 K 大于中墩 Q</td>
+</tr>
+<tr>
+<td>本人中 66699，尾同花 AJ852</td>
+<td>倒水</td>
+<td>葫芦强于同花</td>
+</tr>
+<tr>
+<td>两家中墩 88K73 对 88K72</td>
+<td>前者胜</td>
+<td>五张同位置须继续比较，最后一张 3 大于 2</td>
+</tr>
+<tr>
+<td>两家头墩 K72 对 K72，花色不同</td>
+<td>该墩各 0 水</td>
+<td>不加水，不打枪，另两墩照算</td>
+</tr>
+<tr>
+<td>两家普通顺子 A2345 对 23456</td>
+<td>后者胜</td>
+<td>分别按 5 高和 6 高比较</td>
+</tr>
+</tbody></table></div>
+<h2 id="3-逐墩计分与翻倍">3 逐墩计分与翻倍</h2>
+<h3 id="31-先按实际对手组分别比牌">3.1 先按实际对手组分别比牌</h3>
+<p>两人只算甲乙。三人算甲乙、甲丙、乙丙。四人算甲乙、甲丙、甲丁、乙丙、乙丁、丙丁。每组只计算一次，双方水数等额反向。含已报到玩家的组合直接转第 4 节。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>普通牌本组结果</th>
+<th align="right">原始基础水</th>
+<th align="right">基础倍数</th>
+<th align="right">翻倍后基础水</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>胜一墩、负一墩、平一墩</td>
+<td align="right">0</td>
+<td align="right">×1</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>三墩全平</td>
+<td align="right">0</td>
+<td align="right">×1</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>两胜一负</td>
+<td align="right">+1</td>
+<td align="right">×1</td>
+<td align="right">+1</td>
+</tr>
+<tr>
+<td>两胜一平</td>
+<td align="right">+2</td>
+<td align="right">×1</td>
+<td align="right">+2</td>
+</tr>
+<tr>
+<td>三胜，仅打枪</td>
+<td align="right">+3</td>
+<td align="right">×2</td>
+<td align="right">+6</td>
+</tr>
+<tr>
+<td>三胜，同时全垒打</td>
+<td align="right">+3</td>
+<td align="right">×4</td>
+<td align="right">+12</td>
+</tr>
+<tr>
+<td>三负，被打枪或被全垒打</td>
+<td align="right">−3</td>
+<td align="right">×2 或 ×4</td>
+<td align="right">−6 或 −12</td>
+</tr>
+</tbody></table></div>
+<p>每墩基础胜 +1、负 −1、平 0。任何一墩平或负，本人对该家均不能打枪。<strong>全垒打须四家均按普通牌结算，且同一人对其余三家全部打枪。</strong> 只有该人的三组基础水再翻倍，另外三组各自独立判断。 两人或三人即使打枪所有对手，每家基础仍为 6 水。</p>
+<h3 id="32-再叠加赢墩奖励">3.2 再叠加赢墩奖励</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>位置</th>
+<th>赢家牌型</th>
+<th align="right">额外奖励（水）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>J01</td>
+<td>头墩</td>
+<td>冲三</td>
+<td align="right">+2</td>
+</tr>
+<tr>
+<td>J02</td>
+<td>中墩</td>
+<td>葫芦</td>
+<td align="right">+1</td>
+</tr>
+<tr>
+<td>J03</td>
+<td>中墩</td>
+<td>铁支</td>
+<td align="right">+7</td>
+</tr>
+<tr>
+<td>J04</td>
+<td>中墩</td>
+<td>同花顺</td>
+<td align="right">+9</td>
+</tr>
+<tr>
+<td>J05</td>
+<td>尾墩</td>
+<td>铁支</td>
+<td align="right">+4</td>
+</tr>
+<tr>
+<td>J06</td>
+<td>尾墩</td>
+<td>同花顺</td>
+<td align="right">+5</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>逐个对手、逐墩检查。只奖励该墩赢家，输家等额支付，输家的牌型不抵扣。平墩不奖励。</li>
+<li>每墩最多一项，不同墩可以累加。关闭 J 项只取消对应加水，不改变牌型或打枪判定。只有基础水参与翻倍。</li>
+<li><strong>普通组净水 = 三墩基础水之和 × 本组基础倍数 + 本人赢墩奖励 − 对手赢墩奖励。</strong></li>
+<li><strong>个人净水 = 本人 N − 1 组净水之和。费前净分 = 个人净水 × 开局底注。费后应记 = 费前净分 − 本人费用。</strong> 净水和费前净分各自全桌合计为 0。收费后玩家实记合计加平台费用才为 0。</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>同样三墩全胜，按一家普通对手计算</th>
+<th align="right">仅打枪</th>
+<th align="right">同时全垒打</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>无奖励</td>
+<td align="right">6</td>
+<td align="right">12</td>
+</tr>
+<tr>
+<td>只触发 J05</td>
+<td align="right">6 + 4 = 10</td>
+<td align="right">12 + 4 = 16</td>
+</tr>
+<tr>
+<td>触发 J01、J02、J05</td>
+<td align="right">6 + 2 + 1 + 4 = 13</td>
+<td align="right">12 + 2 + 1 + 4 = 19</td>
+</tr>
+<tr>
+<td>触发 J01、J04、J06</td>
+<td align="right">6 + 2 + 9 + 5 = 22</td>
+<td align="right">12 + 2 + 9 + 5 = 28</td>
+</tr>
+</tbody></table></div>
+<h2 id="4-特殊牌与报到">4 特殊牌与报到</h2>
+<h3 id="41-特殊牌表">4.1 特殊牌表</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>牌型</th>
+<th>成立条件</th>
+<th align="right">水／人</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S01</td>
+<td>至尊青龙</td>
+<td>同一花色集齐 2 至 A 全部 13 个点数。</td>
+<td align="right">26</td>
+</tr>
+<tr>
+<td>S02</td>
+<td>一条龙（杂色）</td>
+<td>集齐 2 至 A 全部 13 个点数，花色不全相同。</td>
+<td align="right">13</td>
+</tr>
+<tr>
+<td>S03</td>
+<td>十二皇族</td>
+<td>J、Q、K、A 合计至少 12 张，允许全部 13 张。</td>
+<td align="right">12</td>
+</tr>
+<tr>
+<td>S04</td>
+<td>三同花顺</td>
+<td>可分成三组，须在同一分法中每组都同花且连续。</td>
+<td align="right">18</td>
+</tr>
+<tr>
+<td>S05</td>
+<td>三分天下</td>
+<td>3 组四条加 1 张单牌。</td>
+<td align="right">16</td>
+</tr>
+<tr>
+<td>S06</td>
+<td>全大</td>
+<td>所有牌均在 8 至 A 之间，含 8。</td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td>S07</td>
+<td>全小</td>
+<td>所有牌均在 2 至 8 之间，含 8。</td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td>S08</td>
+<td>凑一色</td>
+<td>全红或全黑，可混合同色的两种花色。</td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td>S09</td>
+<td>四套三条</td>
+<td>4 组三条加 1 张单牌。</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>五对三条</td>
+<td>5 个点数各成一对，另 1 个点数成三条。</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>六对半</td>
+<td>6 个点数各成一对，加 1 张单牌。</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>S12</td>
+<td>三顺子</td>
+<td>可分成三组各自连续的牌，花色不限，允许同花顺。</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>S13</td>
+<td>三同花</td>
+<td>可分成三组同花，组间花色不限，允许同花顺。</td>
+<td align="right">3</td>
+</tr>
+</tbody></table></div>
+<p><strong>分组类。</strong> S04、S12、S13 只要存在符合要求的 3、5、5 分法即可，三组须用尽 13 张且不重复，免验倒水。三张组可认顺子、同花或同花顺，A23 最小，QKA 最大，不能跨 K 和 2。S12 与 S13 可以各自用不同的分法，S04 要求同一种分法中的三组都同花且连续。</p>
+<p><strong>计数类。</strong> S05、S09、S10、S11 依次要求 4+4+4+1、3+3+3+3+1、3+2+2+2+2+2、2+2+2+2+2+2+1。四张同点不拆成两对或三条。S08 中红桃与方块为红色，黑桃与梅花为黑色。</p>
+<h3 id="42-选择与结算">4.2 选择与结算</h3>
+<p>先排除关闭项，再按当局启用水数从高到低选。<strong>同一人同时命中最高同分项时取最小编号。两人已报到且水数相同时互相平局。</strong> 编号只用于前一种情况。</p>
+<p>收起窗口保留入口。确认放弃后当局不可恢复。有待选报到却直接提交普通牌时，须明确确认“放弃报到并确认摆牌”。仅当普通锁牌成功才一并放弃。无可报项、已放弃或截止仍未报到者走普通流程。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>这一组的组合</th>
+<th>计分方法</th>
+<th>示例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>报到对普通</td>
+<td>报到者收取自身牌型的全额水数</td>
+<td>S04 对普通为 +18、−18</td>
+</tr>
+<tr>
+<td>双方报到，水数不同</td>
+<td>高者赢自身全额水数</td>
+<td>S01 对 S02 为 +26、−26，禁止按差额 13 结算</td>
+</tr>
+<tr>
+<td>双方报到，水数相同</td>
+<td>各得 0 水，保留该组</td>
+<td>S06 对 S07 为 0、0</td>
+</tr>
+<tr>
+<td>其余普通牌相遇</td>
+<td>照常逐墩比较，仍可打枪</td>
+<td>全桌只要一家确认报到，就无人能全垒打</td>
+</tr>
+</tbody></table></div>
+<p>涉及报到的组不再逐墩比较，不计 J 项、打枪或额外倍数。仅检测出特殊牌后放弃，仍可参与普通牌全垒打判定。</p>
+<h3 id="43-关闭和改分回归">4.3 关闭和改分回归</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>测试输入</th>
+<th>操作与预期</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>黑桃 234、红桃 56789、方块 TJQKA</td>
+<td>全开取 S04 的 18 水。逐局依次关闭 S04、S02、S12、S13，依次改取 S02 的 13 水、S12 的 3 水、S13 的 3 水、普通牌。</td>
+</tr>
+<tr>
+<td>黑桃 234、红桃 56789、方块 56789</td>
+<td>同时命中 S04、S12、S13。仅关 S04 后取 S12，再关 S12 后取 S13。放弃报到后，黑桃 234 作普通头墩为散牌。</td>
+</tr>
+<tr>
+<td>2S 3H 4D 5S 6H 7D 8S 9H TD JH QD KH AD</td>
+<td>分别满足 S12、S13，但无法同时分成三组同花顺。全开取 S02，只关 S02 后取 S12。</td>
+</tr>
+<tr>
+<td>红桃 8 至 A、方块 8 至 K</td>
+<td>命中 S06、S08、S11。默认只报 S06 的 10 水。若新版将 S08 改为 11 水，则只报 S08，不能叠加。</td>
+</tr>
+</tbody></table></div>
+<h2 id="5-普通局与异常摆牌">5 普通局与异常摆牌</h2>
+<p>§5 至 §7 均为四人牌例。在<a href="../docs/TZPoker-十三水测试演示版-H5-V1.3.1.html">测试演示版</a>中进桌后，点顶部中央“演示工具 → 模拟入座人数”，核对四人已入座，再点“演示工具 → 演示牌局”选择编号。A 取“示例摆法”并确认。直接确认首列推荐会得到 D 的牌面，但锁牌方式为手动普通，不能替代 D 的超时分支。表中的 10386 仅为示例号。</p>
+<h3 id="a-正常局-10386">A　正常局 10386</h3>
+<p>四家均无特殊牌，按下表手动确认。每行同时给出后续代摆用例的原始发牌顺序，从头墩左侧第 1 张到尾墩右侧第 13 张。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th>头墩</th>
+<th>中墩</th>
+<th>尾墩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>9S 9H 3C</td>
+<td>QS QD 6C 6H 2S</td>
+<td>JS JH JD JC 8D</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>7S 7D 4H</td>
+<td>TH TC 5S 5D KC</td>
+<td>8C 8S 8H AD 2D</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>KS 7H 2C</td>
+<td>4S 4C 6D TD AS</td>
+<td>QH QC 9D 9C 3S</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>KD 7C 2H</td>
+<td>3D 3H 4D 6S KH</td>
+<td>AH AC 5H 5C TS</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th>头墩判型</th>
+<th>中墩判型</th>
+<th>尾墩判型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>9 对，单张 3</td>
+<td>Q、6 两对，单张 2</td>
+<td>J 铁支，单张 8</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>7 对，单张 4</td>
+<td>T、5 两对，单张 K</td>
+<td>8 三条，余 A、2</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>K、7、2 散牌</td>
+<td>4 对，余 A、T、6</td>
+<td>Q、9 两对，单张 3</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>K、7、2 散牌</td>
+<td>3 对，余 K、6、4</td>
+<td>A、5 两对，单张 T</td>
+</tr>
+</tbody></table></div>
+<p><strong>六组结算表</strong>　头、中、尾三列只写逐墩基础水，奖励列按赢家方向单列。净水列已包含所有翻倍和奖励。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>对手组</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水 × 倍数</th>
+<th>奖励得失</th>
+<th align="right">净水</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲对乙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 × 4 = +12</td>
+<td>J05 +4</td>
+<td align="right">+16</td>
+</tr>
+<tr>
+<td>甲对丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 × 4 = +12</td>
+<td>J05 +4</td>
+<td align="right">+16</td>
+</tr>
+<tr>
+<td>甲对丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 × 4 = +12</td>
+<td>J05 +4</td>
+<td align="right">+16</td>
+</tr>
+<tr>
+<td>乙对丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 × 2 = +6</td>
+<td>0</td>
+<td align="right">+6</td>
+</tr>
+<tr>
+<td>乙对丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 × 2 = +6</td>
+<td>0</td>
+<td align="right">+6</td>
+</tr>
+<tr>
+<td>丙对丁</td>
+<td align="right">0</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td>0 × 1 = 0</td>
+<td>0</td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<p><strong>四家对账表</strong>　按行相加即可得到个人净水。同一组在两个玩家的行中应当等额、反向。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本人</th>
+<th align="right">对甲</th>
+<th align="right">对乙</th>
+<th align="right">对丙</th>
+<th align="right">对丁</th>
+<th align="right">净水</th>
+<th align="right">每水 2 分时费前净分</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">—</td>
+<td align="right">+16</td>
+<td align="right">+16</td>
+<td align="right">+16</td>
+<td align="right">+48</td>
+<td align="right">+96</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">−16</td>
+<td align="right">—</td>
+<td align="right">+6</td>
+<td align="right">+6</td>
+<td align="right">−4</td>
+<td align="right">−8</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">−16</td>
+<td align="right">−6</td>
+<td align="right">—</td>
+<td align="right">0</td>
+<td align="right">−22</td>
+<td align="right">−44</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">−16</td>
+<td align="right">−6</td>
+<td align="right">0</td>
+<td align="right">—</td>
+<td align="right">−22</td>
+<td align="right">−44</td>
+</tr>
+</tbody></table></div>
+<p>甲打枪三家并全垒打，每家支付 12 + 4 = 16 水。乙虽输甲 16 水，但分别向丙、丁收 6 水，净输 4 水。全桌共 <strong>5 组打枪、1 人全垒打</strong>，四家净水、费前净分各自合计为 0。</p>
+<p><strong>A2 关闭 J05 重开。</strong> 甲仍以铁支赢下尾墩并全垒打。甲对三家各得 12 水，另外三组不变。四家依次为 <strong>+36、0、−18、−18 水</strong>。 甲费用 1.80 分，实记 +34.20 分。乙净零，有效结果为 0.00 分。</p>
+<p><strong>每水 2 分重开。</strong> 启用 J05，净水不变。上表末列为费前值。甲费前 +96.00，费用 4.80，实记 +91.20。其余三席实记分别为 −8.00、−44.00、−44.00 分。该局不计入底注 1 的固定批次。</p>
+<h3 id="b-一墩平另两墩赢">B　一墩平，另两墩赢</h3>
+<p>沿用 A，仅将丁中墩的 4D 与尾墩的 AH 对换。丁的最终摆法为 <strong>KD 7C 2H / 3D 3H AH 6S KH / 4D AC 5H 5C TS</strong>。</p>
+<p>丙丁头墩同为 K72。中墩丙的 4 对胜丁的 3 对，尾墩丙的两对胜丁的 5 对。丙该组得 <strong>0 + 1 + 1 = 2 水</strong>，无奖励、不打枪。前五组与 A 相同。</p>
+<h3 id="c-三墩全平">C　三墩全平</h3>
+<p>独立牌局如下。丙与丁三墩的点数分别完全相同，花色不同。两人各得 0 水，仍须记录该组。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th>头墩</th>
+<th>中墩</th>
+<th>尾墩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>KH KC 2S</td>
+<td>TH TC 5S 5D AH</td>
+<td>JS JH JD JC 8D</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>3D 3H 7D</td>
+<td>6C 6H 5H 5C 2D</td>
+<td>8C 8S 8H 7S AD</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>KS 7H 2C</td>
+<td>4S 4C 6D TD AS</td>
+<td>QH QC 9D 9C 3S</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>KD 7C 2H</td>
+<td>4H 4D 6S TS AC</td>
+<td>QS QD 9S 9H 3C</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>同牌对照</th>
+<th align="right">丙对丁头墩</th>
+<th align="right">中墩</th>
+<th align="right">尾墩</th>
+<th align="right">本组净水</th>
+<th>四人净水（甲、乙、丙、丁）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A 原局</td>
+<td align="right">0</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td align="right">0</td>
+<td>+48、−4、−22、−22</td>
+</tr>
+<tr>
+<td>B 头墩平</td>
+<td align="right">0</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+2</td>
+<td>+48、−4、−20、−24</td>
+</tr>
+<tr>
+<td>C 三墩平</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td>+48、−4、−22、−22</td>
+</tr>
+</tbody></table></div>
+<p>A 与 C 的四家总分相同，逐墩记录不同。三例的前五组均与 A 的六组结算表一致。核对时须检查丙丁三墩各自的结果。</p>
+<h3 id="d-甲倒水或未摆齐超时代摆">D　甲倒水或未摆齐，超时代摆</h3>
+<p>以 A 为起点。仅甲将中、尾两墩整组对调，导致中墩铁支强于尾墩两对。系统拒绝手动确认，但允许同步这份倒水草稿。另测甲仅将 8D 退回未摆区，保留其余 12 张已摆的牌。两种情况下，甲均未在截止前完成合法确认。</p>
+<p><strong>代摆选择规则。</strong> 只使用本人 13 张牌，在合法方案中依次优先选最强的尾墩、中墩、头墩。三墩同强时，分别将各墩原始发牌序号升序排列，按头、中、尾拼接，逐个比较整数，首次不同处取较小者。首列推荐与代摆使用同一标准。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>甲的代摆结果</th>
+<th>原始发牌序号</th>
+<th>实际牌面</th>
+<th>判型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>头墩</td>
+<td>3、8、13</td>
+<td>3C 2S 8D</td>
+<td>8 高散牌</td>
+</tr>
+<tr>
+<td>中墩</td>
+<td>1、2、4、6、7</td>
+<td>9S 9H QS 6C 6H</td>
+<td>9、6 两对，单张 Q</td>
+</tr>
+<tr>
+<td>尾墩</td>
+<td>5、9、10、11、12</td>
+<td>QD JS JH JD JC</td>
+<td>J 铁支，单张 Q</td>
+</tr>
+</tbody></table></div>
+<p>QS 与 QD 对调后牌力相同。首个不同序号为 4 和 5，故选中墩放 QS 的方案。乙、丙、丁沿用 A 的摆法。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>对手组</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水 × 倍数</th>
+<th>奖励得失</th>
+<th align="right">净水</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲对乙</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td>−1 × 1 = −1</td>
+<td>J05 +4</td>
+<td align="right">+3</td>
+</tr>
+<tr>
+<td>甲对丙</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+1 × 1 = +1</td>
+<td>J05 +4</td>
+<td align="right">+5</td>
+</tr>
+<tr>
+<td>甲对丁</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+1 × 1 = +1</td>
+<td>J05 +4</td>
+<td align="right">+5</td>
+</tr>
+<tr>
+<td>乙对丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 × 2 = +6</td>
+<td>0</td>
+<td align="right">+6</td>
+</tr>
+<tr>
+<td>乙对丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 × 2 = +6</td>
+<td>0</td>
+<td align="right">+6</td>
+</tr>
+<tr>
+<td>丙对丁</td>
+<td align="right">0</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td>0 × 1 = 0</td>
+<td>0</td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<p>四人净水为 <strong>+13、+9、−11、−11 水</strong>。甲对乙虽输头、中两墩，仍因尾墩获 J05 而净赢 3 水。全桌只有乙对丙、丁两组打枪，无全垒打。</p>
+<h3 id="e-丁超时代摆改变其他对手的倍数">E　丁超时代摆，改变其他对手的倍数</h3>
+<p>重新从 A 开始，仅丁对调中、尾墩，形成中墩两对强于尾墩对子的倒水草稿，直至截止。丁自动摆为 <strong>KD AC TS / 7C 3D 4D 6S 5C / 2H 3H KH AH 5H</strong>，依次为 A 高散牌、7 高顺子、A 高同花。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>对手组</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水 × 倍数</th>
+<th>奖励得失</th>
+<th align="right">净水</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲对乙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 × 2 = +6</td>
+<td>J05 +4</td>
+<td align="right">+10</td>
+</tr>
+<tr>
+<td>甲对丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 × 2 = +6</td>
+<td>J05 +4</td>
+<td align="right">+10</td>
+</tr>
+<tr>
+<td>甲对丁</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td>+1 × 1 = +1</td>
+<td>J05 +4</td>
+<td align="right">+5</td>
+</tr>
+<tr>
+<td>乙对丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 × 2 = +6</td>
+<td>0</td>
+<td align="right">+6</td>
+</tr>
+<tr>
+<td>乙对丁</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−1 × 1 = −1</td>
+<td>0</td>
+<td align="right">−1</td>
+</tr>
+<tr>
+<td>丙对丁</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 × 2 = −6</td>
+<td>0</td>
+<td align="right">−6</td>
+</tr>
+</tbody></table></div>
+<p>四人净水为 <strong>+25、−5、−22、+2 水</strong>。丁中墩胜甲，甲失去全垒打。虽然甲乙、甲丙的原始三墩胜负未变，这两组的基础水也都必须从 12 降至 6。全桌 4 组打枪，无全垒打。</p>
+<h3 id="截止时间与异常草稿对照">截止时间与异常草稿对照</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>最后发生的事，其他条件沿用 A</th>
+<th>采用哪份牌面</th>
+<th>四家净水或处理状态</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>最后同步为 A 的合法摆法，甲断线到点</td>
+<td>原摆法直接锁定，不调用代摆</td>
+<td>+48、−4、−22、−22</td>
+</tr>
+<tr>
+<td>甲先同步 A，后同步 D 的倒水草稿，旧版 A 迟到</td>
+<td>旧版不覆盖，按 D 代摆</td>
+<td>+13、+9、−11、−11</td>
+</tr>
+<tr>
+<td>最后同步为 A，甲随后提交的四区合计只有 12 张或含重牌、外来牌</td>
+<td>错误版本拒收，原合法草稿仍有效</td>
+<td>+48、−4、−22、−22</td>
+</tr>
+<tr>
+<td>已同步 D 的倒水草稿，甲的合法 A 恰在截止时收到</td>
+<td>手动确认超时，按 D 代摆</td>
+<td>+13、+9、−11、−11</td>
+</tr>
+<tr>
+<td>原局牌堆无法还原完整的 52 张不同牌</td>
+<td>暂停并复核，不用代摆修补原始牌堆</td>
+<td>未结算，不显示推测值。作废核实后各席净影响为 0</td>
+</tr>
+</tbody></table></div>
+<h2 id="6-奖励叠加与上界">6 奖励叠加与上界</h2>
+<h3 id="f-同一副牌核对-10161319-水">F　同一副牌核对 10、16、13、19 水</h3>
+<p>以下是初始摆法。每个变体均从这副牌重新开始，甲换牌只调换本人头墩 3S 和中墩 4H，丁换牌只调换本人头墩 2S 和尾墩 AS。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th>头墩</th>
+<th>中墩</th>
+<th>尾墩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>3S 3H 3D</td>
+<td>4S 4H 4D 8S 8H</td>
+<td>JS JH JD JC KC</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>9S 7S 2H</td>
+<td>5S 5D 8D 3C 4C</td>
+<td>KS KH QH QS 2D</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>9H 7C 2C</td>
+<td>6H 6C 5C 7H 9D</td>
+<td>TH TD TC QC KD</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>2S 5H 7D</td>
+<td>6S 6D 8C TS QD</td>
+<td>AS AH AD AC 9C</td>
+</tr>
+</tbody></table></div>
+<p><strong>初始摆法逐组计算</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>对手组</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水 × 倍数</th>
+<th>奖励得失</th>
+<th align="right">净水</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲对乙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 × 2 = +6</td>
+<td>J01 +2，J02 +1，J05 +4</td>
+<td align="right">+13</td>
+</tr>
+<tr>
+<td>甲对丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 × 2 = +6</td>
+<td>J01 +2，J02 +1，J05 +4</td>
+<td align="right">+13</td>
+</tr>
+<tr>
+<td>甲对丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td>+1 × 1 = +1</td>
+<td>J01 +2，J02 +1，J05 −4</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>乙对丙</td>
+<td align="right">0</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−2 × 1 = −2</td>
+<td>0</td>
+<td align="right">−2</td>
+</tr>
+<tr>
+<td>乙对丁</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−1 × 1 = −1</td>
+<td>J05 −4</td>
+<td align="right">−5</td>
+</tr>
+<tr>
+<td>丙对丁</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−1 × 1 = −1</td>
+<td>J05 −4</td>
+<td align="right">−5</td>
+</tr>
+</tbody></table></div>
+<p>甲对丁赢头、中两墩，尾墩 J 铁支输给 A 铁支。甲得基础 1 水、冲三 2 水、葫芦 1 水，付给丁尾墩铁支 4 水，合计 <strong>1 + 2 + 1 − 4 = 0 水</strong>。甲没有赢下尾墩，自己的铁支不能抵扣。</p>
+<p><strong>变体结算表</strong>　甲换牌后头墩仅为对子，中墩仅为两对。丁换牌后尾墩从 A 铁支变成 A 三条。前者改变奖励，后者改变甲能否全垒打。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th align="right">甲乙</th>
+<th align="right">甲丙</th>
+<th align="right">甲丁</th>
+<th align="right">乙丙</th>
+<th align="right">乙丁</th>
+<th align="right">丙丁</th>
+<th>四家净水（甲、乙、丙、丁）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F1 仅甲换牌</td>
+<td align="right">+10</td>
+<td align="right">+10</td>
+<td align="right">−3</td>
+<td align="right">−2</td>
+<td align="right">−5</td>
+<td align="right">−5</td>
+<td>+17、−17、−13、+13</td>
+</tr>
+<tr>
+<td>F2 甲丁均换</td>
+<td align="right">+16</td>
+<td align="right">+16</td>
+<td align="right">+16</td>
+<td align="right">−2</td>
+<td align="right">−6</td>
+<td align="right">−6</td>
+<td>+48、−24、−20、−4</td>
+</tr>
+<tr>
+<td>F3 初始摆法</td>
+<td align="right">+13</td>
+<td align="right">+13</td>
+<td align="right">0</td>
+<td align="right">−2</td>
+<td align="right">−5</td>
+<td align="right">−5</td>
+<td>+26、−20、−16、+10</td>
+</tr>
+<tr>
+<td>F4 仅丁换牌</td>
+<td align="right">+19</td>
+<td align="right">+19</td>
+<td align="right">+19</td>
+<td align="right">−2</td>
+<td align="right">−6</td>
+<td align="right">−6</td>
+<td>+57、−27、−23、−7</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>甲对乙</th>
+<th>生效奖励</th>
+<th>计算</th>
+<th align="right">本组净水</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>仅甲换牌</td>
+<td>J05</td>
+<td>打枪 6 + 4</td>
+<td align="right">+10</td>
+</tr>
+<tr>
+<td>甲丁均换</td>
+<td>J05</td>
+<td>全垒打 12 + 4</td>
+<td align="right">+16</td>
+</tr>
+<tr>
+<td>初始摆法</td>
+<td>J01、J02、J05</td>
+<td>打枪 6 + 2 + 1 + 4</td>
+<td align="right">+13</td>
+</tr>
+<tr>
+<td>仅丁换牌</td>
+<td>J01、J02、J05</td>
+<td>全垒打 12 + 2 + 1 + 4</td>
+<td align="right">+19</td>
+</tr>
+</tbody></table></div>
+<p><strong>中墩铁支回归。</strong> 另发一副测试牌，以 F 初始分配为基础，把甲中墩 8H 与乙中墩 4C 的归属互换。此处仅构造发牌数据，玩家在局内不能交换手牌。甲中墩变成 4S 4H 4D 8S 4C，赢中墩时触发 J03 的 7 水。乙中墩变成 5S 5D 8D 3C 8H。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th align="right">甲乙</th>
+<th align="right">甲丙</th>
+<th align="right">甲丁</th>
+<th align="right">乙丙</th>
+<th align="right">乙丁</th>
+<th align="right">丙丁</th>
+<th>四家净水（甲、乙、丙、丁）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F5 中墩铁支</td>
+<td align="right">+19</td>
+<td align="right">+19</td>
+<td align="right">+6</td>
+<td align="right">0</td>
+<td align="right">−3</td>
+<td align="right">−5</td>
+<td>+44、−22、−24、+2</td>
+</tr>
+</tbody></table></div>
+<p>甲对乙这次同样得 19 水，组成却是 <strong>打枪 6 + 冲三 2 + 中墩铁支 7 + 尾墩铁支 4</strong>。核对明细时须与“仅丁换牌”的全垒打 19 水区分。</p>
+<h3 id="g-普通牌最高赢-84-水">G　普通牌最高赢 84 水</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th>头墩</th>
+<th>中墩</th>
+<th>尾墩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>3S 3D 3H</td>
+<td>4S 5S 6S 7S 8S</td>
+<td>9H TH JH QH KH</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>AD KD TS</td>
+<td>KC AH 2S 4D 2H</td>
+<td>6C JS TC JC 5C</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>JD QD 8D</td>
+<td>5H 2C 8C 5D AS</td>
+<td>3C 9S 9C 7D 6H</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>8H AC 2D</td>
+<td>4H KS 9D 6D 4C</td>
+<td>7H 7C TD QS QC</td>
+</tr>
+</tbody></table></div>
+<p>甲冲三、中墩同花顺、尾墩同花顺均胜，且全垒打。每家支付 <strong>12 + 2 + 9 + 5 = 28 水</strong>。乙丙、乙丁、丙丁依次为 +1、−1、−1 水。四人净水为 <strong>+84、−28、−30、−26</strong>。</p>
+<p>在默认水数下，至尊青龙对三家普通牌共收 78 水。上例的 84 水来自普通牌的翻倍及三项奖励，不能把 78 水当作单人赢水上限。</p>
+<h2 id="7-报到牌局结算">7 报到牌局结算</h2>
+<h3 id="h-一家报到三家普通">H　一家报到，三家普通</h3>
+<p>甲持黑桃 2 至 A 并确认报到 S01。乙、丙、丁的 39 张牌如下。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th>头墩</th>
+<th>中墩</th>
+<th>尾墩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>乙</td>
+<td>AD TD 6C</td>
+<td>6H 2C QH AH KD</td>
+<td>JD 8C JC 2H 3C</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>4D 3H TC</td>
+<td>2D 7C QC 9H AC</td>
+<td>5C 8H 5H 4C 9C</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>TH 4H 3D</td>
+<td>8D QD KH 5D JH</td>
+<td>7H 6D 7D 9D KC</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>对手组</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水或报到水</th>
+<th>奖励得失</th>
+<th align="right">净水</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲对乙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>S01 收 26 水</td>
+<td>—</td>
+<td align="right">+26</td>
+</tr>
+<tr>
+<td>甲对丙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>S01 收 26 水</td>
+<td>—</td>
+<td align="right">+26</td>
+</tr>
+<tr>
+<td>甲对丁</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>S01 收 26 水</td>
+<td>—</td>
+<td align="right">+26</td>
+</tr>
+<tr>
+<td>乙对丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 × 2 = +6</td>
+<td>0</td>
+<td align="right">+6</td>
+</tr>
+<tr>
+<td>乙对丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 × 2 = +6</td>
+<td>0</td>
+<td align="right">+6</td>
+</tr>
+<tr>
+<td>丙对丁</td>
+<td align="right">0</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td>0 × 1 = 0</td>
+<td>0</td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<p>甲向三家各收 26 水。乙仍可打枪丙、丁，每家收 6 水。丙丁头墩平，丙中墩胜、尾墩负。四家净水为 <strong>+78、−14、−32、−32 水</strong>，1 人报到、2 组打枪、0 人全垒打。</p>
+<h3 id="i-四人报到同水不同编号">I　四人报到，同水不同编号</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th>全部 13 张牌</th>
+<th>按默认值命中的编号</th>
+<th>唯一报到结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>红桃 8 至 A，方块 8 至 K</td>
+<td>S06、S08、S11</td>
+<td>S06 全大，10 水</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>黑桃及梅花各 2 至 7，另加 8S</td>
+<td>S07、S08、S11</td>
+<td>S07 全小，10 水</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>梅花 8 至 A，黑桃 9 至 A</td>
+<td>S06、S08、S11</td>
+<td>S06 全大，10 水</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>红桃及方块各 2 至 7，另加 AD</td>
+<td>S08、S11</td>
+<td>S08 凑一色，10 水</td>
+</tr>
+</tbody></table></div>
+<p>四家全部确认报到。四人均报 10 水，六组各记 0。<strong>本局是已完成的有效局</strong>，有六份比较明细，四席各记 0 分，全部预留释放。</p>
+<h3 id="j-高水报到收全额">J　高水报到收全额</h3>
+<p>甲持黑桃 2 至 A，报 S01。乙、丙、丁均按 2 至 A 顺序各取每个点数一张，花色依次循环如下。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th>按 2 至 A 顺序取牌</th>
+<th>确认报到</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>乙</td>
+<td>H、D、C 循环四次，最后 AH</td>
+<td>S02，13 水</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>D、C、H 循环四次，最后 AD</td>
+<td>S02，13 水</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>C、H、D 循环四次，最后 AC</td>
+<td>S02，13 水</td>
+</tr>
+</tbody></table></div>
+<p>甲向乙、丙、丁各收 26 水，另外三组均为 0。甲净得 78 水，乙、丙、丁各输 26 水。</p>
+<h3 id="k-三家报到一家放弃">K　三家报到，一家放弃</h3>
+<p>甲、乙、丙、丁分别持黑桃、红桃、方块、梅花 2 至 A。前三家均报 S01。丁明确放弃后按梅花 <strong>234 / 56789 / TJQKA</strong> 合法锁牌。三位报到者相互平局，各向丁收 26 水，丁共付 78 水。每水 2 分时丁实际扣 156 分。</p>
+<p><strong>两家报到变体 K2。</strong> 沿用 K 的发牌。仅甲乙报到，丙丁均放弃，分别用自己的花色按 234 / 56789 / TJQKA 摆牌。甲乙同水，丙丁三墩全平，即使中、尾都是同花顺也没有赢墩奖励。甲、乙每人从丙和丁各收 26 水，净水为 +52、+52、−52、−52。</p>
+<p><strong>H 至 K2 六组结算汇总</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th align="right">甲乙</th>
+<th align="right">甲丙</th>
+<th align="right">甲丁</th>
+<th align="right">乙丙</th>
+<th align="right">乙丁</th>
+<th align="right">丙丁</th>
+<th>四家净水（甲、乙、丙、丁）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>H 混合</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">+6</td>
+<td align="right">+6</td>
+<td align="right">0</td>
+<td>+78、−14、−32、−32</td>
+</tr>
+<tr>
+<td>I 同水</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td>0、0、0、0</td>
+</tr>
+<tr>
+<td>J 不同水数</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td>+78、−26、−26、−26</td>
+</tr>
+<tr>
+<td>K 三家报到</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">+26</td>
+<td align="right">0</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td>+26、+26、+26、−78</td>
+</tr>
+<tr>
+<td>K2 两家报到</td>
+<td align="right">0</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">0</td>
+<td>+52、+52、−52、−52</td>
+</tr>
+</tbody></table></div>
+<h2 id="8-积分预留与结算核对">8 积分预留与结算核对</h2>
+<h3 id="81-开局前计算额度">8.1 开局前计算额度</h3>
+<p>底注 p 为正整数，准入门槛 M 为非负整数。J、S 启用时取正整数水数，关闭时计算上界按 0 处理。L、W 都按费前水数计。费用从正净赢中抵扣，不另增预留。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>核对量</th>
+<th>计算方法</th>
+<th align="right">默认水数下的结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单组可获的最高额外水 B</td>
+<td>J01 + max(J02, J03, J04) + max(J05, J06)</td>
+<td align="right">16 水</td>
+</tr>
+<tr>
+<td>最高启用报到水 S</td>
+<td>取启用的 S 项最大值，全关取 0</td>
+<td align="right">26 水</td>
+</tr>
+<tr>
+<td>2、3 人单人上下界</td>
+<td>L = W = (N − 1) × max(6 + B, S)</td>
+<td align="right">26、52 水</td>
+</tr>
+<tr>
+<td>4 人单人扣水上界 L</td>
+<td>max(24 + 3 × B, 3 × S)</td>
+<td align="right">78 水</td>
+</tr>
+<tr>
+<td>4 人单人赢水上界 W</td>
+<td>3 × max(12 + B, S)</td>
+<td align="right">84 水</td>
+</tr>
+<tr>
+<td>每人开局预留</td>
+<td>L × p</td>
+<td align="right">p 为 2 时依次预留 52、104、156 分</td>
+</tr>
+<tr>
+<td>每人准入</td>
+<td>可用积分 ≥ max(M, L × p)</td>
+<td align="right">M 为 100、p 为 2 时依次至少 100、104、156 分</td>
+</tr>
+</tbody></table></div>
+<p>两人和三人局普通组上限为 6 + B。四人普通局至多一人全垒打。单人最多承担一组 12 + B 及两组 6 + B。有报到时不能全垒打，每组最多支付 6 + B 与 S 中较高者。自定义水数时按保守上界校验，实际牌局未必能达到上界。</p>
+<ul>
+<li><strong>开局前。</strong> 实际在座的 2 至 4 人按同版准备且全员足额才开局。任一人不足或取消准备，撤销本次已成功预留，不发牌。若已预留，重验时计入本次占用，避免误判余额不足。玩法改版须重新准备。已开局、重连和历史回放沿用原版，不重复预留。</li>
+<li><strong>发布前。</strong> 重算扣水、赢水及对应积分，核对平台限额。若 S01 调至 30 水，其他不变，2、3、4 人的 L 和 W 均分别为 30、60、90 水。每水 2 分时依次需预留 60、120、180 分，超限则拒绝发布。</li>
+<li><strong>生效后。</strong> 实扣 = max(0，−费前净分)，释放 = 原预留 − 实扣。净赢或持平全额释放预留。结清可用积分 = 预留前可用积分 + 费后实记，假设无其他变动。A 底注 2 时，甲释放 156 分并净增 91.20 分，乙扣 8 分并释放 148 分，丙丁各扣 44 分并各释放 112 分。</li>
+</ul>
+<p><strong>实际门槛</strong>　M = 200、p = 2 的四人局，可用 199.99 分时还差 0.01 分。恰有 200 分时预留 156 分，剩余可用 44 分。若按 A 局甲结清，可用变为 44 + 156 + 91.20 = 291.20 分。</p>
+<p><strong>变更配置</strong>　新配置必须分别校验两人、三人、四人的 L × p、W × p 及费后到账限额。关闭全部特殊牌、保留默认 J 时，B = 16、S = 0，两人 L = W = 22，三人 L = W = 44，四人 L = 72、W = 84。关闭全部 J 和 S 后，三种人数的 L / W 分别为 6 / 6、12 / 12、24 / 36。实际发牌未必能达到保守上界。</p>
+<h3 id="82-计分前必须通过的检查">8.2 计分前必须通过的检查</h3>
+<ol>
+<li>核实原局、场次、N 席不同参与者、底注、J 与 S 的版本、开局费率及独立费率版本。还原 N × 13 张手牌和密封留底，合计 52 张不重不漏。复核普通摆法、报到和锁牌方式。</li>
+<li>原名单应恰有 K 个不同无序组合，每人 N − 1 组。无自比或空席，甲乙与乙甲只计一组，0 水组保留。</li>
+<li>重算逐墩、基础倍数及奖励或报到。每组双方水数等额反向。合计与本人净水一致，满足 −L ≤ 净水 ≤ W。</li>
+<li>本人净水乘 p 等于费前净分。全桌净水和费前净分各合计 0。逐席算费用和费后应记，核验 N 份实记、平台费用及预留处理。任一不符，整局复核。</li>
+</ol>
+<p><strong>零和仍会漏错。</strong> 对 A 模拟以下数据。前三行的数值只用于排查差异，均不得入账。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th align="right">甲</th>
+<th align="right">乙</th>
+<th align="right">丙</th>
+<th align="right">丁</th>
+<th align="right">合计</th>
+<th>判定</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>漏甲乙</td>
+<td align="right">+32</td>
+<td align="right">+12</td>
+<td align="right">−22</td>
+<td align="right">−22</td>
+<td align="right">0</td>
+<td>缺组，拦截</td>
+</tr>
+<tr>
+<td>多一组甲乙</td>
+<td align="right">+64</td>
+<td align="right">−20</td>
+<td align="right">−22</td>
+<td align="right">−22</td>
+<td align="right">0</td>
+<td>重复，拦截</td>
+</tr>
+<tr>
+<td>漏甲乙且多一组甲丙</td>
+<td align="right">+48</td>
+<td align="right">+12</td>
+<td align="right">−38</td>
+<td align="right">−22</td>
+<td align="right">0</td>
+<td>仍有六条，但组合不完整，拦截</td>
+</tr>
+<tr>
+<td>原局六组齐全</td>
+<td align="right">+48</td>
+<td align="right">−4</td>
+<td align="right">−22</td>
+<td align="right">−22</td>
+<td align="right">0</td>
+<td>明细通过后方可记分</td>
+</tr>
+</tbody></table></div>
+<h3 id="83-计分中断与作废">8.3 计分中断与作废</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>情况</th>
+<th>处理</th>
+<th>最终应记</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>K 组核对通过</td>
+<td>逐席暂记，暂记赢分不可用。含平台费用在内的所有回执核清后整局生效，核实实记和释放结果。</td>
+<td>N 份唯一有效结果，含零分席位。每席实扣加释放等于原预留</td>
+</tr>
+<tr>
+<td>A 三席已暂记，第四席或平台费用回执丢失</td>
+<td>按原局、席位和流水类型查原单。已成功直接复用，未知继续查，明确缺失才补一次。</td>
+<td>底注 1 时核实后为 +45.60、−4.00、−22.00、−22.00 分，费用合计 2.40 分</td>
+</tr>
+<tr>
+<td>错账、超预留或积分不足</td>
+<td>整局暂停，复核期间停止自动补记和剩余预留释放。不得单边截断输家得失。</td>
+<td>保持待核实，不展示暂估分数</td>
+</tr>
+<tr>
+<td>无法恢复，授权复核作废</td>
+<td>停止补记，查清在途含迟到成功。撤销暂记和已记影响，冲回原费用并解除余下占用。恢复与作废互斥。</td>
+<td>每席及平台净影响、原局占用归零后才可作废。保留原单和撤回凭据，排除有效局及费用统计</td>
+</tr>
+<tr>
+<td>已结算或已作废后回执重到</td>
+<td>仅核验并留痕。异常转人工核查，两种终态不能互转。</td>
+<td>不补扣、不重发、不重复释放或统计</td>
+</tr>
+</tbody></table></div>
+<h3 id="84-按场次设置抽水">8.4 按场次设置抽水</h3>
+<p>后台“系统房 → 场次 → 抽水设置”按场次独立发布。新场次预填 5.00%，既有场次须核实原值。接受 0.00% 至 100.00% 且至多两位小数，空值、负数、超限、超精度、无权限、过期版本拒绝发布。记录场次、旧值和新值、版本、原因、操作者、生效时刻与请求标识。回滚生成新版本，重复通知只生效一次。测试演示版的“演示工具 → 后台抽水设置”只模拟上述流程。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>时点</th>
+<th>处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>首次准备或倒计时内发布先完成</td>
+<td>旧准备和计时失效，撤回未开局占用，显示费率变化，全员重新准备</td>
+</tr>
+<tr>
+<td>开局先完成</td>
+<td>固化场次、局号、玩法版本、底注、费率与独立费率版本。本局重连、结算、回看及冲正均沿用原快照</td>
+</tr>
+<tr>
+<td>原桌续局窗口仅改费率</td>
+<td>保留本局实记，更新下局费率。合格留桌者无须再次准备，重新给足 5 秒。旧计时失效，重复通知不重启</td>
+</tr>
+<tr>
+<td>同时改玩法或关房</td>
+<td>玩法变化全员重新确认。关房禁止新入座和新开局，已成立局继续原规则</td>
+</tr>
+</tbody></table></div>
+<h3 id="85-费前费用和实记">8.5 费前、费用和实记</h3>
+<p>每席先合并所有对手的得失。令 G 为以 0.01 分计的费前净额整数，r 为费率基点，2.50% 对应 250。<strong>费用单位数 = floor((max(0, G) × r + 5000) / 10000)</strong>。使用足够宽的整数，按席四舍五入一次。费后应记为 G 减费用单位数，核实后转为实记。下表金额单位为分。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="right">同一席的费前净分</th>
+<th align="right">开局费率</th>
+<th align="right">费用</th>
+<th align="right">费后实记</th>
+<th>核对重点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">+1.00</td>
+<td align="right">0.49%</td>
+<td align="right">0.00</td>
+<td align="right">+1.00</td>
+<td>小于半个最小记账单位</td>
+</tr>
+<tr>
+<td align="right">+1.00</td>
+<td align="right">0.50%</td>
+<td align="right">0.01</td>
+<td align="right">+0.99</td>
+<td>恰好一半，向上取整</td>
+</tr>
+<tr>
+<td align="right">+48.00</td>
+<td align="right">0.00%</td>
+<td align="right">0.00</td>
+<td align="right">+48.00</td>
+<td>已核实零费率</td>
+</tr>
+<tr>
+<td align="right">+48.00</td>
+<td align="right">2.50%</td>
+<td align="right">1.20</td>
+<td align="right">+46.80</td>
+<td>费率版本按开局锁定</td>
+</tr>
+<tr>
+<td align="right">+48.00</td>
+<td align="right">5.00%</td>
+<td align="right">2.40</td>
+<td align="right">+45.60</td>
+<td>四人 A 默认</td>
+</tr>
+<tr>
+<td align="right">+48.00</td>
+<td align="right">100.00%</td>
+<td align="right">48.00</td>
+<td align="right">0.00</td>
+<td>费前赢局，保留 +48 水</td>
+</tr>
+<tr>
+<td align="right">−4.00</td>
+<td align="right">5.00%</td>
+<td align="right">0.00</td>
+<td align="right">−4.00</td>
+<td>乙虽赢两家，整局净输</td>
+</tr>
+<tr>
+<td align="right">0.00</td>
+<td align="right">5.00%</td>
+<td align="right">0.00</td>
+<td align="right">0.00</td>
+<td>净零有效局，保留明细</td>
+</tr>
+</tbody></table></div>
+<p>D 按 2.50% 重开时，甲乙费前分别 +13、+9，费用各 0.33、0.23，实记 +12.67、+8.77。平台合计 0.56 分。禁止将两人合并为 22 分后一次算成 0.55 分。预留、释放、逐墩、逐组和跨局汇总均不另收费用。</p>
+<h3 id="86-费率恢复与历史核验">8.6 费率恢复与历史核验</h3>
+<ol>
+<li>开局前费率或版本不明，先取有效配置。已开局后缺费率、缺版本或两项均缺，按同场次与同局号查开局原单。原单完整且与已有字段一致时补齐，再按原值结算。有效的 0% 必须保留。</li>
+<li>原单不存在、跨场、跨局或版本与费率冲突时，显示“费率复核中”。暂停记账、释放和续局，禁止用当前费率或 5.00% 代替。核实后只完成原局一次，复核后不自动续局。无法恢复按 §8.3 处理。</li>
+<li>已结清旧局缺凭据时，简表显示“费率待核”。详情保留可核验的原实记。无实记凭据时不估算、不填零、不追收。原局记录不被当前费率重写。</li>
+</ol>
+<p><strong>业务确认范围</strong>　正式场次、p、M、费率及版本、可配置上限和平台限额待运营与平台确认。平台投注额、有效投注额和含本金派彩定义待确认，未定义保持缺省，禁止以预留、实扣、底注、输赢或 0 占位。</p>
+<h2 id="9-验收速查表">9 验收速查表</h2>
+<p><strong>普通牌与奖励明细</strong>　<a href="examples.html#a-%E6%A0%87%E5%87%86%E5%B1%80">A</a> · <a href="examples.html#a2-%E5%81%9C%E7%94%A8%E5%B0%BE%E5%A2%A9%E9%93%81%E6%94%AF%E5%A5%96%E5%8A%B1">A2</a> · <a href="examples.html#b-%E4%B8%80%E5%A2%A9%E5%B9%B3%E5%B1%80">B</a> · <a href="examples.html#c-%E4%B8%89%E5%A2%A9%E5%85%A8%E5%B9%B3">C</a> · <a href="examples.html#d-%E7%94%B2%E8%B6%85%E6%97%B6%E4%BB%A3%E6%91%86">D</a> · <a href="examples.html#e-%E4%B8%81%E8%B6%85%E6%97%B6%E4%BB%A3%E6%91%86">E</a> · <a href="examples.html#f1-%E4%BB%85%E7%94%B2%E6%8D%A2%E7%89%8C">F1</a> · <a href="examples.html#f2-%E7%94%B2%E4%B8%81%E5%9D%87%E6%8D%A2">F2</a> · <a href="examples.html#f3-%E4%B8%89%E5%A2%A9%E5%8A%A0%E6%B0%B4">F3</a> · <a href="examples.html#f4-%E4%BB%85%E4%B8%81%E6%8D%A2%E7%89%8C">F4</a> · <a href="examples.html#f5-%E4%B8%AD%E5%A2%A9%E9%93%81%E6%94%AF">F5</a> · <a href="examples.html#g-%E6%99%AE%E9%80%9A%E7%89%8C%E4%B8%8A%E7%95%8C">G</a></p>
+<p><strong>含报到的明细</strong>　<a href="examples.html#h-%E8%87%B3%E5%B0%8A%E9%9D%92%E9%BE%99">H</a> · <a href="examples.html#i-%E5%90%8C%E6%B0%B4%E6%8A%A5%E5%88%B0">I</a> · <a href="examples.html#j-%E6%8A%A5%E5%88%B0%E6%B0%B4%E6%95%B0%E4%B8%8D%E5%90%8C">J</a> · <a href="examples.html#k-%E4%B8%89%E5%AE%B6%E6%8A%A5%E5%88%B0">K</a> · <a href="examples.html#k2-%E4%B8%A4%E5%AE%B6%E6%8A%A5%E5%88%B0">K2</a></p>
+<p><strong>核对顺序</strong>　按编号用独立局号重放指定摆法。先查六个无序组，再对甲乙丙丁的净水、打枪与全垒打。下表各席单位为水。费用、实记和预留处理见 §10。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>用例</th>
+<th align="right">甲</th>
+<th align="right">乙</th>
+<th align="right">丙</th>
+<th align="right">丁</th>
+<th align="right">打枪组数</th>
+<th>全垒打者</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A 正常局</td>
+<td align="right">+48</td>
+<td align="right">−4</td>
+<td align="right">−22</td>
+<td align="right">−22</td>
+<td align="right">5</td>
+<td>甲</td>
+</tr>
+<tr>
+<td>A2 关闭 J05</td>
+<td align="right">+36</td>
+<td align="right">0</td>
+<td align="right">−18</td>
+<td align="right">−18</td>
+<td align="right">5</td>
+<td>甲</td>
+</tr>
+<tr>
+<td>B 一墩平</td>
+<td align="right">+48</td>
+<td align="right">−4</td>
+<td align="right">−20</td>
+<td align="right">−24</td>
+<td align="right">5</td>
+<td>甲</td>
+</tr>
+<tr>
+<td>C 三墩平</td>
+<td align="right">+48</td>
+<td align="right">−4</td>
+<td align="right">−22</td>
+<td align="right">−22</td>
+<td align="right">5</td>
+<td>甲</td>
+</tr>
+<tr>
+<td>D 甲代摆</td>
+<td align="right">+13</td>
+<td align="right">+9</td>
+<td align="right">−11</td>
+<td align="right">−11</td>
+<td align="right">2</td>
+<td>无</td>
+</tr>
+<tr>
+<td>E 丁代摆</td>
+<td align="right">+25</td>
+<td align="right">−5</td>
+<td align="right">−22</td>
+<td align="right">+2</td>
+<td align="right">4</td>
+<td>无</td>
+</tr>
+<tr>
+<td>F1 仅甲换牌</td>
+<td align="right">+17</td>
+<td align="right">−17</td>
+<td align="right">−13</td>
+<td align="right">+13</td>
+<td align="right">2</td>
+<td>无</td>
+</tr>
+<tr>
+<td>F2 甲丁均换</td>
+<td align="right">+48</td>
+<td align="right">−24</td>
+<td align="right">−20</td>
+<td align="right">−4</td>
+<td align="right">5</td>
+<td>甲</td>
+</tr>
+<tr>
+<td>F3 初始摆法</td>
+<td align="right">+26</td>
+<td align="right">−20</td>
+<td align="right">−16</td>
+<td align="right">+10</td>
+<td align="right">2</td>
+<td>无</td>
+</tr>
+<tr>
+<td>F4 仅丁换牌</td>
+<td align="right">+57</td>
+<td align="right">−27</td>
+<td align="right">−23</td>
+<td align="right">−7</td>
+<td align="right">5</td>
+<td>甲</td>
+</tr>
+<tr>
+<td>F5 中墩铁支</td>
+<td align="right">+44</td>
+<td align="right">−22</td>
+<td align="right">−24</td>
+<td align="right">+2</td>
+<td align="right">2</td>
+<td>无</td>
+</tr>
+<tr>
+<td>G 普通牌上界</td>
+<td align="right">+84</td>
+<td align="right">−28</td>
+<td align="right">−30</td>
+<td align="right">−26</td>
+<td align="right">3</td>
+<td>甲</td>
+</tr>
+<tr>
+<td>H 混合局</td>
+<td align="right">+78</td>
+<td align="right">−14</td>
+<td align="right">−32</td>
+<td align="right">−32</td>
+<td align="right">2</td>
+<td>无</td>
+</tr>
+<tr>
+<td>I 同水报到</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td>无</td>
+</tr>
+<tr>
+<td>J 不同水数</td>
+<td align="right">+78</td>
+<td align="right">−26</td>
+<td align="right">−26</td>
+<td align="right">−26</td>
+<td align="right">0</td>
+<td>无</td>
+</tr>
+<tr>
+<td>K 三家报到</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">−78</td>
+<td align="right">0</td>
+<td>无</td>
+</tr>
+<tr>
+<td>K2 两家报到</td>
+<td align="right">+52</td>
+<td align="right">+52</td>
+<td align="right">−52</td>
+<td align="right">−52</td>
+<td align="right">0</td>
+<td>无</td>
+</tr>
+</tbody></table></div>
+<p>打枪组数包含触发全垒打的三组。离线复算仅验证牌面与规则推演。客户端、服务端和积分记录仍需在联调环境按实际局号逐项核验。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>核对项目</th>
+<th>完整版 PRD定位</th>
+<th>本文用例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>同牌、倒水、普通判型</td>
+<td>§4.2，AC-04、AC-20、AC-31</td>
+<td>A、B、C</td>
+</tr>
+<tr>
+<td>草稿、超时与代摆</td>
+<td>§4.2.3 至 §4.2.4，AC-05、AC-16、AC-35 至 AC-37</td>
+<td>D、E</td>
+</tr>
+<tr>
+<td>普通牌奖励与翻倍</td>
+<td>§4.4，AC-08、AC-09、AC-21、AC-27、AC-29、AC-30</td>
+<td>A、F、G</td>
+</tr>
+<tr>
+<td>报到选择、回退、混合结算</td>
+<td>§4.3 至 §4.4，AC-06、AC-22 至 AC-26、AC-28、AC-32 至 AC-34、AC-48</td>
+<td>第 4 节、H 至 K2、下表</td>
+</tr>
+<tr>
+<td>预留、对账、恢复与作废</td>
+<td>§4.4.4 至 §4.4.5、§4.6.1，AC-39 至 AC-41、AC-45 至 AC-47</td>
+<td>第 8 节、A、G、I、K</td>
+</tr>
+<tr>
+<td>多人、下注与续局</td>
+<td>§4.1.4、§4.1.5，AC-69 至 AC-82、AC-89 至 AC-94</td>
+<td>§1、§8、§11.1、§12</td>
+</tr>
+<tr>
+<td>方案、原桌比牌、记录</td>
+<td>§7.1、§7.5、§7.9，AC-65 至 AC-68、AC-85 至 AC-87、AC-95 至 AC-104</td>
+<td>§11、§12</td>
+</tr>
+<tr>
+<td>费率、历史与冲正</td>
+<td>§4.4.7、§4.6.5，AC-11、AC-77、AC-83 至 AC-84、AC-105 至 AC-108</td>
+<td>§8、§10、§12</td>
+</tr>
+</tbody></table></div>
+<h3 id="特殊牌独立测试手牌">特殊牌独立测试手牌</h3>
+<p>每行是独立的 13 张输入，不能跨行合成一局。全部启用时仅展示首列牌型，第三列列出可供回退的全部命中项。末列为确认报到后向<strong>一名普通对手</strong>收取的水数，该对手等额扣水。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>应展示牌型</th>
+<th>本人 13 张手牌</th>
+<th>全部命中编号，按优先级排序</th>
+<th align="right">应收水数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S01 至尊青龙</td>
+<td>2S 3S 4S 5S 6S 7S 8S 9S TS JS QS KS AS</td>
+<td>S01、S04、S08、S12、S13</td>
+<td align="right">26</td>
+</tr>
+<tr>
+<td>S02 一条龙（杂色）</td>
+<td>2S 3H 4D 5C 6S 7H 8D 9C TS JH QD KC AS</td>
+<td>S02、S12</td>
+<td align="right">13</td>
+</tr>
+<tr>
+<td>S03 十二皇族</td>
+<td>JS JH JD QS QH QC KS KH KD AS AH AC 4D</td>
+<td>S03、S09</td>
+<td align="right">12</td>
+</tr>
+<tr>
+<td>S04 三同花顺</td>
+<td>2S 3S 4S 5H 6H 7H 8H 9H TD JD QD KD AD</td>
+<td>S04、S02、S12、S13</td>
+<td align="right">18</td>
+</tr>
+<tr>
+<td>S05 三分天下</td>
+<td>2S 2H 2D 2C 7S 7H 7D 7C QS QH QD QC AH</td>
+<td>S05</td>
+<td align="right">16</td>
+</tr>
+<tr>
+<td>S06 全大</td>
+<td>8H 9H TH JH QH KH AH 8D 9D TD JD QD KD</td>
+<td>S06、S08、S11</td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td>S07 全小</td>
+<td>2S 2C 2H 3C 3D 4S 4H 5C 5D 6C 7H 7S 8C</td>
+<td>S07</td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td>S08 凑一色</td>
+<td>2H 2D 4D 6H 7H 7D 8D 9H TD JD QH KH AH</td>
+<td>S08</td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td>S09 四套三条</td>
+<td>2S 2H 2D 4S 4H 4C TS TD TC AS AH AC 7C</td>
+<td>S09</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td>S10 五对三条</td>
+<td>2S 2H 4S 4H 6D 6H 7C 7S 9H 9S QS QH QC</td>
+<td>S10</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>S11 六对半</td>
+<td>2S 2H 4S 4H 6D 6H 7C 7S 9H 9S QS QH KC</td>
+<td>S11</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>S12 三顺子</td>
+<td>2S 3H 4D 4S 5D 6H 7S 8H 8C 9S TH JD QC</td>
+<td>S12</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>S13 三同花</td>
+<td>2S 6S AS 2H 4H 7H TH KH 3C 4C 8C JC AC</td>
+<td>S13</td>
+<td align="right">3</td>
+</tr>
+</tbody></table></div>
+<h2 id="10-四人基准账本">10 四人基准账本</h2>
+<h3 id="101-从六组还原四席">10.1 从六组还原四席</h3>
+<p>每个编号用一局，底注 1，费率 5.00%，仅 A2 停用 J05。以下组合顺序为甲乙、甲丙、甲丁、乙丙、乙丁、丙丁，分别记作 a 至 f。甲 = a + b + c，乙 = −a + d + e，丙 = −b − d + f，丁 = −c − e − f。各席顺序为甲、乙、丙、丁。核对逐墩和反向明细时按同一编号查第 8 项。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>局例</th>
+<th>各组净水</th>
+<th>各席净水</th>
+<th>各席费后实记（分）</th>
+<th>费用合计（分）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>+16 / +16 / +16 / +6 / +6 / 0</td>
+<td>+48 / −4 / −22 / −22</td>
+<td>+45.60 / −4.00 / −22.00 / −22.00</td>
+<td>2.40</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>+12 / +12 / +12 / +6 / +6 / 0</td>
+<td>+36 / 0 / −18 / −18</td>
+<td>+34.20 / 0.00 / −18.00 / −18.00</td>
+<td>1.80</td>
+</tr>
+<tr>
+<td>B</td>
+<td>+16 / +16 / +16 / +6 / +6 / +2</td>
+<td>+48 / −4 / −20 / −24</td>
+<td>+45.60 / −4.00 / −20.00 / −24.00</td>
+<td>2.40</td>
+</tr>
+<tr>
+<td>C</td>
+<td>+16 / +16 / +16 / +6 / +6 / 0</td>
+<td>+48 / −4 / −22 / −22</td>
+<td>+45.60 / −4.00 / −22.00 / −22.00</td>
+<td>2.40</td>
+</tr>
+<tr>
+<td>D</td>
+<td>+3 / +5 / +5 / +6 / +6 / 0</td>
+<td>+13 / +9 / −11 / −11</td>
+<td>+12.35 / +8.55 / −11.00 / −11.00</td>
+<td>1.10</td>
+</tr>
+<tr>
+<td>E</td>
+<td>+10 / +10 / +5 / +6 / −1 / −6</td>
+<td>+25 / −5 / −22 / +2</td>
+<td>+23.75 / −5.00 / −22.00 / +1.90</td>
+<td>1.35</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>+10 / +10 / −3 / −2 / −5 / −5</td>
+<td>+17 / −17 / −13 / +13</td>
+<td>+16.15 / −17.00 / −13.00 / +12.35</td>
+<td>1.50</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>+16 / +16 / +16 / −2 / −6 / −6</td>
+<td>+48 / −24 / −20 / −4</td>
+<td>+45.60 / −24.00 / −20.00 / −4.00</td>
+<td>2.40</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>+13 / +13 / 0 / −2 / −5 / −5</td>
+<td>+26 / −20 / −16 / +10</td>
+<td>+24.70 / −20.00 / −16.00 / +9.50</td>
+<td>1.80</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>+19 / +19 / +19 / −2 / −6 / −6</td>
+<td>+57 / −27 / −23 / −7</td>
+<td>+54.15 / −27.00 / −23.00 / −7.00</td>
+<td>2.85</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>+19 / +19 / +6 / 0 / −3 / −5</td>
+<td>+44 / −22 / −24 / +2</td>
+<td>+41.80 / −22.00 / −24.00 / +1.90</td>
+<td>2.30</td>
+</tr>
+<tr>
+<td>G</td>
+<td>+28 / +28 / +28 / +1 / −1 / −1</td>
+<td>+84 / −28 / −30 / −26</td>
+<td>+79.80 / −28.00 / −30.00 / −26.00</td>
+<td>4.20</td>
+</tr>
+<tr>
+<td>H</td>
+<td>+26 / +26 / +26 / +6 / +6 / 0</td>
+<td>+78 / −14 / −32 / −32</td>
+<td>+74.10 / −14.00 / −32.00 / −32.00</td>
+<td>3.90</td>
+</tr>
+<tr>
+<td>I</td>
+<td>0 / 0 / 0 / 0 / 0 / 0</td>
+<td>0 / 0 / 0 / 0</td>
+<td>0.00 / 0.00 / 0.00 / 0.00</td>
+<td>0.00</td>
+</tr>
+<tr>
+<td>J</td>
+<td>+26 / +26 / +26 / 0 / 0 / 0</td>
+<td>+78 / −26 / −26 / −26</td>
+<td>+74.10 / −26.00 / −26.00 / −26.00</td>
+<td>3.90</td>
+</tr>
+<tr>
+<td>K</td>
+<td>0 / 0 / +26 / 0 / +26 / +26</td>
+<td>+26 / +26 / +26 / −78</td>
+<td>+24.70 / +24.70 / +24.70 / −78.00</td>
+<td>3.90</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>0 / +26 / +26 / +26 / +26 / 0</td>
+<td>+52 / +52 / −52 / −52</td>
+<td>+49.40 / +49.40 / −52.00 / −52.00</td>
+<td>5.20</td>
+</tr>
+</tbody></table></div>
+<h3 id="102-逐席记账明细">10.2 逐席记账明细</h3>
+<p>除净水外，单位均为分。各局独立，每席从可用 1,000.00 分开始，假设无其他变动。以下实记为正确结清后的预期。最后一列取结清后、下一局预留前的余额。</p>
+<p><strong>A 至 E</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>局例</th>
+<th>席</th>
+<th>净水</th>
+<th>费前</th>
+<th>费用</th>
+<th>实记</th>
+<th>预留</th>
+<th>实扣</th>
+<th>释放</th>
+<th>可用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td>甲</td>
+<td>+48</td>
+<td>+48.00</td>
+<td>2.40</td>
+<td>+45.60</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1045.60</td>
+</tr>
+<tr>
+<td>A</td>
+<td>乙</td>
+<td>−4</td>
+<td>−4.00</td>
+<td>0.00</td>
+<td>−4.00</td>
+<td>78.00</td>
+<td>4.00</td>
+<td>74.00</td>
+<td>996.00</td>
+</tr>
+<tr>
+<td>A</td>
+<td>丙</td>
+<td>−22</td>
+<td>−22.00</td>
+<td>0.00</td>
+<td>−22.00</td>
+<td>78.00</td>
+<td>22.00</td>
+<td>56.00</td>
+<td>978.00</td>
+</tr>
+<tr>
+<td>A</td>
+<td>丁</td>
+<td>−22</td>
+<td>−22.00</td>
+<td>0.00</td>
+<td>−22.00</td>
+<td>78.00</td>
+<td>22.00</td>
+<td>56.00</td>
+<td>978.00</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>甲</td>
+<td>+36</td>
+<td>+36.00</td>
+<td>1.80</td>
+<td>+34.20</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1034.20</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>乙</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1000.00</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>丙</td>
+<td>−18</td>
+<td>−18.00</td>
+<td>0.00</td>
+<td>−18.00</td>
+<td>78.00</td>
+<td>18.00</td>
+<td>60.00</td>
+<td>982.00</td>
+</tr>
+<tr>
+<td>A2</td>
+<td>丁</td>
+<td>−18</td>
+<td>−18.00</td>
+<td>0.00</td>
+<td>−18.00</td>
+<td>78.00</td>
+<td>18.00</td>
+<td>60.00</td>
+<td>982.00</td>
+</tr>
+<tr>
+<td>B</td>
+<td>甲</td>
+<td>+48</td>
+<td>+48.00</td>
+<td>2.40</td>
+<td>+45.60</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1045.60</td>
+</tr>
+<tr>
+<td>B</td>
+<td>乙</td>
+<td>−4</td>
+<td>−4.00</td>
+<td>0.00</td>
+<td>−4.00</td>
+<td>78.00</td>
+<td>4.00</td>
+<td>74.00</td>
+<td>996.00</td>
+</tr>
+<tr>
+<td>B</td>
+<td>丙</td>
+<td>−20</td>
+<td>−20.00</td>
+<td>0.00</td>
+<td>−20.00</td>
+<td>78.00</td>
+<td>20.00</td>
+<td>58.00</td>
+<td>980.00</td>
+</tr>
+<tr>
+<td>B</td>
+<td>丁</td>
+<td>−24</td>
+<td>−24.00</td>
+<td>0.00</td>
+<td>−24.00</td>
+<td>78.00</td>
+<td>24.00</td>
+<td>54.00</td>
+<td>976.00</td>
+</tr>
+<tr>
+<td>C</td>
+<td>甲</td>
+<td>+48</td>
+<td>+48.00</td>
+<td>2.40</td>
+<td>+45.60</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1045.60</td>
+</tr>
+<tr>
+<td>C</td>
+<td>乙</td>
+<td>−4</td>
+<td>−4.00</td>
+<td>0.00</td>
+<td>−4.00</td>
+<td>78.00</td>
+<td>4.00</td>
+<td>74.00</td>
+<td>996.00</td>
+</tr>
+<tr>
+<td>C</td>
+<td>丙</td>
+<td>−22</td>
+<td>−22.00</td>
+<td>0.00</td>
+<td>−22.00</td>
+<td>78.00</td>
+<td>22.00</td>
+<td>56.00</td>
+<td>978.00</td>
+</tr>
+<tr>
+<td>C</td>
+<td>丁</td>
+<td>−22</td>
+<td>−22.00</td>
+<td>0.00</td>
+<td>−22.00</td>
+<td>78.00</td>
+<td>22.00</td>
+<td>56.00</td>
+<td>978.00</td>
+</tr>
+<tr>
+<td>D</td>
+<td>甲</td>
+<td>+13</td>
+<td>+13.00</td>
+<td>0.65</td>
+<td>+12.35</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1012.35</td>
+</tr>
+<tr>
+<td>D</td>
+<td>乙</td>
+<td>+9</td>
+<td>+9.00</td>
+<td>0.45</td>
+<td>+8.55</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1008.55</td>
+</tr>
+<tr>
+<td>D</td>
+<td>丙</td>
+<td>−11</td>
+<td>−11.00</td>
+<td>0.00</td>
+<td>−11.00</td>
+<td>78.00</td>
+<td>11.00</td>
+<td>67.00</td>
+<td>989.00</td>
+</tr>
+<tr>
+<td>D</td>
+<td>丁</td>
+<td>−11</td>
+<td>−11.00</td>
+<td>0.00</td>
+<td>−11.00</td>
+<td>78.00</td>
+<td>11.00</td>
+<td>67.00</td>
+<td>989.00</td>
+</tr>
+<tr>
+<td>E</td>
+<td>甲</td>
+<td>+25</td>
+<td>+25.00</td>
+<td>1.25</td>
+<td>+23.75</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1023.75</td>
+</tr>
+<tr>
+<td>E</td>
+<td>乙</td>
+<td>−5</td>
+<td>−5.00</td>
+<td>0.00</td>
+<td>−5.00</td>
+<td>78.00</td>
+<td>5.00</td>
+<td>73.00</td>
+<td>995.00</td>
+</tr>
+<tr>
+<td>E</td>
+<td>丙</td>
+<td>−22</td>
+<td>−22.00</td>
+<td>0.00</td>
+<td>−22.00</td>
+<td>78.00</td>
+<td>22.00</td>
+<td>56.00</td>
+<td>978.00</td>
+</tr>
+<tr>
+<td>E</td>
+<td>丁</td>
+<td>+2</td>
+<td>+2.00</td>
+<td>0.10</td>
+<td>+1.90</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1001.90</td>
+</tr>
+</tbody></table></div>
+<p><strong>F1 至 G</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>局例</th>
+<th>席</th>
+<th>净水</th>
+<th>费前</th>
+<th>费用</th>
+<th>实记</th>
+<th>预留</th>
+<th>实扣</th>
+<th>释放</th>
+<th>可用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>F1</td>
+<td>甲</td>
+<td>+17</td>
+<td>+17.00</td>
+<td>0.85</td>
+<td>+16.15</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1016.15</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>乙</td>
+<td>−17</td>
+<td>−17.00</td>
+<td>0.00</td>
+<td>−17.00</td>
+<td>78.00</td>
+<td>17.00</td>
+<td>61.00</td>
+<td>983.00</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>丙</td>
+<td>−13</td>
+<td>−13.00</td>
+<td>0.00</td>
+<td>−13.00</td>
+<td>78.00</td>
+<td>13.00</td>
+<td>65.00</td>
+<td>987.00</td>
+</tr>
+<tr>
+<td>F1</td>
+<td>丁</td>
+<td>+13</td>
+<td>+13.00</td>
+<td>0.65</td>
+<td>+12.35</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1012.35</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>甲</td>
+<td>+48</td>
+<td>+48.00</td>
+<td>2.40</td>
+<td>+45.60</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1045.60</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>乙</td>
+<td>−24</td>
+<td>−24.00</td>
+<td>0.00</td>
+<td>−24.00</td>
+<td>78.00</td>
+<td>24.00</td>
+<td>54.00</td>
+<td>976.00</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>丙</td>
+<td>−20</td>
+<td>−20.00</td>
+<td>0.00</td>
+<td>−20.00</td>
+<td>78.00</td>
+<td>20.00</td>
+<td>58.00</td>
+<td>980.00</td>
+</tr>
+<tr>
+<td>F2</td>
+<td>丁</td>
+<td>−4</td>
+<td>−4.00</td>
+<td>0.00</td>
+<td>−4.00</td>
+<td>78.00</td>
+<td>4.00</td>
+<td>74.00</td>
+<td>996.00</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>甲</td>
+<td>+26</td>
+<td>+26.00</td>
+<td>1.30</td>
+<td>+24.70</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1024.70</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>乙</td>
+<td>−20</td>
+<td>−20.00</td>
+<td>0.00</td>
+<td>−20.00</td>
+<td>78.00</td>
+<td>20.00</td>
+<td>58.00</td>
+<td>980.00</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>丙</td>
+<td>−16</td>
+<td>−16.00</td>
+<td>0.00</td>
+<td>−16.00</td>
+<td>78.00</td>
+<td>16.00</td>
+<td>62.00</td>
+<td>984.00</td>
+</tr>
+<tr>
+<td>F3</td>
+<td>丁</td>
+<td>+10</td>
+<td>+10.00</td>
+<td>0.50</td>
+<td>+9.50</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1009.50</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>甲</td>
+<td>+57</td>
+<td>+57.00</td>
+<td>2.85</td>
+<td>+54.15</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1054.15</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>乙</td>
+<td>−27</td>
+<td>−27.00</td>
+<td>0.00</td>
+<td>−27.00</td>
+<td>78.00</td>
+<td>27.00</td>
+<td>51.00</td>
+<td>973.00</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>丙</td>
+<td>−23</td>
+<td>−23.00</td>
+<td>0.00</td>
+<td>−23.00</td>
+<td>78.00</td>
+<td>23.00</td>
+<td>55.00</td>
+<td>977.00</td>
+</tr>
+<tr>
+<td>F4</td>
+<td>丁</td>
+<td>−7</td>
+<td>−7.00</td>
+<td>0.00</td>
+<td>−7.00</td>
+<td>78.00</td>
+<td>7.00</td>
+<td>71.00</td>
+<td>993.00</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>甲</td>
+<td>+44</td>
+<td>+44.00</td>
+<td>2.20</td>
+<td>+41.80</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1041.80</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>乙</td>
+<td>−22</td>
+<td>−22.00</td>
+<td>0.00</td>
+<td>−22.00</td>
+<td>78.00</td>
+<td>22.00</td>
+<td>56.00</td>
+<td>978.00</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>丙</td>
+<td>−24</td>
+<td>−24.00</td>
+<td>0.00</td>
+<td>−24.00</td>
+<td>78.00</td>
+<td>24.00</td>
+<td>54.00</td>
+<td>976.00</td>
+</tr>
+<tr>
+<td>F5</td>
+<td>丁</td>
+<td>+2</td>
+<td>+2.00</td>
+<td>0.10</td>
+<td>+1.90</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1001.90</td>
+</tr>
+<tr>
+<td>G</td>
+<td>甲</td>
+<td>+84</td>
+<td>+84.00</td>
+<td>4.20</td>
+<td>+79.80</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1079.80</td>
+</tr>
+<tr>
+<td>G</td>
+<td>乙</td>
+<td>−28</td>
+<td>−28.00</td>
+<td>0.00</td>
+<td>−28.00</td>
+<td>78.00</td>
+<td>28.00</td>
+<td>50.00</td>
+<td>972.00</td>
+</tr>
+<tr>
+<td>G</td>
+<td>丙</td>
+<td>−30</td>
+<td>−30.00</td>
+<td>0.00</td>
+<td>−30.00</td>
+<td>78.00</td>
+<td>30.00</td>
+<td>48.00</td>
+<td>970.00</td>
+</tr>
+<tr>
+<td>G</td>
+<td>丁</td>
+<td>−26</td>
+<td>−26.00</td>
+<td>0.00</td>
+<td>−26.00</td>
+<td>78.00</td>
+<td>26.00</td>
+<td>52.00</td>
+<td>974.00</td>
+</tr>
+</tbody></table></div>
+<p><strong>H 至 K2</strong></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>局例</th>
+<th>席</th>
+<th>净水</th>
+<th>费前</th>
+<th>费用</th>
+<th>实记</th>
+<th>预留</th>
+<th>实扣</th>
+<th>释放</th>
+<th>可用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>H</td>
+<td>甲</td>
+<td>+78</td>
+<td>+78.00</td>
+<td>3.90</td>
+<td>+74.10</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1074.10</td>
+</tr>
+<tr>
+<td>H</td>
+<td>乙</td>
+<td>−14</td>
+<td>−14.00</td>
+<td>0.00</td>
+<td>−14.00</td>
+<td>78.00</td>
+<td>14.00</td>
+<td>64.00</td>
+<td>986.00</td>
+</tr>
+<tr>
+<td>H</td>
+<td>丙</td>
+<td>−32</td>
+<td>−32.00</td>
+<td>0.00</td>
+<td>−32.00</td>
+<td>78.00</td>
+<td>32.00</td>
+<td>46.00</td>
+<td>968.00</td>
+</tr>
+<tr>
+<td>H</td>
+<td>丁</td>
+<td>−32</td>
+<td>−32.00</td>
+<td>0.00</td>
+<td>−32.00</td>
+<td>78.00</td>
+<td>32.00</td>
+<td>46.00</td>
+<td>968.00</td>
+</tr>
+<tr>
+<td>I</td>
+<td>甲</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1000.00</td>
+</tr>
+<tr>
+<td>I</td>
+<td>乙</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1000.00</td>
+</tr>
+<tr>
+<td>I</td>
+<td>丙</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1000.00</td>
+</tr>
+<tr>
+<td>I</td>
+<td>丁</td>
+<td>0</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1000.00</td>
+</tr>
+<tr>
+<td>J</td>
+<td>甲</td>
+<td>+78</td>
+<td>+78.00</td>
+<td>3.90</td>
+<td>+74.10</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1074.10</td>
+</tr>
+<tr>
+<td>J</td>
+<td>乙</td>
+<td>−26</td>
+<td>−26.00</td>
+<td>0.00</td>
+<td>−26.00</td>
+<td>78.00</td>
+<td>26.00</td>
+<td>52.00</td>
+<td>974.00</td>
+</tr>
+<tr>
+<td>J</td>
+<td>丙</td>
+<td>−26</td>
+<td>−26.00</td>
+<td>0.00</td>
+<td>−26.00</td>
+<td>78.00</td>
+<td>26.00</td>
+<td>52.00</td>
+<td>974.00</td>
+</tr>
+<tr>
+<td>J</td>
+<td>丁</td>
+<td>−26</td>
+<td>−26.00</td>
+<td>0.00</td>
+<td>−26.00</td>
+<td>78.00</td>
+<td>26.00</td>
+<td>52.00</td>
+<td>974.00</td>
+</tr>
+<tr>
+<td>K</td>
+<td>甲</td>
+<td>+26</td>
+<td>+26.00</td>
+<td>1.30</td>
+<td>+24.70</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1024.70</td>
+</tr>
+<tr>
+<td>K</td>
+<td>乙</td>
+<td>+26</td>
+<td>+26.00</td>
+<td>1.30</td>
+<td>+24.70</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1024.70</td>
+</tr>
+<tr>
+<td>K</td>
+<td>丙</td>
+<td>+26</td>
+<td>+26.00</td>
+<td>1.30</td>
+<td>+24.70</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1024.70</td>
+</tr>
+<tr>
+<td>K</td>
+<td>丁</td>
+<td>−78</td>
+<td>−78.00</td>
+<td>0.00</td>
+<td>−78.00</td>
+<td>78.00</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>922.00</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>甲</td>
+<td>+52</td>
+<td>+52.00</td>
+<td>2.60</td>
+<td>+49.40</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1049.40</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>乙</td>
+<td>+52</td>
+<td>+52.00</td>
+<td>2.60</td>
+<td>+49.40</td>
+<td>78.00</td>
+<td>0.00</td>
+<td>78.00</td>
+<td>1049.40</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>丙</td>
+<td>−52</td>
+<td>−52.00</td>
+<td>0.00</td>
+<td>−52.00</td>
+<td>78.00</td>
+<td>52.00</td>
+<td>26.00</td>
+<td>948.00</td>
+</tr>
+<tr>
+<td>K2</td>
+<td>丁</td>
+<td>−52</td>
+<td>−52.00</td>
+<td>0.00</td>
+<td>−52.00</td>
+<td>78.00</td>
+<td>52.00</td>
+<td>26.00</td>
+<td>948.00</td>
+</tr>
+</tbody></table></div>
+<h3 id="103-整批核验">10.3 整批核验</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>维度</th>
+<th>17 局核对值</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>人数与组数</td>
+<td>68 人次，68 笔参局下注，102 个无序组、204 条双向明细。普通 76 组、单家报到 10 组、双家报到 16 组</td>
+</tr>
+<tr>
+<td>玩法事件</td>
+<td>普通逐墩 228 次，其中 16 次平墩。净零 21 组，打枪 47 组，全垒打 7 人次。赢墩奖励 63 次，共 237 水</td>
+</tr>
+<tr>
+<td>锁牌方式</td>
+<td>手动普通 52、确认报到 14、超时沿用稿 0、超时代摆 2。只有 D 甲、E 丁执行代摆</td>
+</tr>
+<tr>
+<td>费前与实记</td>
+<td>24 席净赢 868.00 分、39 席净输 868.00 分、5 席净零。赢家实收 824.60 分，玩家实记合计 −43.40 分，平台费用 +43.40 分</td>
+</tr>
+<tr>
+<td>预留与释放</td>
+<td>总预留 68 × 78 = 5,304.00 分，实扣 868.00 分，释放 4,436.00 分，残余占用 0.00 分</td>
+</tr>
+</tbody></table></div>
+<p>排除大厅只读示例、重复回执、原桌自动生成的后继局、改费或改底注的变体以及 §11 的独立测试。已作废按作废时刻单列。有效局按结清时刻统计，开局与下注按开局时刻统计，跨日按运营时区分桶。</p>
+<h2 id="11-补充牌局">11 补充牌局</h2>
+<p>本节使用 H5 的固定演示手牌及模拟对手。各席按甲、乙、丙、丁顺序取前 N 席。各组顺序见 §3.1。每条路径均另开一局。除 T6 外，底注 1，每人预留按 2、3、4 人分别为 26、52、78 分。费率 5.00%。</p>
+<h3 id="111-同牌不同人数">11.1 同牌不同人数</h3>
+<p>取 A 的前 N 席，分别记作 A_2、A_3 和 A。甲在 2、3 人局对每家只能收打枪基础 6 水与 J05 奖励 4 水。A2 表示四人停用 J05，与两人 A_2 分开。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>局例</th>
+<th>各组净水</th>
+<th>各席净水</th>
+<th>各席费后实记（分）</th>
+<th>费用合计（分）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A_2</td>
+<td>+10</td>
+<td>+10 / −10</td>
+<td>+9.50 / −10.00</td>
+<td>0.50</td>
+</tr>
+<tr>
+<td>A_3</td>
+<td>+10 / +10 / +6</td>
+<td>+20 / −4 / −16</td>
+<td>+19.00 / −4.00 / −16.00</td>
+<td>1.00</td>
+</tr>
+<tr>
+<td>A</td>
+<td>+16 / +16 / +16 / +6 / +6 / 0</td>
+<td>+48 / −4 / −22 / −22</td>
+<td>+45.60 / −4.00 / −22.00 / −22.00</td>
+<td>2.40</td>
+</tr>
+</tbody></table></div>
+<p>本批三局共 9 人次、10 组、9 组打枪、1 人次全垒打。费前正净赢 78.00 分，费用合计 3.90 分，实收 74.10 分。三人局乙对甲 −10、对丙 +6，实记 −4.00 分。</p>
+<h3 id="112-p-三套方案">11.2 P 三套方案</h3>
+<p>甲原始牌序为 8H QH KD 3S 4S 5S 6H 7S AD AC AH 2D 2H。先按头中尾牌型组合去重，同类取尾、中、头最强且序号优先的方案。首列推荐。第二列优先更换尾墩牌型，再比尾、中、头。第三列优先选择前两列未出现的头墩牌型，再比中、尾、头。候选不足不补重复列。以下 P1 至 P3 仅指演示局 P 的三列。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>选列</th>
+<th>头墩 / 中墩 / 尾墩</th>
+<th>牌型</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P1</td>
+<td>QH KD 3S / 8H 4S 5S 6H 7S / AD AC AH 2D 2H</td>
+<td>散牌、顺子、葫芦</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>KD 7S AD / 3S 4S 5S AC 2D / 8H QH 6H AH 2H</td>
+<td>散牌、顺子、同花</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>3S 2D 2H / QH KD AD AC AH / 8H 4S 5S 6H 7S</td>
+<td>对子、三条、顺子</td>
+</tr>
+</tbody></table></div>
+<p>四人 P 与 U 的固定对手如下。斜线依次分隔头、中、尾。U 的甲行展示可报到的三组，见 §11.3。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>席位</th>
+<th>P 取第一列时的四席</th>
+<th>U 取三同花分组时的四席</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>QH KD 3S / 8H 4S 5S 6H 7S / AD AC AH 2D 2H</td>
+<td>4C 7C 9C / 4D 7D 8D TD KD / 2H 7H JH KH AH</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>5C 4C 6D / QS 8S 2S 2C 9C / KH TH 4H 7H 9H</td>
+<td>3D 2D 6H / 5H QD TH 9D 5C / AS 4S 7S 2S 9S</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>7D 3C 4D / KS 9D 8D TC AS / 6S JS 6C JH JC</td>
+<td>5D 9H 8S / KC 3H QH AC 3C / 6D JD 6S JC JS</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>7C 3H 5H / KC QC TS 9S 8C / TD QD JD 5D 3D</td>
+<td>AD 4H 8H / TC 6C QC 2C 8C / KS QS 5S TS 3S</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>局例</th>
+<th>各组净水</th>
+<th>各席净水</th>
+<th>各席费后实记（分）</th>
+<th>费用合计（分）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P1</td>
+<td>+12 / +12 / +12 / −1 / +1 / +1</td>
+<td>+36 / −12 / −10 / −14</td>
+<td>+34.20 / −12.00 / −10.00 / −14.00</td>
+<td>1.80</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>+6 / +1 / +6 / −1 / +1 / +1</td>
+<td>+13 / −6 / +1 / −8</td>
+<td>+12.35 / −6.00 / +0.95 / −8.00</td>
+<td>0.70</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>+1 / +1 / +1 / −1 / +1 / +1</td>
+<td>+3 / −1 / +1 / −3</td>
+<td>+2.85 / −1.00 / +0.95 / −3.00</td>
+<td>0.20</td>
+</tr>
+</tbody></table></div>
+<p>点“确定”锁定当前列，切换预览不会自动改写已同步稿。仅预览第三列且没有同步稿，超时采用第一列，甲实记 +34.20。手动将 13 张摆成 P2 并同步成功，再预览第三列未锁定，超时沿用第二列，甲实记 +12.35。第三列主动确认则甲实记 +2.85。结果仅适用于表中固定对手。</p>
+<p><strong>同样的 +34.20 分，锁牌依据不同。</strong> 预览第二列后首次进入手动区，三墩全空，13 张待摆。仅点选、按大小或花色排列、切换方案、返回手动区，均不产生新同步稿。下面三条路径分别开局，共用上述 P 局固定对手和底注。任何操作都不重启 60 秒。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>甲在手动区的操作</th>
+<th>生效牌面及锁牌方式</th>
+<th align="right">净水</th>
+<th align="right">费前（分）</th>
+<th align="right">费用（分）</th>
+<th align="right">实记（分）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>保持空墩且无同步稿，到点</td>
+<td>P1 · 超时自动代摆</td>
+<td align="right">+36</td>
+<td align="right">+36.00</td>
+<td align="right">1.80</td>
+<td align="right">+34.20</td>
+</tr>
+<tr>
+<td>点“自动摆牌”，首列推荐已同步，未再编辑，到点</td>
+<td>P1 · 超时沿用草稿</td>
+<td align="right">+36</td>
+<td align="right">+36.00</td>
+<td align="right">1.80</td>
+<td align="right">+34.20</td>
+</tr>
+<tr>
+<td>点“自动摆牌”，不改牌，截止前确认成功</td>
+<td>P1 · 手动普通</td>
+<td align="right">+36</td>
+<td align="right">+36.00</td>
+<td align="right">1.80</td>
+<td align="right">+34.20</td>
+</tr>
+</tbody></table></div>
+<p>“自动摆牌”不受最后预览列影响，完整覆盖草稿并同步一次，仍可编辑。撤回或重置后，如服务端收到的是未摆齐的新稿，到点按首列规则代摆，不回退旧稿。以上为独立复验，不并入 17 局基准。M、M2 只用于手动界面核对，不能套用 P 的结算数字。</p>
+<h3 id="113-u-三同花">11.3 U 三同花</h3>
+<p>甲的 4C 7C 9C / 4D 7D 8D TD KD / 2H 7H JH KH AH 可报 S13。U_2、U_3、U_4 分别为对应人数确认报到，每名普通对手付 3 水。另测四人不报的两条路径。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>局例</th>
+<th>各组净水</th>
+<th>各席净水</th>
+<th>各席费后实记（分）</th>
+<th>费用合计（分）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>U_2</td>
+<td>+3</td>
+<td>+3 / −3</td>
+<td>+2.85 / −3.00</td>
+<td>0.15</td>
+</tr>
+<tr>
+<td>U_3</td>
+<td>+3 / +3 / −1</td>
+<td>+6 / −4 / −2</td>
+<td>+5.70 / −4.00 / −2.00</td>
+<td>0.30</td>
+</tr>
+<tr>
+<td>U_4</td>
+<td>+3 / +3 / +3 / −1 / −1 / −1</td>
+<td>+9 / −5 / −3 / −1</td>
+<td>+8.55 / −5.00 / −3.00 / −1.00</td>
+<td>0.45</td>
+</tr>
+<tr>
+<td>无稿超时</td>
+<td>+1 / −1 / −1 / −1 / −1 / −1</td>
+<td>−1 / −3 / +1 / +3</td>
+<td>−1.00 / −3.00 / +0.95 / +2.85</td>
+<td>0.20</td>
+</tr>
+<tr>
+<td>原分组手动确认</td>
+<td>+6 / −1 / +1 / −1 / −1 / −1</td>
+<td>+6 / −8 / +1 / +1</td>
+<td>+5.70 / −8.00 / +0.95 / +0.95</td>
+<td>0.40</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>无稿超时</strong>　收起报到窗后没有合法同步稿，到点按 9C 8D 2H / 4C 4D TD JH AH / 7C 7D KD 7H KH 代摆。甲净输 1 水，不自动报到。</li>
+<li><strong>原分组手动确认</strong>　明确放弃后用上表分组锁普通牌，头墩按散牌，中尾为同花。甲共赢 6 水，无 S13 加水。</li>
+</ul>
+<h3 id="114-v-和-w-原桌比牌">11.4 V 和 W 原桌比牌</h3>
+<p>下表为固定复算手牌，V、W 均以四人普通牌确认。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>席位</th>
+<th>V　同顺平墩</th>
+<th>W　中葫芦与尾铁支</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>3D 3C AH / JC JD 7H TS KS / 4D 5S 6D 7C 8C</td>
+<td>6S 7H AD / KD KC KH QH QS / TD TC TH TS 5D</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>5D 5C KH / TC TH 8S 9D QS / 2D 2S 3H 3S 6H</td>
+<td>6D 6H QD / AH AS 2C 9D JC / 8C 8H 8S 4C 4S</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>TD KD AC / 9H 9S 2H 4H 6S / 4C 5H 6C 7S 8D</td>
+<td>2D 2H AC / 3D 4D 5H 6C 7C / 2S 7S 9S JS KS</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>8H 9C KC / AD AS 2C 4S 7D / QD QC QH JH JS</td>
+<td>9C 9H QC / JD JH 4H 7D 8D / 3C 3H 3S 5C 5S</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>局例</th>
+<th>各组净水</th>
+<th>各席净水</th>
+<th>各席费后实记（分）</th>
+<th>费用合计（分）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>V_4</td>
+<td>+1 / +2 / −1 / +1 / −1 / −1</td>
+<td>+2 / −1 / −4 / +3</td>
+<td>+1.90 / −1.00 / −4.00 / +2.85</td>
+<td>0.25</td>
+</tr>
+<tr>
+<td>W_4</td>
+<td>+6 / +6 / +6 / +1 / +1 / −1</td>
+<td>+18 / −4 / −8 / −6</td>
+<td>+17.10 / −4.00 / −8.00 / −6.00</td>
+<td>0.90</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>V 的甲丙尾墩同为 8 高顺子，前两墩甲胜，净得 2 水。花色不决胜，不能打枪。</li>
+<li>W 的甲对每家头墩 −1、中墩葫芦 +2、尾墩铁支 +5。合计 −3、+6、+15 水，整局 +18 水，实记 +17.10 分。画面动效不另加倍。</li>
+</ul>
+<h3 id="115-特殊牌与配置变体">11.5 特殊牌与配置变体</h3>
+<p>四人 S01 至 S13 取 §9 手牌，由甲确认报到，模拟对手均按普通牌结算。无论对手间如何比较，甲净水为本人已报水数的 3 倍。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>局例</th>
+<th>各组净水</th>
+<th>各席净水</th>
+<th>各席费后实记（分）</th>
+<th>费用合计（分）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S01</td>
+<td>+26 / +26 / +26 / −6 / −6 / +1</td>
+<td>+78 / −38 / −19 / −21</td>
+<td>+74.10 / −38.00 / −19.00 / −21.00</td>
+<td>3.90</td>
+</tr>
+<tr>
+<td>S02</td>
+<td>+13 / +13 / +13 / −1 / −1 / −1</td>
+<td>+39 / −15 / −13 / −11</td>
+<td>+37.05 / −15.00 / −13.00 / −11.00</td>
+<td>1.95</td>
+</tr>
+<tr>
+<td>S03</td>
+<td>+12 / +12 / +12 / −6 / −1 / +1</td>
+<td>+36 / −19 / −5 / −12</td>
+<td>+34.20 / −19.00 / −5.00 / −12.00</td>
+<td>1.80</td>
+</tr>
+<tr>
+<td>S04</td>
+<td>+18 / +18 / +18 / −1 / −1 / +1</td>
+<td>+54 / −20 / −16 / −18</td>
+<td>+51.30 / −20.00 / −16.00 / −18.00</td>
+<td>2.70</td>
+</tr>
+<tr>
+<td>S05</td>
+<td>+16 / +16 / +16 / −1 / −6 / −1</td>
+<td>+48 / −23 / −16 / −9</td>
+<td>+45.60 / −23.00 / −16.00 / −9.00</td>
+<td>2.40</td>
+</tr>
+<tr>
+<td>S06</td>
+<td>+10 / +10 / +10 / −1 / −6 / +1</td>
+<td>+30 / −17 / −8 / −5</td>
+<td>+28.50 / −17.00 / −8.00 / −5.00</td>
+<td>1.50</td>
+</tr>
+<tr>
+<td>S07</td>
+<td>+10 / +10 / +10 / +11 / +11 / −1</td>
+<td>+30 / +12 / −22 / −20</td>
+<td>+28.50 / +11.40 / −22.00 / −20.00</td>
+<td>2.10</td>
+</tr>
+<tr>
+<td>S08</td>
+<td>+10 / +10 / +10 / +1 / −6 / −1</td>
+<td>+30 / −15 / −12 / −3</td>
+<td>+28.50 / −15.00 / −12.00 / −3.00</td>
+<td>1.50</td>
+</tr>
+<tr>
+<td>S09</td>
+<td>+6 / +6 / +6 / −6 / +1 / +6</td>
+<td>+18 / −11 / +6 / −13</td>
+<td>+17.10 / −11.00 / +5.70 / −13.00</td>
+<td>1.20</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>+5 / +5 / +5 / −1 / −1 / +1</td>
+<td>+15 / −7 / −3 / −5</td>
+<td>+14.25 / −7.00 / −3.00 / −5.00</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>+3 / +3 / +3 / −6 / −6 / +1</td>
+<td>+9 / −15 / +4 / +2</td>
+<td>+8.55 / −15.00 / +3.80 / +1.90</td>
+<td>0.75</td>
+</tr>
+<tr>
+<td>S12</td>
+<td>+3 / +3 / +3 / +1 / +1 / −1</td>
+<td>+9 / −1 / −5 / −3</td>
+<td>+8.55 / −1.00 / −5.00 / −3.00</td>
+<td>0.45</td>
+</tr>
+<tr>
+<td>S13</td>
+<td>+3 / +3 / +3 / −1 / +1 / +6</td>
+<td>+9 / −3 / +4 / −10</td>
+<td>+8.55 / −3.00 / +3.80 / −10.00</td>
+<td>0.65</td>
+</tr>
+</tbody></table></div>
+<p>T1 至 T4 对 §9 的 S04 手牌逐项累计关闭 S04、S02、S12、S13，依次改报 S02、S12、S13，最后无可报项，确认首列普通摆法。T5 将 S08 改为 11 水，取 S06 输入手牌。T6 取 H 并把 S01 改成 30 水、底注改成 2，每席预留 180 分。T7 为双方报 S06，T8 为 S06 对 S07，同水均互平。T9 取 §4.3 第三例并关闭 S02，甲报 S12。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>局例</th>
+<th>各组净水</th>
+<th>各席净水</th>
+<th>各席费后实记（分）</th>
+<th>费用合计（分）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>T1</td>
+<td>+13 / +13 / +13 / −1 / −1 / +1</td>
+<td>+39 / −15 / −11 / −13</td>
+<td>+37.05 / −15.00 / −11.00 / −13.00</td>
+<td>1.95</td>
+</tr>
+<tr>
+<td>T2</td>
+<td>+3 / +3 / +3 / −1 / −1 / +1</td>
+<td>+9 / −5 / −1 / −3</td>
+<td>+8.55 / −5.00 / −1.00 / −3.00</td>
+<td>0.45</td>
+</tr>
+<tr>
+<td>T3</td>
+<td>+3 / +3 / +3 / −1 / −1 / +1</td>
+<td>+9 / −5 / −1 / −3</td>
+<td>+8.55 / −5.00 / −1.00 / −3.00</td>
+<td>0.45</td>
+</tr>
+<tr>
+<td>T4</td>
+<td>+15 / +15 / +15 / −1 / −1 / +1</td>
+<td>+45 / −17 / −13 / −15</td>
+<td>+42.75 / −17.00 / −13.00 / −15.00</td>
+<td>2.25</td>
+</tr>
+<tr>
+<td>T5</td>
+<td>+11 / +11 / +11 / −1 / −6 / +1</td>
+<td>+33 / −18 / −9 / −6</td>
+<td>+31.35 / −18.00 / −9.00 / −6.00</td>
+<td>1.65</td>
+</tr>
+<tr>
+<td>T6</td>
+<td>+30 / +30 / +30 / +6 / +6 / 0</td>
+<td>+90 / −18 / −36 / −36</td>
+<td>+171.00 / −36.00 / −72.00 / −72.00</td>
+<td>9.00</td>
+</tr>
+<tr>
+<td>T7</td>
+<td>0 / +10 / +10 / +10 / +10 / −7</td>
+<td>+20 / +20 / −27 / −13</td>
+<td>+19.00 / +19.00 / −27.00 / −13.00</td>
+<td>2.00</td>
+</tr>
+<tr>
+<td>T8</td>
+<td>0 / +10 / +10 / +10 / +10 / +11</td>
+<td>+20 / +20 / −9 / −31</td>
+<td>+19.00 / +19.00 / −9.00 / −31.00</td>
+<td>2.00</td>
+</tr>
+<tr>
+<td>T9</td>
+<td>+3 / +3 / +3 / −1 / −1 / +1</td>
+<td>+9 / −5 / −1 / −3</td>
+<td>+8.55 / −5.00 / −1.00 / −3.00</td>
+<td>0.45</td>
+</tr>
+</tbody></table></div>
+<p>T6 甲赢 90 水，费前 +180.00 分，费用 9.00 分，实记 +171.00 分。T7、T8 甲乙之间均为 0 水，每人向两位普通对手各收 10 水，合计 20 水，每人实记 +19.00 分。</p>
+<h2 id="12-界面与回归核对">12 界面与回归核对</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>核对结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>牌桌准备</td>
+<td>核对在座与已准备人数、应预留积分和留桌提示。保留“准备”“换桌”。正常牌桌无“入座准备”标题、人数选择器和“演示牌局”按钮。两版的“更多”均不含测试操作</td>
+</tr>
+<tr>
+<td>大厅与选场</td>
+<td>正常卡片只列场次、底注、准入。点选后核对本桌人数、预留、实际最低积分与费率。首页只提示“跳转回到包网首页”。大厅和牌桌的“更多”仅含投注记录、游戏规则和音效设置。音乐默认关，音效独立开</td>
+</tr>
+<tr>
+<td>手动摆牌</td>
+<td>首次三墩全空，待摆上 7 下 6。点选、牌型快捷选牌和排序不计水，不锁牌。拖换、放入、单张或整墩撤回按最终分墩同步。重置恢复 13 张默认大小排序。“特殊牌型”只重开可报项，“自动摆牌”仅写首列草稿</td>
+</tr>
+<tr>
+<td>锁牌与比牌</td>
+<td>竖屏原座先亮已报整手，再逐墩揭普通牌。全报到省略普通比较。唯一普通席无虚拟对手。未公开牌保持牌背，不给空位展示得失</td>
+</tr>
+<tr>
+<td>桌内结清</td>
+<td>结算中仅显示进度，结清原座显示费后实记。主动点本人、对手或对账才展开，整桌按权限查看 1、3 或 6 组。换视角只反转该组，不改变本人账本</td>
+</tr>
+<tr>
+<td>更多 → 投注记录</td>
+<td>时间（UTC+8）、场次、底注、输赢四列表头下直接显示数据或“暂无记录”。无示例横条、无底部切换按钮。保留费后实记和查询范围说明及关闭入口。本人终态按开局时间倒序去重，含当前时刻及向前两个日历月起点，月末取可用最后一天，最多 20 条</td>
+</tr>
+<tr>
+<td>记录详情</td>
+<td>全新离线会话可见 A 的 +45.60 分示例，仅详情标明示例，不写账。本人开局后示例退出。正式服务仅有本人记录。未结清不进简表，作废标“已作废”。从牌桌“战绩”查原局进度，回看不独立触发下注</td>
+</tr>
+<tr>
+<td>H5-01 费率恢复</td>
+<td>四人 A 底注 1，2.50% 开局后模拟费率缺失。复核时改为 10%，查原单仍按 2.50% 实记 +46.80。无原单或冲突则按 §8.6 停止</td>
+</tr>
+<tr>
+<td>H5-02 跳过动画</td>
+<td>头墩刚公开时跳过，仅关闭本人本局剩余动效，按钮变为“已跳过动画”并禁用。中尾仍按原时刻揭示。刷新保持本局选择。结清及续局时刻不变，新局重置</td>
+</tr>
+<tr>
+<td>H5-03 续局差额</td>
+<td>四人需 78 分、可用 77.99 分，显示还差 0.01 分并停表。差额取最低所需积分减本人可用分，负值按 0。禁止新占用或静默减员。可换桌或返回大厅。补足或名单变化后重新核验，合格再给足 5 秒</td>
+</tr>
+</tbody></table></div>
+<p><strong>原桌自动续局</strong>　正常结清且在线留桌、同版、足额、至少两人且全员满足准备条件时，直接启动 5 秒退出窗口，无第二次首局 3 秒计时。查看明细或重复通知不重计。到点重新核验并独立预留，成功只建一个后继局号。换桌成功后在新桌首次准备。只剩一人则等待。未结清、作废、复核补记、已关房和独立回看均不启动续局。</p>
+<p><strong>跨局例</strong>　四席各 1,000 分，A 结清后可用依次为 1,045.60、996.00、978.00、978.00 分。丁退出，三人重新计时并预留 52 分各一笔。若下一局按三人 A 结清且丁无其他变动，四席可用为 1,064.60、992.00、962.00、978.00 分。两局共 7 笔下注、9 组，平台费用 3.40 分，四人合计 3,996.60 分。</p>
+<p><strong>配套资料</strong>　<a href="revision.html">玩法规则</a> · <a href="examples.html">结算验收样例与界面核对表</a> · <a href="fields.html">接入字段核对表</a> · <a href="acceptance.html">验收清单</a> · <a href="scope.html">提测范围核对表</a> · <a href="release.html">验收结论与上线建议</a></p>
+<footer><a href="#top">返回顶部 ↑</a><a href="../">资料首页</a><a href="https://github.com/bala-luoluo/tzpoker-shisanshui/blob/main/docs/TZPoker-十三水玩法规则与结算表.md">GitHub ↗</a></footer></article></main></body></html>

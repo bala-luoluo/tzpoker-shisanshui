@@ -1,0 +1,5919 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>结算验收样例与界面核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../">♠ <b>TZPoker</b></a><nav><a href="../">资料首页</a><a href="../play/">玩家版</a><a href="../lab/">测试版</a><a href="../docs/TZPoker-十三水结算验收样例与界面核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-投注记录示例">1 投注记录示例</a><a href="#2-四人结算示范">2 四人结算示范</a><a href="#3-界面展示与状态">3 界面展示与状态</a><a href="#4-场景速查">4 场景速查</a><a href="#5-逐局验收明细">5 逐局验收明细</a><a href="#6-异常与变体验收">6 异常与变体验收</a><a href="#7-批量核对与签收">7 批量核对与签收</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a class="current" href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">参考资料　/　结算验收样例与界面核对表</div><div class="tip">本文保留原稿及相应历史版本。当前交互见 <a href="prd.html">完整版 PRD</a> 和 <a href="../play/">V1.3.3 玩家版</a>。</div><h1 id="tzpoker-十三水结算验收样例与界面核对表">TZPoker 十三水结算验收样例与界面核对表</h1>
+<p><strong>第 8 项 · 竖屏 H5 V1.3.1 · 2026-12-21 核对 · 建议提交日 2027 年 1 月 14 日</strong></p>
+<p><a href="../docs/TZPoker-十三水核心交互原型-H5版-V1.3.1.html">打开离线原型</a> · <a href="prd.html">完整版 PRD</a> · <a href="rules.html">结算表</a> · <a href="fields.html">接入字段</a> · <a href="acceptance.html">登记验收结果</a></p>
+<p><strong>选择核对方式</strong>　正常版用于检查玩家操作。固定牌例、人数变化和异常分支在<a href="../docs/TZPoker-十三水测试演示版-H5-V1.3.1.html">测试演示版</a>内复现，进桌后点顶部中央的“演示工具”。两版大厅和牌桌的“更多”均只含投注记录、游戏规则、音效设置。</p>
+<p><strong>先看 A 局。</strong> 四人、底注 1、开局费率 5.00%。甲赢 48 水，费前 +48.00 分，收取 2.40 分，原座和投注记录均显示 <strong>+45.60</strong>。乙虽然赢了两家，全局仍净输 4 分，不收费用。换为两人或三人局须重新判定倍数、预留和计费。</p>
+<p><strong>核对范围</strong>　H5 文件 SHA-256 前 12 位为 af35ad78d38d。17 个四人基准局共 68 席、102 个无序对手组、204 条双向明细。固定样例已与本地原型结果核对。实际系统支持 2、3、4 人开局。正式多端同步、平台记账、权限和运营报表仍待联调。除另注外，均以底注 1、场次费率 5.00% 测试。金额单位为分，水数单列。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>要核对什么</th>
+<th>查看位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>离线示例、本人记录与空态</td>
+<td><a href="#1-%E6%8A%95%E6%B3%A8%E8%AE%B0%E5%BD%95%E7%A4%BA%E4%BE%8B">1　投注记录示例</a></td>
+</tr>
+<tr>
+<td>甲为什么赢 48 水，乙为什么只输 4 水</td>
+<td><a href="#2-%E5%9B%9B%E4%BA%BA%E7%BB%93%E7%AE%97%E7%A4%BA%E8%8C%83">2　四人结算示范</a></td>
+</tr>
+<tr>
+<td>结算总览、逐墩加减、六组对账和历史回看</td>
+<td><a href="#3-%E7%95%8C%E9%9D%A2%E5%B1%95%E7%A4%BA%E4%B8%8E%E7%8A%B6%E6%80%81">3　界面展示与状态</a></td>
+</tr>
+<tr>
+<td>按场景找牌面、各席明细和全桌结果</td>
+<td><a href="#4-%E5%9C%BA%E6%99%AF%E9%80%9F%E6%9F%A5">4　场景速查</a> · <a href="#5-%E9%80%90%E5%B1%80%E9%AA%8C%E6%94%B6%E6%98%8E%E7%BB%86">5　逐局验收明细</a></td>
+</tr>
+<tr>
+<td>预留、改分、超时、错账、复核和作废</td>
+<td><a href="#6-%E5%BC%82%E5%B8%B8%E4%B8%8E%E5%8F%98%E4%BD%93%E9%AA%8C%E6%94%B6">6　异常与变体验收</a></td>
+</tr>
+<tr>
+<td>对照 PRD 验收项、记录实测结果</td>
+<td><a href="#7-%E6%89%B9%E9%87%8F%E6%A0%B8%E5%AF%B9%E4%B8%8E%E7%AD%BE%E6%94%B6">7　批量核对与签收</a></td>
+</tr>
+<tr>
+<td>同牌不同人数、P 方案、M 与 M2 手动摆牌、三同花与 V、W 补充局</td>
+<td><a href="#65-%E5%A4%9A%E4%BA%BA%E5%B1%80%E5%92%8C%E8%A1%A5%E5%85%85%E7%89%8C%E4%BE%8B">6.5　多人局和补充牌例</a></td>
+</tr>
+<tr>
+<td>续局、调费及三项原型修复</td>
+<td><a href="#66-%E7%BB%AD%E5%B1%80%E4%B8%8E%E8%B0%83%E8%B4%B9">6.6　续局与调费</a> · <a href="#67-%E5%8E%9F%E5%9E%8B%E5%A4%8D%E9%AA%8C">6.7　原型复验</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="1-投注记录示例">1 投注记录示例</h2>
+<p>在全新标签页打开原型，点大厅右上角 <strong>更多 → 投注记录</strong>，再从牌桌同一入口复查。标题下为四列表头，表头下直接显示数据或空态。无示例横条或底部切换按钮。底部保留“输赢为费后实记 · 最多查看2个月内20条记录”和关闭入口。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>时间（UTC+8）</th>
+<th>场次</th>
+<th align="right">底注</th>
+<th align="right">输赢</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>12-21 15:55</td>
+<td>体验厅</td>
+<td align="right">1</td>
+<td align="right"><strong>+45.60</strong></td>
+</tr>
+</tbody></table></div>
+<p><a class="image" target="_blank" rel="noopener" href="../docs/images/prd-prototype-records.jpg"><img loading="lazy" src="../docs/images/prd-prototype-records.jpg"  alt="H5 投注记录，底注 1，甲费后实记 +45.60"></a></p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>核对结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>初次离线演示</td>
+<td>未开局、无在局且无历史时才可见这条只读示例。时间随演示时钟变化。点行后仅在详情内标注“结算示例 · #10386”，可核对组分、收费与原局规则。返回保留列表位置。示例不占业务局号、不改积分、不进战绩与统计</td>
+</tr>
+<tr>
+<td>首局及后续记录</td>
+<td>一旦开局，示例退出。即便第一局也用 10386，仍以本人当局记录为准。正式环境只查本人终态，空态保留表头并显示“暂无记录”。失败可重试，不能用示例或空态代替失败</td>
+</tr>
+<tr>
+<td>时间与数量边界</td>
+<td>按 UTC+8 开局时间倒序、同局去重。当前时刻向前推两个月，目标月缺该日时取月末同一时刻。含起点至当前，最多 20 条。分别测 21 条、恰在起点、早 1 秒、月末和未来时间。边界时间另在不足 20 条时检查</td>
+</tr>
+<tr>
+<td>查本人进度</td>
+<td>从牌桌顶栏“战绩”查看本人在局、待结算、复核或终态记录。大厅“返回牌局”恢复未结局。投注记录简表仅列已结算和已作废，点行进入当局详情。查看旧局不生成下注或续局，正在运行的续局计时继续</td>
+</tr>
+</tbody></table></div>
+<p><strong>大厅操作检查</strong>　五档正常卡片仅列场次名、底注、准入。满座、暂未开放与至尊厅演示标记按状态展示。点选后核对实际人数、最低所需积分、预留和费率。首页只提示“跳转回到包网首页”，页面与滚动位置不变。在大厅和牌桌逐一打开“更多”三项，关闭后应回到原位置。首次音乐 OFF、音效 ON。仅打开充值不改余额，切线失败保留原线。关闭弹窗不误触选场。</p>
+<h2 id="2-四人结算示范">2 四人结算示范</h2>
+<h3 id="21-复现标准局">2.1 复现标准局</h3>
+<ol>
+<li>用测试演示版进入体验厅，点“演示工具 → 模拟入座人数 → 4 人”，确认每水 1 分、费率 5.00%、每人预留 78 分。点牌桌“演示工具 → 演示牌局”，选择 A 标准局。完成首局准备引导时也可单独核对首次开局计时。以本次实际局号取证。</li>
+<li>选择“示例摆法 → 确认摆牌”，或按 <a href="#a-%E6%A0%87%E5%87%86%E5%B1%80">A 的锁牌面</a>手动分墩。所有人锁牌后，头、中、尾依次在原座公开。核对默认播放与跳过两条路径。</li>
+<li>留在原桌核对各席实记。点本人、乙或“六组对账”逐层查看。明细打开时仍有续局计时，5 秒内可换桌或返回大厅。若要留足时间核账，先返回大厅再从投注记录点原局。</li>
+<li>另开 A 局点首列推荐并“确定”。甲为 +13 水，费后 +12.35 分，与 D 的牌面相同。本次记手动摆牌，D 需要倒水并超时代摆。用推荐列代替指定摆法不能算 A 基准通过。</li>
+</ol>
+<p><a class="image" target="_blank" rel="noopener" href="../docs/images/revision-prototype-result.jpg"><img loading="lazy" src="../docs/images/revision-prototype-result.jpg"  alt="四人 A 原桌结清，各席原位显示费后实记，本人可留桌、换桌或回大厅"></a></p>
+<p><strong>读图</strong>　甲侧三行依次为头 +3（0）、中 +3（0）、尾 +3（+12）。括号外为普通组逐墩基础水，括号内为对应赢墩奖励。三家分别触发打枪与全垒打，因此基础 9 水最终为 36 水，再加奖励 12 水。本人底栏净水 +48、费前 +48.00、费用 2.40、实记 +45.60。</p>
+<h3 id="22-从六组逐墩算到四席">2.2 从六组逐墩算到四席</h3>
+<p>下表均以左侧玩家为准。胜、平、负分别为 +1、0、−1 水。基础水按是否打枪和全垒打逐步变化，<strong>只取最后一步</strong>参与加总。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>对手组</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水变化</th>
+<th>赢家奖励</th>
+<th align="right">本组净水</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲对乙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>J05 +4</td>
+<td align="right">+16</td>
+</tr>
+<tr>
+<td>甲对丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>J05 +4</td>
+<td align="right">+16</td>
+</tr>
+<tr>
+<td>甲对丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>J05 +4</td>
+<td align="right">+16</td>
+</tr>
+<tr>
+<td>乙对丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>0</td>
+<td align="right">+6</td>
+</tr>
+<tr>
+<td>乙对丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>0</td>
+<td align="right">+6</td>
+</tr>
+<tr>
+<td>丙对丁</td>
+<td align="right">0</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td>0</td>
+<td>0</td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th>本人的三组得失</th>
+<th align="right">基础水合计（翻倍后）</th>
+<th align="right">奖励净额</th>
+<th align="right">最终净水</th>
+<th align="right">底注 1 费前</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>对乙 +16，对丙 +16，对丁 +16</td>
+<td align="right">+36</td>
+<td align="right">+12</td>
+<td align="right"><strong>+48</strong></td>
+<td align="right">+48</td>
+<td align="right">+96</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>对甲 −16，对丙 +6，对丁 +6</td>
+<td align="right">0</td>
+<td align="right">−4</td>
+<td align="right"><strong>−4</strong></td>
+<td align="right">−4</td>
+<td align="right">−8</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>对甲 −16，对乙 −6，对丁 0</td>
+<td align="right">−18</td>
+<td align="right">−4</td>
+<td align="right"><strong>−22</strong></td>
+<td align="right">−22</td>
+<td align="right">−44</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>对甲 −16，对乙 −6，对丙 0</td>
+<td align="right">−18</td>
+<td align="right">−4</td>
+<td align="right"><strong>−22</strong></td>
+<td align="right">−22</td>
+<td align="right">−44</td>
+</tr>
+<tr>
+<td>全桌</td>
+<td>6 组，5 组打枪，甲全垒打</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right"><strong>0</strong></td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<p>甲三墩压过乙，基础 3 水打枪后变 6 水，再因全垒打变 12 水。甲的尾墩 J 铁支额外赢 4 水，所以甲对乙为 +16。乙的详情应显示基础 −3 → −6 → −12、奖励 −4、净水 −16。乙又打枪丙、丁各赢 6 水，个人合计 −4 水。</p>
+<p><a class="image" target="_blank" rel="noopener" href="../docs/images/examples-pic-detail.jpg"><img loading="lazy" src="../docs/images/examples-pic-detail.jpg"  alt="甲点乙后桌内展开单组比牌，向下滚动可核对基础水、倍数、奖励与合计"></a></p>
+<p>点“换视角”后头、中、尾各为 −1。基础、奖励、净水和本组费前折算均反向，甲的本人底栏和账户归属不变。点击关闭回到同桌原位。</p>
+<h3 id="23-可重复使用的算分步骤">2.3 可重复使用的算分步骤</h3>
+<ol>
+<li>以开局名单 N 为准。单副牌 52 张，不含大小王。每人 13 张，未发的 52 − 13N 张封存。普通牌分为 3、5、5 张，头 ≤ 中 ≤ 尾，允许相等。头墩只认散牌、对子、冲三。A2345 最小，10JQKA 最大。同牌力平局，不比花色。</li>
+<li>生成 N × (N − 1) ÷ 2 个无序对手组。含报到者的组不逐墩比较、不翻倍、不加奖励。一方报到收自己的全额。双方报到时高水方收自身全额，同水平局。未确认、已放弃及超时未报到均按普通牌处理。</li>
+<li>普通组先求三个基础水之和，再以三墩全胜判断打枪。只要有一墩平或负，不能对该家打枪。四家全普通且同一人打枪三家才成立全垒打。打枪基础 ×2，全垒打在此基础上再 ×2，其他组仍各自计算。</li>
+<li>只给每墩赢家计一次该墩对应奖励，输家等额扣除，平墩不加。<strong>普通组净水 = 最终基础水 + 本人赢墩奖励 − 对手赢墩奖励</strong>。三墩不同赢家的奖励要分别列出，不参与翻倍。</li>
+<li>汇总本人 N − 1 组净水，再乘开局底注 p 得费前净分。逐席对正净赢按开局费率计算一次费用，四舍五入到 0.01 分。净输或净零不收费。费后应记 = 费前净分 − 费用。未核实全部实记、平台收费和预留处理前不显示最终输赢。</li>
+<li>每席预留 = 实扣 + 释放。净输按实际输分消耗预留，返还余量。赢家和净零席释放全部预留，赢家另记费后净赢。全桌净水和费前净分分别合计为零，所有玩家费后实记加平台费用合计为零。</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>位置</th>
+<th>默认额外奖励</th>
+<th>代表样例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>头墩</td>
+<td>J01 冲三 +2</td>
+<td>F3、F4、F5、G</td>
+</tr>
+<tr>
+<td>中墩</td>
+<td>J02 葫芦 +1，J03 铁支 +7，J04 同花顺 +9</td>
+<td>F3、F5、G</td>
+</tr>
+<tr>
+<td>尾墩</td>
+<td>J05 铁支 +4，J06 同花顺 +5</td>
+<td>A、G。A2 关闭 J05，铁支牌力仍有效</td>
+</tr>
+</tbody></table></div>
+<h2 id="3-界面展示与状态">3 界面展示与状态</h2>
+<h3 id="31-每一项显示在哪里">3.1 每一项显示在哪里</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>阶段或入口</th>
+<th>须核对的显示与操作</th>
+<th>通过条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正常牌桌</td>
+<td>不显示“入座准备”标题、人数选择器或“演示牌局”按钮</td>
+<td>房间服务按名单更新人数。加入、离开或换人后重核资格和预留。两版“更多”菜单均无模拟人数、指定牌例、调费、复核或作废入口</td>
+</tr>
+<tr>
+<td>选场和开局</td>
+<td>在座人数只读，核对准备进度、预计预留和留桌提示。首局可准备或换桌</td>
+<td>一人只等候。至少两人且全员同版准备通过后首局计 3 秒。按锁定名单逐席预留，全部核实并确认开局才产生局号和每席一笔参局下注。失败撤销本轮占用，未核清不重试</td>
+</tr>
+<tr>
+<td>摆牌</td>
+<td>60 秒共同截止，预览至多三套。首次点“手动摆牌”三墩全空，13 张待摆，有稿时恢复。有可报项先显示报到窗</td>
+<td>预览不改稿。确认成功只锁一次。收起报到保留资格，普通锁定前确认放弃。摆牌、报到和加水不额外下注</td>
+</tr>
+<tr>
+<td>手动区</td>
+<td>顶部重置、回方案。点选与牌型快捷选牌、黄框、拖换、单张与整墩撤回。首次未摆上 7 下 6</td>
+<td>排序、预览与返回不写稿。“自动摆牌”填入首列推荐且只同步一次，可继续编辑，仍需确认。M、M2 见 §6.5</td>
+</tr>
+<tr>
+<td>等待</td>
+<td>本人在下。两人对坐、三人上方空、四人四席。已锁显示已完成，未锁显示摆牌中</td>
+<td>仅见对手牌背与公开状态。空位没有牌、倒计时、下注、输赢或详情。刷新不换位、不重置截止</td>
+</tr>
+<tr>
+<td>揭牌</td>
+<td>原座先展示已报到整手及生效水数，再展示普通头、中、尾。跳过仅关闭本人本局动效</td>
+<td>A 直接比普通三墩。H 先亮报到。I 仅亮报到。K 只剩丁普通，无虚拟逐墩结果。未公开的牌不可提前显示</td>
+</tr>
+<tr>
+<td>原桌结清</td>
+<td>各席原位显示带符号的全局实记，甲的底栏显示净水、费前、费率、费用、实记</td>
+<td>无独立比牌页、整屏结算页或自动展开的列表。p = 2 时 A 的甲为 +48 水、费前 +96.00、费用 4.80、实记 +91.20。A2 的乙为零</td>
+</tr>
+<tr>
+<td>点本人</td>
+<td>本人 N − 1 组，局前局后、预留与实扣释放、费率及版本、玩法版本和本人锁牌方式</td>
+<td>手动摆牌、确认报到、超时沿用草稿、超时自动代摆四选一。无他人余额、未公开私稿或资金流水</td>
+</tr>
+<tr>
+<td>点对手</td>
+<td>仅展开本人和该人的一组。普通组列三墩胜负、基础、有效翻倍、逐项奖励与本组净水</td>
+<td>F3 甲对丁须列 +2、+1、−4 三项。报到组列牌型、生效水数、原因与净水，无普通组项目。H 单方全额、I 同水平局、J 高水全额</td>
+</tr>
+<tr>
+<td>点对账</td>
+<td>按授权展示 1、3 或 6 组。每行以左侧玩家为准，可换视角，明细独立滚动</td>
+<td>不按名次重排座位。看合计不能替代核对各组。关闭回到原位，越权访问拒绝。公开对手牌面范围按 PRD A9 的 Q6 确认</td>
+</tr>
+<tr>
+<td>结清后留桌</td>
+<td>本局结果和下局人数、预留、费率分开。换桌、返回大厅和倒计时保持可见</td>
+<td>正常结清且满足条件时，无操作 5 秒后自动开始新一轮核验。明细不停表，切到新局清除旧牌面和旧动效。退出或关房不续局</td>
+</tr>
+<tr>
+<td>记录回看</td>
+<td>简表“输赢”为本人费后实记，战绩详情按原局号读取开局人数、费率版本、规则、底注和各组明细</td>
+<td>切场、改分、调费和重连后旧局结果不变。历史记录只读，不触发重复预留、计费或续局</td>
+</tr>
+</tbody></table></div>
+<h3 id="32-区分零值未发生和未完成">3.2 区分零值、未发生和未完成</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>预期显示</th>
+<th>积分与统计</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>已比较且相抵</td>
+<td>A 丙丁为平、胜、负，C 丙丁为平、平、平，均为 0 水</td>
+<td>保留两局各自的比较明细</td>
+</tr>
+<tr>
+<td>不适用</td>
+<td>报到组的三墩显示“—”或隐藏，普通组未触发的翻倍步骤隐藏</td>
+<td>不生成虚假的平墩、打枪或奖励</td>
+</tr>
+<tr>
+<td>四人都为零</td>
+<td>I 六组同水，四席各显示 0 水、0 分</td>
+<td>计 1 个有效局，保留 4 份结果和 6 组明细，释放全部预留</td>
+</tr>
+<tr>
+<td>待结算</td>
+<td>桌内显示结算中和局号，可刷新、返回大厅</td>
+<td>不展示估分，不开放续局，不计有效局</td>
+</tr>
+<tr>
+<td>复核、作废处理中</td>
+<td>“本局正在复核”及局号，保留进度入口</td>
+<td>未结清前不显示已作废，暂记赢分不可用，暂停自动补记</td>
+</tr>
+<tr>
+<td>已作废</td>
+<td>“本局已作废，不计分”、原因及时间</td>
+<td>各席本局净影响确认为零，解除预留。仅计作废，不计有效局或玩法事件</td>
+</tr>
+<tr>
+<td>费率为 100%</td>
+<td>四人 A 甲仍为 +48 水，费前 +48.00、费用 48.00、实记 0.00</td>
+<td>区分费前净零与扣费后为零。两者都是有效结果</td>
+</tr>
+<tr>
+<td>已结局费率凭据缺失</td>
+<td>简表显示“费率待核”。详情保留有依据的原实记，无实记凭据时提示待核</td>
+<td>保持原账和终态，不以当前费率补算或回写 0。原型统计另列待核局</td>
+</tr>
+</tbody></table></div>
+<p><strong>移动端取证</strong>　至少留存窄屏和常用竖屏的锁牌、揭牌中、结清、单组详情、对账和续局截图。核对浏览器工具栏伸缩、切后台恢复、断线重连及旋转后的可读性。倒计时、差额、关闭和退出入口均不能被安全区或展开层遮住。正式端以服务端时间为准，离线演示的计时不能用作生产回执。</p>
+<h2 id="4-场景速查">4 场景速查</h2>
+<p>点击编号进入该局的牌面和 12 条个人明细。表中甲、乙、丙、丁均为净水，打枪按赢家与对手的组合计。测试演示版的“本人”由场景指定。每组可切换双向明细，多人账号与各自的战绩归属需另行联调。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>原型场景</th>
+<th>本人</th>
+<th align="right">甲</th>
+<th align="right">乙</th>
+<th align="right">丙</th>
+<th align="right">丁</th>
+<th align="right">打枪</th>
+<th>全垒打</th>
+<th align="right">报到人数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="#a-%E6%A0%87%E5%87%86%E5%B1%80">A</a></td>
+<td>标准局</td>
+<td>甲</td>
+<td align="right">+48</td>
+<td align="right">−4</td>
+<td align="right">−22</td>
+<td align="right">−22</td>
+<td align="right">5</td>
+<td>甲</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><a href="#a2-%E5%81%9C%E7%94%A8%E5%B0%BE%E5%A2%A9%E9%93%81%E6%94%AF%E5%A5%96%E5%8A%B1">A2</a></td>
+<td>停用尾墩铁支奖励</td>
+<td>甲</td>
+<td align="right">+36</td>
+<td align="right">0</td>
+<td align="right">−18</td>
+<td align="right">−18</td>
+<td align="right">5</td>
+<td>甲</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><a href="#b-%E4%B8%80%E5%A2%A9%E5%B9%B3%E5%B1%80">B</a></td>
+<td>一墩平局</td>
+<td>丙</td>
+<td align="right">+48</td>
+<td align="right">−4</td>
+<td align="right">−20</td>
+<td align="right">−24</td>
+<td align="right">5</td>
+<td>甲</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><a href="#c-%E4%B8%89%E5%A2%A9%E5%85%A8%E5%B9%B3">C</a></td>
+<td>三墩全平</td>
+<td>丙</td>
+<td align="right">+48</td>
+<td align="right">−4</td>
+<td align="right">−22</td>
+<td align="right">−22</td>
+<td align="right">5</td>
+<td>甲</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><a href="#d-%E7%94%B2%E8%B6%85%E6%97%B6%E4%BB%A3%E6%91%86">D</a></td>
+<td>甲超时代摆</td>
+<td>甲</td>
+<td align="right">+13</td>
+<td align="right">+9</td>
+<td align="right">−11</td>
+<td align="right">−11</td>
+<td align="right">2</td>
+<td>无</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><a href="#e-%E4%B8%81%E8%B6%85%E6%97%B6%E4%BB%A3%E6%91%86">E</a></td>
+<td>丁超时代摆</td>
+<td>丁</td>
+<td align="right">+25</td>
+<td align="right">−5</td>
+<td align="right">−22</td>
+<td align="right">+2</td>
+<td align="right">4</td>
+<td>无</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><a href="#f1-%E4%BB%85%E7%94%B2%E6%8D%A2%E7%89%8C">F1</a></td>
+<td>仅甲换牌</td>
+<td>甲</td>
+<td align="right">+17</td>
+<td align="right">−17</td>
+<td align="right">−13</td>
+<td align="right">+13</td>
+<td align="right">2</td>
+<td>无</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><a href="#f2-%E7%94%B2%E4%B8%81%E5%9D%87%E6%8D%A2">F2</a></td>
+<td>甲丁均换</td>
+<td>甲</td>
+<td align="right">+48</td>
+<td align="right">−24</td>
+<td align="right">−20</td>
+<td align="right">−4</td>
+<td align="right">5</td>
+<td>甲</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><a href="#f3-%E4%B8%89%E5%A2%A9%E5%8A%A0%E6%B0%B4">F3</a></td>
+<td>三墩加水</td>
+<td>甲</td>
+<td align="right">+26</td>
+<td align="right">−20</td>
+<td align="right">−16</td>
+<td align="right">+10</td>
+<td align="right">2</td>
+<td>无</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><a href="#f4-%E4%BB%85%E4%B8%81%E6%8D%A2%E7%89%8C">F4</a></td>
+<td>仅丁换牌</td>
+<td>甲</td>
+<td align="right">+57</td>
+<td align="right">−27</td>
+<td align="right">−23</td>
+<td align="right">−7</td>
+<td align="right">5</td>
+<td>甲</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><a href="#f5-%E4%B8%AD%E5%A2%A9%E9%93%81%E6%94%AF">F5</a></td>
+<td>中墩铁支</td>
+<td>甲</td>
+<td align="right">+44</td>
+<td align="right">−22</td>
+<td align="right">−24</td>
+<td align="right">+2</td>
+<td align="right">2</td>
+<td>无</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><a href="#g-%E6%99%AE%E9%80%9A%E7%89%8C%E4%B8%8A%E7%95%8C">G</a></td>
+<td>普通牌上界</td>
+<td>甲</td>
+<td align="right">+84</td>
+<td align="right">−28</td>
+<td align="right">−30</td>
+<td align="right">−26</td>
+<td align="right">3</td>
+<td>甲</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td><a href="#h-%E8%87%B3%E5%B0%8A%E9%9D%92%E9%BE%99">H</a></td>
+<td>至尊青龙</td>
+<td>甲</td>
+<td align="right">+78</td>
+<td align="right">−14</td>
+<td align="right">−32</td>
+<td align="right">−32</td>
+<td align="right">2</td>
+<td>无</td>
+<td align="right">1</td>
+</tr>
+<tr>
+<td><a href="#i-%E5%90%8C%E6%B0%B4%E6%8A%A5%E5%88%B0">I</a></td>
+<td>同水报到</td>
+<td>甲</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td>无</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td><a href="#j-%E6%8A%A5%E5%88%B0%E6%B0%B4%E6%95%B0%E4%B8%8D%E5%90%8C">J</a></td>
+<td>报到水数不同</td>
+<td>甲</td>
+<td align="right">+78</td>
+<td align="right">−26</td>
+<td align="right">−26</td>
+<td align="right">−26</td>
+<td align="right">0</td>
+<td>无</td>
+<td align="right">4</td>
+</tr>
+<tr>
+<td><a href="#k-%E4%B8%89%E5%AE%B6%E6%8A%A5%E5%88%B0">K</a></td>
+<td>三家报到</td>
+<td>丁</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">−78</td>
+<td align="right">0</td>
+<td>无</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td><a href="#k2-%E4%B8%A4%E5%AE%B6%E6%8A%A5%E5%88%B0">K2</a></td>
+<td>两家报到</td>
+<td>丙</td>
+<td align="right">+52</td>
+<td align="right">+52</td>
+<td align="right">−52</td>
+<td align="right">−52</td>
+<td align="right">0</td>
+<td>无</td>
+<td align="right">2</td>
+</tr>
+</tbody></table></div>
+<p><strong>操作方法</strong>　在测试演示版的体验厅核对四人已入座，点牌桌“演示工具 → 演示牌局”选编号。A2 和 F1 至 F5 用各自预设。D、E 必须走超时路径。H、I、J 确认报到。K、K2 本人先收起提示，点“演示工具 → 示例摆法”填入指定普通牌，再确认放弃并锁牌。切换演示场景仅用于离线重放。不能以重置演示代替正式撤回或作废。</p>
+<p><strong>读表约定</strong>　S、H、D、C 分别代表黑桃、红桃、方块、梅花，T 表示 10。每行以左侧玩家为准。普通组依次列头、中、尾基础水。基础水从原始合计依次经过打枪、全垒打，取最后一步。报到组用“—”表示不逐墩比较。净水右侧的“底注 2 费前”仅作组内折算，不对单组收费。四席汇总中“—”为本人不与自己比较。</p>
+<h2 id="5-逐局验收明细">5 逐局验收明细</h2>
+<p>逐组核完净水后，可查<a href="rules.html#102-%E9%80%90%E5%B8%AD%E8%AE%B0%E8%B4%A6%E6%98%8E%E7%BB%86">结算表的逐席记账明细</a>，再用<a href="fields.html#91-%E7%94%A8%E4%B8%80%E4%B8%AA%E5%B1%80%E5%8F%B7%E8%B4%AF%E7%A9%BF%E6%89%80%E6%9C%89%E5%85%A5%E5%8F%A3">接入字段核对表的同局报文</a>检查下注、费用与实记。</p>
+<p>每局先核牌面、双向明细和四席净水，再查本局积分表。每席两套独立底注按 <strong>1 / 2</strong> 并列，依次预留 <strong>78 / 156</strong> 分。默认费率 5.00%。费后列为结清时应见的实记，输家实扣等于净输，赢家及零分席实扣为 0。四席实记与平台费用相加为 0。不同底注分开执行，固定批次只收底注 1 的结果。</p>
+<h3 id="a-标准局">A 标准局</h3>
+<p><strong>原型本人为甲</strong>　示例摆法 → 确认摆牌。全桌 5 组打枪，甲全垒打。</p>
+<p>甲对三家逐一得 16。丙丁头同为 K72，丙中胜尾负。乙输甲 16 后赢回 12。比对首屏、组内明细及战绩三处。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>普通锁牌</th>
+<th>头墩</th>
+<th>中墩</th>
+<th>尾墩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>对子　9S 9H 3C</td>
+<td>两对　QS QD 6C 6H 2S</td>
+<td>铁支　JS JH JD JC 8D</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>对子　7S 7D 4H</td>
+<td>两对　TH TC 5S 5D KC</td>
+<td>三条　8C 8S 8H AD 2D</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>散牌　KS 7H 2C</td>
+<td>对子　4S 4C 6D TD AS</td>
+<td>两对　QH QC 9D 9C 3S</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>散牌　KD 7C 2H</td>
+<td>对子　3D 3H 4D 6S KH</td>
+<td>两对　AH AC 5H 5C TS</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本人 → 对手</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水变化</th>
+<th>奖励或报到水</th>
+<th align="right">净水</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲 → 乙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>J05 +4</td>
+<td align="right">+16</td>
+<td align="right">+32</td>
+</tr>
+<tr>
+<td>甲 → 丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>J05 +4</td>
+<td align="right">+16</td>
+<td align="right">+32</td>
+</tr>
+<tr>
+<td>甲 → 丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>J05 +4</td>
+<td align="right">+16</td>
+<td align="right">+32</td>
+</tr>
+<tr>
+<td>乙 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6 → −12</td>
+<td>J05 −4</td>
+<td align="right">−16</td>
+<td align="right">−32</td>
+</tr>
+<tr>
+<td>乙 → 丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>0</td>
+<td align="right">+6</td>
+<td align="right">+12</td>
+</tr>
+<tr>
+<td>乙 → 丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>0</td>
+<td align="right">+6</td>
+<td align="right">+12</td>
+</tr>
+<tr>
+<td>丙 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6 → −12</td>
+<td>J05 −4</td>
+<td align="right">−16</td>
+<td align="right">−32</td>
+</tr>
+<tr>
+<td>丙 → 乙</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>0</td>
+<td align="right">−6</td>
+<td align="right">−12</td>
+</tr>
+<tr>
+<td>丙 → 丁</td>
+<td align="right">0</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td>0</td>
+<td>0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丁 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6 → −12</td>
+<td>J05 −4</td>
+<td align="right">−16</td>
+<td align="right">−32</td>
+</tr>
+<tr>
+<td>丁 → 乙</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>0</td>
+<td align="right">−6</td>
+<td align="right">−12</td>
+</tr>
+<tr>
+<td>丁 → 丙</td>
+<td align="right">0</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td>0</td>
+<td>0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th align="right">对甲</th>
+<th align="right">对乙</th>
+<th align="right">对丙</th>
+<th align="right">对丁</th>
+<th align="right">净水</th>
+<th align="right">底注 1 费前</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">—</td>
+<td align="right">+16</td>
+<td align="right">+16</td>
+<td align="right">+16</td>
+<td align="right">+48</td>
+<td align="right">+48</td>
+<td align="right">+96</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">−16</td>
+<td align="right">—</td>
+<td align="right">+6</td>
+<td align="right">+6</td>
+<td align="right">−4</td>
+<td align="right">−4</td>
+<td align="right">−8</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">−16</td>
+<td align="right">−6</td>
+<td align="right">—</td>
+<td align="right">0</td>
+<td align="right">−22</td>
+<td align="right">−22</td>
+<td align="right">−44</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">−16</td>
+<td align="right">−6</td>
+<td align="right">0</td>
+<td align="right">—</td>
+<td align="right">−22</td>
+<td align="right">−22</td>
+<td align="right">−44</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>A · 底注 1 / 2</th>
+<th align="right">费用</th>
+<th align="right">费后实记</th>
+<th align="right">预留实扣</th>
+<th align="right">释放余款</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">2.40 / 4.80</td>
+<td align="right">+45.60 / +91.20</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−4.00 / −8.00</td>
+<td align="right">4.00 / 8.00</td>
+<td align="right">74.00 / 148.00</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−22.00 / −44.00</td>
+<td align="right">22.00 / 44.00</td>
+<td align="right">56.00 / 112.00</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−22.00 / −44.00</td>
+<td align="right">22.00 / 44.00</td>
+<td align="right">56.00 / 112.00</td>
+</tr>
+<tr>
+<td>全桌</td>
+<td align="right">2.40 / 4.80</td>
+<td align="right">−2.40 / −4.80</td>
+<td align="right">48.00 / 96.00</td>
+<td align="right">264.00 / 528.00</td>
+</tr>
+</tbody></table></div>
+<p><a href="#4-%E5%9C%BA%E6%99%AF%E9%80%9F%E6%9F%A5">返回场景速查</a></p>
+<h3 id="a2-停用尾墩铁支奖励">A2 停用尾墩铁支奖励</h3>
+<p><strong>原型本人为甲</strong>　示例摆法 → 确认摆牌。全桌 5 组打枪，甲全垒打。</p>
+<p>除关闭 J05 外，牌面和胜负与 A 相同。铁支仍是铁支，甲三组各少 4 水。乙虽三组均有输赢，合计正好 0。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>普通锁牌</th>
+<th>头墩</th>
+<th>中墩</th>
+<th>尾墩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>对子　9S 9H 3C</td>
+<td>两对　QS QD 6C 6H 2S</td>
+<td>铁支　JS JH JD JC 8D</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>对子　7S 7D 4H</td>
+<td>两对　TH TC 5S 5D KC</td>
+<td>三条　8C 8S 8H AD 2D</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>散牌　KS 7H 2C</td>
+<td>对子　4S 4C 6D TD AS</td>
+<td>两对　QH QC 9D 9C 3S</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>散牌　KD 7C 2H</td>
+<td>对子　3D 3H 4D 6S KH</td>
+<td>两对　AH AC 5H 5C TS</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本人 → 对手</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水变化</th>
+<th>奖励或报到水</th>
+<th align="right">净水</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲 → 乙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>0</td>
+<td align="right">+12</td>
+<td align="right">+24</td>
+</tr>
+<tr>
+<td>甲 → 丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>0</td>
+<td align="right">+12</td>
+<td align="right">+24</td>
+</tr>
+<tr>
+<td>甲 → 丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>0</td>
+<td align="right">+12</td>
+<td align="right">+24</td>
+</tr>
+<tr>
+<td>乙 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6 → −12</td>
+<td>0</td>
+<td align="right">−12</td>
+<td align="right">−24</td>
+</tr>
+<tr>
+<td>乙 → 丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>0</td>
+<td align="right">+6</td>
+<td align="right">+12</td>
+</tr>
+<tr>
+<td>乙 → 丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>0</td>
+<td align="right">+6</td>
+<td align="right">+12</td>
+</tr>
+<tr>
+<td>丙 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6 → −12</td>
+<td>0</td>
+<td align="right">−12</td>
+<td align="right">−24</td>
+</tr>
+<tr>
+<td>丙 → 乙</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>0</td>
+<td align="right">−6</td>
+<td align="right">−12</td>
+</tr>
+<tr>
+<td>丙 → 丁</td>
+<td align="right">0</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td>0</td>
+<td>0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丁 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6 → −12</td>
+<td>0</td>
+<td align="right">−12</td>
+<td align="right">−24</td>
+</tr>
+<tr>
+<td>丁 → 乙</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>0</td>
+<td align="right">−6</td>
+<td align="right">−12</td>
+</tr>
+<tr>
+<td>丁 → 丙</td>
+<td align="right">0</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td>0</td>
+<td>0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th align="right">对甲</th>
+<th align="right">对乙</th>
+<th align="right">对丙</th>
+<th align="right">对丁</th>
+<th align="right">净水</th>
+<th align="right">底注 1 费前</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">—</td>
+<td align="right">+12</td>
+<td align="right">+12</td>
+<td align="right">+12</td>
+<td align="right">+36</td>
+<td align="right">+36</td>
+<td align="right">+72</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">−12</td>
+<td align="right">—</td>
+<td align="right">+6</td>
+<td align="right">+6</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">−12</td>
+<td align="right">−6</td>
+<td align="right">—</td>
+<td align="right">0</td>
+<td align="right">−18</td>
+<td align="right">−18</td>
+<td align="right">−36</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">−12</td>
+<td align="right">−6</td>
+<td align="right">0</td>
+<td align="right">—</td>
+<td align="right">−18</td>
+<td align="right">−18</td>
+<td align="right">−36</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>A2 · 底注 1 / 2</th>
+<th align="right">费用</th>
+<th align="right">费后实记</th>
+<th align="right">预留实扣</th>
+<th align="right">释放余款</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">1.80 / 3.60</td>
+<td align="right">+34.20 / +68.40</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−18.00 / −36.00</td>
+<td align="right">18.00 / 36.00</td>
+<td align="right">60.00 / 120.00</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−18.00 / −36.00</td>
+<td align="right">18.00 / 36.00</td>
+<td align="right">60.00 / 120.00</td>
+</tr>
+<tr>
+<td>全桌</td>
+<td align="right">1.80 / 3.60</td>
+<td align="right">−1.80 / −3.60</td>
+<td align="right">36.00 / 72.00</td>
+<td align="right">276.00 / 552.00</td>
+</tr>
+</tbody></table></div>
+<p><a href="#4-%E5%9C%BA%E6%99%AF%E9%80%9F%E6%9F%A5">返回场景速查</a></p>
+<h3 id="b-一墩平局">B 一墩平局</h3>
+<p><strong>原型本人为丙</strong>　示例摆法 → 确认摆牌。全桌 5 组打枪，甲全垒打。</p>
+<p>从 A 仅调换丁中墩的 4D 与尾墩的 AH。丙对丁头平、中尾胜，只有 +2 水，不打枪。其余五组不变。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>普通锁牌</th>
+<th>头墩</th>
+<th>中墩</th>
+<th>尾墩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>对子　9S 9H 3C</td>
+<td>两对　QS QD 6C 6H 2S</td>
+<td>铁支　JS JH JD JC 8D</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>对子　7S 7D 4H</td>
+<td>两对　TH TC 5S 5D KC</td>
+<td>三条　8C 8S 8H AD 2D</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>散牌　KS 7H 2C</td>
+<td>对子　4S 4C 6D TD AS</td>
+<td>两对　QH QC 9D 9C 3S</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>散牌　KD 7C 2H</td>
+<td>对子　3D 3H AH 6S KH</td>
+<td>对子　4D AC 5H 5C TS</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本人 → 对手</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水变化</th>
+<th>奖励或报到水</th>
+<th align="right">净水</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲 → 乙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>J05 +4</td>
+<td align="right">+16</td>
+<td align="right">+32</td>
+</tr>
+<tr>
+<td>甲 → 丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>J05 +4</td>
+<td align="right">+16</td>
+<td align="right">+32</td>
+</tr>
+<tr>
+<td>甲 → 丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>J05 +4</td>
+<td align="right">+16</td>
+<td align="right">+32</td>
+</tr>
+<tr>
+<td>乙 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6 → −12</td>
+<td>J05 −4</td>
+<td align="right">−16</td>
+<td align="right">−32</td>
+</tr>
+<tr>
+<td>乙 → 丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>0</td>
+<td align="right">+6</td>
+<td align="right">+12</td>
+</tr>
+<tr>
+<td>乙 → 丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>0</td>
+<td align="right">+6</td>
+<td align="right">+12</td>
+</tr>
+<tr>
+<td>丙 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6 → −12</td>
+<td>J05 −4</td>
+<td align="right">−16</td>
+<td align="right">−32</td>
+</tr>
+<tr>
+<td>丙 → 乙</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>0</td>
+<td align="right">−6</td>
+<td align="right">−12</td>
+</tr>
+<tr>
+<td>丙 → 丁</td>
+<td align="right">0</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+2</td>
+<td>0</td>
+<td align="right">+2</td>
+<td align="right">+4</td>
+</tr>
+<tr>
+<td>丁 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6 → −12</td>
+<td>J05 −4</td>
+<td align="right">−16</td>
+<td align="right">−32</td>
+</tr>
+<tr>
+<td>丁 → 乙</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>0</td>
+<td align="right">−6</td>
+<td align="right">−12</td>
+</tr>
+<tr>
+<td>丁 → 丙</td>
+<td align="right">0</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−2</td>
+<td>0</td>
+<td align="right">−2</td>
+<td align="right">−4</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th align="right">对甲</th>
+<th align="right">对乙</th>
+<th align="right">对丙</th>
+<th align="right">对丁</th>
+<th align="right">净水</th>
+<th align="right">底注 1 费前</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">—</td>
+<td align="right">+16</td>
+<td align="right">+16</td>
+<td align="right">+16</td>
+<td align="right">+48</td>
+<td align="right">+48</td>
+<td align="right">+96</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">−16</td>
+<td align="right">—</td>
+<td align="right">+6</td>
+<td align="right">+6</td>
+<td align="right">−4</td>
+<td align="right">−4</td>
+<td align="right">−8</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">−16</td>
+<td align="right">−6</td>
+<td align="right">—</td>
+<td align="right">+2</td>
+<td align="right">−20</td>
+<td align="right">−20</td>
+<td align="right">−40</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">−16</td>
+<td align="right">−6</td>
+<td align="right">−2</td>
+<td align="right">—</td>
+<td align="right">−24</td>
+<td align="right">−24</td>
+<td align="right">−48</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>B · 底注 1 / 2</th>
+<th align="right">费用</th>
+<th align="right">费后实记</th>
+<th align="right">预留实扣</th>
+<th align="right">释放余款</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">2.40 / 4.80</td>
+<td align="right">+45.60 / +91.20</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−4.00 / −8.00</td>
+<td align="right">4.00 / 8.00</td>
+<td align="right">74.00 / 148.00</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−20.00 / −40.00</td>
+<td align="right">20.00 / 40.00</td>
+<td align="right">58.00 / 116.00</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−24.00 / −48.00</td>
+<td align="right">24.00 / 48.00</td>
+<td align="right">54.00 / 108.00</td>
+</tr>
+<tr>
+<td>全桌</td>
+<td align="right">2.40 / 4.80</td>
+<td align="right">−2.40 / −4.80</td>
+<td align="right">48.00 / 96.00</td>
+<td align="right">264.00 / 528.00</td>
+</tr>
+</tbody></table></div>
+<p><a href="#4-%E5%9C%BA%E6%99%AF%E9%80%9F%E6%9F%A5">返回场景速查</a></p>
+<h3 id="c-三墩全平">C 三墩全平</h3>
+<p><strong>原型本人为丙</strong>　示例摆法 → 确认摆牌。全桌 5 组打枪，甲全垒打。</p>
+<p>丙丁三墩的比较项全部相同，花色不影响结果。四席总数与 A 相同，丙丁逐墩记录不同。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>普通锁牌</th>
+<th>头墩</th>
+<th>中墩</th>
+<th>尾墩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>对子　KH KC 2S</td>
+<td>两对　TH TC 5S 5D AH</td>
+<td>铁支　JS JH JD JC 8D</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>对子　3D 3H 7D</td>
+<td>两对　6C 6H 5H 5C 2D</td>
+<td>三条　8C 8S 8H 7S AD</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>散牌　KS 7H 2C</td>
+<td>对子　4S 4C 6D TD AS</td>
+<td>两对　QH QC 9D 9C 3S</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>散牌　KD 7C 2H</td>
+<td>对子　4H 4D 6S TS AC</td>
+<td>两对　QS QD 9S 9H 3C</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本人 → 对手</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水变化</th>
+<th>奖励或报到水</th>
+<th align="right">净水</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲 → 乙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>J05 +4</td>
+<td align="right">+16</td>
+<td align="right">+32</td>
+</tr>
+<tr>
+<td>甲 → 丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>J05 +4</td>
+<td align="right">+16</td>
+<td align="right">+32</td>
+</tr>
+<tr>
+<td>甲 → 丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>J05 +4</td>
+<td align="right">+16</td>
+<td align="right">+32</td>
+</tr>
+<tr>
+<td>乙 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6 → −12</td>
+<td>J05 −4</td>
+<td align="right">−16</td>
+<td align="right">−32</td>
+</tr>
+<tr>
+<td>乙 → 丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>0</td>
+<td align="right">+6</td>
+<td align="right">+12</td>
+</tr>
+<tr>
+<td>乙 → 丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>0</td>
+<td align="right">+6</td>
+<td align="right">+12</td>
+</tr>
+<tr>
+<td>丙 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6 → −12</td>
+<td>J05 −4</td>
+<td align="right">−16</td>
+<td align="right">−32</td>
+</tr>
+<tr>
+<td>丙 → 乙</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>0</td>
+<td align="right">−6</td>
+<td align="right">−12</td>
+</tr>
+<tr>
+<td>丙 → 丁</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td>0</td>
+<td>0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丁 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6 → −12</td>
+<td>J05 −4</td>
+<td align="right">−16</td>
+<td align="right">−32</td>
+</tr>
+<tr>
+<td>丁 → 乙</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>0</td>
+<td align="right">−6</td>
+<td align="right">−12</td>
+</tr>
+<tr>
+<td>丁 → 丙</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td>0</td>
+<td>0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th align="right">对甲</th>
+<th align="right">对乙</th>
+<th align="right">对丙</th>
+<th align="right">对丁</th>
+<th align="right">净水</th>
+<th align="right">底注 1 费前</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">—</td>
+<td align="right">+16</td>
+<td align="right">+16</td>
+<td align="right">+16</td>
+<td align="right">+48</td>
+<td align="right">+48</td>
+<td align="right">+96</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">−16</td>
+<td align="right">—</td>
+<td align="right">+6</td>
+<td align="right">+6</td>
+<td align="right">−4</td>
+<td align="right">−4</td>
+<td align="right">−8</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">−16</td>
+<td align="right">−6</td>
+<td align="right">—</td>
+<td align="right">0</td>
+<td align="right">−22</td>
+<td align="right">−22</td>
+<td align="right">−44</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">−16</td>
+<td align="right">−6</td>
+<td align="right">0</td>
+<td align="right">—</td>
+<td align="right">−22</td>
+<td align="right">−22</td>
+<td align="right">−44</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>C · 底注 1 / 2</th>
+<th align="right">费用</th>
+<th align="right">费后实记</th>
+<th align="right">预留实扣</th>
+<th align="right">释放余款</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">2.40 / 4.80</td>
+<td align="right">+45.60 / +91.20</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−4.00 / −8.00</td>
+<td align="right">4.00 / 8.00</td>
+<td align="right">74.00 / 148.00</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−22.00 / −44.00</td>
+<td align="right">22.00 / 44.00</td>
+<td align="right">56.00 / 112.00</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−22.00 / −44.00</td>
+<td align="right">22.00 / 44.00</td>
+<td align="right">56.00 / 112.00</td>
+</tr>
+<tr>
+<td>全桌</td>
+<td align="right">2.40 / 4.80</td>
+<td align="right">−2.40 / −4.80</td>
+<td align="right">48.00 / 96.00</td>
+<td align="right">264.00 / 528.00</td>
+</tr>
+</tbody></table></div>
+<p><a href="#4-%E5%9C%BA%E6%99%AF%E9%80%9F%E6%9F%A5">返回场景速查</a></p>
+<h3 id="d-甲超时代摆">D 甲超时代摆</h3>
+<p><strong>原型本人为甲</strong>　倒水 → 模拟超时。全桌 2 组打枪，无全垒打。</p>
+<p>从 A 调换甲的中、尾两墩，或只将 8D 退回手牌。到点后系统代摆。甲对乙输头、中两墩，基础 −1，加尾墩奖励 +4 仍净赢 3。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>普通锁牌</th>
+<th>头墩</th>
+<th>中墩</th>
+<th>尾墩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>散牌　3C 2S 8D</td>
+<td>两对　9S 9H QS 6C 6H</td>
+<td>铁支　QD JS JH JD JC</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>对子　7S 7D 4H</td>
+<td>两对　TH TC 5S 5D KC</td>
+<td>三条　8C 8S 8H AD 2D</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>散牌　KS 7H 2C</td>
+<td>对子　4S 4C 6D TD AS</td>
+<td>两对　QH QC 9D 9C 3S</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>散牌　KD 7C 2H</td>
+<td>对子　3D 3H 4D 6S KH</td>
+<td>两对　AH AC 5H 5C TS</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本人 → 对手</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水变化</th>
+<th>奖励或报到水</th>
+<th align="right">净水</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲 → 乙</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td>−1</td>
+<td>J05 +4</td>
+<td align="right">+3</td>
+<td align="right">+6</td>
+</tr>
+<tr>
+<td>甲 → 丙</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+1</td>
+<td>J05 +4</td>
+<td align="right">+5</td>
+<td align="right">+10</td>
+</tr>
+<tr>
+<td>甲 → 丁</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+1</td>
+<td>J05 +4</td>
+<td align="right">+5</td>
+<td align="right">+10</td>
+</tr>
+<tr>
+<td>乙 → 甲</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td>+1</td>
+<td>J05 −4</td>
+<td align="right">−3</td>
+<td align="right">−6</td>
+</tr>
+<tr>
+<td>乙 → 丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>0</td>
+<td align="right">+6</td>
+<td align="right">+12</td>
+</tr>
+<tr>
+<td>乙 → 丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>0</td>
+<td align="right">+6</td>
+<td align="right">+12</td>
+</tr>
+<tr>
+<td>丙 → 甲</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−1</td>
+<td>J05 −4</td>
+<td align="right">−5</td>
+<td align="right">−10</td>
+</tr>
+<tr>
+<td>丙 → 乙</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>0</td>
+<td align="right">−6</td>
+<td align="right">−12</td>
+</tr>
+<tr>
+<td>丙 → 丁</td>
+<td align="right">0</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td>0</td>
+<td>0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丁 → 甲</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−1</td>
+<td>J05 −4</td>
+<td align="right">−5</td>
+<td align="right">−10</td>
+</tr>
+<tr>
+<td>丁 → 乙</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>0</td>
+<td align="right">−6</td>
+<td align="right">−12</td>
+</tr>
+<tr>
+<td>丁 → 丙</td>
+<td align="right">0</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td>0</td>
+<td>0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th align="right">对甲</th>
+<th align="right">对乙</th>
+<th align="right">对丙</th>
+<th align="right">对丁</th>
+<th align="right">净水</th>
+<th align="right">底注 1 费前</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">—</td>
+<td align="right">+3</td>
+<td align="right">+5</td>
+<td align="right">+5</td>
+<td align="right">+13</td>
+<td align="right">+13</td>
+<td align="right">+26</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">−3</td>
+<td align="right">—</td>
+<td align="right">+6</td>
+<td align="right">+6</td>
+<td align="right">+9</td>
+<td align="right">+9</td>
+<td align="right">+18</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">−5</td>
+<td align="right">−6</td>
+<td align="right">—</td>
+<td align="right">0</td>
+<td align="right">−11</td>
+<td align="right">−11</td>
+<td align="right">−22</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">−5</td>
+<td align="right">−6</td>
+<td align="right">0</td>
+<td align="right">—</td>
+<td align="right">−11</td>
+<td align="right">−11</td>
+<td align="right">−22</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>D · 底注 1 / 2</th>
+<th align="right">费用</th>
+<th align="right">费后实记</th>
+<th align="right">预留实扣</th>
+<th align="right">释放余款</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">0.65 / 1.30</td>
+<td align="right">+12.35 / +24.70</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">0.45 / 0.90</td>
+<td align="right">+8.55 / +17.10</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−11.00 / −22.00</td>
+<td align="right">11.00 / 22.00</td>
+<td align="right">67.00 / 134.00</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−11.00 / −22.00</td>
+<td align="right">11.00 / 22.00</td>
+<td align="right">67.00 / 134.00</td>
+</tr>
+<tr>
+<td>全桌</td>
+<td align="right">1.10 / 2.20</td>
+<td align="right">−1.10 / −2.20</td>
+<td align="right">22.00 / 44.00</td>
+<td align="right">290.00 / 580.00</td>
+</tr>
+</tbody></table></div>
+<p><a href="#4-%E5%9C%BA%E6%99%AF%E9%80%9F%E6%9F%A5">返回场景速查</a></p>
+<h3 id="e-丁超时代摆">E 丁超时代摆</h3>
+<p><strong>原型本人为丁</strong>　倒水 → 模拟超时。全桌 4 组打枪，无全垒打。</p>
+<p>从 A 只调换丁的中、尾两墩形成倒水，触发代摆。丁中墩击败甲，甲失去全垒打。甲乙、甲丙两组都从 +16 降到 +10。丁对甲 −5、对乙 +1、对丙 +6，共 +2。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>普通锁牌</th>
+<th>头墩</th>
+<th>中墩</th>
+<th>尾墩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>对子　9S 9H 3C</td>
+<td>两对　QS QD 6C 6H 2S</td>
+<td>铁支　JS JH JD JC 8D</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>对子　7S 7D 4H</td>
+<td>两对　TH TC 5S 5D KC</td>
+<td>三条　8C 8S 8H AD 2D</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>散牌　KS 7H 2C</td>
+<td>对子　4S 4C 6D TD AS</td>
+<td>两对　QH QC 9D 9C 3S</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>散牌　KD AC TS</td>
+<td>顺子　7C 3D 4D 6S 5C</td>
+<td>同花　2H 3H KH AH 5H</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本人 → 对手</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水变化</th>
+<th>奖励或报到水</th>
+<th align="right">净水</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲 → 乙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>J05 +4</td>
+<td align="right">+10</td>
+<td align="right">+20</td>
+</tr>
+<tr>
+<td>甲 → 丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>J05 +4</td>
+<td align="right">+10</td>
+<td align="right">+20</td>
+</tr>
+<tr>
+<td>甲 → 丁</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td>+1</td>
+<td>J05 +4</td>
+<td align="right">+5</td>
+<td align="right">+10</td>
+</tr>
+<tr>
+<td>乙 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>J05 −4</td>
+<td align="right">−10</td>
+<td align="right">−20</td>
+</tr>
+<tr>
+<td>乙 → 丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>0</td>
+<td align="right">+6</td>
+<td align="right">+12</td>
+</tr>
+<tr>
+<td>乙 → 丁</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−1</td>
+<td>0</td>
+<td align="right">−1</td>
+<td align="right">−2</td>
+</tr>
+<tr>
+<td>丙 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>J05 −4</td>
+<td align="right">−10</td>
+<td align="right">−20</td>
+</tr>
+<tr>
+<td>丙 → 乙</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>0</td>
+<td align="right">−6</td>
+<td align="right">−12</td>
+</tr>
+<tr>
+<td>丙 → 丁</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>0</td>
+<td align="right">−6</td>
+<td align="right">−12</td>
+</tr>
+<tr>
+<td>丁 → 甲</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td>−1</td>
+<td>J05 −4</td>
+<td align="right">−5</td>
+<td align="right">−10</td>
+</tr>
+<tr>
+<td>丁 → 乙</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+1</td>
+<td>0</td>
+<td align="right">+1</td>
+<td align="right">+2</td>
+</tr>
+<tr>
+<td>丁 → 丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>0</td>
+<td align="right">+6</td>
+<td align="right">+12</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th align="right">对甲</th>
+<th align="right">对乙</th>
+<th align="right">对丙</th>
+<th align="right">对丁</th>
+<th align="right">净水</th>
+<th align="right">底注 1 费前</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">—</td>
+<td align="right">+10</td>
+<td align="right">+10</td>
+<td align="right">+5</td>
+<td align="right">+25</td>
+<td align="right">+25</td>
+<td align="right">+50</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">−10</td>
+<td align="right">—</td>
+<td align="right">+6</td>
+<td align="right">−1</td>
+<td align="right">−5</td>
+<td align="right">−5</td>
+<td align="right">−10</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">−10</td>
+<td align="right">−6</td>
+<td align="right">—</td>
+<td align="right">−6</td>
+<td align="right">−22</td>
+<td align="right">−22</td>
+<td align="right">−44</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">−5</td>
+<td align="right">+1</td>
+<td align="right">+6</td>
+<td align="right">—</td>
+<td align="right">+2</td>
+<td align="right">+2</td>
+<td align="right">+4</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>E · 底注 1 / 2</th>
+<th align="right">费用</th>
+<th align="right">费后实记</th>
+<th align="right">预留实扣</th>
+<th align="right">释放余款</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">1.25 / 2.50</td>
+<td align="right">+23.75 / +47.50</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−5.00 / −10.00</td>
+<td align="right">5.00 / 10.00</td>
+<td align="right">73.00 / 146.00</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−22.00 / −44.00</td>
+<td align="right">22.00 / 44.00</td>
+<td align="right">56.00 / 112.00</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">0.10 / 0.20</td>
+<td align="right">+1.90 / +3.80</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>全桌</td>
+<td align="right">1.35 / 2.70</td>
+<td align="right">−1.35 / −2.70</td>
+<td align="right">27.00 / 54.00</td>
+<td align="right">285.00 / 570.00</td>
+</tr>
+</tbody></table></div>
+<p><a href="#4-%E5%9C%BA%E6%99%AF%E9%80%9F%E6%9F%A5">返回场景速查</a></p>
+<h3 id="f1-仅甲换牌">F1 仅甲换牌</h3>
+<p><strong>原型本人为甲</strong>　示例摆法 → 确认摆牌。全桌 2 组打枪，无全垒打。</p>
+<p>在 F3 的发牌上，甲只将头墩 3S 与中墩 4H 交换。甲对乙打枪 6 加 J05 的 4 得 10。甲对丁胜胜负，基础 +1 却须付丁尾墩奖励 4，最终 −3。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>普通锁牌</th>
+<th>头墩</th>
+<th>中墩</th>
+<th>尾墩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>对子　4H 3H 3D</td>
+<td>两对　4S 3S 4D 8S 8H</td>
+<td>铁支　JS JH JD JC KC</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>散牌　9S 7S 2H</td>
+<td>对子　5S 5D 8D 3C 4C</td>
+<td>两对　KS KH QH QS 2D</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>散牌　9H 7C 2C</td>
+<td>对子　6H 6C 5C 7H 9D</td>
+<td>三条　TH TD TC QC KD</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>散牌　2S 5H 7D</td>
+<td>对子　6S 6D 8C TS QD</td>
+<td>铁支　AS AH AD AC 9C</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本人 → 对手</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水变化</th>
+<th>奖励或报到水</th>
+<th align="right">净水</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲 → 乙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>J05 +4</td>
+<td align="right">+10</td>
+<td align="right">+20</td>
+</tr>
+<tr>
+<td>甲 → 丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>J05 +4</td>
+<td align="right">+10</td>
+<td align="right">+20</td>
+</tr>
+<tr>
+<td>甲 → 丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td>+1</td>
+<td>J05 −4</td>
+<td align="right">−3</td>
+<td align="right">−6</td>
+</tr>
+<tr>
+<td>乙 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>J05 −4</td>
+<td align="right">−10</td>
+<td align="right">−20</td>
+</tr>
+<tr>
+<td>乙 → 丙</td>
+<td align="right">0</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−2</td>
+<td>0</td>
+<td align="right">−2</td>
+<td align="right">−4</td>
+</tr>
+<tr>
+<td>乙 → 丁</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−1</td>
+<td>J05 −4</td>
+<td align="right">−5</td>
+<td align="right">−10</td>
+</tr>
+<tr>
+<td>丙 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>J05 −4</td>
+<td align="right">−10</td>
+<td align="right">−20</td>
+</tr>
+<tr>
+<td>丙 → 乙</td>
+<td align="right">0</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+2</td>
+<td>0</td>
+<td align="right">+2</td>
+<td align="right">+4</td>
+</tr>
+<tr>
+<td>丙 → 丁</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−1</td>
+<td>J05 −4</td>
+<td align="right">−5</td>
+<td align="right">−10</td>
+</tr>
+<tr>
+<td>丁 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td>−1</td>
+<td>J05 +4</td>
+<td align="right">+3</td>
+<td align="right">+6</td>
+</tr>
+<tr>
+<td>丁 → 乙</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+1</td>
+<td>J05 +4</td>
+<td align="right">+5</td>
+<td align="right">+10</td>
+</tr>
+<tr>
+<td>丁 → 丙</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+1</td>
+<td>J05 +4</td>
+<td align="right">+5</td>
+<td align="right">+10</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th align="right">对甲</th>
+<th align="right">对乙</th>
+<th align="right">对丙</th>
+<th align="right">对丁</th>
+<th align="right">净水</th>
+<th align="right">底注 1 费前</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">—</td>
+<td align="right">+10</td>
+<td align="right">+10</td>
+<td align="right">−3</td>
+<td align="right">+17</td>
+<td align="right">+17</td>
+<td align="right">+34</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">−10</td>
+<td align="right">—</td>
+<td align="right">−2</td>
+<td align="right">−5</td>
+<td align="right">−17</td>
+<td align="right">−17</td>
+<td align="right">−34</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">−10</td>
+<td align="right">+2</td>
+<td align="right">—</td>
+<td align="right">−5</td>
+<td align="right">−13</td>
+<td align="right">−13</td>
+<td align="right">−26</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">+3</td>
+<td align="right">+5</td>
+<td align="right">+5</td>
+<td align="right">—</td>
+<td align="right">+13</td>
+<td align="right">+13</td>
+<td align="right">+26</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>F1 · 底注 1 / 2</th>
+<th align="right">费用</th>
+<th align="right">费后实记</th>
+<th align="right">预留实扣</th>
+<th align="right">释放余款</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">0.85 / 1.70</td>
+<td align="right">+16.15 / +32.30</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−17.00 / −34.00</td>
+<td align="right">17.00 / 34.00</td>
+<td align="right">61.00 / 122.00</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−13.00 / −26.00</td>
+<td align="right">13.00 / 26.00</td>
+<td align="right">65.00 / 130.00</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">0.65 / 1.30</td>
+<td align="right">+12.35 / +24.70</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>全桌</td>
+<td align="right">1.50 / 3.00</td>
+<td align="right">−1.50 / −3.00</td>
+<td align="right">30.00 / 60.00</td>
+<td align="right">282.00 / 564.00</td>
+</tr>
+</tbody></table></div>
+<p><a href="#4-%E5%9C%BA%E6%99%AF%E9%80%9F%E6%9F%A5">返回场景速查</a></p>
+<h3 id="f2-甲丁均换">F2 甲丁均换</h3>
+<p><strong>原型本人为甲</strong>　示例摆法 → 确认摆牌。全桌 5 组打枪，甲全垒打。</p>
+<p>从 F3 同时执行 F1 的甲换牌和 F4 的丁换牌。甲对三家全垒打，每组 12 加尾墩 4 得 16，头、中无奖励。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>普通锁牌</th>
+<th>头墩</th>
+<th>中墩</th>
+<th>尾墩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>对子　4H 3H 3D</td>
+<td>两对　4S 3S 4D 8S 8H</td>
+<td>铁支　JS JH JD JC KC</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>散牌　9S 7S 2H</td>
+<td>对子　5S 5D 8D 3C 4C</td>
+<td>两对　KS KH QH QS 2D</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>散牌　9H 7C 2C</td>
+<td>对子　6H 6C 5C 7H 9D</td>
+<td>三条　TH TD TC QC KD</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>散牌　AS 5H 7D</td>
+<td>对子　6S 6D 8C TS QD</td>
+<td>三条　2S AH AD AC 9C</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本人 → 对手</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水变化</th>
+<th>奖励或报到水</th>
+<th align="right">净水</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲 → 乙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>J05 +4</td>
+<td align="right">+16</td>
+<td align="right">+32</td>
+</tr>
+<tr>
+<td>甲 → 丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>J05 +4</td>
+<td align="right">+16</td>
+<td align="right">+32</td>
+</tr>
+<tr>
+<td>甲 → 丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>J05 +4</td>
+<td align="right">+16</td>
+<td align="right">+32</td>
+</tr>
+<tr>
+<td>乙 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6 → −12</td>
+<td>J05 −4</td>
+<td align="right">−16</td>
+<td align="right">−32</td>
+</tr>
+<tr>
+<td>乙 → 丙</td>
+<td align="right">0</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−2</td>
+<td>0</td>
+<td align="right">−2</td>
+<td align="right">−4</td>
+</tr>
+<tr>
+<td>乙 → 丁</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>0</td>
+<td align="right">−6</td>
+<td align="right">−12</td>
+</tr>
+<tr>
+<td>丙 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6 → −12</td>
+<td>J05 −4</td>
+<td align="right">−16</td>
+<td align="right">−32</td>
+</tr>
+<tr>
+<td>丙 → 乙</td>
+<td align="right">0</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+2</td>
+<td>0</td>
+<td align="right">+2</td>
+<td align="right">+4</td>
+</tr>
+<tr>
+<td>丙 → 丁</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>0</td>
+<td align="right">−6</td>
+<td align="right">−12</td>
+</tr>
+<tr>
+<td>丁 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6 → −12</td>
+<td>J05 −4</td>
+<td align="right">−16</td>
+<td align="right">−32</td>
+</tr>
+<tr>
+<td>丁 → 乙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>0</td>
+<td align="right">+6</td>
+<td align="right">+12</td>
+</tr>
+<tr>
+<td>丁 → 丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>0</td>
+<td align="right">+6</td>
+<td align="right">+12</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th align="right">对甲</th>
+<th align="right">对乙</th>
+<th align="right">对丙</th>
+<th align="right">对丁</th>
+<th align="right">净水</th>
+<th align="right">底注 1 费前</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">—</td>
+<td align="right">+16</td>
+<td align="right">+16</td>
+<td align="right">+16</td>
+<td align="right">+48</td>
+<td align="right">+48</td>
+<td align="right">+96</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">−16</td>
+<td align="right">—</td>
+<td align="right">−2</td>
+<td align="right">−6</td>
+<td align="right">−24</td>
+<td align="right">−24</td>
+<td align="right">−48</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">−16</td>
+<td align="right">+2</td>
+<td align="right">—</td>
+<td align="right">−6</td>
+<td align="right">−20</td>
+<td align="right">−20</td>
+<td align="right">−40</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">−16</td>
+<td align="right">+6</td>
+<td align="right">+6</td>
+<td align="right">—</td>
+<td align="right">−4</td>
+<td align="right">−4</td>
+<td align="right">−8</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>F2 · 底注 1 / 2</th>
+<th align="right">费用</th>
+<th align="right">费后实记</th>
+<th align="right">预留实扣</th>
+<th align="right">释放余款</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">2.40 / 4.80</td>
+<td align="right">+45.60 / +91.20</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−24.00 / −48.00</td>
+<td align="right">24.00 / 48.00</td>
+<td align="right">54.00 / 108.00</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−20.00 / −40.00</td>
+<td align="right">20.00 / 40.00</td>
+<td align="right">58.00 / 116.00</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−4.00 / −8.00</td>
+<td align="right">4.00 / 8.00</td>
+<td align="right">74.00 / 148.00</td>
+</tr>
+<tr>
+<td>全桌</td>
+<td align="right">2.40 / 4.80</td>
+<td align="right">−2.40 / −4.80</td>
+<td align="right">48.00 / 96.00</td>
+<td align="right">264.00 / 528.00</td>
+</tr>
+</tbody></table></div>
+<p><a href="#4-%E5%9C%BA%E6%99%AF%E9%80%9F%E6%9F%A5">返回场景速查</a></p>
+<h3 id="f3-三墩加水">F3 三墩加水</h3>
+<p><strong>原型本人为甲</strong>　示例摆法 → 确认摆牌。全桌 2 组打枪，无全垒打。</p>
+<p>F 系列初始摆法。甲对乙 6 + 2 + 1 + 4 = 13。甲对丁赢头、中，尾墩铁支输给更大的铁支。基础 +1、奖励 +2、+1、−4，净水为 0，三项奖励均要显示。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>普通锁牌</th>
+<th>头墩</th>
+<th>中墩</th>
+<th>尾墩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>冲三　3S 3H 3D</td>
+<td>葫芦　4S 4H 4D 8S 8H</td>
+<td>铁支　JS JH JD JC KC</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>散牌　9S 7S 2H</td>
+<td>对子　5S 5D 8D 3C 4C</td>
+<td>两对　KS KH QH QS 2D</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>散牌　9H 7C 2C</td>
+<td>对子　6H 6C 5C 7H 9D</td>
+<td>三条　TH TD TC QC KD</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>散牌　2S 5H 7D</td>
+<td>对子　6S 6D 8C TS QD</td>
+<td>铁支　AS AH AD AC 9C</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本人 → 对手</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水变化</th>
+<th>奖励或报到水</th>
+<th align="right">净水</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲 → 乙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>J01 +2，J02 +1，J05 +4</td>
+<td align="right">+13</td>
+<td align="right">+26</td>
+</tr>
+<tr>
+<td>甲 → 丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>J01 +2，J02 +1，J05 +4</td>
+<td align="right">+13</td>
+<td align="right">+26</td>
+</tr>
+<tr>
+<td>甲 → 丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td>+1</td>
+<td>J01 +2，J02 +1，J05 −4</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>乙 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>J01 −2，J02 −1，J05 −4</td>
+<td align="right">−13</td>
+<td align="right">−26</td>
+</tr>
+<tr>
+<td>乙 → 丙</td>
+<td align="right">0</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−2</td>
+<td>0</td>
+<td align="right">−2</td>
+<td align="right">−4</td>
+</tr>
+<tr>
+<td>乙 → 丁</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−1</td>
+<td>J05 −4</td>
+<td align="right">−5</td>
+<td align="right">−10</td>
+</tr>
+<tr>
+<td>丙 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>J01 −2，J02 −1，J05 −4</td>
+<td align="right">−13</td>
+<td align="right">−26</td>
+</tr>
+<tr>
+<td>丙 → 乙</td>
+<td align="right">0</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+2</td>
+<td>0</td>
+<td align="right">+2</td>
+<td align="right">+4</td>
+</tr>
+<tr>
+<td>丙 → 丁</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−1</td>
+<td>J05 −4</td>
+<td align="right">−5</td>
+<td align="right">−10</td>
+</tr>
+<tr>
+<td>丁 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td>−1</td>
+<td>J01 −2，J02 −1，J05 +4</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丁 → 乙</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+1</td>
+<td>J05 +4</td>
+<td align="right">+5</td>
+<td align="right">+10</td>
+</tr>
+<tr>
+<td>丁 → 丙</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+1</td>
+<td>J05 +4</td>
+<td align="right">+5</td>
+<td align="right">+10</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th align="right">对甲</th>
+<th align="right">对乙</th>
+<th align="right">对丙</th>
+<th align="right">对丁</th>
+<th align="right">净水</th>
+<th align="right">底注 1 费前</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">—</td>
+<td align="right">+13</td>
+<td align="right">+13</td>
+<td align="right">0</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">+52</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">−13</td>
+<td align="right">—</td>
+<td align="right">−2</td>
+<td align="right">−5</td>
+<td align="right">−20</td>
+<td align="right">−20</td>
+<td align="right">−40</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">−13</td>
+<td align="right">+2</td>
+<td align="right">—</td>
+<td align="right">−5</td>
+<td align="right">−16</td>
+<td align="right">−16</td>
+<td align="right">−32</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">0</td>
+<td align="right">+5</td>
+<td align="right">+5</td>
+<td align="right">—</td>
+<td align="right">+10</td>
+<td align="right">+10</td>
+<td align="right">+20</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>F3 · 底注 1 / 2</th>
+<th align="right">费用</th>
+<th align="right">费后实记</th>
+<th align="right">预留实扣</th>
+<th align="right">释放余款</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">1.30 / 2.60</td>
+<td align="right">+24.70 / +49.40</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−20.00 / −40.00</td>
+<td align="right">20.00 / 40.00</td>
+<td align="right">58.00 / 116.00</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−16.00 / −32.00</td>
+<td align="right">16.00 / 32.00</td>
+<td align="right">62.00 / 124.00</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">0.50 / 1.00</td>
+<td align="right">+9.50 / +19.00</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>全桌</td>
+<td align="right">1.80 / 3.60</td>
+<td align="right">−1.80 / −3.60</td>
+<td align="right">36.00 / 72.00</td>
+<td align="right">276.00 / 552.00</td>
+</tr>
+</tbody></table></div>
+<p><a href="#4-%E5%9C%BA%E6%99%AF%E9%80%9F%E6%9F%A5">返回场景速查</a></p>
+<h3 id="f4-仅丁换牌">F4 仅丁换牌</h3>
+<p><strong>原型本人为甲</strong>　示例摆法 → 确认摆牌。全桌 5 组打枪，甲全垒打。</p>
+<p>从 F3 仅丁交换头墩 2S 与尾墩 AS。甲对乙 12 + 2 + 1 + 4 = 19，先全垒打再加三笔奖励。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>普通锁牌</th>
+<th>头墩</th>
+<th>中墩</th>
+<th>尾墩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>冲三　3S 3H 3D</td>
+<td>葫芦　4S 4H 4D 8S 8H</td>
+<td>铁支　JS JH JD JC KC</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>散牌　9S 7S 2H</td>
+<td>对子　5S 5D 8D 3C 4C</td>
+<td>两对　KS KH QH QS 2D</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>散牌　9H 7C 2C</td>
+<td>对子　6H 6C 5C 7H 9D</td>
+<td>三条　TH TD TC QC KD</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>散牌　AS 5H 7D</td>
+<td>对子　6S 6D 8C TS QD</td>
+<td>三条　2S AH AD AC 9C</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本人 → 对手</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水变化</th>
+<th>奖励或报到水</th>
+<th align="right">净水</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲 → 乙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>J01 +2，J02 +1，J05 +4</td>
+<td align="right">+19</td>
+<td align="right">+38</td>
+</tr>
+<tr>
+<td>甲 → 丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>J01 +2，J02 +1，J05 +4</td>
+<td align="right">+19</td>
+<td align="right">+38</td>
+</tr>
+<tr>
+<td>甲 → 丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>J01 +2，J02 +1，J05 +4</td>
+<td align="right">+19</td>
+<td align="right">+38</td>
+</tr>
+<tr>
+<td>乙 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6 → −12</td>
+<td>J01 −2，J02 −1，J05 −4</td>
+<td align="right">−19</td>
+<td align="right">−38</td>
+</tr>
+<tr>
+<td>乙 → 丙</td>
+<td align="right">0</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−2</td>
+<td>0</td>
+<td align="right">−2</td>
+<td align="right">−4</td>
+</tr>
+<tr>
+<td>乙 → 丁</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>0</td>
+<td align="right">−6</td>
+<td align="right">−12</td>
+</tr>
+<tr>
+<td>丙 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6 → −12</td>
+<td>J01 −2，J02 −1，J05 −4</td>
+<td align="right">−19</td>
+<td align="right">−38</td>
+</tr>
+<tr>
+<td>丙 → 乙</td>
+<td align="right">0</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+2</td>
+<td>0</td>
+<td align="right">+2</td>
+<td align="right">+4</td>
+</tr>
+<tr>
+<td>丙 → 丁</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>0</td>
+<td align="right">−6</td>
+<td align="right">−12</td>
+</tr>
+<tr>
+<td>丁 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6 → −12</td>
+<td>J01 −2，J02 −1，J05 −4</td>
+<td align="right">−19</td>
+<td align="right">−38</td>
+</tr>
+<tr>
+<td>丁 → 乙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>0</td>
+<td align="right">+6</td>
+<td align="right">+12</td>
+</tr>
+<tr>
+<td>丁 → 丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>0</td>
+<td align="right">+6</td>
+<td align="right">+12</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th align="right">对甲</th>
+<th align="right">对乙</th>
+<th align="right">对丙</th>
+<th align="right">对丁</th>
+<th align="right">净水</th>
+<th align="right">底注 1 费前</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">—</td>
+<td align="right">+19</td>
+<td align="right">+19</td>
+<td align="right">+19</td>
+<td align="right">+57</td>
+<td align="right">+57</td>
+<td align="right">+114</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">−19</td>
+<td align="right">—</td>
+<td align="right">−2</td>
+<td align="right">−6</td>
+<td align="right">−27</td>
+<td align="right">−27</td>
+<td align="right">−54</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">−19</td>
+<td align="right">+2</td>
+<td align="right">—</td>
+<td align="right">−6</td>
+<td align="right">−23</td>
+<td align="right">−23</td>
+<td align="right">−46</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">−19</td>
+<td align="right">+6</td>
+<td align="right">+6</td>
+<td align="right">—</td>
+<td align="right">−7</td>
+<td align="right">−7</td>
+<td align="right">−14</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>F4 · 底注 1 / 2</th>
+<th align="right">费用</th>
+<th align="right">费后实记</th>
+<th align="right">预留实扣</th>
+<th align="right">释放余款</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">2.85 / 5.70</td>
+<td align="right">+54.15 / +108.30</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−27.00 / −54.00</td>
+<td align="right">27.00 / 54.00</td>
+<td align="right">51.00 / 102.00</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−23.00 / −46.00</td>
+<td align="right">23.00 / 46.00</td>
+<td align="right">55.00 / 110.00</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−7.00 / −14.00</td>
+<td align="right">7.00 / 14.00</td>
+<td align="right">71.00 / 142.00</td>
+</tr>
+<tr>
+<td>全桌</td>
+<td align="right">2.85 / 5.70</td>
+<td align="right">−2.85 / −5.70</td>
+<td align="right">57.00 / 114.00</td>
+<td align="right">255.00 / 510.00</td>
+</tr>
+</tbody></table></div>
+<p><a href="#4-%E5%9C%BA%E6%99%AF%E9%80%9F%E6%9F%A5">返回场景速查</a></p>
+<h3 id="f5-中墩铁支">F5 中墩铁支</h3>
+<p><strong>原型本人为甲</strong>　示例摆法 → 确认摆牌。全桌 2 组打枪，无全垒打。</p>
+<p>在发牌数据中预先互换 F3 的甲中墩 8H 和乙中墩 4C。局内不允许交换玩家手牌。甲对乙 6 + 2 + 7 + 4 = 19，与 F4 同分但仅打枪。甲对丁 +1 + 2 + 7 − 4 = +6，也不能显示打枪。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>普通锁牌</th>
+<th>头墩</th>
+<th>中墩</th>
+<th>尾墩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>冲三　3S 3H 3D</td>
+<td>铁支　4S 4H 4D 8S 4C</td>
+<td>铁支　JS JH JD JC KC</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>散牌　9S 7S 2H</td>
+<td>两对　5S 5D 8D 3C 8H</td>
+<td>两对　KS KH QH QS 2D</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>散牌　9H 7C 2C</td>
+<td>对子　6H 6C 5C 7H 9D</td>
+<td>三条　TH TD TC QC KD</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>散牌　2S 5H 7D</td>
+<td>对子　6S 6D 8C TS QD</td>
+<td>铁支　AS AH AD AC 9C</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本人 → 对手</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水变化</th>
+<th>奖励或报到水</th>
+<th align="right">净水</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲 → 乙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>J01 +2，J03 +7，J05 +4</td>
+<td align="right">+19</td>
+<td align="right">+38</td>
+</tr>
+<tr>
+<td>甲 → 丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>J01 +2，J03 +7，J05 +4</td>
+<td align="right">+19</td>
+<td align="right">+38</td>
+</tr>
+<tr>
+<td>甲 → 丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td>+1</td>
+<td>J01 +2，J03 +7，J05 −4</td>
+<td align="right">+6</td>
+<td align="right">+12</td>
+</tr>
+<tr>
+<td>乙 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>J01 −2，J03 −7，J05 −4</td>
+<td align="right">−19</td>
+<td align="right">−38</td>
+</tr>
+<tr>
+<td>乙 → 丙</td>
+<td align="right">0</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td>0</td>
+<td>0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>乙 → 丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td>+1</td>
+<td>J05 −4</td>
+<td align="right">−3</td>
+<td align="right">−6</td>
+</tr>
+<tr>
+<td>丙 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>J01 −2，J03 −7，J05 −4</td>
+<td align="right">−19</td>
+<td align="right">−38</td>
+</tr>
+<tr>
+<td>丙 → 乙</td>
+<td align="right">0</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td>0</td>
+<td>0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丙 → 丁</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−1</td>
+<td>J05 −4</td>
+<td align="right">−5</td>
+<td align="right">−10</td>
+</tr>
+<tr>
+<td>丁 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td>−1</td>
+<td>J01 −2，J03 −7，J05 +4</td>
+<td align="right">−6</td>
+<td align="right">−12</td>
+</tr>
+<tr>
+<td>丁 → 乙</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td>−1</td>
+<td>J05 +4</td>
+<td align="right">+3</td>
+<td align="right">+6</td>
+</tr>
+<tr>
+<td>丁 → 丙</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+1</td>
+<td>J05 +4</td>
+<td align="right">+5</td>
+<td align="right">+10</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th align="right">对甲</th>
+<th align="right">对乙</th>
+<th align="right">对丙</th>
+<th align="right">对丁</th>
+<th align="right">净水</th>
+<th align="right">底注 1 费前</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">—</td>
+<td align="right">+19</td>
+<td align="right">+19</td>
+<td align="right">+6</td>
+<td align="right">+44</td>
+<td align="right">+44</td>
+<td align="right">+88</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">−19</td>
+<td align="right">—</td>
+<td align="right">0</td>
+<td align="right">−3</td>
+<td align="right">−22</td>
+<td align="right">−22</td>
+<td align="right">−44</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">−19</td>
+<td align="right">0</td>
+<td align="right">—</td>
+<td align="right">−5</td>
+<td align="right">−24</td>
+<td align="right">−24</td>
+<td align="right">−48</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">−6</td>
+<td align="right">+3</td>
+<td align="right">+5</td>
+<td align="right">—</td>
+<td align="right">+2</td>
+<td align="right">+2</td>
+<td align="right">+4</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>F5 · 底注 1 / 2</th>
+<th align="right">费用</th>
+<th align="right">费后实记</th>
+<th align="right">预留实扣</th>
+<th align="right">释放余款</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">2.20 / 4.40</td>
+<td align="right">+41.80 / +83.60</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−22.00 / −44.00</td>
+<td align="right">22.00 / 44.00</td>
+<td align="right">56.00 / 112.00</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−24.00 / −48.00</td>
+<td align="right">24.00 / 48.00</td>
+<td align="right">54.00 / 108.00</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">0.10 / 0.20</td>
+<td align="right">+1.90 / +3.80</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>全桌</td>
+<td align="right">2.30 / 4.60</td>
+<td align="right">−2.30 / −4.60</td>
+<td align="right">46.00 / 92.00</td>
+<td align="right">266.00 / 532.00</td>
+</tr>
+</tbody></table></div>
+<p><a href="#4-%E5%9C%BA%E6%99%AF%E9%80%9F%E6%9F%A5">返回场景速查</a></p>
+<h3 id="g-普通牌上界">G 普通牌上界</h3>
+<p><strong>原型本人为甲</strong>　示例摆法 → 确认摆牌。全桌 3 组打枪，甲全垒打。</p>
+<p>甲对每家 12 + 2 + 9 + 5 = 28。三家共 84 水，达到默认普通牌赢水上界。单项报到最高水数不等于整局赢水上界。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>普通锁牌</th>
+<th>头墩</th>
+<th>中墩</th>
+<th>尾墩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>冲三　3S 3D 3H</td>
+<td>同花顺　4S 5S 6S 7S 8S</td>
+<td>同花顺　9H TH JH QH KH</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>散牌　AD KD TS</td>
+<td>对子　KC AH 2S 4D 2H</td>
+<td>对子　6C JS TC JC 5C</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>散牌　JD QD 8D</td>
+<td>对子　5H 2C 8C 5D AS</td>
+<td>对子　3C 9S 9C 7D 6H</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>散牌　8H AC 2D</td>
+<td>对子　4H KS 9D 6D 4C</td>
+<td>两对　7H 7C TD QS QC</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本人 → 对手</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水变化</th>
+<th>奖励或报到水</th>
+<th align="right">净水</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲 → 乙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>J01 +2，J04 +9，J06 +5</td>
+<td align="right">+28</td>
+<td align="right">+56</td>
+</tr>
+<tr>
+<td>甲 → 丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>J01 +2，J04 +9，J06 +5</td>
+<td align="right">+28</td>
+<td align="right">+56</td>
+</tr>
+<tr>
+<td>甲 → 丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6 → +12</td>
+<td>J01 +2，J04 +9，J06 +5</td>
+<td align="right">+28</td>
+<td align="right">+56</td>
+</tr>
+<tr>
+<td>乙 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6 → −12</td>
+<td>J01 −2，J04 −9，J06 −5</td>
+<td align="right">−28</td>
+<td align="right">−56</td>
+</tr>
+<tr>
+<td>乙 → 丙</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td>+1</td>
+<td>0</td>
+<td align="right">+1</td>
+<td align="right">+2</td>
+</tr>
+<tr>
+<td>乙 → 丁</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−1</td>
+<td>0</td>
+<td align="right">−1</td>
+<td align="right">−2</td>
+</tr>
+<tr>
+<td>丙 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6 → −12</td>
+<td>J01 −2，J04 −9，J06 −5</td>
+<td align="right">−28</td>
+<td align="right">−56</td>
+</tr>
+<tr>
+<td>丙 → 乙</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td>−1</td>
+<td>0</td>
+<td align="right">−1</td>
+<td align="right">−2</td>
+</tr>
+<tr>
+<td>丙 → 丁</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td>−1</td>
+<td>0</td>
+<td align="right">−1</td>
+<td align="right">−2</td>
+</tr>
+<tr>
+<td>丁 → 甲</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6 → −12</td>
+<td>J01 −2，J04 −9，J06 −5</td>
+<td align="right">−28</td>
+<td align="right">−56</td>
+</tr>
+<tr>
+<td>丁 → 乙</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+1</td>
+<td>0</td>
+<td align="right">+1</td>
+<td align="right">+2</td>
+</tr>
+<tr>
+<td>丁 → 丙</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td>+1</td>
+<td>0</td>
+<td align="right">+1</td>
+<td align="right">+2</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th align="right">对甲</th>
+<th align="right">对乙</th>
+<th align="right">对丙</th>
+<th align="right">对丁</th>
+<th align="right">净水</th>
+<th align="right">底注 1 费前</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">—</td>
+<td align="right">+28</td>
+<td align="right">+28</td>
+<td align="right">+28</td>
+<td align="right">+84</td>
+<td align="right">+84</td>
+<td align="right">+168</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">−28</td>
+<td align="right">—</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td align="right">−28</td>
+<td align="right">−28</td>
+<td align="right">−56</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">−28</td>
+<td align="right">−1</td>
+<td align="right">—</td>
+<td align="right">−1</td>
+<td align="right">−30</td>
+<td align="right">−30</td>
+<td align="right">−60</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">−28</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">—</td>
+<td align="right">−26</td>
+<td align="right">−26</td>
+<td align="right">−52</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>G · 底注 1 / 2</th>
+<th align="right">费用</th>
+<th align="right">费后实记</th>
+<th align="right">预留实扣</th>
+<th align="right">释放余款</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">4.20 / 8.40</td>
+<td align="right">+79.80 / +159.60</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−28.00 / −56.00</td>
+<td align="right">28.00 / 56.00</td>
+<td align="right">50.00 / 100.00</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−30.00 / −60.00</td>
+<td align="right">30.00 / 60.00</td>
+<td align="right">48.00 / 96.00</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−26.00 / −52.00</td>
+<td align="right">26.00 / 52.00</td>
+<td align="right">52.00 / 104.00</td>
+</tr>
+<tr>
+<td>全桌</td>
+<td align="right">4.20 / 8.40</td>
+<td align="right">−4.20 / −8.40</td>
+<td align="right">84.00 / 168.00</td>
+<td align="right">228.00 / 456.00</td>
+</tr>
+</tbody></table></div>
+<p><a href="#4-%E5%9C%BA%E6%99%AF%E9%80%9F%E6%9F%A5">返回场景速查</a></p>
+<h3 id="h-至尊青龙">H 至尊青龙</h3>
+<p><strong>原型本人为甲</strong>　开始摆牌 → 确认报到。全桌 2 组打枪，无全垒打。</p>
+<p>甲确认 S01，向每名普通玩家收 26。乙仍对丙、丁各打枪得 6，全桌无全垒打。甲放弃报到的对照见第 6 节。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>普通锁牌</th>
+<th>头墩</th>
+<th>中墩</th>
+<th>尾墩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>乙</td>
+<td>散牌　AD TD 6C</td>
+<td>散牌　6H 2C QH AH KD</td>
+<td>对子　JD 8C JC 2H 3C</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>散牌　4D 3H TC</td>
+<td>散牌　2D 7C QC 9H AC</td>
+<td>对子　5C 8H 5H 4C 9C</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>散牌　TH 4H 3D</td>
+<td>散牌　8D QD KH 5D JH</td>
+<td>对子　7H 6D 7D 9D KC</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>报到者</th>
+<th>生效牌型</th>
+<th align="right">水数</th>
+<th>整手 13 张</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>S01 至尊青龙</td>
+<td align="right">26</td>
+<td>2S 3S 4S 5S 6S 7S 8S 9S TS JS QS KS AS</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本人 → 对手</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水变化</th>
+<th>奖励或报到水</th>
+<th align="right">净水</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲 → 乙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S01 对 普通　+26</td>
+<td align="right">+26</td>
+<td align="right">+52</td>
+</tr>
+<tr>
+<td>甲 → 丙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S01 对 普通　+26</td>
+<td align="right">+26</td>
+<td align="right">+52</td>
+</tr>
+<tr>
+<td>甲 → 丁</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S01 对 普通　+26</td>
+<td align="right">+26</td>
+<td align="right">+52</td>
+</tr>
+<tr>
+<td>乙 → 甲</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>普通 对 S01　−26</td>
+<td align="right">−26</td>
+<td align="right">−52</td>
+</tr>
+<tr>
+<td>乙 → 丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>0</td>
+<td align="right">+6</td>
+<td align="right">+12</td>
+</tr>
+<tr>
+<td>乙 → 丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td>+3 → +6</td>
+<td>0</td>
+<td align="right">+6</td>
+<td align="right">+12</td>
+</tr>
+<tr>
+<td>丙 → 甲</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>普通 对 S01　−26</td>
+<td align="right">−26</td>
+<td align="right">−52</td>
+</tr>
+<tr>
+<td>丙 → 乙</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>0</td>
+<td align="right">−6</td>
+<td align="right">−12</td>
+</tr>
+<tr>
+<td>丙 → 丁</td>
+<td align="right">0</td>
+<td align="right">+1</td>
+<td align="right">−1</td>
+<td>0</td>
+<td>0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丁 → 甲</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>普通 对 S01　−26</td>
+<td align="right">−26</td>
+<td align="right">−52</td>
+</tr>
+<tr>
+<td>丁 → 乙</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td align="right">−1</td>
+<td>−3 → −6</td>
+<td>0</td>
+<td align="right">−6</td>
+<td align="right">−12</td>
+</tr>
+<tr>
+<td>丁 → 丙</td>
+<td align="right">0</td>
+<td align="right">−1</td>
+<td align="right">+1</td>
+<td>0</td>
+<td>0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th align="right">对甲</th>
+<th align="right">对乙</th>
+<th align="right">对丙</th>
+<th align="right">对丁</th>
+<th align="right">净水</th>
+<th align="right">底注 1 费前</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">—</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">+78</td>
+<td align="right">+78</td>
+<td align="right">+156</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">−26</td>
+<td align="right">—</td>
+<td align="right">+6</td>
+<td align="right">+6</td>
+<td align="right">−14</td>
+<td align="right">−14</td>
+<td align="right">−28</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">−26</td>
+<td align="right">−6</td>
+<td align="right">—</td>
+<td align="right">0</td>
+<td align="right">−32</td>
+<td align="right">−32</td>
+<td align="right">−64</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">−26</td>
+<td align="right">−6</td>
+<td align="right">0</td>
+<td align="right">—</td>
+<td align="right">−32</td>
+<td align="right">−32</td>
+<td align="right">−64</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>H · 底注 1 / 2</th>
+<th align="right">费用</th>
+<th align="right">费后实记</th>
+<th align="right">预留实扣</th>
+<th align="right">释放余款</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">3.90 / 7.80</td>
+<td align="right">+74.10 / +148.20</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−14.00 / −28.00</td>
+<td align="right">14.00 / 28.00</td>
+<td align="right">64.00 / 128.00</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−32.00 / −64.00</td>
+<td align="right">32.00 / 64.00</td>
+<td align="right">46.00 / 92.00</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−32.00 / −64.00</td>
+<td align="right">32.00 / 64.00</td>
+<td align="right">46.00 / 92.00</td>
+</tr>
+<tr>
+<td>全桌</td>
+<td align="right">3.90 / 7.80</td>
+<td align="right">−3.90 / −7.80</td>
+<td align="right">78.00 / 156.00</td>
+<td align="right">234.00 / 468.00</td>
+</tr>
+</tbody></table></div>
+<p><a href="#4-%E5%9C%BA%E6%99%AF%E9%80%9F%E6%9F%A5">返回场景速查</a></p>
+<h3 id="i-同水报到">I 同水报到</h3>
+<p><strong>原型本人为甲</strong>　开始摆牌 → 确认报到。全桌 0 组打枪，无全垒打。</p>
+<p>全员确认报到。S06、S07、S08 的生效水数均为 10，六组都平。编号仅用于同一手命中多项的择优，不作为不同玩家同水时的胜负依据。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>报到者</th>
+<th>生效牌型</th>
+<th align="right">水数</th>
+<th>整手 13 张</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>S06 全大</td>
+<td align="right">10</td>
+<td>8H 9H TH JH QH KH AH 8D 9D TD JD QD KD</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>S07 全小</td>
+<td align="right">10</td>
+<td>2S 3S 4S 5S 6S 7S 2C 3C 4C 5C 6C 7C 8S</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>S06 全大</td>
+<td align="right">10</td>
+<td>8C 9C TC JC QC KC AC 9S TS JS QS KS AS</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>S08 凑一色</td>
+<td align="right">10</td>
+<td>2H 3H 4H 5H 6H 7H 2D 3D 4D 5D 6D 7D AD</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本人 → 对手</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水变化</th>
+<th>奖励或报到水</th>
+<th align="right">净水</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲 → 乙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S06 对 S07　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>甲 → 丙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S06 对 S06　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>甲 → 丁</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S06 对 S08　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>乙 → 甲</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S07 对 S06　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>乙 → 丙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S07 对 S06　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>乙 → 丁</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S07 对 S08　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丙 → 甲</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S06 对 S06　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丙 → 乙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S06 对 S07　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丙 → 丁</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S06 对 S08　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丁 → 甲</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S08 对 S06　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丁 → 乙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S08 对 S07　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丁 → 丙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S08 对 S06　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th align="right">对甲</th>
+<th align="right">对乙</th>
+<th align="right">对丙</th>
+<th align="right">对丁</th>
+<th align="right">净水</th>
+<th align="right">底注 1 费前</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">—</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">0</td>
+<td align="right">—</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">—</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">—</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>I · 底注 1 / 2</th>
+<th align="right">费用</th>
+<th align="right">费后实记</th>
+<th align="right">预留实扣</th>
+<th align="right">释放余款</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>全桌</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">312.00 / 624.00</td>
+</tr>
+</tbody></table></div>
+<p><a href="#4-%E5%9C%BA%E6%99%AF%E9%80%9F%E6%9F%A5">返回场景速查</a></p>
+<h3 id="j-报到水数不同">J 报到水数不同</h3>
+<p><strong>原型本人为甲</strong>　开始摆牌 → 确认报到。全桌 0 组打枪，无全垒打。</p>
+<p>甲报 S01，乙丙丁各报 S02。甲每组收自身全额 26，不能只收差额 13。乙、丙、丁相互比较均为 0。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>报到者</th>
+<th>生效牌型</th>
+<th align="right">水数</th>
+<th>整手 13 张</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>S01 至尊青龙</td>
+<td align="right">26</td>
+<td>2S 3S 4S 5S 6S 7S 8S 9S TS JS QS KS AS</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>S02 一条龙（杂色）</td>
+<td align="right">13</td>
+<td>2H 3D 4C 5H 6D 7C 8H 9D TC JH QD KC AH</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>S02 一条龙（杂色）</td>
+<td align="right">13</td>
+<td>2D 3C 4H 5D 6C 7H 8D 9C TH JD QC KH AD</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>S02 一条龙（杂色）</td>
+<td align="right">13</td>
+<td>2C 3H 4D 5C 6H 7D 8C 9H TD JC QH KD AC</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本人 → 对手</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水变化</th>
+<th>奖励或报到水</th>
+<th align="right">净水</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲 → 乙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S01 对 S02　+26</td>
+<td align="right">+26</td>
+<td align="right">+52</td>
+</tr>
+<tr>
+<td>甲 → 丙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S01 对 S02　+26</td>
+<td align="right">+26</td>
+<td align="right">+52</td>
+</tr>
+<tr>
+<td>甲 → 丁</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S01 对 S02　+26</td>
+<td align="right">+26</td>
+<td align="right">+52</td>
+</tr>
+<tr>
+<td>乙 → 甲</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S02 对 S01　−26</td>
+<td align="right">−26</td>
+<td align="right">−52</td>
+</tr>
+<tr>
+<td>乙 → 丙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S02 对 S02　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>乙 → 丁</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S02 对 S02　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丙 → 甲</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S02 对 S01　−26</td>
+<td align="right">−26</td>
+<td align="right">−52</td>
+</tr>
+<tr>
+<td>丙 → 乙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S02 对 S02　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丙 → 丁</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S02 对 S02　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丁 → 甲</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S02 对 S01　−26</td>
+<td align="right">−26</td>
+<td align="right">−52</td>
+</tr>
+<tr>
+<td>丁 → 乙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S02 对 S02　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丁 → 丙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S02 对 S02　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th align="right">对甲</th>
+<th align="right">对乙</th>
+<th align="right">对丙</th>
+<th align="right">对丁</th>
+<th align="right">净水</th>
+<th align="right">底注 1 费前</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">—</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">+78</td>
+<td align="right">+78</td>
+<td align="right">+156</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">−26</td>
+<td align="right">—</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">−26</td>
+<td align="right">−26</td>
+<td align="right">−52</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">−26</td>
+<td align="right">0</td>
+<td align="right">—</td>
+<td align="right">0</td>
+<td align="right">−26</td>
+<td align="right">−26</td>
+<td align="right">−52</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">−26</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">—</td>
+<td align="right">−26</td>
+<td align="right">−26</td>
+<td align="right">−52</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>J · 底注 1 / 2</th>
+<th align="right">费用</th>
+<th align="right">费后实记</th>
+<th align="right">预留实扣</th>
+<th align="right">释放余款</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">3.90 / 7.80</td>
+<td align="right">+74.10 / +148.20</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−26.00 / −52.00</td>
+<td align="right">26.00 / 52.00</td>
+<td align="right">52.00 / 104.00</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−26.00 / −52.00</td>
+<td align="right">26.00 / 52.00</td>
+<td align="right">52.00 / 104.00</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−26.00 / −52.00</td>
+<td align="right">26.00 / 52.00</td>
+<td align="right">52.00 / 104.00</td>
+</tr>
+<tr>
+<td>全桌</td>
+<td align="right">3.90 / 7.80</td>
+<td align="right">−3.90 / −7.80</td>
+<td align="right">78.00 / 156.00</td>
+<td align="right">234.00 / 468.00</td>
+</tr>
+</tbody></table></div>
+<p><a href="#4-%E5%9C%BA%E6%99%AF%E9%80%9F%E6%9F%A5">返回场景速查</a></p>
+<h3 id="k-三家报到">K 三家报到</h3>
+<p><strong>原型本人为丁</strong>　开始摆牌 → 手动摆牌 → 演示工具 → 示例摆法 → 确认摆牌 → 放弃报到并确认摆牌。全桌 0 组打枪，无全垒打。</p>
+<p>甲乙丙各报 S01，丁持梅花整色但明确放弃并按普通牌锁定。丁对三家各输 26，共 −78，达到单人默认扣水上界。只有丁是普通牌，不发生逐墩结算。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>普通锁牌</th>
+<th>头墩</th>
+<th>中墩</th>
+<th>尾墩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>丁</td>
+<td>散牌　2C 3C 4C</td>
+<td>同花顺　5C 6C 7C 8C 9C</td>
+<td>同花顺　TC JC QC KC AC</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>报到者</th>
+<th>生效牌型</th>
+<th align="right">水数</th>
+<th>整手 13 张</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>S01 至尊青龙</td>
+<td align="right">26</td>
+<td>2S 3S 4S 5S 6S 7S 8S 9S TS JS QS KS AS</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>S01 至尊青龙</td>
+<td align="right">26</td>
+<td>2H 3H 4H 5H 6H 7H 8H 9H TH JH QH KH AH</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>S01 至尊青龙</td>
+<td align="right">26</td>
+<td>2D 3D 4D 5D 6D 7D 8D 9D TD JD QD KD AD</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本人 → 对手</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水变化</th>
+<th>奖励或报到水</th>
+<th align="right">净水</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲 → 乙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S01 对 S01　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>甲 → 丙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S01 对 S01　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>甲 → 丁</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S01 对 普通　+26</td>
+<td align="right">+26</td>
+<td align="right">+52</td>
+</tr>
+<tr>
+<td>乙 → 甲</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S01 对 S01　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>乙 → 丙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S01 对 S01　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>乙 → 丁</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S01 对 普通　+26</td>
+<td align="right">+26</td>
+<td align="right">+52</td>
+</tr>
+<tr>
+<td>丙 → 甲</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S01 对 S01　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丙 → 乙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S01 对 S01　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丙 → 丁</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S01 对 普通　+26</td>
+<td align="right">+26</td>
+<td align="right">+52</td>
+</tr>
+<tr>
+<td>丁 → 甲</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>普通 对 S01　−26</td>
+<td align="right">−26</td>
+<td align="right">−52</td>
+</tr>
+<tr>
+<td>丁 → 乙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>普通 对 S01　−26</td>
+<td align="right">−26</td>
+<td align="right">−52</td>
+</tr>
+<tr>
+<td>丁 → 丙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>普通 对 S01　−26</td>
+<td align="right">−26</td>
+<td align="right">−52</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th align="right">对甲</th>
+<th align="right">对乙</th>
+<th align="right">对丙</th>
+<th align="right">对丁</th>
+<th align="right">净水</th>
+<th align="right">底注 1 费前</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">—</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">+52</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">0</td>
+<td align="right">—</td>
+<td align="right">0</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">+52</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">—</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">+52</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">−26</td>
+<td align="right">−26</td>
+<td align="right">−26</td>
+<td align="right">—</td>
+<td align="right">−78</td>
+<td align="right">−78</td>
+<td align="right">−156</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>K · 底注 1 / 2</th>
+<th align="right">费用</th>
+<th align="right">费后实记</th>
+<th align="right">预留实扣</th>
+<th align="right">释放余款</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">1.30 / 2.60</td>
+<td align="right">+24.70 / +49.40</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">1.30 / 2.60</td>
+<td align="right">+24.70 / +49.40</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">1.30 / 2.60</td>
+<td align="right">+24.70 / +49.40</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−78.00 / −156.00</td>
+<td align="right">78.00 / 156.00</td>
+<td align="right">0.00 / 0.00</td>
+</tr>
+<tr>
+<td>全桌</td>
+<td align="right">3.90 / 7.80</td>
+<td align="right">−3.90 / −7.80</td>
+<td align="right">78.00 / 156.00</td>
+<td align="right">234.00 / 468.00</td>
+</tr>
+</tbody></table></div>
+<p><a href="#4-%E5%9C%BA%E6%99%AF%E9%80%9F%E6%9F%A5">返回场景速查</a></p>
+<h3 id="k2-两家报到">K2 两家报到</h3>
+<p><strong>原型本人为丙</strong>　开始摆牌 → 手动摆牌 → 演示工具 → 示例摆法 → 确认摆牌 → 放弃报到并确认摆牌。全桌 0 组打枪，无全垒打。</p>
+<p>甲乙确认 S01，丙丁均放弃并摆普通牌。甲乙同水，丙丁三墩全平。丙丁的中、尾均为同花顺，平墩不发 J04、J06。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>普通锁牌</th>
+<th>头墩</th>
+<th>中墩</th>
+<th>尾墩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>丙</td>
+<td>散牌　2D 3D 4D</td>
+<td>同花顺　5D 6D 7D 8D 9D</td>
+<td>同花顺　TD JD QD KD AD</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>散牌　2C 3C 4C</td>
+<td>同花顺　5C 6C 7C 8C 9C</td>
+<td>同花顺　TC JC QC KC AC</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>报到者</th>
+<th>生效牌型</th>
+<th align="right">水数</th>
+<th>整手 13 张</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>S01 至尊青龙</td>
+<td align="right">26</td>
+<td>2S 3S 4S 5S 6S 7S 8S 9S TS JS QS KS AS</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>S01 至尊青龙</td>
+<td align="right">26</td>
+<td>2H 3H 4H 5H 6H 7H 8H 9H TH JH QH KH AH</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本人 → 对手</th>
+<th align="right">头</th>
+<th align="right">中</th>
+<th align="right">尾</th>
+<th>基础水变化</th>
+<th>奖励或报到水</th>
+<th align="right">净水</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲 → 乙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S01 对 S01　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>甲 → 丙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S01 对 普通　+26</td>
+<td align="right">+26</td>
+<td align="right">+52</td>
+</tr>
+<tr>
+<td>甲 → 丁</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S01 对 普通　+26</td>
+<td align="right">+26</td>
+<td align="right">+52</td>
+</tr>
+<tr>
+<td>乙 → 甲</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S01 对 S01　0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>乙 → 丙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S01 对 普通　+26</td>
+<td align="right">+26</td>
+<td align="right">+52</td>
+</tr>
+<tr>
+<td>乙 → 丁</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>S01 对 普通　+26</td>
+<td align="right">+26</td>
+<td align="right">+52</td>
+</tr>
+<tr>
+<td>丙 → 甲</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>普通 对 S01　−26</td>
+<td align="right">−26</td>
+<td align="right">−52</td>
+</tr>
+<tr>
+<td>丙 → 乙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>普通 对 S01　−26</td>
+<td align="right">−26</td>
+<td align="right">−52</td>
+</tr>
+<tr>
+<td>丙 → 丁</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td>0</td>
+<td>0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>丁 → 甲</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>普通 对 S01　−26</td>
+<td align="right">−26</td>
+<td align="right">−52</td>
+</tr>
+<tr>
+<td>丁 → 乙</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td align="right">—</td>
+<td>—</td>
+<td>普通 对 S01　−26</td>
+<td align="right">−26</td>
+<td align="right">−52</td>
+</tr>
+<tr>
+<td>丁 → 丙</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td>0</td>
+<td>0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th align="right">对甲</th>
+<th align="right">对乙</th>
+<th align="right">对丙</th>
+<th align="right">对丁</th>
+<th align="right">净水</th>
+<th align="right">底注 1 费前</th>
+<th align="right">底注 2 费前</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">—</td>
+<td align="right">0</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">+52</td>
+<td align="right">+52</td>
+<td align="right">+104</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">0</td>
+<td align="right">—</td>
+<td align="right">+26</td>
+<td align="right">+26</td>
+<td align="right">+52</td>
+<td align="right">+52</td>
+<td align="right">+104</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">−26</td>
+<td align="right">−26</td>
+<td align="right">—</td>
+<td align="right">0</td>
+<td align="right">−52</td>
+<td align="right">−52</td>
+<td align="right">−104</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">−26</td>
+<td align="right">−26</td>
+<td align="right">0</td>
+<td align="right">—</td>
+<td align="right">−52</td>
+<td align="right">−52</td>
+<td align="right">−104</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>K2 · 底注 1 / 2</th>
+<th align="right">费用</th>
+<th align="right">费后实记</th>
+<th align="right">预留实扣</th>
+<th align="right">释放余款</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">2.60 / 5.20</td>
+<td align="right">+49.40 / +98.80</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">2.60 / 5.20</td>
+<td align="right">+49.40 / +98.80</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">78.00 / 156.00</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−52.00 / −104.00</td>
+<td align="right">52.00 / 104.00</td>
+<td align="right">26.00 / 52.00</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">0.00 / 0.00</td>
+<td align="right">−52.00 / −104.00</td>
+<td align="right">52.00 / 104.00</td>
+<td align="right">26.00 / 52.00</td>
+</tr>
+<tr>
+<td>全桌</td>
+<td align="right">5.20 / 10.40</td>
+<td align="right">−5.20 / −10.40</td>
+<td align="right">104.00 / 208.00</td>
+<td align="right">208.00 / 416.00</td>
+</tr>
+</tbody></table></div>
+<p><a href="#4-%E5%9C%BA%E6%99%AF%E9%80%9F%E6%9F%A5">返回场景速查</a></p>
+<h2 id="6-异常与变体验收">6 异常与变体验收</h2>
+<h3 id="61-同一副牌的不同提交路径">6.1 同一副牌的不同提交路径</h3>
+<p>本节四人局共用 60 秒，截止以系统收件时刻为准。下表为额外重演，<strong>不并入第 4 节 17 个基准局的合计</strong>。同一个结果可能来自不同锁牌方式。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>本人最终方式</th>
+<th>预期结果（甲、乙、丙、丁净水）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A 的示例摆法已同步，甲离线到点</td>
+<td>超时沿用草稿</td>
+<td>+48、−4、−22、−22</td>
+</tr>
+<tr>
+<td>A 中甲选首列后主动确认</td>
+<td>手动摆牌</td>
+<td>+13、+9、−11、−11</td>
+</tr>
+<tr>
+<td>A 中甲点“手动摆牌 → 自动摆牌”，首列推荐已同步，未确认到点</td>
+<td>超时沿用草稿</td>
+<td>+13、+9、−11、−11</td>
+</tr>
+<tr>
+<td>甲先同步 A，后同步倒水草稿，旧版 A 迟到</td>
+<td>超时自动代摆</td>
+<td>+13、+9、−11、−11。不得回退</td>
+</tr>
+<tr>
+<td>最后同步为 A，新提交四区仅有 12 张或含重牌</td>
+<td>拒收无效版本，到点沿用 A</td>
+<td>+48、−4、−22、−22。区分“未摆齐但四区共 13 张”</td>
+</tr>
+<tr>
+<td>甲的 D 倒水草稿已同步，合法确认恰在截止收到</td>
+<td>超时自动代摆</td>
+<td>+13、+9、−11、−11。截止时刻收到不算手动成功</td>
+</tr>
+<tr>
+<td>H 先收起报到窗，按黑桃 234 / 56789 / TJQKA 确认普通牌</td>
+<td>放弃并确认成功才锁普通牌</td>
+<td>+45、−3、−21、−21。甲每组基础 +1，中、尾奖励 +9 和 +5，共 +15</td>
+</tr>
+<tr>
+<td>H 保留报到资格至到点，最后草稿为上述合法牌面，或完全未摆</td>
+<td>前者沿用，后者代摆</td>
+<td>两者均为 +45、−3、−21、−21。不得自动报到或计入报到人数</td>
+</tr>
+</tbody></table></div>
+<p><strong>代摆重放</strong>　D、E 都取 A 对应玩家的头、中、尾顺次展开为原发牌序。先择尾墩，再择中墩，最后择头墩。仍同强时，将每墩原序号升序后按头中尾拼接，取字典序最小者。甲应为 3、8、13 / 1、2、4、6、7 / 5、9、10、11、12。只改手牌区显示排序不得改变结果。</p>
+<h3 id="62-水分和预留分开核对">6.2 水、分和预留分开核对</h3>
+<p>以准入 M、每水分值 p 计算实际门槛。每席预留 = 该人数费前最大扣水 L × p，最低所需可用积分 = max(M，预留)。默认单组最大奖励为 16 水、最高报到为 26 水。两人、三人和四人每席扣水上界分别 26、52、78 水，赢水上界分别 26、52、84 水。调整开关或水数时按 PRD §4.6.1 重算。仅调整费率不改变预留。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>预期</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A 四人每水 2 分</td>
+<td>在测试演示版进入体验厅，准备前从“演示工具”改为每水 2 分，确认新规则再开始。净水仍为 +48、−4、−22、−22。甲费前 +96.00、费用 4.80、实记 +91.20。旧局按旧值</td>
+</tr>
+<tr>
+<td>A 四人娱乐厅每水 5 分</td>
+<td>每席预留 390。费前 +240、−20、−110、−110。费用 12.00，四席实记 +228.00、−20.00、−110.00、−110.00。甲简表显示 +228.00</td>
+</tr>
+<tr>
+<td>A2 乙，底注 1</td>
+<td>−12、+6、+6 相抵，费用 0、实记 0，释放 78 分</td>
+</tr>
+<tr>
+<td>G 甲与 K 丁，底注 2</td>
+<td>G 甲费前赢 168 分，费用 8.40，实记 +159.60，释放 156 分。K 丁实扣 156，释放 0。两局独立</td>
+</tr>
+<tr>
+<td>T6 提高 S01 至 30 水</td>
+<td>四人底注 2，确认报到。净水 +90、−18、−36、−36。预留和费前赢上限均为 180 分。甲费用 9.00，实记 +171.00。平台限额不足时不得发布</td>
+</tr>
+<tr>
+<td>门槛高于预留</td>
+<td>底注 2、准入 100。两人、三人、四人最低 100、104、156。每种人数差 0.01 分均拒绝，恰好足额分别只占用 52、104、156</td>
+</tr>
+</tbody></table></div>
+<p><strong>A 局逐席账本</strong>　每席开局前可用 1,000 分，底注 2，开局预留 156 分后可用 844 分。结清可用 = 占用后可用 + 释放余款 + 费后正赢分。实扣从预留中消耗，不再从 844 分里扣。下表截在下一局预留前。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>席位</th>
+<th align="right">费前</th>
+<th align="right">费用</th>
+<th align="right">费后实记</th>
+<th align="right">实扣</th>
+<th align="right">释放</th>
+<th align="right">另记赢分</th>
+<th align="right">结清后可用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">+96</td>
+<td align="right">4.80</td>
+<td align="right">+91.20</td>
+<td align="right">0</td>
+<td align="right">156</td>
+<td align="right">91.20</td>
+<td align="right">1,091.20</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">−8</td>
+<td align="right">0</td>
+<td align="right">−8.00</td>
+<td align="right">8</td>
+<td align="right">148</td>
+<td align="right">0</td>
+<td align="right">992.00</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">−44</td>
+<td align="right">0</td>
+<td align="right">−44.00</td>
+<td align="right">44</td>
+<td align="right">112</td>
+<td align="right">0</td>
+<td align="right">956.00</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">−44</td>
+<td align="right">0</td>
+<td align="right">−44.00</td>
+<td align="right">44</td>
+<td align="right">112</td>
+<td align="right">0</td>
+<td align="right">956.00</td>
+</tr>
+<tr>
+<td>总计</td>
+<td align="right">0</td>
+<td align="right">4.80</td>
+<td align="right">−4.80</td>
+<td align="right">96</td>
+<td align="right">528</td>
+<td align="right">91.20</td>
+<td align="right">3,995.20</td>
+</tr>
+</tbody></table></div>
+<h3 id="63-结算失败和恢复">6.3 结算失败和恢复</h3>
+<p>选 A 并进入摆牌后，在确认前点牌桌“演示工具 → 延迟结算回执”。先查桌内结算中，再点“演示工具 → 转人工复核”。分两局分别执行“核实并完成结算”或“模拟撤回并作废 → 确认作废”。演示只核对界面。以下 X01 至 X08 的正式结果统一登记至验收清单 §5.1。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>构造与操作</th>
+<th>必须看到的结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>X01</td>
+<td>A 漏甲乙，四人的错误合计仍为 +32、+12、−22、−22</td>
+<td>整桌相抵仍须拦截。六个无序组合缺一不可</td>
+</tr>
+<tr>
+<td>X02</td>
+<td>A 漏甲乙又多一笔甲丙，四席变成 +48、+12、−38、−22</td>
+<td>虽有六条且相抵，仍须拒绝。甲乙与乙甲同属一组</td>
+</tr>
+<tr>
+<td>X03</td>
+<td>费用错席、互换两人的实记、任一手缺牌、对向不符或应扣超预留</td>
+<td>整局暂停并复核，不截断输家、不提前给赢家可用积分</td>
+</tr>
+<tr>
+<td>X04</td>
+<td>三席暂记后第四席的回执丢失</td>
+<td>四席保持未完成。核实第四席已成功则不补，明确未记时只补一次，不明继续查</td>
+</tr>
+<tr>
+<td>X05</td>
+<td>对同一完成局重复发送 10 次结果，再重连、跳过动画、刷新战绩</td>
+<td>仅一笔平台费用 2.40 分，原局每席恰一份有效记录，预留只处理一次，有效局只计 1。旧回执不改下一局</td>
+</tr>
+<tr>
+<td>X06</td>
+<td>撤回中收到第四席的迟到成功回执，终态后再重复送达</td>
+<td>先查清所有在途结果，逐席撤销已记影响，再释放剩余预留。四席与平台费用均核实净影响为零才能作废。迟到回执只核验留痕</td>
+</tr>
+<tr>
+<td>X07</td>
+<td>已结算后关房、改分、改费率并换账号回看</td>
+<td>原玩家仍看原局原分值与原费率，关房不开放续局。非参局账号无权查看。后台客服限授权房间的脱敏完成局</td>
+</tr>
+<tr>
+<td>X08</td>
+<td>运营时区 23:59 开局，次日 00:01 分别测试完成和作废</td>
+<td>未完成按开局时间查询，终态按完成或作废时间分列。区间含起点不含终点。投注记录仍显示 UTC+8 开局时间</td>
+</tr>
+</tbody></table></div>
+<p>恢复与作废互斥。已结算、已作废不能互转。未知回执须先查原单，明确未记才补记。每次查询、纠错和撤回均应保留原局号、席位、原始凭据、操作者、时间和结果。复核中禁止重复入账、继续释放或新开局。复核后补记不触发自动续局。</p>
+<h3 id="64-原型补充操作">6.4 原型补充操作</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>从牌桌操作</th>
+<th>期望结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A 示例摆法 → 演示工具 → 暂缓草稿同步 → 退回一张牌 → 断线 → 重连</td>
+<td>恢复最近已同步的 A。若到点时未送达退牌版，沿用 A，甲 +48 水。反过来先同步倒水再暂停同步、填入 A，到点自动代摆，甲 +13 水</td>
+</tr>
+<tr>
+<td>S01 至 S13 各点“开始摆牌 → 确认报到”</td>
+<td>三家普通对手分别付一次该项水数。甲依次 +78、+39、+36、+54、+48、+30、+30、+30、+18、+15、+9、+9、+9 水</td>
+</tr>
+<tr>
+<td>T1 至 T4 使用同一手 13 张牌</td>
+<td>各场仅开放最高优先命中项。按顺序为 S02、S12、S13、无可报项。最后一场只能走普通摆牌</td>
+</tr>
+<tr>
+<td>T5、T7、T8、T9</td>
+<td>T5 只报凑一色 11 水，甲 +33 水。T7、T8 两个报到者彼此均为 0 水。T9 只报三顺子</td>
+</tr>
+<tr>
+<td>A 示例摆法 → 演示工具 → 延迟结算回执 → 确认摆牌 → 跳过动画 → 演示工具 → 模拟明细不符</td>
+<td>保持四人合计为 0 仍可识别组内错误。进入复核，不记分。分别重演核实完成和作废，确认只生效一次</td>
+</tr>
+</tbody></table></div>
+<h3 id="65-多人局和补充牌例">6.5 多人局和补充牌例</h3>
+<p>在测试演示版开局前点“演示工具 → 模拟入座人数”，分别复现 2、3、4 人场景，按本局实际席位取牌。A 选指定摆法，U 确认三同花，V、W 选示例摆法后确认。表内金额按底注 1、费率 5.00%，按甲乙丙丁实际在局顺序排列。每行独立开局。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>牌例</th>
+<th align="right">人数 / 对手组</th>
+<th align="right">每席预留</th>
+<th>各席净水</th>
+<th align="right">平台费用</th>
+<th>各席费后实记</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A</td>
+<td align="right">2 / 1</td>
+<td align="right">26</td>
+<td>+10 / −10</td>
+<td align="right">0.50</td>
+<td>+9.50 / −10.00</td>
+</tr>
+<tr>
+<td>A</td>
+<td align="right">3 / 3</td>
+<td align="right">52</td>
+<td>+20 / −4 / −16</td>
+<td align="right">1.00</td>
+<td>+19.00 / −4.00 / −16.00</td>
+</tr>
+<tr>
+<td>A</td>
+<td align="right">4 / 6</td>
+<td align="right">78</td>
+<td>+48 / −4 / −22 / −22</td>
+<td align="right">2.40</td>
+<td>+45.60 / −4.00 / −22.00 / −22.00</td>
+</tr>
+<tr>
+<td>U</td>
+<td align="right">2 / 1</td>
+<td align="right">26</td>
+<td>+3 / −3</td>
+<td align="right">0.15</td>
+<td>+2.85 / −3.00</td>
+</tr>
+<tr>
+<td>U</td>
+<td align="right">3 / 3</td>
+<td align="right">52</td>
+<td>+6 / −4 / −2</td>
+<td align="right">0.30</td>
+<td>+5.70 / −4.00 / −2.00</td>
+</tr>
+<tr>
+<td>U</td>
+<td align="right">4 / 6</td>
+<td align="right">78</td>
+<td>+9 / −5 / −3 / −1</td>
+<td align="right">0.45</td>
+<td>+8.55 / −5.00 / −3.00 / −1.00</td>
+</tr>
+<tr>
+<td>V</td>
+<td align="right">4 / 6</td>
+<td align="right">78</td>
+<td>+2 / −1 / −4 / +3</td>
+<td align="right">0.25</td>
+<td>+1.90 / −1.00 / −4.00 / +2.85</td>
+</tr>
+<tr>
+<td>W</td>
+<td align="right">4 / 6</td>
+<td align="right">78</td>
+<td>+18 / −4 / −8 / −6</td>
+<td align="right">0.90</td>
+<td>+17.10 / −4.00 / −8.00 / −6.00</td>
+</tr>
+<tr>
+<td>P1</td>
+<td align="right">4 / 6</td>
+<td align="right">78</td>
+<td>+36 / −12 / −10 / −14</td>
+<td align="right">1.80</td>
+<td>+34.20 / −12.00 / −10.00 / −14.00</td>
+</tr>
+<tr>
+<td>P2</td>
+<td align="right">4 / 6</td>
+<td align="right">78</td>
+<td>+13 / −6 / +1 / −8</td>
+<td align="right">0.70</td>
+<td>+12.35 / −6.00 / +0.95 / −8.00</td>
+</tr>
+<tr>
+<td>P3</td>
+<td align="right">4 / 6</td>
+<td align="right">78</td>
+<td>+3 / −1 / +1 / −3</td>
+<td align="right">0.20</td>
+<td>+2.85 / −1.00 / +0.95 / −3.00</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li><strong>A</strong>　两人、三人不触发全垒打。甲打枪每家 6 水再加 J05 的 4 水。四人对三家分别 12 + 4。三局合计 9 笔参局下注、10 组、9 组打枪、1 人次全垒打，平台费用 3.90 分。与 17 局基准分开。</li>
+<li><strong>U</strong>　S13 三同花，甲向每位普通对手收 3 水。点“手动摆牌”只收起提示，重开可确认报到。普通提交需二次确认放弃，取消后仍可报到。到点未报按普通牌处理。</li>
+<li><strong>V</strong>　甲丙尾墩都是 8 高顺，平墩不打枪。甲对乙、丙、丁分别 +1、+2、−1。甲与丁各付费用 0.10 和 0.15 分。</li>
+<li><strong>W</strong>　甲对每家头 −1、中 +2、尾 +5，净 +6。J02 和 J05 各算一次，无额外动画倍数。V、W 的完整四席牌面见 PRD §9.8。</li>
+<li><strong>P1、P2、P3</strong>　分别取固定四人 P 场景的第一、第二、第三列主动确认。三个编号仅为本表列序，不计入 17 局基准。原始顺序为 8H QH KD 3S 4S 5S 6H 7S AD AC AH 2D 2H。逐列核对下表，墩内显示顺序不影响牌力。</li>
+</ul>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>上方预览</th>
+<th>第一列 · 推荐</th>
+<th>第二列</th>
+<th>第三列</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>头墩</td>
+<td>散牌　<code>3S QH KD</code></td>
+<td>散牌　<code>7S KD AD</code></td>
+<td>对子　<code>2D 2H 3S</code></td>
+</tr>
+<tr>
+<td>中墩</td>
+<td>顺子　<code>4S 5S 6H 7S 8H</code></td>
+<td>顺子　<code>AC 2D 3S 4S 5S</code></td>
+<td>三条　<code>AD AC AH KD QH</code></td>
+</tr>
+<tr>
+<td>尾墩</td>
+<td>葫芦　<code>AD AC AH 2D 2H</code></td>
+<td>同花　<code>2H 6H 8H QH AH</code></td>
+<td>顺子　<code>4S 5S 6H 7S 8H</code></td>
+</tr>
+</tbody></table></div>
+<p>先选第二列，首次点“手动摆牌”，核对三墩全空、13 张待摆，无新增版本。由本人手动摆成第二列并同步，再回方案预览第三列。点返回或再点“手动摆牌”，恢复原稿及选中状态。单纯预览不写稿，点方案“确定”才直接锁定选中列。停留在第三列预览到点时，若最新同步稿为第二列合法摆法，沿用第二列，甲实记 +12.35。无同步稿或最新稿倒水时按首列规则代摆，甲实记 +34.20。</p>
+<p><strong>M、M2 手动摆牌专项</strong>　打开测试演示版，在牌桌顶部中央点“演示工具 → 演示牌局”，分别选择 M、M2。进入摆牌后先点“手动摆牌”。以下按原发牌顺序列出 13 张，<code>T</code> 为 10。两手只用于核对交互，均不计入 17 局基准。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>M2 默认按大小，头中尾全空</th>
+<th>M 头墩放三张 10 后选一对 3</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a class="image" target="_blank" rel="noopener" href="../docs/images/prd-h5-manual.jpg"><img loading="lazy" src="../docs/images/prd-h5-manual.jpg"  alt="M2 按钮状态与手牌顺序"></a></td>
+<td><a class="image" target="_blank" rel="noopener" href="../docs/images/prd-prototype-playing.jpg"><img loading="lazy" src="../docs/images/prd-prototype-playing.jpg"  alt="三条已入头墩，只有中墩和尾墩亮黄"></a></td>
+</tr>
+<tr>
+<td>图中剩余 4 秒，计时沿用发牌后的截止时刻</td>
+<td>图中剩余 16 秒，两张选中牌仍在 10 张未摆牌内</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>手牌</th>
+<th>原始牌序</th>
+<th>首次进入手动区</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>M</td>
+<td><code>3C 3H 4D 5H 7D TD TC TS JH QD QS AD AC</code></td>
+<td>上排 <code>3C 3H 4D 5H 7D TD TC</code>，下排 <code>TS JH QD QS AD AC</code>。三墩均空，未选择任何牌</td>
+</tr>
+<tr>
+<td>M2</td>
+<td><code>2D 3C 3S 4D 4H 5D 5H 5S 7C 8C TD TS JC</code></td>
+<td>上排 <code>2D 3C 3S 4D 4H 5D 5H</code>，下排 <code>5S 7C 8C TD TS JC</code>。底部十个按钮中仅对子、两对、三条、葫芦、自动摆牌可用</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>核对步骤</th>
+<th>预期结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>M 点“三条”，再点头墩。点选 <code>3C 3H</code></td>
+<td>三张 10 入头墩，未摆 10 张。此时选中 2 张仍包含在未摆数内，仅中、尾两墩亮黄框。点中墩后待摆 8 张，选中清空</td>
+</tr>
+<tr>
+<td>M 从空墩选 <code>3C 3H</code>，切到“花色”，再切“大小”</td>
+<td>花色为 <code>TS QS / 3H 5H JH / 3C TC AC / 4D 7D TD QD AD</code>，分别是 ♠、♥、♣、♦。大小按 2 至 A，同点沿用发牌先后。两张始终选中。无“发牌序”按钮，原牌序、已摆牌、版本及截止不变</td>
+</tr>
+<tr>
+<td>M 点“对子”并重复点，另测其余按钮</td>
+<td>仅选未摆牌，再点轮换。对子 2 张、两对 4 张、三条 3 张、顺子 5 张、同花 5 张、葫芦 5 张、铁支 4 张、同花顺 5 张。无可选组合或没有单墩能收下整组时置灰。快捷选牌不直接入墩或锁牌</td>
+</tr>
+<tr>
+<td>M 中、尾各放一张，头墩空，未摆牌中仍有五张可组同花</td>
+<td>各墩最多可放 3、4、4 张，即使余牌有同花，“同花”也应置灰。可将 <code>3C</code> 和 <code>3H</code> 分别放入中、尾复现</td>
+</tr>
+<tr>
+<td>M 拖动两张牌互换，再将单牌拖至空位</td>
+<td>两张对调，拖入空位只放被拖的一张。四区始终合计原手 13 张，无新增、遗漏或重复。分墩变化后只同步完成态</td>
+</tr>
+<tr>
+<td>M 头墩已放三张 10，点其中一张，再点该墩蓝箭头</td>
+<td>先退回一张、头墩余两张，再退回整墩。其余两墩不变。点头部“重置”恢复空墩、13 张默认大小排序、清空选择，共用原倒计时</td>
+</tr>
+<tr>
+<td>M2 连点“葫芦”，选一组放入尾墩，选中一张未摆牌，回方案换列</td>
+<td>可轮换不同组合，快捷按钮随余牌和余量变化。返回或再点“手动摆牌”恢复尾墩、待摆牌、选中项及排序，浏览和恢复不增加版本</td>
+</tr>
+<tr>
+<td>P 预览第二列，进入手动区摆一张，再点“自动摆牌”</td>
+<td>首列推荐覆盖当前分墩，未摆归零，只同步一次，仍可修改。主动确认成功记手动普通。另局保持此稿至截止，已同步则记超时沿用草稿。两路甲均实记 +34.20。自动摆牌按钮本身不锁牌</td>
+</tr>
+<tr>
+<td>U 报到窗点“手动摆牌”，再点“特殊牌型”</td>
+<td>仍有资格时可重开 S13 弹窗，未提交报到。明确放弃后按钮置灰，重置不能恢复。无资格时也置灰。倒计时到点不得自动报到</td>
+</tr>
+</tbody></table></div>
+<p>逐项检查桌面与手机触屏。未摆齐或倒水不能确认普通摆法。正常编辑、打开弹窗、切到方案再返回都不延长 60 秒。到点以最后收到的草稿为准，预览牌面、未放入的选牌和未完成的拖动不作锁牌依据。</p>
+<h3 id="66-续局与调费">6.6 续局与调费</h3>
+<p><strong>连续两局</strong>　四席局前各有 1,000 分。15:01:07 四人 A 结清，余额依次为 1,045.60、996、978、978。原定 15:01:12 续局。15:01:09 丁换桌成功，旧计时失效，三人按每席 52 分重验，重新计至 15:01:14。旧任务不得触发下注。新局成立后甲乙丙按三人 A 结清。下轮预留前四席余额依次为 1,064.60、992、962、978 分。两局合计 7 笔参局下注、9 个对手组、费用 3.40 分，余额合计 3,996.60 分。</p>
+<p><strong>跨局检查</strong>　两人中有人离桌后仅剩一人，等候期间不预留。四人原桌续局不受新桌满座影响。新到者手动准备，玩法版本变化后全员重新确认。换桌成功者离开原名单，在新桌重新准备。若新局已先成立，则恢复该局，不允许撤回下注。核对前后局号、计时号及服务端先后次序，每局至多一个成功后继局。</p>
+<p><strong>调费测试</strong>　正式后台由获授权人员进入“系统房 → 场次 → 抽水设置”。测试演示版“演示工具 → 后台抽水设置”只模拟该过程。逐场允许 0.00% 至 100.00%，最多两位小数。拒绝负数、空值、超过 100%、超过两位小数、版本过期和越权发布。费率版本独立于玩法版本。发布留痕，回滚生成新版本。不同场次互不影响。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>场景</th>
+<th>预期</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>A 分别按 0%、2.50%、5%、100% 开局</td>
+<td>甲费用 0.00、1.20、2.40、48.00。实记 +48.00、+46.80、+45.60、0.00。明确为零的费率不能回退到默认值</td>
+</tr>
+<tr>
+<td>D 两人净赢，费率 2.50%</td>
+<td>甲 13 × 2.50% 得 0.325，收 0.33。乙 9 × 2.50% 得 0.225，收 0.23。实记 +12.67 和 +8.77，平台合计 0.56，不能合并再舍入</td>
+</tr>
+<tr>
+<td>费前净赢 1，费率 0.49% 和 0.50%</td>
+<td>分别收 0.00、0.01 分。另验零分、净输、作废和开局失败均无有效费用</td>
+</tr>
+<tr>
+<td>首次准备时从 5% 改 2.50%</td>
+<td>发布先完成则撤销旧计时与未成立的开局占用，提示变化，全员重新准备。开局先成立则该局仍按 5%，甲实记 +45.60</td>
+</tr>
+<tr>
+<td>续局剩 1 秒时只改费率</td>
+<td>上一局保留 5%。下局展示 2.50%，留桌者重获 5 秒，无须再准备。重复通知不重计。下局同牌同底注复算甲 +46.80。若换桌先成功则不进入新局</td>
+</tr>
+</tbody></table></div>
+<h3 id="67-原型复验">6.7 原型复验</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>H5 V1.3.1 本地复验</th>
+<th>正式版本复测要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>H5-01 费率恢复</td>
+<td>54 组通过。A 开局费率 2.50%，摆牌时点“演示工具 → 模拟费率缺失”。进复核后调为 10%，查原单仍按 2.50%，甲实记 +46.80</td>
+<td>缺费率、缺版本、双缺先查同场同局开局凭据。无原单、错场、错局或冲突则留在复核，不入账、不释放、不续局。查实只记一次。已结历史保留原账</td>
+</tr>
+<tr>
+<td>H5-02 跳过动画</td>
+<td>72 组通过。A 首亮头墩时点跳过，按钮变为“已跳过动画”并禁用。正常回执下，从首次亮牌到结清在两条路径均为 4.99 秒</td>
+<td>A、H、I、K 双端并录，一端跳过再刷新。只关闭该端本局剩余动效，不提前揭示、结清或续局。新局恢复动效。4.99 秒仅为演示测量值</td>
+</tr>
+<tr>
+<td>H5-03 续局积分差额</td>
+<td>12 组通过。2、3、4 人分别验证足额及差 0.01、0.02、13.03。四人底注 1、准入 10、可用 77.99 时提示“还差 0.01 分”</td>
+<td>差额为下局最低所需减本人可用，最低为 0，精确至 0.01 分。不足暂停，不新增占用或静默减员。保留换桌和离桌。补至 78 或对手退出降至三人后重验，通过再给足 5 秒</td>
+</tr>
+</tbody></table></div>
+<h2 id="7-批量核对与签收">7 批量核对与签收</h2>
+<h3 id="71-基准批次校验">7.1 基准批次校验</h3>
+<p>牌桌“演示工具 → 演示统计 → 17 局基准”取本标签页最近 80 条终态记录，每个编号仅取最近的匹配局。核对牌面、锁牌方式、报到选择、底注和费率。正式批次另存 17 个唯一局号，不混入自动后继局、只读示例、变体、随机局或异常重试。每水 1 分，费率 5.00%，A2 关闭 J05，其他基准按默认配置。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>核对维度</th>
+<th>批次期望</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>局与参与者</td>
+<td>17 局、68 人次、102 组、204 条玩家视角明细。每席 3 组，每局 6 个无序组合</td>
+</tr>
+<tr>
+<td>计分分支</td>
+<td>76 组普通、10 组仅一方报到、16 组双方报到。普通组中 29 组 ×1、26 组 ×2、21 组 ×4</td>
+</tr>
+<tr>
+<td>胜负与翻倍</td>
+<td>228 次普通逐墩比较中 16 次平墩。47 组打枪含 21 组全垒打相关对手组，7 人次全垒打</td>
+</tr>
+<tr>
+<td>玩法事件</td>
+<td>14 人次主动报到。若仅 D、E 各一席代摆，其余普通牌均手动锁定，则手动普通 52、超时沿用 0、超时代摆 2</td>
+</tr>
+<tr>
+<td>奖励</td>
+<td>只数赢家，J01 至 J06 依次 12、6、3、3、36、3 次。合计 63 次，奖励 237 水。输方对应扣除不重复算次数</td>
+</tr>
+<tr>
+<td>零值</td>
+<td>21 个零净水组，含 8 个普通组、13 个双方报到组。5 个零净水席位来自 A2 的乙和 I 的四家</td>
+</tr>
+<tr>
+<td>席位净得失</td>
+<td>净赢 24 席共 +868 水，净输 39 席共 −868 水，另有 5 席净零。逐组净水绝对值合计 988 水，不能用作个人净赢合计</td>
+</tr>
+<tr>
+<td>费用与实记</td>
+<td>玩家费前合计 0，24 席费用合计 43.40，赢家实收 824.60，玩家实记合计 −43.40。平台费用与玩家实记相加为 0</td>
+</tr>
+<tr>
+<td>下注与预留</td>
+<td>68 笔参局下注，全批预留累计 5,304 分，实扣累计 868 分，释放累计 4,436 分。各局结清后本局残余占用为 0。预留总额不能代替平台投注额</td>
+</tr>
+</tbody></table></div>
+<p><strong>本地与正式取证分开。</strong> 本地核对 H5 基准组分与账本，正式验证须查真实事件和回执。各局按局号、席位、对手组串联预留、下注、锁牌、组分、费用、实记及释放。失败尝试无局号时按桌次、名单和尝试号追踪。平台投注额、有效投注额、派彩等业务指标待平台确认。</p>
+<h3 id="72-实测记录">7.2 实测记录</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>核对范围</th>
+<th>对应完整版 PRD</th>
+<th>该项通过须同时满足</th>
+<th>联调结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>普通输赢、奖励、全垒打</td>
+<td>AC-08、09、20、21、27、29、30</td>
+<td>A 至 G 的四席、逐墩、奖励和折算全部一致</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>报到及同水</td>
+<td>AC-22 至 26、33、48、56</td>
+<td>H 至 K2 及放弃分支正确，无普通与报到重复收分</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>超时与重连</td>
+<td>AC-35 至 38、53 至 55</td>
+<td>牌面、资格、锁牌方式和截止一致，只记一次</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>揭牌、明细、回看</td>
+<td>AC-10、11、57 至 62、67</td>
+<td>正反视角、各状态、记录和原局一致，示例不进账</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>积分、复核和权限</td>
+<td>AC-39 至 47、64</td>
+<td>四席实记、释放、恢复或撤回均可追踪，状态互斥</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>统计与大厅</td>
+<td>AC-13、63、66、67</td>
+<td>批量值一致，首页只提示，投注记录示例与个人列表隔离</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>人数、参局下注与费用</td>
+<td>AC-69 至 84、88</td>
+<td>各人数下注、对手组、净赢收费及实扣释放一致。X01 至 X08 另逐项取证</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>补充牌例与自动续局</td>
+<td>AC-85 至 87、89 至 94</td>
+<td>U、V、W 结果正确。退出、名单变化、积分差额及旧任务均按时序处理</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>竖屏 H5</td>
+<td>AC-95 至 104</td>
+<td>P 三列与手动稿隔离，报到、座位、揭牌、明细及跨局清理无误</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>费率发布与历史</td>
+<td>AC-105 至 108</td>
+<td>费率精度、权限、版本、原单核实、历史回看、跨局时序和审计有据</td>
+<td>待测</td>
+</tr>
+</tbody></table></div>
+<p>复制下表记录每次实测。若有差异，至少记录首个不一致的对手组、墩位或积分处理步骤。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>场景与版本</th>
+<th>实际局号 / 环境</th>
+<th>本人及对手</th>
+<th>预期 / 实测</th>
+<th>页面与流水凭据</th>
+<th>结论 / 责任人 / 复测</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+</tr>
+</tbody></table></div>
+<p><strong>交付边界</strong>　已对照固定牌面、原型内置算分、结算表和 PRD 进行离线核算。积分服务、账号切换、真实网络回执及正式房参数尚未验收。出现任意一组缺失、反向不符、重复记分或状态错误时，保留原局证据，修复后重跑对应样例和整桌对账。</p>
+<p><strong>配套资料</strong>　<a href="revision.html">玩法规则</a> · <a href="rules.html">结算表</a> · <a href="fields.html">接入字段核对表</a> · <a href="prd.html">完整版 PRD</a> · <a href="../docs/TZPoker-十三水核心交互原型-H5版-V1.3.1.html">H5 V1.3.1</a> · <a href="acceptance.html">验收清单</a> · <a href="scope.html">提测范围核对表</a> · <a href="release.html">验收结论与上线建议</a></p>
+<p>本文件内嵌原型实图。阅读器未显示图片时，可按上方操作和表格逐项核对。</p>
+<footer><a href="#top">返回顶部 ↑</a><a href="../">资料首页</a><a href="https://github.com/bala-luoluo/tzpoker-shisanshui/blob/main/docs/TZPoker-十三水结算验收样例与界面核对表.md">GitHub ↗</a></footer></article></main></body></html>

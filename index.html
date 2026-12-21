@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#08162a">
+<meta name="description" content="TZPoker 十三水 H5 V1.3.3 玩家版与测试演示版。在线阅读产品需求、玩法规则、结算逻辑和验收资料。">
+<title>十三水 · H5 交互原型与产品资料 | TZPoker</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#081426;--gold:#ffda91;--dim:#aabdd7;--line:#ffffff21;--ink:#f4f8ff}
+html{font-family:"PingFang SC","Microsoft YaHei",system-ui,sans-serif;background:var(--bg);color:var(--ink);-webkit-text-size-adjust:100%}
+body,h1,h2,h3,p,ul{margin:0}
+body{background:radial-gradient(ellipse 48% 470px at 76% 205px,#143d76,transparent),linear-gradient(#0c203c 0,#081426 560px)}
+svg{display:block;width:1.15em;height:1.15em;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.art{position:absolute;width:0;height:0}
+a{color:inherit;text-decoration:none;transition:background-color .18s,color .18s,border-color .18s}
+a:focus-visible{outline:3px solid #9edaff;outline-offset:4px}
+.wrap{width:min(1080px,90%);margin:auto}
+header,nav,.brand,nav a,.actions,.actions a,.section-head,.row,.sheets a,footer{display:flex;align-items:center}
+header,footer,.section-head{justify-content:space-between}
+header{height:76px;border-bottom:1px solid var(--line)}
+.brand{font:bold 21px/1 Arial,sans-serif;letter-spacing:-.7px;gap:10px}
+.brand svg{width:32px;height:36px;color:var(--gold)}
+nav{gap:26px}
+nav a{font-size:14px;color:#d1dff3;gap:7px;min-height:44px}
+nav a:hover,.row:hover,footer a:hover{color:var(--gold)}
+.hero{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;min-height:420px;position:relative;isolation:isolate}
+.eyebrow{color:var(--gold);font:600 13px/1.5 system-ui,sans-serif;letter-spacing:2px;display:flex;align-items:center;gap:12px}
+.eyebrow:before{content:"";width:26px;height:1px;background:var(--gold)}
+h1{font-size:clamp(56px,6.4vw,80px);font-weight:800;letter-spacing:.045em;line-height:1.16;margin:13px 0 18px}
+.lead{color:#c7d7ef;font-size:17px;line-height:1.75}
+.actions{gap:14px;margin:28px 0 14px}
+.actions a{justify-content:center;gap:12px;border-radius:10px;height:54px;padding:0 27px;font-size:16px;font-weight:650}
+.play{background:linear-gradient(115deg,#ffe5ae,#f5bd63);color:#261a0c;box-shadow:0 4px 20px #f6bd6021}
+.play:hover{filter:brightness(1.07)}
+.lab{border:1px solid #8298bd80;background:#ffffff08}
+.lab:hover,.sheets a:hover{background:#ffffff0f;border-color:#a4b9d980}
+.note{font-size:13px;color:var(--dim);line-height:1.6}
+.preview{width:364px;height:355px;position:relative;justify-self:center;z-index:-1;pointer-events:none}
+.preview:before{content:"";position:absolute;inset:7% -4%;border-radius:50%;border:1px solid #85b9fe30;box-shadow:0 0 0 20px #0b214131,0 0 0 21px #85b9fe18;transform:rotate(-23deg)}
+.preview img{position:absolute;display:block;width:51%;height:auto;top:8%;border-radius:16px;outline:1px solid #99bded7d;box-shadow:0 16px 44px #01071688}
+.preview img:first-child{left:3%;transform:rotate(-10deg)}
+.preview img+img{right:5%;top:4%;transform:rotate(7deg);outline-color:#ffdc947a}
+.docs{border-top:1px solid var(--line);padding-top:32px}
+.section-head{gap:16px;margin-bottom:18px}
+h2{font-size:25px;letter-spacing:1px;font-weight:650}
+.section-head span{font-size:13px;color:var(--dim)}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.group{border:1px solid var(--line);border-radius:16px;background:#10213a80;padding:20px 24px 6px}
+h3{display:flex;align-items:center;gap:10px;font-size:15px;letter-spacing:.075em;color:var(--gold);margin-bottom:6px;font-weight:600}
+.row{gap:12px;min-height:53px;font-size:15px;line-height:1.5;padding:10px 0}
+.row+.row{border-top:1px solid #ffffff12}
+.row:before{content:"";width:5px;height:5px;border:1px solid #87a7cf;border-radius:1px;transform:rotate(45deg);margin:0 5px;flex:none}
+.row svg{margin-left:auto;color:#93accd;font-size:14px}
+.row:hover svg{color:inherit}
+.sheets{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0 36px}
+.sheets a{border:1px solid var(--line);border-radius:10px;padding:15px 17px;gap:10px;font-size:14px;line-height:1.5;color:#d0dff3}
+.sheets b{font:600 10px/1.3 system-ui,sans-serif;color:#84dfc3;background:#16413f;border-radius:4px;padding:4px 6px;letter-spacing:.04em}
+.sheets svg{margin-left:auto;color:#9bb4d4}
+footer{border-top:1px solid var(--line);font-size:13px;color:var(--dim);padding:23px 0 35px;gap:20px}
+@media(max-width:910px){
+ .preview{width:310px;height:300px}
+ .hero{min-height:386px}
+ .actions a{padding:0 20px}
+ .sheets a{padding:12px 10px;gap:6px}
+ .group{padding:18px 16px 4px}
+ .columns,.sheets{gap:12px}
+}
+@media(max-width:760px){
+ header{height:64px}
+ nav{gap:14px}
+ nav a{font-size:13px;gap:4px}
+ .brand{font-size:18px;gap:6px}
+ .brand svg{width:26px}
+ .hero{grid-template-columns:1fr;min-height:0;padding:46px 0 32px}
+ .preview{position:absolute;width:32%;height:auto;aspect-ratio:1.02;right:2%;top:14%}
+ .preview img{border-radius:7px}
+ .lead{font-size:15px;width:62%}
+ h1{font-size:clamp(42px,10vw,58px);margin:12px 0}
+ .eyebrow{font-size:11px}
+ .columns,.sheets{grid-template-columns:1fr}
+ .sheets{gap:8px;margin:14px 0 28px}
+ .sheets a{padding:13px 17px}
+ .docs{padding-top:22px}
+ h2{font-size:21px}
+ .section-head{margin-bottom:15px}
+ .section-head span{font-size:12px}
+ .row{min-height:49px}
+ .actions a{height:50px}
+}
+@media(max-width:560px){
+ .preview{top:17%;right:1%;width:36%}
+ .preview:before{box-shadow:none}
+ .actions{margin:23px 0 11px;gap:10px}
+ .actions a{font-size:15px;padding:0 6px;flex:1;gap:7px}
+ .note{font-size:12px}
+ .nav-extra{display:none}
+ .lead{max-width:214px}
+ footer{font-size:12px}
+}
+@media(max-width:355px){.brand{font-size:16px}nav{gap:10px}nav a{font-size:12px}.row{font-size:14px}.eyebrow{letter-spacing:1px}.actions a{font-size:14px}}
+</style>
+</head>
+<body>
+<svg class="art" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+ <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 15v5h16v-5"/></symbol>
+ <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 12h14m-6-6 6 6-6 6"/></symbol>
+ <symbol id="external" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+ <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q9 3 2 4v15q6-1 10 2 4-3 10-2V4Q15 3 12 6v15"/></symbol>
+ <symbol id="check" viewBox="0 0 24 24"><path d="m3 7 2 2 4-5m-6 13 2 2 4-5M13 7h8m-8 10h8"/></symbol>
+</svg>
+<div class="wrap">
+<header>
+ <div class="brand"><svg viewBox="0 0 32 36" aria-hidden="true"><path d="M16 2C11 9 2 13 2 21a7 7 0 0 0 12 5l-3 7h10l-3-7a7 7 0 0 0 12-5C30 13 21 9 16 2Z" fill="currentColor" stroke="none"/><path d="M10 17h12m-6 0v7" stroke="#102443" stroke-width="2.5"/></svg>TZPoker</div>
+ <nav aria-label="资料下载"><a href="./downloads/tzpoker-v1.3.3.zip" download><svg aria-hidden="true"><use href="#download"/></svg>离线资料包</a><a href="https://github.com/bala-luoluo/tzpoker-shisanshui">GitHub<svg class="nav-extra" aria-hidden="true"><use href="#external"/></svg></a></nav>
+</header>
+<main>
+ <section class="hero" aria-labelledby="title">
+  <div>
+   <div class="eyebrow">H5 交互原型 · V1.3.3</div>
+   <h1 id="title">十三水</h1>
+   <p class="lead">体验 2 至 4 人桌的摆牌、比牌与整局结算。</p>
+   <div class="actions">
+    <a class="play" href="./play/">打开玩家版<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="lab" href="./lab/">测试演示版<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   </div>
+   <p class="note">使用模拟积分。测试演示版可指定人数与牌例。</p>
+  </div>
+  <div class="preview" aria-hidden="true"><img alt="" src="./static/deal.jpg" width="555" height="942"><img alt="" src="./static/auto.jpg" width="555" height="942"></div>
+ </section>
+ <section class="docs" aria-labelledby="docs">
+  <div class="section-head"><h2 id="docs">项目资料</h2><span>在线阅读 · 表格下载</span></div>
+  <div class="columns">
+   <div class="group">
+    <h3><svg aria-hidden="true"><use href="#book"/></svg>需求与规则</h3>
+    <a class="row" href="./read/prd.html">完整版 PRD<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="row" href="./read/rules.html">玩法规则与结算表<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="row" href="./read/scoring.html">全部比牌结果与结算逻辑<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="row" href="./read/fields.html">接入字段核对表<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   </div>
+   <div class="group">
+    <h3><svg aria-hidden="true"><use href="#check"/></svg>提测与验收</h3>
+    <a class="row" href="./read/acceptance.html">验收清单<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="row" href="./read/examples.html">结算验收样例与界面核对表<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="row" href="./read/scope.html">提测范围核对表<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <a class="row" href="./read/release.html">验收结论与上线建议<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+   </div>
+  </div>
+  <div class="sheets">
+   <a href="./downloads/scoring.xlsx" download><b>XLSX</b>比牌结算核对表<svg aria-hidden="true"><use href="#download"/></svg></a>
+   <a href="./downloads/rules.xlsx" download><b>XLSX</b>玩法规则与计分确认表<svg aria-hidden="true"><use href="#download"/></svg></a>
+   <a href="./downloads/plan.xlsx" download><b>XLSX</b>需求提交计划<svg aria-hidden="true"><use href="#download"/></svg></a>
+  </div>
+ </section>
+</main>
+<footer><span>TZPoker · 十三水</span><a href="https://github.com/bala-luoluo/tzpoker-shisanshui">源码与历史资料 ↗</a></footer>
+</div>
+</body>
+</html>

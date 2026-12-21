@@ -1,0 +1,1236 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>早期玩法需求文档 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../">♠ <b>TZPoker</b></a><nav><a href="../">资料首页</a><a href="../play/">玩家版</a><a href="../lab/">测试版</a><a href="../docs/TZPoker-十三水玩法需求文档.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#目录">目录</a><a href="#本文件使用说明">本文件使用说明</a><a href="#1-修订追踪表">§1 修订追踪表</a><a href="#2-背景与目标">§2 背景与目标</a><a href="#3-功能清单">§3 功能清单</a><a href="#4-功能细节规格">§4 功能细节规格</a><a href="#5-功能流程图">§5 功能流程图</a><a href="#6-功能结构与牌局状态">§6 功能结构与牌局状态</a><a href="#7-页面设计与交互">§7 页面设计与交互</a><a href="#8-异常与边界处理">§8 异常与边界处理</a><a href="#9-验收清单">§9 验收清单</a><a href="#附录-交付与评审依据">附录 交付与评审依据</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a class="current" href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">参考资料　/　早期玩法需求文档</div><div class="tip">本文保留原稿及相应历史版本。当前交互见 <a href="prd.html">完整版 PRD</a> 和 <a href="../play/">V1.3.3 玩家版</a>。</div><h1 id="tzpoker-十三水玩法需求文档">TZPoker 十三水玩法需求文档</h1>
+<h2 id="目录">目录</h2>
+<ul>
+<li><a href="#1-%E4%BF%AE%E8%AE%A2%E8%BF%BD%E8%B8%AA%E8%A1%A8">§1 修订追踪表</a></li>
+<li><a href="#2-%E8%83%8C%E6%99%AF%E4%B8%8E%E7%9B%AE%E6%A0%87">§2 背景与目标</a></li>
+<li><a href="#3-%E5%8A%9F%E8%83%BD%E6%B8%85%E5%8D%95">§3 功能清单</a></li>
+<li><a href="#4-%E5%8A%9F%E8%83%BD%E7%BB%86%E8%8A%82%E8%A7%84%E6%A0%BC">§4 功能细节规格</a></li>
+<li><a href="#5-%E5%8A%9F%E8%83%BD%E6%B5%81%E7%A8%8B%E5%9B%BE">§5 功能流程图</a></li>
+<li><a href="#6-%E5%8A%9F%E8%83%BD%E7%BB%93%E6%9E%84%E4%B8%8E%E7%89%8C%E5%B1%80%E7%8A%B6%E6%80%81">§6 功能结构与牌局状态</a></li>
+<li><a href="#7-%E9%A1%B5%E9%9D%A2%E8%AE%BE%E8%AE%A1%E4%B8%8E%E4%BA%A4%E4%BA%92">§7 页面设计与交互</a></li>
+<li><a href="#8-%E5%BC%82%E5%B8%B8%E4%B8%8E%E8%BE%B9%E7%95%8C%E5%A4%84%E7%90%86">§8 异常与边界处理</a></li>
+<li><a href="#9-%E9%AA%8C%E6%94%B6%E6%B8%85%E5%8D%95">§9 验收清单</a></li>
+<li><a href="#%E9%99%84%E5%BD%95-%E4%BA%A4%E4%BB%98%E4%B8%8E%E8%AF%84%E5%AE%A1%E4%BE%9D%E6%8D%AE">附录 交付与评审依据</a></li>
+</ul>
+<h2 id="本文件使用说明">本文件使用说明</h2>
+<p>确认表的建议值是本稿的评审基准。先核对 §4 的计分，再看 §9 的验收结果。新增约定、责任分工和待确认项见 <a href="#%E9%99%84%E5%BD%95-%E4%BA%A4%E4%BB%98%E4%B8%8E%E8%AF%84%E5%AE%A1%E4%BE%9D%E6%8D%AE">文末附录</a>，其中 A9 需产品和业务共同确认。</p>
+<h2 id="1-修订追踪表">§1 修订追踪表</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>版本</th>
+<th>创建日期</th>
+<th>状态</th>
+<th>编制依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>V1</td>
+<td>2026-12-21</td>
+<td>初稿，待评审</td>
+<td>《十三水玩法规则与计分确认表》的建议方案与建议水数。</td>
+</tr>
+</tbody></table></div>
+<p>确认表的 20 项规则与 19 项分值均待确认。本稿按建议值推演完整牌局。标注“补充建议”的内容超出确认表，评审问题汇总在附录 A9。</p>
+<h2 id="2-背景与目标">§2 背景与目标</h2>
+<p>玩家在系统房与另外三人比牌。每人拿到 13 张牌，可分成三墩，也可申报符合条件的特殊牌。每局结束，玩家能看清与每个对手的输赢及原因。</p>
+<ul>
+<li>玩家能在 60 秒内完成摆牌。倒水时能定位冲突，断线或超时后牌局仍可结束。</li>
+<li>测试能用一副完整的牌复算六组结果。运营能按局号核对客户端、战绩和后台，四人净水数合计为零。</li>
+</ul>
+<p>首版范围（补充建议）仅含四人系统房。好友自建房、观战、大小王、多副牌、赛事和额外收费均不在本次范围内。</p>
+<h2 id="3-功能清单">§3 功能清单</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>页面</th>
+<th>类型</th>
+<th>本次新增能力</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>P1</td>
+<td>大厅与系统房</td>
+<td>[NEW]</td>
+<td>选房、查看规则、准备、返回牌局。</td>
+</tr>
+<tr>
+<td>P2</td>
+<td>牌桌与摆牌</td>
+<td>[NEW]</td>
+<td>发牌、分墩、推荐、校验、锁牌和超时处理。</td>
+</tr>
+<tr>
+<td>P3</td>
+<td>特殊牌报到</td>
+<td>[NEW]</td>
+<td>识别特殊牌，处理重叠、报到与放弃。</td>
+</tr>
+<tr>
+<td>P4</td>
+<td>比牌与结算</td>
+<td>[NEW]</td>
+<td>逐对比牌、结算明细、续局与返回大厅。</td>
+</tr>
+<tr>
+<td>P5</td>
+<td>个人战绩</td>
+<td>[NEW]</td>
+<td>按局查看本人对局结果，重看每一组的算分过程。</td>
+</tr>
+<tr>
+<td>P6</td>
+<td>后台配置与统计</td>
+<td>[NEW]</td>
+<td>发布房间规则、核查单局、查看异常和运营统计。</td>
+</tr>
+</tbody></table></div>
+<p>P1 至 P5 面向玩家，P6 面向运营、客服和管理人员。新增标识指本次接入的十三水能力。</p>
+<h2 id="4-功能细节规格">§4 功能细节规格</h2>
+<h3 id="41--p1--大厅与系统房">4.1  P1  大厅与系统房</h3>
+<p>玩家从大厅进入“十三水”。进入房间前，可查看人数、每水分值、摆牌时长、打枪与全垒打规则，以及本房启用的奖励和报到牌型。</p>
+<h4 id="入房与开局补充建议">入房与开局（补充建议）</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>时点</th>
+<th>玩家操作与页面反馈</th>
+<th>系统处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>选择房间</td>
+<td>有未结束牌局时优先显示“返回牌局”。满桌显示“已满”，不能点入。</td>
+<td>检查房间开放状态、余位及准入条件。并发争抢末座时只允许一人入座。</td>
+</tr>
+<tr>
+<td>入座准备</td>
+<td>空位显示“等待加入”。玩家可准备、取消准备、离座或打开规则说明。</td>
+<td>同一玩家只占一席。四人全部准备后锁定座位、局号、分值与规则版本。</td>
+</tr>
+<tr>
+<td>开始发牌</td>
+<td>每人看到自己的 13 张牌、三个对手的状态和同一截止时间。</td>
+<td>用一副去掉大小王的 52 张牌随机发完，四家不重复。发牌完成后统一开始 60 秒计时。</td>
+</tr>
+<tr>
+<td>开局后离开</td>
+<td>提示“本局仍将继续，超时会自动摆牌”。回到大厅后保留返回入口。</td>
+<td>本局不释放座位，不补人、不重发。未开局关房则解除准备并返回大厅。</td>
+</tr>
+</tbody></table></div>
+<h3 id="42--p2--牌桌与摆牌">4.2  P2  牌桌与摆牌</h3>
+<p>头墩在上、中墩居中、尾墩在下，分别放 3、5、5 张。13 张牌各用一次。其他玩家只能看见“摆牌中”或“已锁牌”，揭牌前不得看到对手牌面及报到信息。</p>
+<h4 id="操作与反馈补充建议">操作与反馈（补充建议）</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>页面行为</th>
+<th>不可执行时</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>选牌与移动</td>
+<td>点选手牌，再点目标墩放入。点已放的牌可撤回，待摆数量实时更新。</td>
+<td>超出空位时整次操作不生效，保留选择并提示该墩剩余空位。</td>
+</tr>
+<tr>
+<td>推荐与重置</td>
+<td>推荐展示一组合法分墩，玩家可继续调整。重置将 13 张牌移回手牌区。</td>
+<td>两者均不直接提交。已锁牌时隐藏编辑按钮，断网时保留本地画面。</td>
+</tr>
+<tr>
+<td>确认摆牌</td>
+<td>仅在 13 张全部合法摆好后可点。提交中禁用重复点击，收到成功结果后锁定。</td>
+<td>未摆完显示待摆张数。倒水时标明冲突墩，保留原牌，不扣水。</td>
+</tr>
+</tbody></table></div>
+<h4 id="421--普通牌型与同型比较">4.2.1  普通牌型与同型比较</h4>
+<p>普通牌型从弱到强如下。点数从 2 至 10，再到 J、Q、K、A。同型按表中次序逐项比较，首次出现差异即分胜负。点数完全相同则平局，不比花色。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>牌型</th>
+<th>可放位置</th>
+<th>成立条件</th>
+<th>同型比较次序</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>乌龙（高牌）</td>
+<td>头、中、尾</td>
+<td>未组成其他牌型。</td>
+<td>从最大单张起依次比较。</td>
+</tr>
+<tr>
+<td>对子</td>
+<td>头、中、尾</td>
+<td>两张同点，余牌不成对。</td>
+<td>先比对子，再逐张比余牌。</td>
+</tr>
+<tr>
+<td>两对</td>
+<td>中、尾</td>
+<td>两组对子加一张单牌。</td>
+<td>大对、小对、单张依次比。</td>
+</tr>
+<tr>
+<td>三条</td>
+<td>头、中、尾</td>
+<td>三张同点，头墩称冲三。</td>
+<td>先比三条，再逐张比余牌。</td>
+</tr>
+<tr>
+<td>顺子</td>
+<td>中、尾</td>
+<td>五张连续，花色不全同。</td>
+<td>比最高张，A2345 按 5 高。</td>
+</tr>
+<tr>
+<td>同花</td>
+<td>中、尾</td>
+<td>五张同花，点数不连续。</td>
+<td>从最大单张逐张比，不比花色。</td>
+</tr>
+<tr>
+<td>葫芦</td>
+<td>中、尾</td>
+<td>三条加一对。</td>
+<td>先比三条，再比对子。</td>
+</tr>
+<tr>
+<td>铁支（四条）</td>
+<td>中、尾</td>
+<td>四张同点加一张单牌。</td>
+<td>先比四条，再比单张。</td>
+</tr>
+<tr>
+<td>同花顺</td>
+<td>中、尾</td>
+<td>五张连续且同一花色。</td>
+<td>同顺子，同点不比花色。</td>
+</tr>
+</tbody></table></div>
+<p>A2345 为最小顺子，10JQKA 最大。K、A、2 不能首尾跨接。同花顺采用相同顺序。头墩三张同花或连续，在普通摆牌中仍按散牌判定。</p>
+<h4 id="422--跨墩校验与倒水">4.2.2  跨墩校验与倒水</h4>
+<p>头墩不得强于中墩，中墩不得强于尾墩。大小相等允许提交。头墩与中墩同型时只比共有项，散牌比最高三张，对子比对子和最大单张，三条只比三条点数。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>待校验的摆法</th>
+<th>结果</th>
+<th>判定依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>头墩 KK2，中墩 55A98</td>
+<td>倒水</td>
+<td>K 对强于 5 对，不先比单张 A。</td>
+</tr>
+<tr>
+<td>头墩 88K，中墩 88K73</td>
+<td>允许</td>
+<td>两者的对子和最大单张相同。</td>
+</tr>
+<tr>
+<td>中墩 66699，尾墩同花 AJ852</td>
+<td>倒水</td>
+<td>葫芦强于同花。</td>
+</tr>
+</tbody></table></div>
+<h4 id="423--截止代摆与重连">4.2.3  截止、代摆与重连</h4>
+<p>倒计时结束时，合法草稿直接锁定。未摆齐或倒水则自动摆出一组合法牌。断线不暂停计时，已经锁定的牌不能修改。</p>
+<p>补充建议。以系统在截止前收到的最新草稿为准，包括未摆齐的状态。到点后提交只返回锁牌结果。推荐和代摆的选择规则见 §8。</p>
+<h3 id="43--p3--特殊牌报到">4.3  P3  特殊牌报到</h3>
+<p>发牌后对本人全部 13 张牌检测已启用的特殊牌。命中时仅向本人展示最高奖励的牌型、牌面与每位普通对手应付的水数。报到免摆，未报到按普通规则处理。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>牌型</th>
+<th>成立条件</th>
+<th align="right">水／人</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S01</td>
+<td>至尊青龙</td>
+<td>同一花色集齐 2 至 A 全部 13 个点数。</td>
+<td align="right">26</td>
+</tr>
+<tr>
+<td>S02</td>
+<td>一条龙（杂色）</td>
+<td>集齐 2 至 A 全部 13 个点数，花色不全相同。</td>
+<td align="right">13</td>
+</tr>
+<tr>
+<td>S03</td>
+<td>十二皇族</td>
+<td>J、Q、K、A 合计至少 12 张，允许全部 13 张。</td>
+<td align="right">12</td>
+</tr>
+<tr>
+<td>S04</td>
+<td>三同花顺</td>
+<td>可分成三组同花顺，各组内同花且连续。</td>
+<td align="right">18</td>
+</tr>
+<tr>
+<td>S05</td>
+<td>三分天下</td>
+<td>3 组四条加 1 张单牌。</td>
+<td align="right">16</td>
+</tr>
+<tr>
+<td>S06</td>
+<td>全大</td>
+<td>所有牌均在 8 至 A 之间，含 8。</td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td>S07</td>
+<td>全小</td>
+<td>所有牌均在 2 至 8 之间，含 8。</td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td>S08</td>
+<td>凑一色</td>
+<td>全红或全黑，可混合同色的两种花色。</td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td>S09</td>
+<td>四套三条</td>
+<td>4 组三条加 1 张单牌。</td>
+<td align="right">6</td>
+</tr>
+<tr>
+<td>S10</td>
+<td>五对三条</td>
+<td>5 个点数各成一对，另 1 个点数成三条。</td>
+<td align="right">5</td>
+</tr>
+<tr>
+<td>S11</td>
+<td>六对半</td>
+<td>6 个点数各成一对，加 1 张单牌。</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>S12</td>
+<td>三顺子</td>
+<td>可分成三组各自连续的牌，花色不限。</td>
+<td align="right">3</td>
+</tr>
+<tr>
+<td>S13</td>
+<td>三同花</td>
+<td>可分成三组同花，组与组之间的花色不限。</td>
+<td align="right">3</td>
+</tr>
+</tbody></table></div>
+<h4 id="检测与选择">检测与选择</h4>
+<ul>
+<li>三组组合牌只要存在符合条件的 3、5、5 分组即可，免验倒水。仅在特殊检测中，头墩可认三张顺子、同花或同花顺。A23 最小，QKA 最大，不能跨 K 和 2。</li>
+<li>计数组合按各点数实际张数判断，四张同点不能拆成两对或三条。三分天下按三组四条和一张单牌单独判定。</li>
+<li>同一手牌同时符合多种条件时，只取已启用项中水数最高的一项。同水数取编号最小者。玩家之间同水数则平局，不能用编号打破平局。</li>
+</ul>
+<h4 id="报到放弃与超时">报到、放弃与超时</h4>
+<p>选择“确认报到”并成功后锁牌，等待其余玩家。选择“放弃报到”回到普通摆牌。未确认即超时，按当前普通草稿处理，不能自动报到。</p>
+<p>补充建议。放弃前提示“本局将按普通牌结算，放弃后不可恢复”。报到窗口不暂停倒计时。若报到校验失败，保留剩余时间并重新显示可选操作。</p>
+<h3 id="44--p4--比牌与结算">4.4  P4  比牌与结算</h3>
+<p>四人全部锁牌后统一揭牌。四名玩家两两比较，共六组。每组先判断是否有已报到的特殊牌，再决定是否按三墩计分。对手的得失与本人方向相反。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>对局组合</th>
+<th>计分方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>两家均为普通牌</td>
+<td>头对头、中对中、尾对尾。每墩赢家得 1 水，输家扣 1 水，平局双方得 0 水。</td>
+</tr>
+<tr>
+<td>一家已报到</td>
+<td>普通玩家支付该特殊牌的全部水数。这一组不再逐墩比较，不加水，也不打枪。</td>
+</tr>
+<tr>
+<td>两家均已报到</td>
+<td>比较两家报到水数。高者赢自己牌型的全额水数，同水数双方为 0 水。</td>
+</tr>
+</tbody></table></div>
+<h4 id="441--普通牌的额外加水">4.4.1  普通牌的额外加水</h4>
+<p>只奖励该墩的赢家，输家等额扣水。输家的奖励牌型不抵扣，平局无奖励。每墩只按最终牌型加一次，若多墩分别获奖，则逐墩累加。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>位置</th>
+<th>赢家牌型</th>
+<th align="right">额外奖励（水）</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>J01</td>
+<td>头墩</td>
+<td>冲三</td>
+<td align="right">+2</td>
+</tr>
+<tr>
+<td>J02</td>
+<td>中墩</td>
+<td>葫芦</td>
+<td align="right">+1</td>
+</tr>
+<tr>
+<td>J03</td>
+<td>中墩</td>
+<td>铁支</td>
+<td align="right">+7</td>
+</tr>
+<tr>
+<td>J04</td>
+<td>中墩</td>
+<td>同花顺</td>
+<td align="right">+9</td>
+</tr>
+<tr>
+<td>J05</td>
+<td>尾墩</td>
+<td>铁支</td>
+<td align="right">+4</td>
+</tr>
+<tr>
+<td>J06</td>
+<td>尾墩</td>
+<td>同花顺</td>
+<td align="right">+5</td>
+</tr>
+</tbody></table></div>
+<h4 id="442--打枪全垒打与换算">4.4.2  打枪、全垒打与换算</h4>
+<ul>
+<li>打枪按对手分别判断。三墩全胜时基础 3 水翻至 6 水。只要有一墩平局或输牌，就不能对该对手打枪。</li>
+<li>全垒打要求四家全部按普通牌结算，且一人打枪其余三家。对每家的基础 6 水再翻至 12 水。任何玩家已报到，全桌均不成立全垒打。</li>
+<li>额外加水不参与任何翻倍。普通牌之间仍独立打枪。汇总每人对三家的净水数，再按开局锁定的每水分值折算，整桌水数和折算分都应相抵。</li>
+</ul>
+<p>例如尾墩铁支赢 4 水奖励且三墩全胜，打枪后对该家净赢 10 水。若同时全垒打，则对该家净赢 16 水。</p>
+<h3 id="443--四人牌局复算">4.4.3  四人牌局复算</h3>
+<p>示例局号 10386，每水 1 分，采用确认表“计分试算”中的固定牌面。S 表示黑桃，H 表示红桃，D 表示方块，C 表示梅花。本局四人均按普通牌结算。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>玩家</th>
+<th>头墩</th>
+<th>中墩</th>
+<th>尾墩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td>9S 9H 3C</td>
+<td>QS QD 6C 6H 2S</td>
+<td>JS JH JD JC 8D</td>
+</tr>
+<tr>
+<td>乙</td>
+<td>7S 7D 4H</td>
+<td>10H 10C 5S 5D KC</td>
+<td>8C 8S 8H AD 2D</td>
+</tr>
+<tr>
+<td>丙</td>
+<td>KS 7H 2C</td>
+<td>4S 4C 6D 10D AS</td>
+<td>QH QC 9D 9C 3S</td>
+</tr>
+<tr>
+<td>丁</td>
+<td>KD 7C 2H</td>
+<td>3D 3H 4D 6S KH</td>
+<td>AH AC 5H 5C 10S</td>
+</tr>
+</tbody></table></div>
+<p>下表从前一名玩家的角度记分。丙、丁头墩同为 K、7、2，丙中墩 4 对胜 3 对，尾墩 Q 与 9 两对输给 A 与 5 两对。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>对局</th>
+<th align="right">头墩</th>
+<th align="right">中墩</th>
+<th align="right">尾墩</th>
+<th align="right">翻倍后基础水</th>
+<th align="right">奖励水</th>
+<th align="right">净水数</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲对乙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+12</td>
+<td align="right">+4</td>
+<td align="right">+16</td>
+</tr>
+<tr>
+<td>甲对丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+12</td>
+<td align="right">+4</td>
+<td align="right">+16</td>
+</tr>
+<tr>
+<td>甲对丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+12</td>
+<td align="right">+4</td>
+<td align="right">+16</td>
+</tr>
+<tr>
+<td>乙对丙</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+6</td>
+<td align="right">0</td>
+<td align="right">+6</td>
+</tr>
+<tr>
+<td>乙对丁</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+1</td>
+<td align="right">+6</td>
+<td align="right">0</td>
+<td align="right">+6</td>
+</tr>
+<tr>
+<td>丙对丁</td>
+<td align="right">0</td>
+<td align="right">+1</td>
+<td align="right">-1</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<p>甲打枪三家并全垒打，每家另收尾墩铁支 4 水。乙输给甲 16 水，又从丙、丁各赢 6 水。本局共 5 组打枪、1 人次全垒打。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本局合计</th>
+<th align="right">甲</th>
+<th align="right">乙</th>
+<th align="right">丙</th>
+<th align="right">丁</th>
+<th align="right">合计</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>净水数</td>
+<td align="right">+48</td>
+<td align="right">-4</td>
+<td align="right">-22</td>
+<td align="right">-22</td>
+<td align="right">0</td>
+</tr>
+<tr>
+<td>折算分</td>
+<td align="right">+48</td>
+<td align="right">−4</td>
+<td align="right">−22</td>
+<td align="right">−22</td>
+<td align="right">0</td>
+</tr>
+</tbody></table></div>
+<h3 id="45--p5--个人战绩补充建议">4.5  P5  个人战绩（补充建议）</h3>
+<p>从结算页或大厅进入个人战绩，按最近对局在前展示局号、时间、房间、状态和本人净得分。点开已结算记录按对手查看牌型、倍数、奖励与折算分。</p>
+<ul>
+<li>查询限本人参与的牌局，历史详情沿用当局配置。暂无记录时显示“还没有十三水对局”，查询失败保留条件并允许重试。</li>
+<li>结算中不显示推测分数。完成后更新原记录，禁止重复生成。作废局单列原因，不产生得失。</li>
+</ul>
+<h3 id="46--p6--后台配置与统计补充建议">4.6  P6  后台配置与统计（补充建议）</h3>
+<p>运营在系统房配置中选择十三水，查看当前规则与下一局待生效的变更。规则编辑、对局查询和发布权限分开，详见附录 A7。</p>
+<h4 id="461--房间配置与发布">4.6.1  房间配置与发布</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>配置项</th>
+<th>本稿默认值</th>
+<th>保存或生效要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>房间信息</td>
+<td>房间名、开放状态</td>
+<td>明确房间名称、准入条件与每水分值后才能开放。关闭后不再开新局，当前局继续。</td>
+</tr>
+<tr>
+<td>对局参数</td>
+<td>4 人、52 张、60 秒</td>
+<td>本稿固定人数、牌副与时长。每水分值由运营填写正整数，示例牌局使用 1 分。</td>
+</tr>
+<tr>
+<td>计分方式</td>
+<td>仅基础分翻倍</td>
+<td>打枪、全垒打按 §4.4 执行。首版固定翻倍范围，不开放任意叠加。</td>
+</tr>
+<tr>
+<td>单墩与报到</td>
+<td>6 项及 13 项默认启用</td>
+<td>每项可关闭或填写正整数水数。关闭单墩奖励不改变牌力。关闭特殊牌后改选剩余已启用项。</td>
+</tr>
+<tr>
+<td>发布与撤回</td>
+<td>下一局生效</td>
+<td>展示新旧值、操作人和生效范围。发布冲突时要求刷新。恢复旧配置也作为新发布，历史局保持原值。</td>
+</tr>
+</tbody></table></div>
+<h4 id="462--查局对账与统计">4.6.2  查局、对账与统计</h4>
+<p>按局号、玩家、房间、起止时间与状态筛选。详情显示当局规则、锁牌方式、四家结果及六组明细。进行中不向运营展示任何隐藏牌面。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>统计项</th>
+<th>统计方法</th>
+<th>示例局 10386</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>对局与人次</td>
+<td>按已结算局号去重，每局含 4 名参与者、6 组比较。</td>
+<td>1 局，4 人次，6 组</td>
+</tr>
+<tr>
+<td>打枪与全垒打</td>
+<td>打枪按获胜者与对手组成的组计。全垒打按触发的玩家和牌局计。</td>
+<td>5 组，1 人次</td>
+</tr>
+<tr>
+<td>报到与代摆</td>
+<td>按最终锁定方式统计。超时沿用合法草稿和自动代摆分别计数。</td>
+<td>本例无报到</td>
+</tr>
+<tr>
+<td>异常与对账</td>
+<td>待结算与作废单列。按完成时间纳入结算统计，重试不新增。</td>
+<td>净水数合计 0</td>
+</tr>
+</tbody></table></div>
+<p>建议按平台运营时区统计，筛选时展示时区。结束时刻不计入本区间，以免跨日重复。无符合条件的记录时展示空列表和零计数。</p>
+<h2 id="5-功能流程图">§5 功能流程图</h2>
+<p>实线表示主流程。虚线表示校验失败、超时或改走其他结算方式。</p>
+<h3 id="51--p1--大厅与系统房">5.1  P1  大厅与系统房</h3>
+<a href="../static/charts/initial-1.svg" class="chart" target="_blank" rel="noopener"><img src="../static/charts/initial-1.svg" loading="lazy" alt="流程图 1"><span>打开流程图 ↗</span></a>
+<h3 id="52--p2--牌桌与摆牌">5.2  P2  牌桌与摆牌</h3>
+<a href="../static/charts/initial-2.svg" class="chart" target="_blank" rel="noopener"><img src="../static/charts/initial-2.svg" loading="lazy" alt="流程图 2"><span>打开流程图 ↗</span></a>
+<h3 id="53--p3--特殊牌报到">5.3  P3  特殊牌报到</h3>
+<a href="../static/charts/initial-3.svg" class="chart" target="_blank" rel="noopener"><img src="../static/charts/initial-3.svg" loading="lazy" alt="流程图 3"><span>打开流程图 ↗</span></a>
+<h3 id="54--p4--比牌与结算">5.4  P4  比牌与结算</h3>
+<a href="../static/charts/initial-4.svg" class="chart" target="_blank" rel="noopener"><img src="../static/charts/initial-4.svg" loading="lazy" alt="流程图 4"><span>打开流程图 ↗</span></a>
+<h3 id="55--p5--个人战绩">5.5  P5  个人战绩</h3>
+<a href="../static/charts/initial-5.svg" class="chart" target="_blank" rel="noopener"><img src="../static/charts/initial-5.svg" loading="lazy" alt="流程图 5"><span>打开流程图 ↗</span></a>
+<h3 id="56--p6--后台配置与统计">5.6  P6  后台配置与统计</h3>
+<a href="../static/charts/initial-6.svg" class="chart" target="_blank" rel="noopener"><img src="../static/charts/initial-6.svg" loading="lazy" alt="流程图 6"><span>打开流程图 ↗</span></a>
+<h2 id="6-功能结构与牌局状态">§6 功能结构与牌局状态</h2>
+<h3 id="61--页面与职责">6.1  页面与职责</h3>
+<a href="../static/charts/initial-7.svg" class="chart" target="_blank" rel="noopener"><img src="../static/charts/initial-7.svg" loading="lazy" alt="流程图 7"><span>打开流程图 ↗</span></a>
+<h3 id="62--一局的状态变化">6.2  一局的状态变化</h3>
+<a href="../static/charts/initial-8.svg" class="chart" target="_blank" rel="noopener"><img src="../static/charts/initial-8.svg" loading="lazy" alt="流程图 8"><span>打开流程图 ↗</span></a>
+<p>一名玩家提前确认后只进入本人锁牌状态。四人都锁定才揭牌，最后一名完成时可提前结束倒计时。已锁定的玩家断线不会阻塞揭牌。</p>
+<p>已结算后可返回大厅，也可选择“再来一局”回原房重新准备。再次开局必须取得新局号，重新核对房间状态及每水分值。</p>
+<p>补充建议。若牌面数据无法核验且无法恢复，按异常流程复核作废。作废是独立终态，不能重新进入普通结算，见 CC-10。</p>
+<h2 id="7-页面设计与交互">§7 页面设计与交互</h2>
+<p>以下为交互线框及建议文案。牌面来自 §4.4.3。图片只展示本人操作区，完整牌桌还需展示房间信息与三位对手的公开状态。</p>
+<h3 id="71--p1--玩法入口与选房">7.1  P1  玩法入口与选房</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>区域</th>
+<th>正常状态</th>
+<th>空态或限制</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>玩法入口</td>
+<td>显示“十三水”和四人玩法摘要。点“规则”可看本房的实际分值。</td>
+<td>有进行中的牌局时，主按钮改为“返回牌局”。</td>
+</tr>
+<tr>
+<td>房间列表</td>
+<td>显示房间名、当前人数、每水分值和“加入”。进房后本人点击“准备”。</td>
+<td>无开放房显示“暂无开放房间”。抢座失败提示“座位已满，请重新选择”。</td>
+</tr>
+</tbody></table></div>
+<h3 id="72--p2--牌桌操作区">7.2  P2  牌桌操作区</h3>
+<p><a class="image" target="_blank" rel="noopener" href="../docs/images/initial-wire-board.png"><img loading="lazy" src="../docs/images/initial-wire-board.png"  alt="摆牌操作区，甲已摆齐 13 张，剩余 38 秒，可编辑或确认。"></a></p>
+<p>图 1   甲已摆齐 13 张牌，仍可编辑。右侧显示有效性和待摆张数，已确认后改为等待状态。</p>
+<ul>
+<li>未摆齐显示“还有 2 张待摆”等实际余量。倒水时同时标示冲突的两墩，例如“中墩强于尾墩，请调整”。按钮禁用时保留原因。</li>
+<li>连接中断显示“正在重连，倒计时继续”。重连后直接进入系统返回的当前阶段，不重播发牌。</li>
+</ul>
+<h3 id="73--p3--特殊牌确认窗">7.3  P3  特殊牌确认窗</h3>
+<p>标题显示“可报三同花顺”，正文显示“每名普通对手支付 18 水”。同时展示可验证的组合、剩余时间、“确认报到”和“放弃报到”。遇到其他特殊牌时按水数比较。</p>
+<p>未命中时直接进入普通摆牌。弹窗关闭或返回操作不得代替确认，倒计时到点立即收起并显示最终锁牌结果。</p>
+<h3 id="74--p4--比牌明细与结算">7.4  P4  比牌明细与结算</h3>
+<p>先展示已报到的特殊牌，再按头、中、尾顺序展示普通牌胜负。揭牌动画可跳过。已完成时直接展示同一份结算结果，不能因跳过动画改变得分。</p>
+<p><a class="image" target="_blank" rel="noopener" href="../docs/images/initial-wire-result.png"><img loading="lazy" src="../docs/images/initial-wire-result.png"  alt="甲向三名对手各收 16 水，合计 48 水。"></a></p>
+<p>图 2   “打枪后”和“全垒打后”展示同一笔基础分的变化，只将最后一列基础分与额外奖励相加。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>状态</th>
+<th>页面显示</th>
+<th>可用操作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>已结算</td>
+<td>显示每位对手、三墩结果、奖励、倍数、净水数和折算分。特殊对局显示牌型和胜负原因。</td>
+<td>展开单组明细、再来一局、返回大厅。</td>
+</tr>
+<tr>
+<td>结算中</td>
+<td>提示“正在核对本局结果”，保留局号，最终水数及分值暂不展示。</td>
+<td>刷新或返回大厅查看战绩。暂不可用原桌开新局。</td>
+</tr>
+<tr>
+<td>房间已关</td>
+<td>已结算明细保留，提示“房间已关闭”。</td>
+<td>返回大厅或查看战绩。</td>
+</tr>
+</tbody></table></div>
+<h3 id="75--p5--战绩列表与详情">7.5  P5  战绩列表与详情</h3>
+<p>列表一局一行。进入详情后，顶部显示局号、完成时间与当时每水分值，中部按三位对手展开，底部显示本人合计。返回列表时保留筛选条件。</p>
+<h3 id="76--p6--配置和查局页面">7.6  P6  配置和查局页面</h3>
+<p>配置页并列展示“本局使用”和“下局生效”。关闭一项奖励时只在下局显示停用。查局页先显示四家合计，再按六组对局展开。零和核对失败时显示差异并标记“待核对”。</p>
+<p>补充建议。每次发布前明确展示受影响的房间和变更项。无发布权限者只能按权限查看，不能从其他入口提交变更。</p>
+<h2 id="8-异常与边界处理">§8 异常与边界处理</h2>
+<p>以下补充建议统一处理截止、断线、重复操作和异常结算。所有处理都保留原局号及本局已生效的规则。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>场景</th>
+<th>处理要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>CC-01</td>
+<td>末座争抢或重复进房</td>
+<td>只有一个玩家获得最后一席。同一玩家重复进入返回原座，进行中的牌局优先恢复。</td>
+</tr>
+<tr>
+<td>CC-02</td>
+<td>倒水或错牌提交</td>
+<td>保留可编辑牌面并标出冲突。缺牌、重牌或非本人牌均不接受。服务端校验不通过时不锁牌。</td>
+</tr>
+<tr>
+<td>CC-03</td>
+<td>确认和截止同时到达</td>
+<td>以系统收到有效操作的时间为准。严格早于截止才可手动锁牌，恰好到点按超时处理。连续操作只接受首个成功结果。</td>
+</tr>
+<tr>
+<td>CC-04</td>
+<td>断线前改乱了牌</td>
+<td>使用截止前系统收到的最后一份状态。较新草稿未摆齐或倒水时，由系统代摆，不回退到更早的合法摆法。</td>
+</tr>
+<tr>
+<td>CC-05</td>
+<td>锁牌后重连</td>
+<td>恢复已锁定的普通摆法或报到结果。若已比牌或结算，直接恢复对应阶段，不重新开放编辑。</td>
+</tr>
+<tr>
+<td>CC-06</td>
+<td>报到放弃或超时</td>
+<td>仅检测到特殊牌不视为已报到。未确认时按普通牌处理，代摆也不能替玩家报到。</td>
+</tr>
+<tr>
+<td>CC-07</td>
+<td>特殊与普通混合</td>
+<td>只对涉及报到的组走特殊结算。其他普通对手仍可相互打枪，全桌不能触发全垒打。</td>
+</tr>
+<tr>
+<td>CC-08</td>
+<td>配置变更或关房</td>
+<td>本局结算、断线恢复和历史详情不变。关房拒绝新入座和下一局，不中止已发牌的对局。</td>
+</tr>
+<tr>
+<td>CC-09</td>
+<td>重复结算或部分超时</td>
+<td>保留待结算状态。按原局号核对已记结果，只补齐缺失的部分。全部相抵后统一展示，禁止重复计分。</td>
+</tr>
+<tr>
+<td>CC-10</td>
+<td>牌堆异常或无法对账</td>
+<td>暂停展示并核对原始牌局。无法恢复时仅允许授权复核后作废，记录原因，撤回已记影响并保留审计记录。</td>
+</tr>
+<tr>
+<td>CC-11</td>
+<td>旧局响应晚到</td>
+<td>已开始下一局时，上一局返回的锁牌或结果只能更新上一局战绩，不能替换当前手牌。</td>
+</tr>
+<tr>
+<td>CC-12</td>
+<td>越权查局</td>
+<td>拒绝查询非本人或超出授权房间的对局。不返回牌面、玩家资料、得分或可推断结果的统计。</td>
+</tr>
+</tbody></table></div>
+<h4 id="推荐摆牌与自动代摆的选择补充建议">推荐摆牌与自动代摆的选择（补充建议）</h4>
+<p>只使用本人 13 张牌。在全部合法方案中，依次优先选择尾墩、中墩、头墩较强的摆法。同牌力时按固定发牌顺序选取稳定结果。结果不依赖对手牌面，不保证最高收益。</p>
+<h2 id="9-验收清单">§9 验收清单</h2>
+<p>每项初始状态为“待测”。测试记录实际局号和结果。全部适用项通过、A9 的上线参数已确认后，方可签收。变更规则后重跑受影响的牌例和整桌核对。</p>
+<h3 id="91--功能验收">9.1  功能验收</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>操作或输入</th>
+<th>通过标准</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AC-01</td>
+<td>P1  四人依次准备</td>
+<td>前三人准备不发牌。第四人准备后仅开一局，发完 52 张不同的牌，每人 13 张。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-02</td>
+<td>P1  比较房间规则和当局配置</td>
+<td>时长、每水分值、已开牌型与奖励逐项相同。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-03</td>
+<td>P2  选牌、撤回、推荐、重置</td>
+<td>任何时刻牌均无缺失或重复。推荐合法且可编辑，重置后待摆数恢复为 13。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-04</td>
+<td>P2  分别构造 9 种牌型和 §4.2.2 的三组摆法</td>
+<td>9 种牌型强弱符合表序。三组结果依次为拒绝、允许、拒绝。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-05</td>
+<td>P2  不操作直至截止</td>
+<td>自动产生合法的 3、5、5 摆法。若截止前已经摆好合法牌，保持原摆法。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-06</td>
+<td>P3  各构造一次 S01 至 S13 命中及一次不命中</td>
+<td>逐条核对成立条件与水数。无更高奖励时可报该项，不足条件时不得报该项。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-07</td>
+<td>P3  分别确认、放弃或等待超时</td>
+<td>仅第一种按特殊牌结算。另两种走普通摆牌或合法代摆。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-08</td>
+<td>P4  对每项奖励分别测赢墩、输墩及可出现的平墩</td>
+<td>赢墩依次额外得 2、1、7、9、4、5 水。未赢不加水，输家等额扣水。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-09</td>
+<td>P4  复现 §4.4.3 的四人牌局</td>
+<td>甲乙丙丁依次为 +48、−4、−22、−22 水。四人水数、折算分合计均为 0。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-10</td>
+<td>P4  跳过动画后再来一局</td>
+<td>分数与正常播放相同。原局不重算，四人再次准备后产生新局号。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-11</td>
+<td>P5  改分值后重看历史局</td>
+<td>本人战绩保留原分值和三组输赢，和结算页逐项一致。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-12</td>
+<td>P6  更改一项奖励并发布</td>
+<td>新局采用新值，进行中牌局保持原值。发布人与前后值可查。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-13</td>
+<td>P6  查示例局并刷新三次</td>
+<td>只计 1 局、4 人次、6 组、5 组打枪、1 人次全垒打。</td>
+<td>待测</td>
+</tr>
+</tbody></table></div>
+<h3 id="92--非功能性验收">9.2  非功能性验收</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>操作或输入</th>
+<th>通过标准</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AC-14</td>
+<td>用四个玩家视角检查发牌至揭牌前的画面及可取数据</td>
+<td>其他三家手牌、草稿和报到牌型均不可见。本人恢复不影响其他玩家。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-15</td>
+<td>按附录 A4 做断网、重入和不同屏幕尺寸测试</td>
+<td>无重复记分、倒计时重置、按钮遮挡或必读分数缺失。</td>
+<td>待测</td>
+</tr>
+</tbody></table></div>
+<h3 id="93--异常验收">9.3  异常验收</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>操作或输入</th>
+<th>通过标准</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AC-16</td>
+<td>模拟 CC-01 至 CC-03，在截止前、恰到截止和截止后分别确认</td>
+<td>每局每人仅一次锁牌。边界及之后由系统处理，无额外座位。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-17</td>
+<td>重现 CC-04 至 CC-06，分别在编辑中、锁牌后及报到前断线</td>
+<td>恢复阶段正确，最终摆法与最新有效时点一致，未确认报到不生效。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-18</td>
+<td>重现 CC-07 至 CC-09，混合牌局中修改规则并重复结算</td>
+<td>旧规则有效，全垒打不触发，已结算局仅计一次。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-19</td>
+<td>重现 CC-10 至 CC-12，模拟异常牌、旧局回包和越权访问</td>
+<td>异常不计入有效局，旧局不改新局，越权不返回对局明细。</td>
+<td>待测</td>
+</tr>
+</tbody></table></div>
+<h4 id="断线恢复验收矩阵">断线恢复验收矩阵</h4>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>中断时刻</th>
+<th>测试动作</th>
+<th>恢复后应看到</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>发牌前</td>
+<td>已准备但未开局时退出房间</td>
+<td>席位释放，不发牌。若已开局则走局内恢复。</td>
+</tr>
+<tr>
+<td>倒计时内</td>
+<td>摆好两墩后断线，在截止前返回</td>
+<td>恢复系统最后收到的草稿和实际剩余秒数。可继续摆牌。</td>
+</tr>
+<tr>
+<td>确认已发出</td>
+<td>锁牌成功后丢弃成功提示，再次点击确认</td>
+<td>仍只有一个锁牌结果，显示已锁牌，无法撤回。</td>
+</tr>
+<tr>
+<td>超过截止</td>
+<td>保留倒水草稿，断线跨过截止</td>
+<td>使用系统代摆的合法结果。若已结算，直接展示最终明细。</td>
+</tr>
+<tr>
+<td>待结算</td>
+<td>故意延迟一名玩家的记分结果</td>
+<td>四人都不展示推测分数。恢复后每人可核对自己对三家的明细。</td>
+</tr>
+</tbody></table></div>
+<h3 id="94--计分专项验收">9.4  计分专项验收</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>操作或输入</th>
+<th>通过标准</th>
+<th>结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AC-20</td>
+<td>头墩 K72 对 K72，花色不同。另测 A2345 对 23456</td>
+<td>头墩平，双方 0 水且不打枪。A2345 输给 23456。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-21</td>
+<td>尾墩铁支三墩全胜，依次测试仅打枪和全垒打</td>
+<td>对该家分别赢 10 水和 16 水。奖励始终只加 4 水。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-22</td>
+<td>同花色 2 至 A 全部集齐，确认报到，对三家普通牌</td>
+<td>只取 S01，三家各付 26 水，该玩家共赢 78 水。普通三家之间另外结算。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-23</td>
+<td>黑桃 234、红桃 56789、方块 10JQKA 组成一手</td>
+<td>兼中杂色一条龙与三同花顺。取 S04 的 18 水，不取 S02 的 13 水。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-24</td>
+<td>红桃 8 至 A 加方块 8 至 K</td>
+<td>全大和凑一色均 10 水，取 S06。六对半不叠加。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-25</td>
+<td>两家报不同花色的至尊青龙，另两家按普通牌摆放</td>
+<td>两位报到者彼此为 0 水。每位分别向两家各收 26 水，净赢 52 水。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-26</td>
+<td>一家报至尊青龙，另一家报杂色一条龙</td>
+<td>高者从低者赢 26 水。该组不比三墩，不计额外奖励。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-27</td>
+<td>关闭尾墩铁支奖励，下一局复现示例牌面</td>
+<td>甲全垒打，向每家收 12 水。甲乙丙丁依次得 +36、0、−18、−18 水。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-28</td>
+<td>关闭三同花顺，重新检测 AC-23 的牌面</td>
+<td>改报 S02 杂色一条龙，收 13 水。已结束牌局不变。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-29</td>
+<td>冲三、葫芦、铁支依次赢三墩，未全垒打</td>
+<td>打枪后基础 6 水，三墩奖励共 7 水。赢家得 13 水，输家扣 13 水。</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>AC-30</td>
+<td>按每水 2 分重开示例牌局，保留全部建议值</td>
+<td>净水数不变。甲乙丙丁依次为 +96、−8、−44、−44 分，整桌合计为 0。</td>
+<td>待测</td>
+</tr>
+</tbody></table></div>
+<h4 id="混合牌局对账">混合牌局对账</h4>
+<p>甲报至尊青龙，乙对丙、丁均打枪且无额外加水，丙与丁互相净得 0 水。甲向每人收 26 水。乙只能收两笔 6 水，不能触发全垒打。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th align="right">甲</th>
+<th align="right">乙</th>
+<th align="right">丙</th>
+<th align="right">丁</th>
+<th align="right">整桌合计</th>
+</tr>
+</thead>
+<tbody><tr>
+<td align="right">+78 水</td>
+<td align="right">−14 水</td>
+<td align="right">−32 水</td>
+<td align="right">−32 水</td>
+<td align="right">0 水</td>
+</tr>
+</tbody></table></div>
+<h4 id="下一步建议">下一步建议</h4>
+<p>先定代摆、翻倍、特殊牌优先级及每水分值，再同步规则表、玩法说明和验收牌例。</p>
+<h2 id="附录-交付与评审依据">附录 交付与评审依据</h2>
+<h3 id="a1--需求分工建议">A1  需求分工（建议）</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>参与方</th>
+<th>需确认或交付的内容</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>产品与运营</td>
+<td>确认规则、水数、准入与分值，准备对玩家公开的规则说明。</td>
+</tr>
+<tr>
+<td>设计与客户端</td>
+<td>交付摆牌、报到、等待、重连和结算各状态，核对文案和数字。</td>
+</tr>
+<tr>
+<td>游戏服务与平台</td>
+<td>保证发牌、计时、锁牌、计分、查局及配置版本一致。</td>
+</tr>
+<tr>
+<td>测试与客服</td>
+<td>复核牌例、异常及统计。客服依据局号解释争议并转交复核。</td>
+</tr>
+</tbody></table></div>
+<h3 id="a2--使用角色">A2  使用角色</h3>
+<p>新玩家需要规则提示和合法摆牌示范，熟练玩家需要快速调牌及逐墩对账。运营管理开放房间，客服只查授权范围内的结果。</p>
+<h3 id="a3--数据交接与恢复补充建议">A3  数据交接与恢复（补充建议）</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>顺序</th>
+<th>交接双方</th>
+<th>交接内容与异常处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1</td>
+<td>大厅到牌桌</td>
+<td>传递玩家身份、房间及在局信息。已在局则恢复，禁止同时占两席。</td>
+</tr>
+<tr>
+<td>2</td>
+<td>房间到牌局</td>
+<td>开局固定局号、四席、配置版本、每水分值及截止时刻。校验不通过不得发牌。</td>
+</tr>
+<tr>
+<td>3</td>
+<td>牌桌到游戏服务</td>
+<td>本人的牌、草稿顺序和确认方式。旧草稿不能覆盖新版，锁牌结果不可撤销。</td>
+</tr>
+<tr>
+<td>4</td>
+<td>牌局到计分记录</td>
+<td>以原局号提交四人得失和六组明细。响应丢失先查原结果，缺失时再补记。</td>
+</tr>
+<tr>
+<td>5</td>
+<td>结果到战绩及统计</td>
+<td>统一读取已完成结果。异常局复核期间不纳入有效局数，不重复发放或扣分。</td>
+</tr>
+</tbody></table></div>
+<a href="../static/charts/initial-9.svg" class="chart" target="_blank" rel="noopener"><img src="../static/charts/initial-9.svg" loading="lazy" alt="流程图 9"><span>打开流程图 ↗</span></a>
+<h3 id="a4--非功能要求补充建议">A4  非功能要求（补充建议）</h3>
+<ul>
+<li>在支持的最小和最大屏幕上，逐项核对 13 张牌、倒计时、确认按钮和正负号。每个阶段各断网恢复一次，时间不得回退，状态按实际进度恢复，不重发牌。</li>
+<li>同一局重复递交结果 10 次，四人各留一笔最终得失。故意丢弃一次成功回执，恢复后不得新增第二份结算或重复统计。</li>
+</ul>
+<h3 id="a7--后台权限与业务记录补充建议">A7  后台权限与业务记录（补充建议）</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>操作</th>
+<th>客服</th>
+<th>运营</th>
+<th>发布或复核人员</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>查询授权范围内的完成局</td>
+<td>可看脱敏详情</td>
+<td>可查</td>
+<td>可查</td>
+</tr>
+<tr>
+<td>编辑房间草稿</td>
+<td>不可</td>
+<td>可编辑</td>
+<td>可编辑</td>
+</tr>
+<tr>
+<td>发布、关闭或恢复配置</td>
+<td>不可</td>
+<td>不可直接发布</td>
+<td>可发布并留痕</td>
+</tr>
+<tr>
+<td>提交异常或复核作废</td>
+<td>可提报</td>
+<td>可提报</td>
+<td>可复核，须填原因</td>
+</tr>
+</tbody></table></div>
+<p>一个系统房可先后使用多套规则，每局只关联其中一套。完整局保留四份参局记录、六组比较结果及一份整桌结算。任何角色均不得直接改写已结算水数。</p>
+<a href="../static/charts/initial-10.svg" class="chart" target="_blank" rel="noopener"><img src="../static/charts/initial-10.svg" loading="lazy" alt="流程图 10"><span>打开流程图 ↗</span></a>
+<h3 id="a9--评审待确认事项">A9  评审待确认事项</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>本稿采用的方案</th>
+<th>确认人及影响</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Q1</td>
+<td>暂按确认表全部建议值，含 4 人、60 秒、只翻基础分、特殊牌取最高水数。</td>
+<td>产品与运营确认 20 项规则及 19 项分值。变更后需重算相关牌例。</td>
+</tr>
+<tr>
+<td>Q2</td>
+<td>示例每水 1 分。正式房间的每水分值、准入门槛、积分不足的处理尚未确定。</td>
+<td>运营与平台按房间确认。上线前须验证可足额计分，不能单方截断得失。</td>
+</tr>
+<tr>
+<td>Q3</td>
+<td>四人准备后开局，截止看系统收件时间，自动代摆按尾、中、头依次选强。</td>
+<td>产品与游戏服务确认推荐策略、草稿恢复和超时边界。</td>
+</tr>
+<tr>
+<td>Q4</td>
+<td>补充后台分权、下局生效、异常复核作废、按结算完成时间统计。</td>
+<td>运营、客服和平台确认权限、统计时区及复核流程。</td>
+</tr>
+</tbody></table></div>
+<h3 id="a10--名词">A10  名词</h3>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>名词</th>
+<th>本文含义</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>水与分</td>
+<td>水是比较输赢的单位。分是按房间每水分值换算后的结果。</td>
+</tr>
+<tr>
+<td>倒水与锁牌</td>
+<td>倒水指前墩强于后墩。锁牌指当局已成功提交，不能再改。</td>
+</tr>
+<tr>
+<td>报到与加水</td>
+<td>报到按整手特殊牌结算。加水是普通牌赢墩后的额外奖励。</td>
+</tr>
+<tr>
+<td>打枪与全垒打</td>
+<td>打枪针对一名对手三墩全胜。全垒打须对其余三家全部打枪。</td>
+</tr>
+</tbody></table></div>
+<h3 id="a11--资料定位">A11  资料定位</h3>
+<p>《TZPoker 十三水玩法规则与计分确认表》中的“规则确认”“普通牌型”“分值确认”“计分试算”为本稿规则和牌例依据。WG 规则手册第 1 至 3 页供追溯原始写法。项目开发及交付时间规划第 3 页列出系统房、大厅、后台与统计的接入范围。</p>
+<footer><a href="#top">返回顶部 ↑</a><a href="../">资料首页</a><a href="https://github.com/bala-luoluo/tzpoker-shisanshui/blob/main/docs/TZPoker-十三水玩法需求文档.md">GitHub ↗</a></footer></article></main></body></html>
