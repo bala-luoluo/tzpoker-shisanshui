@@ -1,0 +1,1191 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<title>TZPoker · 十三水核心交互原型</title>
+<style>:root{color-scheme:dark;--ink:#092e26;--gold:#ffda8b;--mint:#9befc6;--sub:#b5d3cb;--text:#f5faf7;--panel:#0d2927;--line:#ffffff25;--neg:#ffb0a4;--lane:clamp(50px,min(7vw,8.05vh),84px);--hand:clamp(63px,min(6.58vw,10.9vh),108px);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);background:#061b19;font-variant-numeric:tabular-nums}
+*{box-sizing:border-box}
+body,h1,h2,h3,h4,p{margin:0}
+body{-webkit-font-smoothing:antialiased;overscroll-behavior:none}
+button{border:0;border-radius:10px;display:inline-flex;align-items:center;justify-content:center;gap:8px;color:inherit;font:inherit;font-weight:550;cursor:pointer;touch-action:manipulation;user-select:none;line-height:1.2;white-space:nowrap;background:none;padding:0;-webkit-tap-highlight-color:transparent;transition:background .15s,box-shadow .15s,filter .18s,transform .18s}
+button:disabled{cursor:default}button:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+button:not(:disabled):active{transform:scale(.97)}
+button>span,.ico{flex:none}
+svg{display:block}button .ico,.ico{vertical-align:middle}
+h1{font-size:21px;letter-spacing:.12em;margin:0 24px 0 15px}
+h2{font-size:27px;letter-spacing:.025em}h3{font-size:20px}
+p{color:var(--sub);line-height:1.72}
+strong,b{font-weight:650}
+#app{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column}
+header{background:#081e1c;box-shadow:0 1px 0 #d8fff626;position:relative;z-index:1}
+.wrap,.console{display:flex;align-items:center;width:min(95%,1500px);margin:auto}
+.wrap{height:66px;gap:7px}
+.brand,.roominfo,.navbtn,.sortbtn,.myname,.handright,.labtag,.tool,.casebtn,.sync,.rival,.who,.duo,.ticktag,.steps,.sheetbar,.sheetbuttons,.minihead,.pairheader,.resfoot,.sectiontop{display:flex;align-items:center}
+.brand{font:bold italic 23px/1 Georgia,serif;letter-spacing:-.7px;padding-right:23px;border-right:1px solid var(--line);gap:8px}
+.brand strong{font-weight:700;color:var(--gold)}.brand strong span{color:#fff}
+.mark{color:var(--gold);font:34px/1 "Times New Roman",serif;transform:rotate(-8deg)}
+.roominfo,.serial,.navbtn,.smallprint{font-size:14px;color:#c0d7d0}
+.roominfo{gap:10px}
+.serial{font-weight:500;margin:0 14px 0 0;letter-spacing:.05em;color:#a8c4bc}
+.navbtn{padding:9px 13px;gap:7px}
+.spacer{flex:1}
+main{flex:1;position:relative;display:flex;flex-direction:column;isolation:isolate;overflow:hidden;background:radial-gradient(ellipse at 50% 37%,#156452 0%,#0c5044 47%,#073831 82%,#072c27 100%)}
+.felt,.felt:before,.felt:after{position:absolute;inset:0;z-index:-1;pointer-events:none;content:""}
+.felt:before{inset:4.8% max(2.3%,calc((100% - 1520px)/2)) -23%;border-radius:28% 28% 0 0 /38% 38% 0 0;border:1px solid #f6d68050;box-shadow:0 0 0 5px #0a3c3233,0 0 0 6px #edcd8136,0 0 0 22px #01181635,0 0 0 23px #ffffff0a,inset 0 0 38px #02231a55}
+.felt:after{opacity:.12;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.84' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Cpath d='M0 0h160v160H0Z' filter='url(%23n)' opacity='.86'/%3E%3C/svg%3E")}
+.playfield{flex:1;display:flex;flex-direction:column;align-items:stretch;user-select:none}
+.rivals{width:min(76%,1080px);margin:0 auto;display:flex;justify-content:space-between;align-items:center;padding:clamp(14px,2.7vh,32px) 0 10px}
+.rival{position:relative;gap:12px;border-radius:40px;padding:5px 20px 5px 5px;background:#082f29;box-shadow:0 5px 18px #02251c46,0 0 0 1px #a0d7c832}
+.avatar{display:inline-flex;width:48px;height:48px;border-radius:50%;overflow:hidden;box-shadow:0 0 0 2px #ffdc9799;flex:none}
+.avatar svg{width:100%;height:100%}
+.rival strong,.who strong{font-size:15px}
+.rstat{display:block;color:#c2e1d7;font-size:12px;line-height:1.5}
+.backs{height:34px;width:45px;position:relative;margin-left:10px}
+.backs i,.rears i{display:inline-block;width:23px;height:33px;border:2px solid #f8edce;border-radius:4px;background-color:#275e74;background-image:repeating-linear-gradient(45deg,transparent 0 2px,#9cd1d053 2px 3px),repeating-linear-gradient(-45deg,transparent 0 2px,#9cd1d053 2px 3px);box-shadow:0 2px 3px #03191599}
+.backs i{position:absolute;transform:rotate(-10deg);left:0}
+.backs i:nth-child(2){left:10px;transform:rotate(0)}
+.backs i:nth-child(3){left:20px;transform:rotate(10deg)}
+.mainarea{display:grid;grid-template-columns:minmax(145px,1fr) auto minmax(145px,1fr);gap:2vw;align-items:center;flex:1;width:min(85%,1220px);margin:0 auto;padding:clamp(12px,2vh,22px) 0}
+.timebox,.acts,.zones,.specialface,.winbox,.middle,.timer,.timer>div,.stamp,.showcol,.wash,.proof,.both>div,.statusicon,.readycard,.lanetitle,.specialtitle{display:flex;align-items:center;flex-direction:column;justify-content:center}
+.timebox,.acts{justify-self:center}
+.timer{--diam:clamp(94px,min(11vw,14.4vh),140px);width:var(--diam);height:var(--diam);border-radius:50%;background:conic-gradient(var(--gold) calc(var(--pro)*1turn),#a9e4d338 0);padding:5px;box-shadow:0 0 0 6px #00332950,0 0 0 7px #f4e2a82e}
+.timer>div{background:#0c3c34;width:100%;height:100%;border-radius:50%;gap:2px}
+.timer b{font-size:calc(var(--diam)*.38);line-height:1;letter-spacing:-.04em;color:var(--gold)}
+.timer small{font-size:13px;color:#f6dcab}
+.last{--gold:#ffab95}.timebox strong{margin-top:19px;font-size:17px}
+.fine{color:var(--sub);font-size:13px;margin-top:3px}
+.stamp{height:86px;width:86px;background:#05292170;border-radius:50%;color:var(--mint)}
+.acts{width:clamp(146px,14vw,192px);gap:12px;text-align:center}
+.acts button,.duo button,.sheetbuttons button,.soft,.primary,.glass,.quiet,.specialact{min-height:44px;padding:0 18px}
+.glass,.soft,.quiet,.specialact{background:#ffffff0c;border:1px solid #bfefdf52;color:#f0faf6}
+.acts button{width:100%;height:clamp(42px,6vh,55px);font-size:16px}
+.acts .primary{margin-top:8px}
+.primary{background:linear-gradient(180deg,#aff5cd,#83e6b7);color:#003927;font-weight:700;box-shadow:inset 0 1px 0 #effffbde,0 3px 0 #49a881,0 6px 20px #03291e3d}
+.specialact{background:#fae0a4;color:#393018;font-weight:700}
+.quiet{border-color:transparent;background:none}
+button:disabled:not(.lanetitle){box-shadow:none;background:#05241e50;border:1px solid #c6ebdd2b;color:#accbc0}
+.zones{--gap:clamp(6px, .7vw,12px);gap:clamp(9px,1.55vh,22px)}
+.lane{display:grid;grid-template-columns:76px calc(5 * var(--lane) + 4 * var(--gap)) 76px;gap:18px;align-items:center;cursor:pointer;position:relative;border-radius:16px}
+.lanetitle{font-size:17px;gap:6px;font-weight:650;align-items:flex-end;padding-right:8px;align-self:stretch}
+.lanetitle small{font-size:12px;color:#b7d8cc;font-weight:400}
+.slots{display:flex;gap:var(--gap);justify-content:center}
+.slot,.slots .card{width:var(--lane);aspect-ratio: .73;position:relative}
+.slot{display:grid;place-items:center;border:1.5px dashed #d1f4e16b;border-radius:9px;background:#052b2438;box-shadow:inset 0 2px 6px #07292132}
+.slot i{font:normal calc(.47 * var(--lane)) Georgia,serif;color:#c9fcdd25}
+.drop .slot{background:#bdffce22;border-color:#c2ffd2}
+.drop .slot i{color:#cffcd6}
+.tagline{font-size:15px;font-weight:500;color:#c3e4d7;text-align:left;padding-left:6px;white-space:nowrap}
+.full .tagline{color:var(--mint);font-weight:600}
+.lane.bad{background:#75272066;box-shadow:0 0 0 3px #ff998e}
+.bad .tagline,.bad .lanetitle,.neg{color:var(--neg)!important}
+.pos{color:var(--mint)!important}
+.instruction.neg{background:#62291f;border-radius:8px;padding:4px 12px;color:#ffede6!important}
+.tray{background:linear-gradient(0deg,#02191599,#09372f88);border-top:1px solid #9fe7c32e;display:flex;flex-direction:column;align-items:center;padding:10px 0 clamp(17px,2.5vh,28px)}
+.handbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;width:min(94%,calc(13 * var(--hand) + 12 * clamp(5px,.68vw,12px)));margin-bottom:clamp(14px,2.15vh,26px)}
+.myname,.handright{gap:13px}
+.myname .avatar{width:36px;height:36px}
+.myname>span:last-child:not(.avatar),.sync{font-size:13px;color:#c3ded3}
+.instruction{font-size:14px;color:#f8e0ae;letter-spacing:.025em}
+.handright{justify-self:end}.sync{gap:5px}
+.sortbtn{font-size:13px;gap:5px;padding:8px;color:#e5f9f3}
+.handcards{display:flex;align-items:center;justify-content:center;gap:clamp(5px,.68vw,12px);min-height:calc(var(--hand) * 1.44)}
+.card{display:block;position:relative;flex:none;box-shadow:0 3px 0 #cacfc5,0 5px 8px #001b1580;background:linear-gradient(140deg,#fffefb,#fcfcfa 75%,#f1efe9);border-radius:9%;color:#17282d;container-type:inline-size;line-height:1}
+.handcards .card{width:var(--hand);aspect-ratio:.696;transition:transform .16s,box-shadow .16s}
+.card.red,.minicards .red{color:#c42637}
+.corner{position:absolute;top:4%;left:3%;display:flex;flex-direction:column;width:23%;align-items:center;font:750 25cqw/.95 "Helvetica Neue",Arial,sans-serif;letter-spacing:-.07em}
+.corner small{font:normal 22cqw/1 "Times New Roman",serif;letter-spacing:0}
+.rT .corner{font-size:21cqw}
+.corner:last-child{inset:auto 3% 4% auto;transform:rotate(180deg)}
+.face{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.face i{display:block;position:absolute;font:normal 25cqw/1 "Times New Roman",serif}
+.face svg{position:absolute;top:13%;width:56%;height:74%}
+.rA .face i{font-size:56cqw}
+.chosen,.handcards .card.chosen:active{transform:translateY(-12%);background:#fff4cf;box-shadow:0 0 0 3px var(--gold),0 4px 0 #d9942a,0 8px 14px #041e18aa}
+.emptyhand{display:flex;align-items:center;gap:10px;color:#d1eee1}
+.anim .card{animation:deal .33s calc(var(--i) * .072s) both}
+@keyframes deal{0%{opacity:0;transform:translateY(-120%) scale(.48) rotate(-10deg)}100%{opacity:1;transform:none}}
+footer{background:#081b1b;border-top:1px solid #d3fff11f}
+.console{min-height:56px;justify-content:center;gap:8px}
+.labtag{font-size:13px;font-weight:500;gap:7px;color:#bbd0c9;border-right:1px solid var(--line);padding-right:16px;margin-right:6px}
+.tool,.casebtn{padding:9px 12px;font-size:13px;gap:6px;color:#d1e3db;border:1px solid transparent;border-radius:7px}
+.casebtn{background:#204139;color:#c3f6e2;border:1px solid #a3dfc030}
+.casebtn span{display:flex;align-items:center;gap:10px}
+.tool .ico{width:16px;height:16px}
+.tool:disabled{border-color:transparent!important;background:transparent!important;opacity:.65}
+#notices{position:fixed;bottom:84px;left:50%;transform:translateX(-50%);pointer-events:none;z-index:30;background:#f7f6e8;color:#153931;font-size:14px;font-weight:600;padding:11px 20px;box-shadow:0 5px 25px #06242077;border-radius:12px;width:max-content;max-width:92vw}
+#notices:empty{display:none}
+.middle{flex:1;padding:28px 15px}.waiting .paper{margin:auto}
+.paper,.sheet,.showcol,.panelright,.winbox{border:1px solid #b4e2d633;border-radius:22px;background:#0c2c28;box-shadow:0 16px 44px #031b1640}
+.readycard{width:min(94%,535px);text-align:center;padding:36px;gap:18px}
+.readycard h2{color:#fff6dd}.minihead{gap:7px;color:var(--gold);font-size:14px;font-weight:600;letter-spacing:.06em}
+.figs{display:flex;width:100%;padding:20px 0;background:#06231e;border-radius:14px}
+.figs>span{flex:1;color:var(--sub);font-size:13px}
+.figs span+span{border-left:1px solid var(--line)}.figs b{display:block;font-size:19px;color:white;margin-top:6px}
+.duo{gap:14px;justify-content:center}
+.statusicon,.specialface,.specialtitle,.wash,.centericon{color:var(--gold);gap:13px;text-align:center}
+.centericon{display:flex;justify-content:center;margin-bottom:12px}
+.reveal,.finished{flex:1;display:flex;justify-content:center;flex-direction:column;width:min(91%,1140px);margin:auto;padding:24px 0;gap:24px}
+.finished{max-width:1010px}
+.sectiontop,.resfoot,.pairheader,.entry,.totalrow{justify-content:space-between;gap:12px}
+.showgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.showcol{padding:22px 8px;justify-content:flex-start;gap:16px}
+.showcol.mine{border-color:#a4ecc2b0;background:#113f36}
+.who{gap:10px}.who .avatar{width:36px;height:36px}
+.steps,.showall{gap:8px}.steps span,.flag:not(:empty){font-size:13px;border:1px solid var(--line);padding:5px 12px;border-radius:7px}
+.steps .on{background:var(--gold);color:var(--ink)}
+.showlane{display:grid;text-align:center;color:var(--sub);gap:6px;width:100%;font-size:14px}
+.rears,.minicards{min-height:38px;display:flex;align-items:center;justify-content:center;gap:4px}
+.minicards b{background:#fffefa;color:#1b2b30;border-radius:5px;padding:7px 5px;font-size:16px;line-height:1.3;white-space:nowrap;font-family:Arial,"Times New Roman",sans-serif}
+.showlane.focus{color:var(--gold)}
+.showlane.focus .minicards,.sheet{animation:rise .18s ease-out both}
+@keyframes rise{from{opacity:.5;transform:translateY(6px)}to{opacity:1;transform:none}}
+.showall{display:grid}
+.wash{margin:auto}
+.resdata{display:grid;grid-template-columns:32% 1fr;gap:18px}
+.winbox,.panelright{padding:24px}
+.winbox{gap:6px}
+.bigscore{font-size:clamp(38px,4.3vw,70px);line-height:1.25}
+.bigscore small{font-size:20px}
+.netlist{width:100%;display:grid;gap:6px;margin-top:12px;padding-top:13px;border-top:1px solid var(--line)}
+.netlist>div{display:flex;justify-content:space-between;color:#d3e8e2;font-size:14px}
+.netlist strong{font-size:15px}
+.panelright{display:flex;flex-direction:column;min-width:0}
+.pairheader{margin-bottom:10px}.pairheader b{font-size:17px}
+.pairheader>span,.summary small,.hist small,.smallprint,.sheet p.caption{font-size:13px;color:var(--sub);font-weight:400}
+.versus,.hist{flex:1;display:flex;width:100%;align-items:center;text-align:left;justify-content:space-between;gap:12px;padding:18px 8px;border-top:1px solid var(--line);border-radius:0}
+.versus .who{min-width:98px}
+.summary{display:grid;gap:7px;margin-right:auto}
+.summary>span{display:flex;gap:9px}
+.summary>span span{font-size:14px}.flag{color:var(--gold)}.flag:not(:empty){background:#fae1a40a;border-color:#f9d48445}
+.net{min-width:55px;text-align:right;font-size:18px}
+.resfoot{padding:0 2px;font-size:15px;color:#dbefe9}
+.popopen{overflow:hidden}
+.veil{position:fixed;inset:0;background:#00100fc4;display:grid;place-items:center;padding:16px;z-index:10;backdrop-filter:blur(5px)}
+.sheet{display:flex;flex-direction:column;width:min(94vw,560px);max-height:min(92dvh,900px);overflow:hidden;background:#102f2b;box-shadow:0 24px 100px #00110f88}
+.sheet.wide{width:min(94vw,920px)}.sheet.compact{width:min(94vw,460px)}.sheet.detail{width:min(94vw,630px)}
+.sheetbar{padding:17px 23px;gap:12px;border-bottom:1px solid var(--line)}.sheetbar h2{font-size:21px;margin-right:auto}
+.icobtn{height:34px;width:34px;border-radius:50%;background:#ffffff0d}
+.sheetbody{padding:20px 26px;overflow:auto;overscroll-behavior:contain;scrollbar-color:#63857c transparent;scrollbar-width:thin}
+.ticktag{gap:6px;color:var(--gold);font-size:14px}
+.sheet h4{margin:19px 0 5px;color:#f0dbae;font-size:16px}
+.sheet p{font-size:15px;color:#d8ede7;margin:4px 0 10px}
+.sheetbuttons{justify-content:flex-end;gap:12px;border-top:1px solid var(--line);padding:17px 24px 22px}
+.specialtitle{padding:4px 0;gap:4px}
+.specialtitle p b{color:var(--gold)}
+.proof{gap:5px;margin:8px 0 15px}
+.proof .minicards b{font-size:19px;padding:10px 8px}
+.scenelist{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin-top:18px}
+.scenelist button,.panelbtns button{display:flex;gap:10px;min-height:51px;justify-content:flex-start;padding:14px;border:1px solid var(--line);font-size:14px;background:#071f1d55}
+.scenelist button small{margin-left:auto;color:var(--sub)}.scenelist button b{color:var(--gold)}
+.scenelist button.on{border-color:var(--mint);background:#175243}
+.panelbtns,.both{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:18px 0}
+.entry,.totalrow,.match,.pairhead{display:flex;align-items:center;border-bottom:1px solid var(--line);padding:10px 0}
+.entry span,.match small{color:var(--sub)}
+.tabs{display:flex;gap:5px;background:#06251f;padding:5px;border-radius:10px;margin-bottom:18px}
+.tabs button{flex:1;padding:10px;color:var(--sub)}
+.tabs .on{background:#1b5145;color:#fff}
+.hist span{display:grid;gap:5px;margin-right:auto}
+.hist b{color:var(--mint)}.pairhead{justify-content:space-around}
+.match{display:grid;grid-template-columns:1fr 54px 1fr;text-align:center;font-size:14px}
+.match strong span{display:block;margin-top:3px}
+.match .minicards b{padding:8px 6px}
+.both>div{gap:6px}
+.totalrow{border-bottom:0;font-size:17px;color:var(--gold)}
+.sheet .winbox,.sheet .panelright{padding:13px;border-radius:14px;box-shadow:none}
+@media(hover:hover){button:not(:disabled):hover:not(.card):not(.primary):not(.specialact):not(.lanetitle){background-color:#ffffff19}
+.primary:hover,.specialact:hover{filter:brightness(1.08)}
+.card:not(:disabled):hover{filter:brightness(1.025);transform:translateY(-5%)}
+.card.chosen:hover{transform:translateY(-14%)}
+.lane:not(.bad):hover .slot{border-color:#c9ffdeab;background-color:#65e0b018}
+}
+@media(max-width:1100px){
+ .mainarea{width:91%;gap:12px}
+ .lane{grid-template-columns:65px calc(5 * var(--lane) + 4 * var(--gap)) 65px;gap:10px}
+ .rivals{width:78%}.console{gap:2px}.tool{padding:8px 9px}.versus{gap:8px}
+ .minicards b,.match .minicards b{font-size:14px;padding:6px 4px}.brand{font-size:20px}
+ .resdata{gap:12px}.winbox,.panelright{padding:16px}
+}
+@media(max-width:920px){
+ .mainarea{width:96%;grid-template-columns:1fr auto 1fr;gap:4px}.rival{gap:8px;padding:4px 14px 4px 4px}
+ .acts{width:130px;gap:8px}.acts button{font-size:14px;padding:0 8px}
+ .rivals{width:86%}.brand{padding-right:12px}.navbtn{padding:8px}h1{margin:0 10px}
+ .labtag{display:none}.scenelist{grid-template-columns:1fr 1fr}
+ .flag:not(:empty){padding:4px;font-size:12px}.versus .who .avatar{display:none}.versus .who{min-width:52px}
+ .roominfo{font-size:12px}.wrap{gap:3px}.serial{font-size:12px}
+ .showgrid{gap:8px}.showcol{padding:15px 3px}
+ .showcol .minicards b{font-size:12px;padding:5px 3px}
+ .handcards,.handbar{width:96%}.handcards{gap:.55vw}.handcards .card{width:min(var(--hand),6.77vw)}
+}
+@media(max-height:740px) and (min-width:741px){
+ .wrap{height:52px}.rivals{padding:11px 0 4px}.avatar{width:38px;height:38px}.mainarea{padding:9px 0}.handbar{margin-bottom:12px}
+ .tray{padding:7px 0 14px}.console{min-height:46px}.zones{gap:8px}.myname .avatar{width:30px;height:30px}
+ .handcards{min-height:calc(var(--hand)*1.44)}
+ .acts{gap:8px}.acts button{min-height:38px;height:40px}
+ .reveal,.finished{gap:15px;padding:16px 0}
+}
+@media(max-width:740px){
+ :root{font-size:14px;--lane:clamp(35px,min(11.2vw,5.95dvh),58px);--hand:clamp(37px,min(12.1vw,6.5dvh),66px)}
+ .wrap{width:94%;height:50px;gap:1px}.roominfo{display:none}.brand{font-size:17px;padding-right:8px;gap:4px}.brand .mark{font-size:24px}h1{font-size:16px;letter-spacing:.03em;margin:0 5px 0 8px}
+ .serial{margin-right:3px;letter-spacing:0}.navbtn{padding:9px}.navbtn span{display:none}.navbtn .ico{width:17px}
+ .rivals{width:94%;gap:4px;padding:12px 0 0}.rival{padding:4px 10px 4px 4px;gap:6px}
+ .rival strong,.rstat{font-size:11px;line-height:1.4}.rival .avatar{width:32px;height:32px}.backs{display:none}
+ .mainarea{width:96%;grid-template-columns:1fr;grid-template-rows:auto auto;align-content:center;gap:14px;padding:16px 0 12px;position:relative}
+ .timebox{position:absolute;top:50%;left:1%;transform:translateY(-50%);display:none}.timebox .fine,.timebox strong{display:none}
+ .timer{--diam:46px;box-shadow:none;padding:3px}.timer>div{flex-direction:row}.timer small{font-size:10px}
+ .timebox:has(.timer){display:flex;top:auto;bottom:12px;transform:none;left:max(2%,calc(50% - 242px))}
+ .zones{--gap:4px;gap:clamp(8px,1.4dvh,15px)}
+ .lane{grid-template-columns:clamp(44px,13vw,80px) calc(5 * var(--lane) + 4 * var(--gap)) clamp(44px,13vw,80px);gap:7px}
+ .lanetitle{font-size:14px;padding-right:0;gap:3px;align-items:center}.lanetitle small{font-size:10px}.tagline{font-size:12px;padding:0;text-align:center}.slot{border-radius:5px}
+ .acts{display:flex;flex-direction:row;justify-content:center;gap:5px;width:min(96%,490px);padding-left:52px}
+ .acts button{min-height:40px;height:43px;padding:0 6px;font-size:13px;gap:4px}
+ .acts .primary{margin-top:0}.acts .ico{width:15px}
+ .acts .specialact{position:absolute;top:0;left:50%;transform:translateX(-50%);width:max-content;padding:0 13px;min-height:33px;height:33px}
+ .mainarea:has(.specialact){padding-top:44px}
+ .acts h3{font-size:15px}.acts p{font-size:12px}
+ .send .acts,.locked .acts,.deal .acts{padding:0}
+ .tray{padding:9px 0 14px}.myname{gap:8px}.myname .avatar{width:27px;height:27px}.myname b,.myname>span:last-child:not(.avatar),.handright,.sync,.sortbtn,.instruction{font-size:12px}
+ .handbar{width:92%;grid-template-columns:1fr auto;gap:5px;margin-bottom:12px}
+ .handright{grid-area:1/2;gap:6px}.sortbtn{padding:5px}
+ .instruction{grid-area:2/1/3/3;text-align:center;min-height:18px}.handcards{width:calc(7 * var(--hand) + 6 * 4px);min-height:calc(2.88 * var(--hand) + 11px);flex-wrap:wrap;align-content:center;gap:11px 4px}
+ .handcards .card{width:var(--hand)}.corner{font-size:29cqw}.corner small{font-size:24cqw}
+ .chosen{transform:translateY(-9%);box-shadow:0 0 0 2px var(--gold),0 3px 0 #d9942a}.emptyhand{font-size:13px}
+ .console{width:100%;padding:6px 5px calc(6px + env(safe-area-inset-bottom));gap:2px;flex-wrap:wrap}
+ .tool,.casebtn{padding:8px 9px;font-size:12px;gap:4px}.tool .ico{width:15px;height:15px}
+ .finished,.reveal{padding:12px 0 15px;gap:12px;width:94%}.sectiontop h2{font-size:21px}.sectiontop button{font-size:13px;min-height:36px;padding:0 10px}
+ .resdata{grid-template-columns:100%;gap:10px}.winbox{display:grid;grid-template-columns:1fr 1fr;gap:4px;text-align:center;padding:12px}
+ .netlist{grid-area:1/2/4/3;border:0;border-left:1px solid var(--line);margin-top:0;padding:0 2px 0 14px;gap:4px}
+ .winbox .minihead{justify-content:center}.netlist>div,.netlist strong{font-size:13px}
+ .winbox>span{font-size:12px}.panelright{padding:13px}.pairheader{margin-bottom:8px}
+ .versus{padding:14px 0;gap:4px}.versus .who strong{font-size:13px}.versus .who{min-width:44px}
+ .summary>span{gap:6px}.summary>span span{font-size:12px}.summary small{font-size:11px}.flag:not(:empty){padding:4px 3px;font-size:10px}.net{min-width:43px;font-size:14px}
+ .resfoot{flex-wrap:wrap;justify-content:center;font-size:13px}.duo{gap:10px}
+ .showgrid{grid-template-columns:1fr 1fr}.showcol{padding:10px 2px;gap:6px}.showlane{gap:2px;font-size:12px}
+ .showcol .minicards b{font-size:11px;padding:5px 2px}.showcol .minicards{gap:2px}.rears,.minicards{min-height:26px}.rears i{width:16px;height:23px}
+ .showcol .avatar{width:25px;height:25px}.showcol .who strong{font-size:13px}.steps{display:none}
+ .sheetbar{padding:13px 15px;gap:6px}.sheetbar h2{font-size:17px}.sheetbody{padding:15px}.sheet h4{font-size:15px}.sheet p{font-size:14px}.sheetbuttons{padding:12px 14px 16px;gap:7px;flex-wrap:wrap}.sheetbuttons button,.duo button{font-size:14px;padding:0 11px}
+ .sheet{border-radius:15px}.veil{padding:8px}.scenelist button,.panelbtns button{padding:9px 7px;gap:5px;min-height:44px;font-size:13px}
+ .scenelist{gap:6px}.scenelist button small{display:none}.scenelist button span{white-space:normal;text-align:left}
+ .panelbtns button{font-size:12px;white-space:normal}.panelbtns{gap:6px}.panelbtns .ico{width:16px}
+ .proof .minicards b{font-size:15px;padding:9px 5px}
+ .match .minicards,.both .minicards{gap:2px}.match{grid-template-columns:1fr 32px 1fr;font-size:12px}.match .minicards b,.both .minicards b{padding:5px 2px;font-size:clamp(9px,3vw,15px)}
+ .match small{font-size:11px}.both>div>b{font-size:12px}.match .minicards .red{color:#b22133}.totalrow{font-size:14px}
+ .hist{padding:14px 0;gap:6px;font-size:13px}.hist small{font-size:11px}.tabs button{font-size:13px;padding:8px 6px}
+ .readycard{padding:20px 12px;gap:13px}.readycard h2{font-size:23px}.figs b{font-size:16px}
+ .ticktag{font-size:12px;gap:2px}
+}
+@media (max-height:560px) and (min-width:741px){
+ :root{--lane:clamp(32px,8.5dvh,48px);--hand:clamp(44px,11dvh,61px)}
+ .wrap,.console{height:39px;min-height:39px}.navbtn,.tool,.casebtn{font-size:12px;padding:6px 9px}.brand,h1{font-size:16px}.roominfo{font-size:12px}
+ .rivals{padding:5px 0}.rival{padding:3px 10px 3px 3px;gap:6px}.rival strong,.rstat{font-size:11px}.avatar,.myname .avatar{width:25px;height:25px}.backs{display:none}
+ .mainarea{padding:5px 0}.zones{gap:5px}.handbar{margin-bottom:6px}.sortbtn,.sync,.instruction,.myname b{font-size:12px;padding:3px}
+ .tray{padding:6px 0 10px}.timer{--diam:73px}.timebox strong{font-size:14px;margin-top:12px}
+ .handcards .card{width:var(--hand)}.acts button{min-height:31px;height:32px;font-size:13px}.acts .primary{margin-top:2px}
+ .lanetitle{font-size:14px;gap:4px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+@media(max-width:740px){
+  .mainarea:has(.timer){grid-template-columns:46px minmax(0,1fr);column-gap:6px;width:min(94%,505px)}
+  .timebox:has(.timer){position:static;grid-column:1;grid-row:2}
+  .mainarea:has(.timer) .acts{grid-column:2;grid-row:2;width:100%;padding-left:0}
+  .zones{grid-column:1/-1;grid-row:1}
+  .mainarea:has(.specialact){margin-top:8px}
+  .acts .specialact{min-width:128px;width:auto}
+  .acts button{min-width:0;gap:3px}
+  .acts button[data-act="reset"]{max-width:24%}
+  .navbtn{gap:0}
+  .specialface .minicards{flex-wrap:wrap;max-width:280px}
+  .console{max-width:510px}
+  .tool,.casebtn{min-height:34px}
+  .console .casebtn{min-width:104px}
+  .playfield:not(.preview):not(.play) .acts{flex-direction:column}
+  .net{min-width:42px}
+  .sheet.compact .sheetbuttons .primary{white-space:normal}
+  .rivals{max-width:520px}
+}
+@media(max-width:380px){.versus .who{min-width:39px}.versus .who strong{font-size:12px}.flag:not(:empty){padding:3px 1px}.summary small{font-size:10px}.navbtn{padding:7px}.number{font-size:11px}.sheetbar h2{font-size:16px}.tool,.casebtn{padding:8px 6px}.sheetbuttons button{padding:0 8px}.proof .minicards b{padding:7px 4px}.handbar{width:95%}}
+@media(max-width:355px){
+  .summary>span span{font-size:11px}.net{font-size:13px}.flag{display:none}.versus{gap:3px}
+  .myname,.handright,.sync{gap:5px}.sheetbar{gap:3px}
+  .scenelist button,.panelbtns button{font-size:11px}
+  .lane{grid-template-columns:38px calc(5 * var(--lane) + 4 * var(--gap)) 38px;gap:4px}
+  .acts .ico{display:none}.rival{padding-right:5px}.rival .avatar{width:29px;height:29px}
+}
+@media(max-height:560px) and (min-width:741px){
+ .wrap,.console{height:36px;min-height:36px}.rival strong,.rstat{line-height:1.1}.rivals{padding:4px 0}.handbar{margin-bottom:4px}.timer{--diam:60px}.timebox strong{margin-top:7px}
+ .tray{padding:4px 0 9px}.acts button{height:28px;min-height:28px}.handcards{min-height:calc(var(--hand)*1.43)}.reveal,.finished{gap:8px;padding:8px 0}
+ .showcol{gap:3px;padding:6px 3px}.showlane{gap:1px;font-size:11px}.showlane .minicards,.showlane .rears{min-height:24px}.showlane .minicards b{padding:5px 2px}
+ .sectiontop h2{font-size:20px}.sectiontop .minihead{font-size:12px}.winbox,.panelright{padding:10px}.netlist{margin-top:3px;padding-top:6px;gap:1px}
+ .versus{padding:6px 0}.bigscore{font-size:30px}.resfoot button,.sectiontop button{min-height:30px}
+}
+@media(min-width:741px) and (max-width:930px){
+ .console .tool,.console .casebtn{padding:7px 6px;font-size:12px}
+ .console .tool .ico{width:14px}
+ .sheet.wide .resdata{grid-template-columns:29% 1fr}
+ .sheet.wide .flag{display:none}
+}
+@media(min-width:741px) and (min-height:970px){
+ .lane{grid-template-columns:66px calc(5 * var(--lane) + 4 * var(--gap)) 66px}
+ .mainarea{gap:10px}
+}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<div id="pop"></div>
+<div id="notices" aria-live="polite" role="status"></div>
+<noscript>请启用 JavaScript 以体验离线交互。</noscript>
+<script>
+'use strict';
+/* ISC License
+
+Copyright (c) 2026 Lucide Icons and Contributors
+
+Permission to use, copy, modify, and/or distribute this software for any
+purpose with or without fee is hereby granted, provided that the above
+copyright notice and this permission notice appear in all copies.
+
+THE SOFTWARE IS PROVIDED "AS IS" AND THE AUTHOR DISCLAIMS ALL WARRANTIES
+WITH REGARD TO THIS SOFTWARE INCLUDING ALL IMPLIED WARRANTIES OF
+MERCHANTABILITY AND FITNESS. IN NO EVENT SHALL THE AUTHOR BE LIABLE FOR
+ANY SPECIAL, DIRECT, INDIRECT, OR CONSEQUENTIAL DAMAGES OR ANY DAMAGES
+WHATSOEVER RESULTING FROM LOSS OF USE, DATA OR PROFITS, WHETHER IN AN
+ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
+OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
+
+---
+
+The following Lucide icons are derived from the Feather project:
+
+airplay, alert-circle, alert-octagon, alert-triangle, aperture, arrow-down-circle, arrow-down-left, arrow-down-right, arrow-down, arrow-left-circle, arrow-left, arrow-right-circle, arrow-right, arrow-up-circle, arrow-up-left, arrow-up-right, arrow-up, at-sign, calendar, cast, check, chevron-down, chevron-left, chevron-right, chevron-up, chevrons-down, chevrons-left, chevrons-right, chevrons-up, circle, clipboard, clock, code, columns, command, compass, corner-down-left, corner-down-right, corner-left-down, corner-left-up, corner-right-down, corner-right-up, corner-up-left, corner-up-right, crosshair, database, divide-circle, divide-square, dollar-sign, download, external-link, feather, frown, hash, headphones, help-circle, info, italic, key, layout, life-buoy, link-2, link, loader, lock, log-in, log-out, maximize, meh, minimize, minimize-2, minus-circle, minus-square, minus, monitor, moon, more-horizontal, more-vertical, move, music, navigation-2, navigation, octagon, pause-circle, percent, plus-circle, plus-square, plus, power, radio, rss, search, server, share, shopping-bag, sidebar, smartphone, smile, square, table-2, tablet, target, terminal, trash-2, trash, triangle, tv, type, upload, x-circle, x-octagon, x-square, x, zoom-in, zoom-out
+
+The MIT License (MIT) (for the icons listed above)
+
+Copyright (c) 2013-present Cole Bemis
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+ */
+(function(){
+const SETS=[{"label":"A 正常局","cards":[[["9S","9H","3C"],["QS","QD","6C","6H","2S"],["JS","JH","JD","JC","8D"]],[["7S","7D","4H"],["TH","TC","5S","5D","KC"],["8C","8S","8H","AD","2D"]],[["KS","7H","2C"],["4S","4C","6D","TD","AS"],["QH","QC","9D","9C","3S"]],[["KD","7C","2H"],["3D","3H","4D","6S","KH"],["AH","AC","5H","5C","TS"]]],"sel":[null,null,null,null]},{"label":"A 关闭 J05","cards":[[["9S","9H","3C"],["QS","QD","6C","6H","2S"],["JS","JH","JD","JC","8D"]],[["7S","7D","4H"],["TH","TC","5S","5D","KC"],["8C","8S","8H","AD","2D"]],[["KS","7H","2C"],["4S","4C","6D","TD","AS"],["QH","QC","9D","9C","3S"]],[["KD","7C","2H"],["3D","3H","4D","6S","KH"],["AH","AC","5H","5C","TS"]]],"sel":[null,null,null,null]},{"label":"B 一墩平","cards":[[["9S","9H","3C"],["QS","QD","6C","6H","2S"],["JS","JH","JD","JC","8D"]],[["7S","7D","4H"],["TH","TC","5S","5D","KC"],["8C","8S","8H","AD","2D"]],[["KS","7H","2C"],["4S","4C","6D","TD","AS"],["QH","QC","9D","9C","3S"]],[["KD","7C","2H"],["3D","3H","AH","6S","KH"],["4D","AC","5H","5C","TS"]]],"sel":[null,null,null,null]},{"label":"C 三墩平","cards":[[["KH","KC","2S"],["TH","TC","5S","5D","AH"],["JS","JH","JD","JC","8D"]],[["3D","3H","7D"],["6C","6H","5H","5C","2D"],["8C","8S","8H","7S","AD"]],[["KS","7H","2C"],["4S","4C","6D","TD","AS"],["QH","QC","9D","9C","3S"]],[["KD","7C","2H"],["4H","4D","6S","TS","AC"],["QS","QD","9S","9H","3C"]]],"sel":[null,null,null,null]},{"label":"D 甲代摆","cards":[[["3C","2S","8D"],["9S","9H","QS","6C","6H"],["QD","JS","JH","JD","JC"]],[["7S","7D","4H"],["TH","TC","5S","5D","KC"],["8C","8S","8H","AD","2D"]],[["KS","7H","2C"],["4S","4C","6D","TD","AS"],["QH","QC","9D","9C","3S"]],[["KD","7C","2H"],["3D","3H","4D","6S","KH"],["AH","AC","5H","5C","TS"]]],"sel":[null,null,null,null]},{"label":"E 丁代摆","cards":[[["9S","9H","3C"],["QS","QD","6C","6H","2S"],["JS","JH","JD","JC","8D"]],[["7S","7D","4H"],["TH","TC","5S","5D","KC"],["8C","8S","8H","AD","2D"]],[["KS","7H","2C"],["4S","4C","6D","TD","AS"],["QH","QC","9D","9C","3S"]],[["KD","AC","TS"],["7C","3D","4D","6S","5C"],["2H","3H","KH","AH","5H"]]],"sel":[null,null,null,null]},{"label":"F 仅甲换牌","cards":[[["4H","3H","3D"],["4S","3S","4D","8S","8H"],["JS","JH","JD","JC","KC"]],[["9S","7S","2H"],["5S","5D","8D","3C","4C"],["KS","KH","QH","QS","2D"]],[["9H","7C","2C"],["6H","6C","5C","7H","9D"],["TH","TD","TC","QC","KD"]],[["2S","5H","7D"],["6S","6D","8C","TS","QD"],["AS","AH","AD","AC","9C"]]],"sel":[null,null,null,null]},{"label":"F 甲丁均换","cards":[[["4H","3H","3D"],["4S","3S","4D","8S","8H"],["JS","JH","JD","JC","KC"]],[["9S","7S","2H"],["5S","5D","8D","3C","4C"],["KS","KH","QH","QS","2D"]],[["9H","7C","2C"],["6H","6C","5C","7H","9D"],["TH","TD","TC","QC","KD"]],[["AS","5H","7D"],["6S","6D","8C","TS","QD"],["2S","AH","AD","AC","9C"]]],"sel":[null,null,null,null]},{"label":"F 初始摆法","cards":[[["3S","3H","3D"],["4S","4H","4D","8S","8H"],["JS","JH","JD","JC","KC"]],[["9S","7S","2H"],["5S","5D","8D","3C","4C"],["KS","KH","QH","QS","2D"]],[["9H","7C","2C"],["6H","6C","5C","7H","9D"],["TH","TD","TC","QC","KD"]],[["2S","5H","7D"],["6S","6D","8C","TS","QD"],["AS","AH","AD","AC","9C"]]],"sel":[null,null,null,null]},{"label":"F 仅丁换牌","cards":[[["3S","3H","3D"],["4S","4H","4D","8S","8H"],["JS","JH","JD","JC","KC"]],[["9S","7S","2H"],["5S","5D","8D","3C","4C"],["KS","KH","QH","QS","2D"]],[["9H","7C","2C"],["6H","6C","5C","7H","9D"],["TH","TD","TC","QC","KD"]],[["AS","5H","7D"],["6S","6D","8C","TS","QD"],["2S","AH","AD","AC","9C"]]],"sel":[null,null,null,null]},{"label":"F 中墩铁支","cards":[[["3S","3H","3D"],["4S","4H","4D","8S","4C"],["JS","JH","JD","JC","KC"]],[["9S","7S","2H"],["5S","5D","8D","3C","8H"],["KS","KH","QH","QS","2D"]],[["9H","7C","2C"],["6H","6C","5C","7H","9D"],["TH","TD","TC","QC","KD"]],[["2S","5H","7D"],["6S","6D","8C","TS","QD"],["AS","AH","AD","AC","9C"]]],"sel":[null,null,null,null]},{"label":"G 普通牌上界","cards":[[["3S","3D","3H"],["4S","5S","6S","7S","8S"],["9H","TH","JH","QH","KH"]],[["AD","KD","TS"],["KC","AH","2S","4D","2H"],["6C","JS","TC","JC","5C"]],[["JD","QD","8D"],["5H","2C","8C","5D","AS"],["3C","9S","9C","7D","6H"]],[["8H","AC","2D"],["4H","KS","9D","6D","4C"],["7H","7C","TD","QS","QC"]]],"sel":[null,null,null,null]},{"label":"H 混合局","cards":[[["2S","3S","4S"],["5S","6S","7S","8S","9S"],["TS","JS","QS","KS","AS"]],[["AD","TD","6C"],["6H","2C","QH","AH","KD"],["JD","8C","JC","2H","3C"]],[["4D","3H","TC"],["2D","7C","QC","9H","AC"],["5C","8H","5H","4C","9C"]],[["TH","4H","3D"],["8D","QD","KH","5D","JH"],["7H","6D","7D","9D","KC"]]],"sel":["S01",null,null,null]},{"label":"I 同水报到","cards":[[["8H","9H","TH"],["JH","QH","KH","AH","8D"],["9D","TD","JD","QD","KD"]],[["2S","3S","4S"],["5S","6S","7S","2C","3C"],["4C","5C","6C","7C","8S"]],[["8C","9C","TC"],["JC","QC","KC","AC","9S"],["TS","JS","QS","KS","AS"]],[["2H","3H","4H"],["5H","6H","7H","2D","3D"],["4D","5D","6D","7D","AD"]]],"sel":["S06","S07","S06","S08"]},{"label":"J 不同水数","cards":[[["2S","3S","4S"],["5S","6S","7S","8S","9S"],["TS","JS","QS","KS","AS"]],[["2H","3D","4C"],["5H","6D","7C","8H","9D"],["TC","JH","QD","KC","AH"]],[["2D","3C","4H"],["5D","6C","7H","8D","9C"],["TH","JD","QC","KH","AD"]],[["2C","3H","4D"],["5C","6H","7D","8C","9H"],["TD","JC","QH","KD","AC"]]],"sel":["S01","S02","S02","S02"]},{"label":"K 三家报到","cards":[[["2S","3S","4S"],["5S","6S","7S","8S","9S"],["TS","JS","QS","KS","AS"]],[["2H","3H","4H"],["5H","6H","7H","8H","9H"],["TH","JH","QH","KH","AH"]],[["2D","3D","4D"],["5D","6D","7D","8D","9D"],["TD","JD","QD","KD","AD"]],[["2C","3C","4C"],["5C","6C","7C","8C","9C"],["TC","JC","QC","KC","AC"]]],"sel":["S01","S01","S01",null]},{"label":"K2 两家报到","cards":[[["2S","3S","4S"],["5S","6S","7S","8S","9S"],["TS","JS","QS","KS","AS"]],[["2H","3H","4H"],["5H","6H","7H","8H","9H"],["TH","JH","QH","KH","AH"]],[["2D","3D","4D"],["5D","6D","7D","8D","9D"],["TD","JD","QD","KD","AD"]],[["2C","3C","4C"],["5C","6C","7C","8C","9C"],["TC","JC","QC","KC","AC"]]],"sel":["S01","S01",null,null]}],DESC={"S01":"同一花色集齐 2 至 A 全部 13 个点数。","S02":"集齐 2 至 A 全部 13 个点数，花色不全相同。","S03":"J、Q、K、A 合计至少 12 张，允许全部 13 张。","S04":"可分成三组，须在同一分法中每组都同花且连续。","S05":"3 组四条加 1 张单牌。","S06":"所有牌均在 8 至 A 之间，含 8。","S07":"所有牌均在 2 至 8 之间，含 8。","S08":"全红或全黑，可混合同色的两种花色。","S09":"4 组三条加 1 张单牌。","S10":"5 个点数各成一对，另 1 个点数成三条。","S11":"6 个点数各成一对，加 1 张单牌。","S12":"可分成三组各自连续的牌，花色不限，允许同花顺。","S13":"可分成三组同花，组间花色不限，允许同花顺。"},ICONS={"LogOut":"<path d=\"m16 17 5-5-5-5\"/><path d=\"M21 12H9\"/><path d=\"M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4\"/>","BookOpen":"<path d=\"M12 7v14\"/><path d=\"M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z\"/>","History":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/><path d=\"M12 7v5l4 2\"/>","Clock3":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6h4\"/>","RotateCcw":"<path d=\"M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8\"/><path d=\"M3 3v5h5\"/>","Undo2":"<path d=\"M9 14 4 9l5-5\"/><path d=\"M4 9h10.5a5.5 5.5 0 0 1 5.5 5.5a5.5 5.5 0 0 1-5.5 5.5H11\"/>","Sparkles":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/><path d=\"M20 2v4\"/><path d=\"M22 4h-4\"/><circle cx=\"4\" cy=\"20\" r=\"2\"/>","Crown":"<path d=\"M11.562 3.266a.5.5 0 0 1 .876 0L15.39 8.87a1 1 0 0 0 1.516.294L21.183 5.5a.5.5 0 0 1 .798.519l-2.834 10.246a1 1 0 0 1-.956.734H5.81a1 1 0 0 1-.957-.734L2.02 6.02a.5.5 0 0 1 .798-.519l4.276 3.664a1 1 0 0 0 1.516-.294z\"/><path d=\"M5 21h14\"/>","Spade":"<path d=\"M12 18v4\"/><path d=\"M2 14.499a5.5 5.5 0 0 0 9.591 3.675.6.6 0 0 1 .818.001A5.5 5.5 0 0 0 22 14.5c0-2.29-1.5-4-3-5.5l-5.492-5.312a2 2 0 0 0-3-.02L5 8.999c-1.5 1.5-3 3.2-3 5.5\"/>","Swords":"<polyline points=\"14.5 17.5 3 6 3 3 6 3 17.5 14.5\"/><line x1=\"13\" x2=\"19\" y1=\"19\" y2=\"13\"/><line x1=\"16\" x2=\"20\" y1=\"16\" y2=\"20\"/><line x1=\"19\" x2=\"21\" y1=\"21\" y2=\"19\"/><polyline points=\"14.5 6.5 18 3 21 3 21 6 17.5 9.5\"/><line x1=\"5\" x2=\"9\" y1=\"14\" y2=\"18\"/><line x1=\"7\" x2=\"4\" y1=\"17\" y2=\"20\"/><line x1=\"3\" x2=\"5\" y1=\"19\" y2=\"21\"/>","SlidersHorizontal":"<path d=\"M10 5H3\"/><path d=\"M12 19H3\"/><path d=\"M14 3v4\"/><path d=\"M16 17v4\"/><path d=\"M21 12h-9\"/><path d=\"M21 19h-5\"/><path d=\"M21 5h-7\"/><path d=\"M8 10v4\"/><path d=\"M8 12H3\"/>","Settings2":"<path d=\"M14 17H5\"/><path d=\"M19 7h-9\"/><circle cx=\"17\" cy=\"17\" r=\"3\"/><circle cx=\"7\" cy=\"7\" r=\"3\"/>","Layers":"<path d=\"M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z\"/><path d=\"M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12\"/><path d=\"M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17\"/>","Check":"<path d=\"M20 6 9 17l-5-5\"/>","X":"<path d=\"M18 6 6 18\"/><path d=\"m6 6 12 12\"/>","Award":"<path d=\"m15.477 12.89 1.515 8.526a.5.5 0 0 1-.81.47l-3.58-2.687a1 1 0 0 0-1.197 0l-3.586 2.686a.5.5 0 0 1-.81-.469l1.514-8.526\"/><circle cx=\"12\" cy=\"8\" r=\"6\"/>","Clock":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 6v6l4 2\"/>","ChevronsRight":"<path d=\"m6 17 5-5-5-5\"/><path d=\"m13 17 5-5-5-5\"/>","CircleAlert":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><line x1=\"12\" x2=\"12\" y1=\"8\" y2=\"12\"/><line x1=\"12\" x2=\"12.01\" y1=\"16\" y2=\"16\"/>","CircleCheck":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","Hand":"<path d=\"M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2\"/><path d=\"M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2\"/><path d=\"M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8\"/><path d=\"M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15\"/>","ClipboardList":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\"/><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\"/><path d=\"M12 11h4\"/><path d=\"M12 16h4\"/><path d=\"M8 11h.01\"/><path d=\"M8 16h.01\"/>","Play":"<path d=\"M5 5a2 2 0 0 1 3.008-1.728l11.997 6.998a2 2 0 0 1 .003 3.458l-12 7A2 2 0 0 1 5 19z\"/>","WifiOff":"<path d=\"M12 20h.01\"/><path d=\"M8.5 16.429a5 5 0 0 1 7 0\"/><path d=\"M5 12.859a10 10 0 0 1 5.17-2.69\"/><path d=\"M19 12.859a10 10 0 0 0-2.007-1.523\"/><path d=\"M2 8.82a15 15 0 0 1 4.177-2.643\"/><path d=\"M22 8.82a15 15 0 0 0-11.288-3.764\"/><path d=\"m2 2 20 20\"/>","Wifi":"<path d=\"M12 20h.01\"/><path d=\"M2 8.82a15 15 0 0 1 20 0\"/><path d=\"M5 12.859a10 10 0 0 1 14 0\"/><path d=\"M8.5 16.429a5 5 0 0 1 7 0\"/>","LockKeyhole":"<circle cx=\"12\" cy=\"16\" r=\"1\"/><rect x=\"3\" y=\"10\" width=\"18\" height=\"12\" rx=\"2\"/><path d=\"M7 10V7a5 5 0 0 1 10 0v3\"/>","ArrowDownUp":"<path d=\"m3 16 4 4 4-4\"/><path d=\"M7 20V4\"/><path d=\"m21 8-4-4-4 4\"/><path d=\"M17 4v16\"/>","ChevronRight":"<path d=\"m9 18 6-6-6-6\"/>","ChevronDown":"<path d=\"m6 9 6 6 6-6\"/>","ArrowUpDown":"<path d=\"m21 16-4 4-4-4\"/><path d=\"M17 20V4\"/><path d=\"m3 8 4-4 4 4\"/><path d=\"M7 4v16\"/>","Shuffle":"<path d=\"m18 14 4 4-4 4\"/><path d=\"m18 2 4 4-4 4\"/><path d=\"M2 18h1.973a4 4 0 0 0 3.3-1.7l5.454-8.6a4 4 0 0 1 3.3-1.7H22\"/><path d=\"M2 6h1.972a4 4 0 0 1 3.6 2.2\"/><path d=\"M22 18h-6.041a4 4 0 0 1-3.3-1.8l-.359-.45\"/>","ArrowLeft":"<path d=\"m12 19-7-7 7-7\"/><path d=\"M19 12H5\"/>","TriangleAlert":"<path d=\"m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3\"/><path d=\"M12 9v4\"/><path d=\"M12 17h.01\"/>","Trophy":"<path d=\"M10 14.66v1.626a2 2 0 0 1-.976 1.696A5 5 0 0 0 7 21.978\"/><path d=\"M14 14.66v1.626a2 2 0 0 0 .976 1.696A5 5 0 0 1 17 21.978\"/><path d=\"M18 9h1.5a1 1 0 0 0 0-5H18\"/><path d=\"M4 22h16\"/><path d=\"M6 9a6 6 0 0 0 12 0V3a1 1 0 0 0-1-1H7a1 1 0 0 0-1 1z\"/><path d=\"M6 9H4.5a1 1 0 0 1 0-5H6\"/>","LoaderCircle":"<path d=\"M21 12a9 9 0 1 1-6.219-8.56\"/>","Users":"<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><path d=\"M16 3.128a4 4 0 0 1 0 7.744\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/>","ListRestart":"<path d=\"M21 5H3\"/><path d=\"M7 12H3\"/><path d=\"M7 19H3\"/><path d=\"M12 18a5 5 0 0 0 9-3 4.5 4.5 0 0 0-4.5-4.5c-1.33 0-2.54.54-3.41 1.41L11 14\"/><path d=\"M11 10v4h4\"/>","PanelBottom":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"M3 15h18\"/>","CirclePlus":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 12h8\"/><path d=\"M12 8v8\"/>","MoreHorizontal":"<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>","Eye":"<path d=\"M2.062 12.348a1 1 0 0 1 0-.696 10.75 10.75 0 0 1 19.876 0 1 1 0 0 1 0 .696 10.75 10.75 0 0 1-19.876 0\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","CheckCheck":"<path d=\"M18 6 7 17l-5-5\"/><path d=\"m22 10-7.5 7.5L13 16\"/>","RotateCw":"<path d=\"M21 12a9 9 0 1 1-9-9c2.52 0 4.93 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/>","RefreshCw":"<path d=\"M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8\"/><path d=\"M21 3v5h-5\"/><path d=\"M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16\"/><path d=\"M8 16H3v5\"/>","SquareCheck":"<rect width=\"18\" height=\"18\" x=\"3\" y=\"3\" rx=\"2\"/><path d=\"m9 12 2 2 4-4\"/>","Pause":"<rect x=\"14\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/><rect x=\"5\" y=\"3\" width=\"5\" height=\"18\" rx=\"1\"/>","Coins":"<path d=\"M13.744 17.736a6 6 0 1 1-7.48-7.48\"/><path d=\"M15 6h1v4\"/><path d=\"m6.134 14.768.866-.5 2 3.464\"/><circle cx=\"16\" cy=\"8\" r=\"6\"/>","ArrowRight":"<path d=\"M5 12h14\"/><path d=\"m12 5 7 7-7 7\"/>","TimerOff":"<path d=\"M10 2h4\"/><path d=\"M4.6 11a8 8 0 0 0 1.7 8.7 8 8 0 0 0 8.7 1.7\"/><path d=\"M7.4 7.4a8 8 0 0 1 10.3 1 8 8 0 0 1 .9 10.2\"/><path d=\"m2 2 20 20\"/><path d=\"M12 12v-2\"/>","LayoutGrid":"<rect width=\"7\" height=\"7\" x=\"3\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"3\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"14\" y=\"14\" rx=\"1\"/><rect width=\"7\" height=\"7\" x=\"3\" y=\"14\" rx=\"1\"/>","WandSparkles":"<path d=\"m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72\"/><path d=\"m14 7 3 3\"/><path d=\"M5 6v4\"/><path d=\"M19 14v4\"/><path d=\"M10 2v2\"/><path d=\"M7 8H3\"/><path d=\"M21 16h-4\"/><path d=\"M11 3H9\"/>","MousePointerClick":"<path d=\"M14 4.1 12 6\"/><path d=\"m5.1 8-2.9-.8\"/><path d=\"m6 12-1.9 2\"/><path d=\"M7.2 2.2 8 5.1\"/><path d=\"M9.037 9.69a.498.498 0 0 1 .653-.653l11 4.5a.5.5 0 0 1-.074.949l-4.349 1.041a1 1 0 0 0-.74.739l-1.04 4.35a.5.5 0 0 1-.95.074z\"/>","Eraser":"<path d=\"M21 21H8a2 2 0 0 1-1.42-.587l-3.994-3.999a2 2 0 0 1 0-2.828l10-10a2 2 0 0 1 2.829 0l5.999 6a2 2 0 0 1 0 2.828L12.834 21\"/><path d=\"m5.082 11.09 8.828 8.828\"/>","Info":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M12 16v-4\"/><path d=\"M12 8h.01\"/>","ChevronUp":"<path d=\"m18 15-6-6-6 6\"/>","Plus":"<path d=\"M5 12h14\"/><path d=\"M12 5v14\"/>","List":"<path d=\"M3 5h.01\"/><path d=\"M3 12h.01\"/><path d=\"M3 19h.01\"/><path d=\"M8 5h13\"/><path d=\"M8 12h13\"/><path d=\"M8 19h13\"/>","Minus":"<path d=\"M5 12h14\"/>","Zap":"<path d=\"M4 14a1 1 0 0 1-.78-1.63l9.9-10.2a.5.5 0 0 1 .86.46l-1.92 6.02A1 1 0 0 0 13 10h7a1 1 0 0 1 .78 1.63l-9.9 10.2a.5.5 0 0 1-.86-.46l1.92-6.02A1 1 0 0 0 11 14z\"/>","DoorOpen":"<path d=\"M11 20H2\"/><path d=\"M11 4.562v16.157a1 1 0 0 0 1.242.97L19 20V5.562a2 2 0 0 0-1.515-1.94l-4-1A2 2 0 0 0 11 4.561z\"/><path d=\"M11 4H8a2 2 0 0 0-2 2v14\"/><path d=\"M14 12h.01\"/><path d=\"M22 20h-3\"/>","UserRound":"<circle cx=\"12\" cy=\"8\" r=\"5\"/><path d=\"M20 21a8 8 0 0 0-16 0\"/>","ListChecks":"<path d=\"M13 5h8\"/><path d=\"M13 12h8\"/><path d=\"M13 19h8\"/><path d=\"m3 17 2 2 4-4\"/><path d=\"m3 7 2 2 4-4\"/>","Hourglass":"<path d=\"M5 22h14\"/><path d=\"M5 2h14\"/><path d=\"M17 22v-4.172a2 2 0 0 0-.586-1.414L12 12l-4.414 4.414A2 2 0 0 0 7 17.828V22\"/><path d=\"M7 2v4.172a2 2 0 0 0 .586 1.414L12 12l4.414-4.414A2 2 0 0 0 17 6.172V2\"/>","AlignJustify":"<path d=\"M3 5h18\"/><path d=\"M3 12h18\"/><path d=\"M3 19h18\"/>","CircleX":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m15 9-6 6\"/><path d=\"m9 9 6 6\"/>","Timer":"<line x1=\"10\" x2=\"14\" y1=\"2\" y2=\"2\"/><line x1=\"12\" x2=\"15\" y1=\"14\" y2=\"11\"/><circle cx=\"12\" cy=\"14\" r=\"8\"/>","ArrowUpRight":"<path d=\"M7 7h10v10\"/><path d=\"M7 17 17 7\"/>","Dices":"<rect width=\"12\" height=\"12\" x=\"2\" y=\"10\" rx=\"2\" ry=\"2\"/><path d=\"m17.92 14 3.5-3.5a2.24 2.24 0 0 0 0-3l-5-4.92a2.24 2.24 0 0 0-3 0L10 6\"/><path d=\"M6 18h.01\"/><path d=\"M10 14h.01\"/><path d=\"M15 6h.01\"/><path d=\"M18 9h.01\"/>","SquareStack":"<path d=\"M4 10c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h4c1.1 0 2 .9 2 2\"/><path d=\"M10 16c-1.1 0-2-.9-2-2v-4c0-1.1.9-2 2-2h4c1.1 0 2 .9 2 2\"/><rect width=\"8\" height=\"8\" x=\"14\" y=\"14\" rx=\"2\"/>","Maximize2":"<path d=\"M15 3h6v6\"/><path d=\"m21 3-7 7\"/><path d=\"m3 21 7-7\"/><path d=\"M9 21H3v-6\"/>","Minimize2":"<path d=\"m14 10 7-7\"/><path d=\"M20 10h-6V4\"/><path d=\"m3 21 7-7\"/><path d=\"M4 14h6v6\"/>","Settings":"<path d=\"M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915\"/><circle cx=\"12\" cy=\"12\" r=\"3\"/>","MoveRight":"<path d=\"M18 8L22 12L18 16\"/><path d=\"M2 12H22\"/>","Flag":"<path d=\"M4 22V4a1 1 0 0 1 .4-.8A6 6 0 0 1 8 2c3 0 5 2 7.333 2q2 0 3.067-.8A1 1 0 0 1 20 4v10a1 1 0 0 1-.4.8A6 6 0 0 1 16 16c-3 0-5-2-8-2a6 6 0 0 0-4 1.528\"/>","Pin":"<path d=\"M12 17v5\"/><path d=\"M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z\"/>","CalendarDays":"<path d=\"M8 2v4\"/><path d=\"M16 2v4\"/><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\"/><path d=\"M3 10h18\"/><path d=\"M8 14h.01\"/><path d=\"M12 14h.01\"/><path d=\"M16 14h.01\"/><path d=\"M8 18h.01\"/><path d=\"M12 18h.01\"/><path d=\"M16 18h.01\"/>","Sparkle":"<path d=\"M11.017 2.814a1 1 0 0 1 1.966 0l1.051 5.558a2 2 0 0 0 1.594 1.594l5.558 1.051a1 1 0 0 1 0 1.966l-5.558 1.051a2 2 0 0 0-1.594 1.594l-1.051 5.558a1 1 0 0 1-1.966 0l-1.051-5.558a2 2 0 0 0-1.594-1.594l-5.558-1.051a1 1 0 0 1 0-1.966l5.558-1.051a2 2 0 0 0 1.594-1.594z\"/>","ArrowDown":"<path d=\"M12 5v14\"/><path d=\"m19 12-7 7-7-7\"/>","ArrowUp":"<path d=\"m5 12 7-7 7 7\"/><path d=\"M12 19V5\"/>","GalleryHorizontalEnd":"<path d=\"M2 7v10\"/><path d=\"M6 5v14\"/><rect width=\"12\" height=\"18\" x=\"10\" y=\"3\" rx=\"2\"/>","CheckCircle2":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"m9 12 2 2 4-4\"/>","OctagonAlert":"<path d=\"M12 16h.01\"/><path d=\"M12 8v4\"/><path d=\"M15.312 2a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586l-4.688-4.688A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2z\"/>","ChevronsUp":"<path d=\"m17 11-5-5-5 5\"/><path d=\"m17 18-5-5-5 5\"/>"};
+const Engine = (() => {
+  'use strict';
+  const S = {
+    S01:{name:'至尊青龙',value:26}, S02:{name:'一条龙（杂色）',value:13},
+    S03:{name:'十二皇族',value:12}, S04:{name:'三同花顺',value:18},
+    S05:{name:'三分天下',value:16}, S06:{name:'全大',value:10},
+    S07:{name:'全小',value:10}, S08:{name:'凑一色',value:10},
+    S09:{name:'四套三条',value:6}, S10:{name:'五对三条',value:5},
+    S11:{name:'六对半',value:3}, S12:{name:'三顺子',value:3},
+    S13:{name:'三同花',value:3}
+  };
+  const J = {
+    J01:{name:'冲三',value:2}, J02:{name:'中墩葫芦',value:1},
+    J03:{name:'中墩铁支',value:7}, J04:{name:'中墩同花顺',value:9},
+    J05:{name:'尾墩铁支',value:4}, J06:{name:'尾墩同花顺',value:5}
+  };
+  const ranks = '23456789TJQKA', suits = 'SHDC';
+  const types = ['', '散牌', '对子', '两对', '三条', '顺子', '同花', '葫芦', '铁支', '同花顺'];
+  const awards = [{4:'J01'}, {7:'J02',8:'J03',9:'J04'}, {8:'J05',9:'J06'}];
+  const priority = Object.keys(S).sort((a,b) => S[b].value - S[a].value || a.localeCompare(b));
+  const all = 8191;
+  function check(cards, size) {
+    if (!Array.isArray(cards) || cards.length !== size || new Set(cards).size !== size ||
+        !cards.every(c => typeof c === 'string' && c.length === 2 && ranks.includes(c[0]) && suits.includes(c[1]))) {
+      throw Error('牌面有误，请核对张数、点数、花色与重复牌');
+    }
+  }
+  // 每张牌用一个二进制位标识。按原始发牌顺序生成所有分墩，保留同牌力时的首个方案。
+  function combinations(count) {
+    const masks = [];
+    function visit(from, left, mask) {
+      if (!left) { masks.push(mask); return; }
+      for (let i=from; i<=13-left; i++) visit(i+1, left-1, mask | (1<<i));
+    }
+    visit(0, count, 0);
+    return masks;
+  }
+  const heads = combinations(3), fives = combinations(5);
+  const layouts = new Uint32Array(72072);
+  let pos = 0;
+  for (const h of heads) for (const m of fives) if (!(h&m)) layouts[pos++] = h | (m<<13);
+  const cache = new Map();
+  const freq = new Uint8Array(15);
+  const ranksOf = cards => cards.map(c => 2 + ranks.indexOf(c[0]));
+  const suitsOf = cards => cards.map(c => suits.indexOf(c[1]));
+  // 最高四位为普通牌型，随后从高到低放置逐项比较点数。三张顺子及同花仅作报到标记。
+  function evaluate(rr, ss, mask, n, flags) {
+    freq.fill(0);
+    let lo=15, hi=0, suitBits=0, distinct=0;
+    for (let bits=mask; bits; bits &= bits-1) {
+      const i=31-Math.clz32(bits & -bits), r=rr[i];
+      if (!freq[r]++) distinct++;
+      suitBits |= 1<<ss[i];
+      if (r<lo) lo=r;
+      if (r>hi) hi=r;
+    }
+    const flush = (suitBits & (suitBits-1)) === 0;
+    const wheel = hi===14 && lo===2 && freq[3] && (n===3 || (freq[4] && freq[5]));
+    const run = distinct===n && (hi-lo===n-1 || wheel);
+    if (flags) flags[mask] = (run?1:0) | (flush?2:0);
+    if (n===5 && run) return ((flush ? 9 : 5)<<20) | ((wheel?5:hi)<<16);
+    let four=0, triple=0, big=0, small=0, singles=0, places=0;
+    for (let r=hi; r>=lo; r--) {
+      if (freq[r]===4) four=r;
+      else if (freq[r]===3) triple=r;
+      else if (freq[r]===2) { if (big) small=r; else big=r; }
+      else if (freq[r]===1) { singles=(singles<<4)|r; places++; }
+    }
+    if (four) return (8<<20)|(four<<16)|(singles<<12);
+    if (triple && big) return (7<<20)|(triple<<16)|(big<<12);
+    if (n===5 && flush) return (6<<20)|singles;
+    if (triple) return (4<<20)|(triple<<16)|(singles<<8);
+    if (small) return (3<<20)|(big<<16)|(small<<12)|(singles<<8);
+    if (big) return (2<<20)|(big<<16)|(singles<<(16-places*4));
+    return (1<<20)|(singles<<(20-places*4));
+  }
+  function value(row) {
+    const n = row.length;
+    if (n!==3 && n!==5) throw Error('每墩应为三张或五张牌');
+    check(row, n);
+    return evaluate(ranksOf(row), suitsOf(row), (1<<n)-1, n);
+  }
+  function name(row) {
+    if (!Array.isArray(row) || (row.length!==3 && row.length!==5)) return '';
+    const t = value(row)>>>20;
+    return t===4 && row.length===3 ? '冲三' : types[t];
+  }
+  // 头中同型时仅比较共有项。五张多出的单张不影响相等判定。
+  function cross(head, mid) {
+    const t = head>>>20;
+    const bits = t===1 ? 8 : t===2 ? 12 : 16;
+    return (head>>>bits)-(mid>>>bits);
+  }
+  function compare(a,b) {
+    const x=value(a), y=value(b);
+    const d=a.length===b.length ? x-y : a.length===3 ? cross(x,y) : -cross(y,x);
+    return d>0?1:d<0?-1:0;
+  }
+  function analyze(cards) {
+    check(cards,13);
+    const key = cards.join('');
+    if (cache.has(key)) return cache.get(key);
+    const rr=ranksOf(cards), ss=suitsOf(cards);
+    const count = new Uint8Array(15);
+    for (const r of rr) count[r]++;
+    const dist = [...count].filter(Boolean).sort((a,b)=>b-a).join('');
+    const oneSuit = ss.every(s=>s===ss[0]);
+    const hits = {
+      S01:oneSuit, S02:!oneSuit && dist.length===13,
+      S03:rr.filter(r=>r>=11).length>=12, S05:dist==='4441',
+      S06:Math.min(...rr)>=8, S07:Math.max(...rr)<=8,
+      S08:ss.every(s=>(s===1 || s===2)===(ss[0]===1 || ss[0]===2)),
+      S09:dist==='33331', S10:dist==='322222', S11:dist==='2222221'
+    };
+    const val = new Uint32Array(all+1), flags = new Uint8Array(all+1);
+    for (const h of heads) val[h]=evaluate(rr,ss,h,3,flags);
+    for (const f of fives) val[f]=evaluate(rr,ss,f,5,flags);
+    const proofMasks = {};
+    let winner = null, first=-1, second=-1, third=-1;
+    for (let p=0; p<layouts.length; p++) {
+      const packed=layouts[p], h=packed&all, m=packed>>>13, t=all^h^m;
+      const match=flags[h]&flags[m]&flags[t];
+      if (match) {
+        if ((match&1) && !hits.S12) {hits.S12=true; proofMasks.S12=[h,m,t];}
+        if ((match&2) && !hits.S13) {hits.S13=true; proofMasks.S13=[h,m,t];}
+        if (match===3 && !hits.S04) {hits.S04=true; proofMasks.S04=[h,m,t];}
+      }
+      const tail=val[t], mid=val[m], head=val[h];
+      if (tail<first || mid>tail || cross(head,mid)>0) continue;
+      if (tail>first || mid>second || (mid===second && head>third)) {
+        first=tail; second=mid; third=head; winner=[h,m,t];
+      }
+    }
+    if (!winner) throw Error('未找到可用摆法');
+    const entry = {winner,hits,proofMasks};
+    if (cache.size>=40) cache.delete(cache.keys().next().value);
+    cache.set(key,entry);
+    return entry;
+  }
+  function pick(cards,off=[]) {
+    const hits=analyze(cards).hits;
+    return priority.find(id=>hits[id] && !off.includes(id)) || null;
+  }
+  function unpack(cards,masks) {
+    return masks.map(mask=>cards.filter((_,i)=>mask&(1<<i)));
+  }
+  function best(cards) {return unpack(cards,analyze(cards).winner);}
+  function proof(cards,id) {
+    if (!['S04','S12','S13'].includes(id)) return null;
+    const masks=analyze(cards).proofMasks[id];
+    return masks ? unpack(cards,masks) : null;
+  }
+  function score(cards,sel,off=[]) {
+    if (!Array.isArray(cards) || cards.length!==4 || !Array.isArray(sel) || sel.length!==4) throw Error('需要四名玩家的锁牌结果');
+    for (const rows of cards) {
+      if (!Array.isArray(rows) || rows.length!==3 || !rows.every((r,k)=>Array.isArray(r) && r.length===(k?5:3))) throw Error('分墩张数有误');
+    }
+    check(cards.flat(2),52);
+    const rows=cards.map((hand,i)=>{
+      if (sel[i]!=null) {
+        if (!S[sel[i]] || pick(hand.flat(),off)!==sel[i]) throw Error('报到牌型与本局有效项不符');
+        return null;
+      }
+      const v=hand.map(value);
+      if (cross(v[0],v[1])>0 || v[1]>v[2]) throw Error('倒水，请调整摆法');
+      return v;
+    });
+    const pairs=[], hits=[0,0,0,0], total=[0,0,0,0];
+    for (let i=0; i<3; i++) for (let j=i+1; j<4; j++) {
+      const pair={i,j,delta:[],base:0,mult:1,bonuses:[],net:0};
+      pairs.push(pair);
+      if (sel[i] || sel[j]) {
+        const a=sel[i]?S[sel[i]].value:0, b=sel[j]?S[sel[j]].value:0;
+        pair.net = a>b ? a : b>a ? -b : 0;
+        continue;
+      }
+      for (let k=0; k<3; k++) {
+        const a=rows[i][k], b=rows[j][k], d=Math.sign(a-b);
+        pair.delta.push(d);
+        pair.base+=d;
+        if (!d) continue;
+        const id=awards[k][(d>0?a:b)>>>20];
+        if (id && !off.includes(id)) pair.bonuses.push({id,value:d*J[id].value});
+      }
+      if (Math.abs(pair.base)===3) {
+        hits[pair.base>0?i:j]++;
+        pair.mult=2;
+      }
+    }
+    const shots=hits.reduce((sum,n)=>sum+n,0);
+    const sweep=sel.some(Boolean) ? -1 : hits.indexOf(3);
+    for (const p of pairs) {
+      if (p.delta.length) {
+        if (p.i===sweep || p.j===sweep) p.mult=4;
+        p.net=p.base*p.mult+p.bonuses.reduce((sum,x)=>sum+x.value,0);
+      }
+      total[p.i]+=p.net;
+      total[p.j]-=p.net;
+    }
+    if (pairs.length!==6 || total.reduce((s,n)=>s+n,0)!==0) throw Error('结算数据不完整');
+    return {total,shots,sweep,pairs};
+  }
+  return {S,J,name,compare,pick,best,proof,score};
+})();
+
+function portrait(index) {
+  if (!portrait.faces) {
+    const pair = shape => shape + '<g transform="translate(100 0) scale(-1 1)">' + shape + '</g>';
+    const frame = (bg, glow, body, art) => `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" aria-hidden="true" focusable="false" stroke-linecap="round" stroke-linejoin="round">
+      <circle cx="50" cy="50" r="50" fill="${bg}"/>
+      <circle cx="46" cy="42" r="40" fill="${glow}"/>
+      <path d="M15 85.7Q23 71 50 71Q77 71 85 85.7A50 50 0 0 1 15 85.7" fill="${body}"/>
+      ${art}</svg>`;
+    const cat = frame('#339da5', '#65d9ca', '#16425c', `
+      ${pair('<path fill="#20647b" d="M19 88Q26 79 35 77L48 99Q31 98 19 88"/>')}
+      <path fill="#ffcb60" d="M31 73H69L50 97Z"/>
+      <path fill="#fff1ce" d="M35 80L50 97L65 80"/>
+      <path fill="#ffbb43" stroke="#ac511e" stroke-width="2.6" d="M16 44Q13 29 18 15Q22 12 38 25Q50 21 62 25Q78 12 82 15Q87 29 84 44Q91 52 91 63L84 61L89 70L80 69Q73 85 50 86Q27 85 20 69L11 70L16 61L9 63Q9 52 16 44Z"/>
+      <path fill="#ffda78" d="M19 42Q16 28 20 17Q28 20 37 28Q48 24 62 27Q73 17 81 17Q67 24 63 33Q31 31 19 42"/>
+      ${pair('<path fill="#c96027" d="M22 36Q21 29 22 21L34 29Q26 31 22 36"/><path fill="#ff9573" d="M23 34L24 26L29 30Z"/><path fill="#df7821" d="M33 29L40 26L42 36Q37 35 33 29M12 54L29 56L16 60Z"/>')}
+      <path fill="#de7623" d="M45 24Q50 23 55 24L50 36Z"/>
+      <path fill="#fff3d6" d="M17 63Q27 69 38 64Q50 58 62 64Q73 69 83 63Q74 85 50 85Q26 85 17 63"/>
+      ${pair('<path fill="#20253a" d="M10 41Q26 37 44 40Q49 41 49 45Q48 63 33 64Q17 65 15 48L10 47Z"/><path fill="#365779" d="M19 44Q30 41 44 44L42 50Q33 47 20 51Z"/><path fill="#99e4e5" d="M29 43H35L25 55L22 52Z"/><path d="M22 69L7 67M24 73L12 76" fill="none" stroke="#8d481f" stroke-width="2.5"/>')}
+      <path d="M43 45Q50 42 57 45" fill="none" stroke="#20253a" stroke-width="5"/>
+      <path fill="#663530" d="M45 65Q50 63 55 65Q56 68 50 71Q44 68 45 65"/>
+      <path d="M50 69V73Q46 78 41 73M50 73Q56 78 61 71" fill="none" stroke="#663530" stroke-width="2.7"/>
+    `);
+    const fox = frame('#7962af', '#b4a2e9', '#923a2a', `
+      <path d="M24 80Q34 76 50 77Q66 76 76 80L65 97Q50 102 35 97Z" fill="#ff9140"/>
+      <path fill="#fff3d8" d="M31 79Q50 91 69 79L61 94L57 91L50 100L43 91L39 94Z"/>
+      ${pair('<path fill="#532d38" d="M14 48Q11 28 22 11Q27 9 43 34Z"/><path fill="#ef7332" d="M15 45Q14 32 20 20L27 22L32 18L42 34Z"/><path fill="#823539" d="M19 43L23 22L36 33Z"/><path fill="#ffc9a5" d="M20 41L24 28L33 34Z"/>')}
+      <path fill="#ff8c39" stroke="#a14227" stroke-width="2.4" d="M8 54L15 50Q23 28 42 27L38 21Q53 21 61 27Q78 29 85 50L92 54L86 56L93 62Q83 75 65 80L50 88L35 80Q17 75 7 62L14 56Z"/>
+      <path fill="#ffb55b" d="M17 49Q26 29 46 29L43 23Q61 27 63 34L51 32L55 39Q37 30 17 49"/>
+      ${pair('<path fill="#c34a29" d="M13 52Q21 46 31 44L22 51L33 51L47 69L25 67Z"/><path fill="#fff2d7" d="M8 62L15 57Q31 56 44 67L50 71V87L34 79Q15 73 8 62"/><path fill="#ffd9b3" d="M8 62Q15 66 27 67L22 70L39 74L50 85V87Q17 78 8 62"/><path fill="#452a31" d="M22 47Q32 47 43 56Q29 64 22 47"/><path fill="#ffe6a4" d="M28 51L39 56Q32 59 28 51"/><circle fill="#382339" cx="34" cy="54" r="3.6"/><circle fill="white" cx="35" cy="53" r="1.1"/><path fill="#fff3d6" d="M31 42Q31 36 38 40L43 46Z"/>')}
+      <path fill="#fff2d7" d="M37 71L50 55L63 71L50 86Z"/>
+      <path fill="#452a31" d="M42 68Q43 65 50 65Q57 65 58 68Q58 71 50 76Q42 71 42 68"/>
+      <path fill="none" stroke="#47283a" stroke-width="2.4" d="M50 74V77Q56 80 60 75"/>
+    `);
+    const panda = frame('#49898c', '#9ce4d4', '#203344', `
+      <path fill="#e6b953" d="M28 81L50 89L72 81L64 95L50 91L36 95Z"/>
+      <circle cx="50" cy="90" r="6" fill="#c88939"/>
+      ${pair('<circle fill="#192737" cx="25" cy="27" r="16"/><circle fill="#395265" cx="25" cy="27" r="10"/>')}
+      <path fill="#d4e6e5" stroke="#213141" stroke-width="2.5" d="M11 57Q14 21 50 21Q86 21 89 57Q92 85 50 87Q8 85 11 57Z"/>
+      <path fill="#fffdf4" d="M13 55Q17 22 50 22Q78 22 85 51Q85 79 49 81Q11 78 13 55Z"/>
+      ${pair('<path fill="#233044" d="M20 52Q26 38 38 43Q48 48 37 62Q23 75 18 62Q17 57 20 52"/><ellipse fill="#101b2d" cx="33" cy="55" rx="7.5" ry="8.5"/><circle fill="#fff" cx="31" cy="52" r="3.1"/><ellipse cx="25" cy="68" rx="6.5" ry="3" fill="#ffa88c"/>')}
+      <path fill="#16263a" d="M44 64Q50 61 56 64Q57 69 50 70Q43 69 44 64"/>
+      <path d="M50 69V72Q44 78 40 72M50 72Q56 78 60 72" fill="none" stroke="#192737" stroke-width="2.6"/>
+      <path fill="#a93441" d="M15 47Q25 17 54 21Q75 22 88 39L72 35Q48 30 15 47"/>
+      <path fill="#ed5251" d="M14 44Q16 37 21 32Q46 21 78 28L87 37Q54 27 14 44"/>
+      <path fill="#fbd67d" d="M51 23L57 29L51 35L45 29Z"/>
+    `);
+    const owl = frame('#c5833f', '#f8c660', '#223751', `
+      <path fill="#6586a0" d="M25 64H75L69 95Q50 104 31 95Z"/>
+      <path fill="#daeceb" d="M36 78H64L61 94L50 89L39 94Z"/>
+      <path fill="#47627f" stroke="#213351" stroke-width="2.6" d="M14 38L16 16L34 26Q50 17 66 26L84 16L86 38Q95 45 90 62Q85 82 50 87Q15 82 10 62Q5 45 14 38Z"/>
+      <path fill="#8fabc1" d="M18 23L42 38L50 26L58 38L82 23L74 45L50 62L26 45Z"/>
+      ${pair('<path fill="#ecf4ed" d="M50 54Q28 25 15 41Q6 55 21 70Q29 77 42 77L50 86Z"/><circle fill="#1a3049" cx="31" cy="54" r="16.5"/><circle fill="#ffc852" cx="31" cy="54" r="13.1"/><circle fill="#182436" cx="33" cy="54" r="8.7"/><circle fill="#fffef0" cx="30" cy="51" r="3.7"/><path d="M12 27Q33 30 49 48L46 53Q30 36 15 40Z" fill="#263d58"/><path d="M18 22L44 42L24 33Z" fill="#b5cedd"/>')}
+      <path d="M42 63L50 57L58 63L50 77Z" fill="#e87e27"/>
+      <path d="M42 63L50 57L52 65L50 74Z" fill="#ffd15b"/>
+    `);
+    portrait.faces = [cat, fox, panda, owl];
+  }
+  return portrait.faces[index] || portrait.faces[0];
+}
+
+function court(rank, red) {
+  const ink='#14233c', blue='#234e80', rust='#be3430', gilt='#edb83a', pale='#ffe9a0', paper='#fffef8', skin='#ffebcd';
+  const robe=red?rust:blue, accent=red?blue:rust, field=red?rust:ink;
+  const p=(d,f='none',w=1.35,s=ink)=>'<path d="'+d+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>';
+  const dot=(x,y,r,f,s=ink,w=1)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+f+'" stroke="'+s+'" stroke-width="'+w+'"/>';
+  const gem=(x,y,w,h,c)=>p('M'+x+' '+(y-h)+'l'+w+' '+h+' -'+w+' '+h+' -'+w+' -'+h+'Z',c,1);
+  const coat =
+    p('M1 48V41Q3 35 14 32L23 29 38 31Q53 32 59 41V48Z',robe) +
+    p('M1 48V41L5 36 16 48ZM59 48V41L54 36 43 48Z',accent) +
+    p('M3 44L7 48M6 41L13 48M57 44L53 48M54 41L47 48','none',1.6,gilt) +
+    p('M6 36L12 33 26 48H17ZM29 48L40 31 48 33 38 48Z',gilt) +
+    p('M9 35L21 48M44 33L34 48','none',1.5,ink) +
+    p('M12 32L19 29H32L39 32 27 45Z',paper) +
+    p('M17 33L27 40 35 33 27 45Z',accent) +
+    gem(13,40,2.5,3.7,accent) + gem(39,40,2.5,3.7,accent);
+  const fist =
+    p('M45 37Q43 34 46 32L50 31Q54 31 54 34V38L52 40H47Z',skin) +
+    p('M50 34H54M50 36.5H54M45 34L49 33 50 35 47 37','none',1) +
+    p('M44 38L55 39 54 43 43 42Z',gilt) +
+    p('M43 42L54 43 55 48H40Z',robe)+p('M46 43L45 48M50 43L49 48','none',1.6,paper);
+  const sword =
+    p('M46 28V7L49.5 1 53 7V28Z',paper) +
+    p('M49.5 3V28H53V8Z','#90b5d5',.95) +
+    p('M47.5 28H52V39H47.5Z',rust) +
+    p('M40 30V26L47 27 49.5 24 52 27 59 26V30L52 29 49.5 32 47 29Z',gilt) +
+    gem(49.5,28,2,2.6,accent);
+  const king =
+    p('M12 9Q5 15 8 21Q3 21 6 27L3 31Q9 35 16 32L31 34Q39 36 43 30L39 27Q43 23 38 20Q39 12 34 9Z',ink) +
+    p('M10 15Q7 22 12 22Q6 25 11 28L8 31M35 15Q39 19 34 22Q41 25 35 28L39 31','none',1.35,gilt) +
+    p('M13 11L32 10 33 20 30 28 22 33 14 26Z',skin) +
+    p('M14 17L18 16 20 17M24 17L27 16 31 17M22 18L20 22 23 22','none',1.2) +
+    dot(17.5,18.7,1.2,ink,ink,0) + dot(27.5,18.7,1.2,ink,ink,0) +
+    p('M13 21L16 25Q19 21 22 24Q26 21 29 25L33 20 34 30 31 29 30 35 27 33 24 39 19 34 17 36 15 30 12 31Z',ink) +
+    p('M16 26Q20 22 23 25Q25 22 29 26M16 28L19 32M29 28L28 32M22 30L24 35','none',1.25,pale) +
+    p('M20 27Q22 26 25 27Q22 29 20 27Z',paper,.5) +
+    p('M11 13L6 2 16 7 22 1 28 7 39 2 34 13Z',gilt) +
+    p('M10 10Q22 7 35 10L34 14Q22 11 11 14Z',pale) +
+    gem(22,8,3.2,4,accent) + dot(14,11,1.3,field) + dot(30,11,1.3,field);
+  const queen =
+    p('M13 8Q4 14 6 23Q-1 28 6 34Q9 39 16 34L34 33Q42 36 41 27Q36 23 38 19Q39 11 30 8Z',gilt) +
+    p('M12 12Q5 19 10 24Q3 26 8 32Q12 34 12 30Q8 31 10 27M34 14Q38 20 34 23Q41 26 37 31Q32 32 35 28','none',1.25) +
+    p('M19 27V32L16 34 26 39 33 34 29 31 28 26Z',skin) +
+    p('M12 14Q19 14 22 10Q26 14 32 15L30 24Q28 29 21 32Q15 29 13 25Z',skin) +
+    p('M13 18L16 17 19 18M23 18L27 17 30 18M20 19L18 23 21 23','none',1.1) +
+    p('M14 19L17 20 19 19M24 19L26 20 29 19','none',1.6) +
+    p('M18 26Q20 24 23 26Q20 29 18 26Z',rust,.5,rust) +
+    gem(12,25,2.2,3.5,accent) + gem(32,25,2.2,3.5,accent) +
+    p('M10 14L7 5 15 9Q16 5 22 2Q28 5 29 9L37 5 34 14Q22 9 10 14Z',field) +
+    p('M10 14Q22 7 34 14L33 16Q22 11 11 16Z',gilt) +
+    gem(22,7,3.3,5,gilt)+dot(22,7,1.4,paper) +
+    p('M17 34Q25 44 33 34','none',2,gilt) + gem(26,38,2.6,3.8,field);
+  const bloom =
+    p('M49 14V36','none',2.2) +
+    p('M49 29Q42 29 41 23Q48 22 49 29ZM49 26Q57 26 58 20Q51 19 49 26Z',blue) +
+    p('M46 10C43 2 55 2 52 10C59 4 63 16 54 15C62 19 53 25 49 18C47 25 36 21 44 15C36 16 38 5 46 10Z',rust) +
+    dot(49,13,4,gilt) + dot(49,13,1.6,ink);
+  const jack =
+    p('M14 13L35 10Q41 13 37 20Q43 22 39 26L42 31 36 34 29 32 24 38 18 34Z',ink) +
+    p('M34 16Q30 22 36 23Q30 26 35 30M29 24L27 31','none',1.5,gilt) +
+    p('M13 14L27 13 30 19Q35 17 33 22L29 24 28 30 32 32 23 37 18 34 19 31 13 31 12 26 9 25 13 20Z',skin) +
+    p('M13 18L18 17 21 18M13 20H18M12 27H17M19 31L24 29M30 22L32 20','none',1.25) +
+    dot(15.5,20.6,1.2,ink,ink,0) +
+    p('M25 15L27 22 30 17 35 15Z',ink) +
+    p('M9 13Q5 9 10 7Q20 2 34 7L37 14Z',field) +
+    p('M29 11Q31 0 43 2L40 6 36 6 38 7 30 13Z',pale) +
+    p('M28 12L40 3','none',1.15) +
+    p('M4 14Q15 10 34 11L36 16 21 15 6 18Z',gilt) + gem(28,13,2.7,3.5,accent) +
+    p('M14 32L23 36 30 30 36 33 27 41 17 37Z',paper) +
+    p('M17 33L19 37M22 35L25 39M28 32L30 36M31 31L33 34','none',1.2);
+  const spear =
+    p('M47 14H51V39H47Z',gilt) +
+    p('M49 2L54 11 51 19H47L44 11Z',paper) +
+    p('M49 3V18L53 11Z',blue,.95) +
+    p('M46 17Q41 18 41 13Q37 23 44 26L46 22ZM52 17Q57 18 57 13Q62 23 55 26L52 22Z',accent) +
+    p('M45 18H53V22H45Z',gilt);
+  const bust=coat+(rank==='K'?king+sword:rank==='Q'?queen+bloom:jack+spear)+fist;
+  const middle=p('M2 47H58V49H2Z',gilt,.8) + gem(30,48,8,5.4,ink) + gem(30,48,4,3,gilt);
+  return '<svg viewBox="0 0 60 96" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><g stroke-linejoin="round" stroke-linecap="round" transform="'+(red?'translate(0 0)':'translate(60 0) scale(-1 1)')+'">'+bust+'<g transform="rotate(180 30 48)">'+bust+'</g>'+middle+'</g></svg>';
+}
+
+const $=id=>document.getElementById(id), seats=['甲','乙','丙','丁'], rows=['头墩','中墩','尾墩'], caps=[3,5,5], suits={S:'♠',H:'♥',D:'♦',C:'♣'}, fullSuits={S:'黑桃',H:'红桃',D:'方块',C:'梅花'};
+const labels=['标准局','停用尾墩铁支奖励','一墩平局','三墩全平','甲超时代摆','丁超时代摆','仅甲换牌','甲丁均换','三墩加水','仅丁换牌','中墩铁支','普通牌上界','至尊青龙','同水报到','报到水数不同','三家报到','两家报到','随机发牌'];
+const codes=['A','A2','B','C','D','E','F1','F2','F3','F4','F5','G','H','I','J','K','K2','R'];
+const sceneSeat=[0,0,2,2,0,3,0,0,0,0,0,0,0,0,0,3,2,0];
+const hints=[
+'按示例摆法确认，观察甲对三家的打枪、全垒打和尾墩铁支奖励。',
+'同样的牌，尾墩铁支仍会赢牌，但 J05 已停用。','观察丙对丁头墩平局，中尾均胜。','观察丙对丁三墩同点，双方均不加水。','甲倒水后模拟超时，或直接使用推荐摆牌。','丁的代摆会改变其他组合是否全垒打。',
+'甲仅以尾墩铁支加水，未全垒打。','甲只获尾墩铁支奖励，同时全垒打。','甲获冲三、中墩葫芦、尾墩铁支奖励。','三墩奖金叠加，甲全垒打。','观察中墩铁支与尾墩铁支奖励的差别。','冲三与两墩同花顺同时获奖。',
+'确认至尊青龙报到，或放弃后尝试普通摆牌。','四家分别报到，检查同水不同编号。','检查高水报到者能否收取自身全额水数。','丁放弃报到，按普通牌结算。','丙放弃报到与丁逐墩比较。','每次重新洗牌，三名模拟玩家按同一规则报到或摆牌。'];
+const cp=x=>JSON.parse(JSON.stringify(x)), ids=[0,1,2,3], now=()=>Date.now(), sign=n=>n>0?'+'+n:String(n).replace('-','−'),tone=n=>n>0?'pos':n<0?'neg':'';
+const icon=(n,size=18)=>`<svg class="ico" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
+const btn=(a,t,ic='',cl='soft',disabled=false,title='')=>`<button type="button" class="${cl}" data-act="${a}" ${disabled?'disabled':''} ${title?'title="'+title+'" aria-label="'+title+'"':''}>${ic?icon(ic):''}${t?'<span>'+t+'</span>':''}</button>`;
+const av=(n)=>`<span class="avatar">${portrait(n)}</span>`;
+const split13=h=>[h.slice(0,3),h.slice(3,8),h.slice(8,13)];
+const player=(i,m=g.me)=>seats[i]+(i===m?'（我）':'');
+const empty=()=>[[],[],[]], cmps=a=>a.flat().length;
+const isFinal=()=>['done','void'].includes(g.phase);
+const inRound=()=>['deal','play','send','locked','show','pending','review'].includes(g.phase);
+const editable=()=>['preview','play'].includes(g.phase)&&!g.offline&&!g.away;
+const left=()=>g.phase==='play'?Math.max(0,Math.ceil((g.end-now())/1000)):60;
+const hand=()=>g.deal.filter(c=>!g.lanes.flat().includes(c));
+const special=()=>!g.gaveUp&&g.pick;
+function check(b=g.lanes){
+  const bad=[];
+  for(let i=0;i<2;i++)if(b[i].length===caps[i]&&b[i+1].length===5&&Engine.compare(b[i],b[i+1])>0)bad.push(i);
+  const complete=b.every((r,k)=>r.length===caps[k])&&new Set(b.flat()).size===13&&b.flat().every(x=>g.deal.includes(x));
+  return {ok:complete&&!bad.length,bad,complete};
+}
+let g,modal='',room={p:1,rev:1,closed:false,low:false,delay:false},balances=[1000,1000,1000,1000],log=[],nextId=10386,noticeTimer;
+const saveKey='tzpoker-sss-local-prototype-06-r7';
+function save(){try{sessionStorage.setItem(saveKey,JSON.stringify({g,log,balances,room,nextId}))}catch{}}
+function restore(){try{let v=JSON.parse(sessionStorage.getItem(saveKey));if(!v||!v.g)return false;({g,log,balances,room,nextId}=v);g.selected=[];return true}catch{return false}}
+function notice(text){
+  clearTimeout(noticeTimer);$('notices').textContent=text;
+  noticeTimer=setTimeout(()=>$('notices').textContent='',2400);
+}
+function getCase(n){
+  if(n<17)return cp(SETS[n]);
+  const deck=[...'23456789TJQKA'].flatMap(r=>[...'SHDC'].map(s=>r+s));
+  for(let j=51;j>0;j--){let k=Math.floor(Math.random()*(j+1));[deck[j],deck[k]]=[deck[k],deck[j]]}
+  const deals=ids.map(t=>deck.slice(13*t,13*t+13));
+  return {cards:deals.map(h=>Engine.best(h)),sel:deals.map(h=>Engine.pick(h)),ordered:deals[0]};
+}
+function setup(n=0,phase='preview'){
+  const game=getCase(n),me=sceneSeat[n],off=n===1?['J05']:[];
+  let deal=game.ordered||([4,5].includes(n)?SETS[0]:game).cards[me].flat();
+  let pick=Engine.pick(deal,off);
+  g={phase,n,me,off,deal,pick,lanes:empty(),synced:empty(),saved:0,selected:[],sorted:false,
+    target:cp(game.cards[me]),cards:game.cards,sel:game.sel,gaveUp:false,away:false,offline:false,
+    id:nextId,p:room.p,rev:room.rev,how:'',accept:false,at:0,end:0,lockAt:0,settled:false};
+  g.sel[me]=null;g.cards[me]=split13(deal);
+  modal='';hist=null;$('notices').textContent='';render();
+}
+function ready(){setup(g.n,'ready')}
+function admit(){
+  if(room.closed){notice('房间已关闭，暂时不能开局');return false}
+  if(room.low||balances.some(v=>v<78*room.p)){notice('本桌积分不足，未发牌。可在“更多”中重置演示积分');return false}
+  if(g.rev!==room.rev||g.p!==room.p){g.accept=false;g.phase='ready';g.diff=[g.p,room.p];g.p=room.p;g.rev=room.rev;render();return false}
+  return true;
+}
+function begin(instant=false){
+  if(!['preview','checking'].includes(g.phase)||!admit())return false;
+  g.id=nextId++;g.start=now();g.away=false;g.offline=false;g.phase='deal';g.at=now()+1550;
+  if(instant)openPlay();else render();return true;
+}
+function openPlay(){
+  g.phase='play';g.end=now()+60000;g.at=0;g.selected=[];g.lanes=empty();g.synced=empty();
+  if(g.pick&&!g.away&&!g.offline)modal='special';
+  render();
+}
+function sync(b){
+  if(!editable()||g.phase!=='play'||now()>=g.end){tick();return}
+  const used=b.flat();
+  if(b.some((r,i)=>r.length>caps[i])||!used.every(x=>g.deal.includes(x))||new Set(used).size!==used.length)return;
+  g.selected=[];g.lanes=b;g.synced=cp(b);g.saved++;render();
+}
+function applyDemo(key){
+  if(g.phase==='preview')begin(true);
+  if(!editable()||g.phase!=='play')return;
+  modal='';
+  if(key==='example'){
+    if(g.pick&&SETS[g.n]?.sel[g.me]){if(special()){modal='special';render();return}sync(Engine.best(g.deal));return}
+    sync(cp(g.target));notice('已填入示例摆法，可继续调整');
+  }else{
+    let v=[4,5].includes(g.n)?cp(SETS[0].cards[g.me]):(g.pick?Engine.best(g.deal):cp(g.target));
+    let b=[v[0],v[2],v[1]];
+    if(!check(b).bad.length){const top=Engine.best(g.deal);b=[top[0],top[2],top[1]]}
+    sync(b);
+  }
+}
+function choose(c){
+  if(g.phase==='preview')begin(true);
+  if(!editable()||modal||!hand().includes(c))return;
+  const i=g.selected.indexOf(c);
+  if(i>=0)g.selected.splice(i,1);else g.selected.push(c);
+  render();
+}
+function move(k){
+  if(!g.selected.length){notice('先点选手牌，再点要放入的墩');return}
+  const rest=caps[k]-g.lanes[k].length;
+  if(g.selected.length>rest){notice(rows[k]+'只剩 '+rest+' 个空位，已保留选牌');return}
+  let b=cp(g.lanes);b[k].push(...g.selected);sync(b);
+}
+function commit(mode,force=false){
+  if(g.phase!=='play'||(!force&&(g.offline||g.away)))return;
+  const timed=force||now()>=g.end;
+  if(timed){
+    const legal=check(g.synced).ok;
+    g.lanes=legal?cp(g.synced):Engine.best(g.deal);
+    g.how=legal?'超时沿用草稿':'超时自动代摆';
+    g.cards[g.me]=cp(g.lanes);g.sel[g.me]=null;
+  }else if(mode==='special'){
+    if(!special())return;
+    g.how='确认报到';g.sel[g.me]=g.pick;
+    g.cards[g.me]=Engine.proof(g.deal,g.pick)||split13(g.deal);
+    g.lanes=empty();
+  }else{
+    if(!check().ok)return;
+    if(special()&&mode!=='waive'){openModal('waiveLock');return}
+    g.gaveUp=!!g.pick;g.how='手动摆牌';g.cards[g.me]=cp(g.lanes);g.sel[g.me]=null;
+  }
+  g.selected=[];g.lockAt=now();g.phase=timed?'locked':'send';g.at=now()+(timed?800:410);
+  hist=null;modal='';render()
+}
+function startReveal(){
+  g.phase='show';g.step=g.sel.some(Boolean)?-1:0;g.at=now()+1280;
+  render();
+}
+function pending(){
+  g.phase='pending';g.at=room.delay?0:now()+1150;render();
+}
+function finish(voided=false){
+  if(!['pending','review'].includes(g.phase)||g.settled)return;
+  let data=null;
+  if(!voided){
+    try{
+      data=Engine.score(g.cards,g.sel,g.off);
+      if(data.pairs.length!==6||new Set(data.pairs.map(r=>r.i+'-'+r.j)).size!==6||data.total.some((v,i)=>{
+        const group=data.pairs.filter(a=>a.i===i||a.j===i);
+        return v< -78||v>84||group.length!==3||group.reduce((a,b)=>a+(b.i===i?b.net:-b.net),0)!==v
+      }))throw Error();
+    }catch{g.phase='review';g.at=0;render();return}
+  }
+  g.phase=voided?'void':'done';g.at=0;g.settled=true;g.data=data;g.completed=now();
+  if(data)data.total.forEach((v,i)=>balances[i]+=v*g.p);
+  if(!log.some(x=>x.id===g.id))log=[cp(g),...log].slice(0,40);
+  room.delay=false;render()
+}
+function tick(){
+  const t=now(),p=g.phase;
+  if(p==='play'){
+    if(t>=g.end){commit('',true);return}
+    clockUpdate();
+  }
+  if(!g.at||t<g.at)return;
+  if(p==='checking'){if(!begin(false)&&g.phase==='checking'){g.phase='ready';g.at=0;render()}}
+  else if(p==='deal')openPlay();
+  else if(p==='send'){g.phase='locked';g.at=t+Math.max(100,Math.min(g.end-t-17000,1550));render()}
+  else if(p==='locked')startReveal();
+  else if(p==='show'){if(g.step>=2||g.sel.every(Boolean))pending();else{g.step++;g.at=t+1280;render()}}
+  else if(p==='pending'&&!room.delay)finish();
+}
+
+function card(c,action='',state='',num=0){
+ const r=c[0],s=c[1],red='HD'.includes(s),v=r==='T'?'10':r,u=suits[s],label=fullSuits[s]+v;
+ const corner=`<span class="corner">${v}<small>${u}</small></span>`;
+ const pipmap={A:[[0,0]],2:[[0,-1],[0,1]],3:[[0,-1],[0,0],[0,1]],4:[[-1,-1],[1,-1],[-1,1],[1,1]],6:[[-1,-1],[1,-1],[-1,0],[1,0],[-1,1],[1,1]],8:[[-1,-1],[1,-1],[-1,-.34],[1,-.34],[-1,.34],[1,.34],[-1,1],[1,1]]};
+ pipmap[5]=[...pipmap[4],[0,0]];pipmap[7]=[...pipmap[6],[0,-.5]];pipmap[9]=[...pipmap[8],[0,0]];pipmap.T=[...pipmap[8],[0,-.66],[0,.66]];
+ const face=pipmap[r]?pipmap[r].map(([x,y])=>`<i style="left:${50+x*17}%;top:${50+y*33}%;transform:translate(-50%,-50%) rotate(${y>0?180:0}deg)">${u}</i>`).join(''):court(r,red);
+ const tag=action?'button':'span';
+ return `<${tag} class="card ${state} ${red?'red':''} r${r}" data-c="${c}" style="--i:${num}" ${action?'data-act="'+action+'"':''} aria-label="${label}" ${action.startsWith('pick:')?'aria-pressed="'+state.includes('chosen')+'"':''}>${corner}<span class="face">${face}</span>${corner}</${tag}>`
+}
+const cardsmall=h=>`<span class="minicards">${h.map(c=>`<b class="${'HD'.includes(c[1])?'red':''}">${c[0]==='T'?'10':c[0]}${suits[c[1]]}</b>`).join('')}</span>`;
+function bar(){
+ return `<header><div class="wrap"><div class="brand"><span class="mark">♠</span><strong>TZ<span>Poker</span></strong></div><h1>十三水</h1><div class="roominfo">${room.closed?'房间已关闭':'四人系统房'} <b>·</b> 每水 ${g.p} 分 ${g.off.length?' · J05 停用':''}</div><div class="spacer"></div>${!['ready','checking'].includes(g.phase)&&!g.away?'<div class="serial"># '+g.id+'</div>':''}${btn('rules','规则','BookOpen','navbtn',false,'玩法规则')+btn('history','战绩','History','navbtn',false,'我的战绩')+(!g.away?btn('exit',isFinal()?'大厅':'离桌','LogOut','navbtn',false,'返回大厅'):'')}</div></header>`
+}
+function statusOf(idx){
+ let p=g.phase;
+ if(p==='preview')return '已就座';
+ if(p==='deal')return '发牌中';
+ if(p==='ready'||p==='checking')return g.diff||g.reconfirm?'待准备':'已准备';
+ return (g.end-now())<([41000,30500,17000][idx]||1)||p==='locked'&&idx<2?'已锁牌':'摆牌中';
+}
+function rivals(){
+ return `<div class="rivals">${ids.filter(i=>i!==g.me).map((i,j)=>`<div class="rival">${av(i)}<div><strong>玩家${seats[i]}</strong><span class="rstat" data-r="${j}">${statusOf(j)}</span></div><div class="backs" aria-hidden="true"><i></i><i></i><i></i></div></div>`).join('')}</div>`
+}
+function clockUpdate(){
+ let s=left();
+ document.querySelectorAll('[data-time]').forEach(el=>{if(el.textContent!==String(s))el.textContent=s});
+ document.querySelectorAll('.timer').forEach(el=>{el.style.setProperty('--pro',s/60);el.classList.toggle('last',s<=10)});
+ if(g.phase==='play')document.querySelectorAll('[data-r]').forEach(el=>{let v=statusOf(+el.dataset.r);if(el.textContent!==v)el.textContent=v})
+}
+function lane(k,checkup){
+ const deck=g.lanes[k],full=deck.length===caps[k],bad=checkup.bad.some(i=>i===k||i+1===k),can=editable(),num=caps[k];
+ const label=bad?'倒水':full?Engine.name(deck):deck.length+' / '+num;
+ const slot=(c,i)=>c?card(c,can?'back:'+c:''):`<span class="slot"><i>${g.selected.length?'+':['♠','♥','♣'][k]}</i></span>`;
+ return `<div class="lane ${bad?'bad':''} ${full?'full':''} ${can&&g.selected.length&&!full?'drop':''}" data-zone="${k}">
+  <button class="lanetitle" data-act="zone:${k}" ${can?'':'disabled'}>${rows[k]}<small>${caps[k]} 张</small></button><div class="slots">${Array.from({length:num},(_,i)=>slot(deck[i],i)).join('')}</div>
+  <span class="tagline">${full&&bad?Engine.name(deck)+'<br>':''}${label}</span></div>`;
+}
+function play(){
+ const c=check(),p=g.phase,lock=['send','locked'].includes(p),pre=p==='preview',dealing=p==='deal',sel=g.selected.length;
+ let h=hand();if(g.sorted)h=h.sort((a,b)=>'AKQJT98765432'.indexOf(a[0])-'AKQJT98765432'.indexOf(b[0]));
+ const msg=c.bad.length?rows[c.bad[0]]+'强于'+rows[c.bad[0]+1]+'，请调整':sel?'已选 '+sel+' 张，点目标墩放入':c.ok?'摆牌有效，确认后不可更改':'点选手牌，再点要放入的墩';
+ let center=`<div class="zones">${rows.map((_,i)=>lane(i,c)).join('')}</div>`;
+ if(lock&&g.sel[g.me])center=`<div class="specialface">${icon('Crown',46)}<h2>${Engine.S[g.pick].name}</h2><p>${p==='send'?'报到提交中':'报到成功 · 无需摆牌'}</p>${cardsmall(g.deal)}</div>`;
+ return `<section class="playfield ${p}">${rivals()}
+ <div class="mainarea">
+ <aside class="timebox">
+ ${lock||dealing?`<div class="stamp">${icon(dealing?'Layers':p==='send'?'LoaderCircle':'LockKeyhole',34)}</div><strong>${dealing?'正在发牌':p==='send'?'提交中':'已锁牌'}</strong>`:`<div class="timer" style="--pro:${left()/60}"><div><b data-time>${left()}</b><small>秒</small></div></div><strong>${pre?'准备摆牌':'剩余时间'}</strong>`}
+ <span class="fine">${pre?'操作后开始计时':lock?g.how:dealing?'检测特殊牌中':'到点自动处理'}</span>
+ </aside>
+ ${center}
+ <aside class="acts">
+ ${lock?`<h3>${p==='send'?'正在确认':'等待其他玩家'}</h3><p>${p==='send'?'请勿重复提交':'全员锁牌后统一揭牌'}</p>`:dealing?'<p>四家检测完成后<br>统一开始计时</p>':`
+ ${!pre&&special()?btn('special','可报'+Engine.S[g.pick].name,'Crown','specialact'):''}
+ ${btn('best','推荐摆牌','WandSparkles','glass')}
+ ${btn('reset','重置','RotateCcw','glass',!cmps(g.lanes)&&!sel)}
+ ${pre?btn('start','开始摆牌','Play','primary'):btn('confirm','确认摆牌','Check','primary',!c.ok)}`}
+ </aside></div>
+ <div class="tray">
+ <div class="handbar"><div class="myname">${av(g.me)}<b>我 · ${seats[g.me]}</b>${!lock?'<span>待摆 '+h.length+' 张</span>':''}</div>
+ <div class="instruction ${c.bad.length?'neg':''}">${lock?(g.how==='超时自动代摆'?'倒计时结束，已自动摆牌':g.how==='超时沿用草稿'?'倒计时结束，已沿用最后的合法草稿':''):dealing?'正在发牌，请稍候':pre?'点选手牌或开始摆牌，限时 60 秒':msg}</div>
+ <div class="handright">${!pre&&!dealing&&!lock?'<span class="sync">'+icon('CheckCheck',16)+'已同步</span>':''}${!lock&&!dealing?btn('sort',g.sorted?'发牌序':'按点数','ArrowDownUp','sortbtn'):''}</div></div>
+ <div class="handcards ${dealing?'anim':''}">${!lock&&h.length?h.map((k,i)=>card(k,dealing?'':'pick:'+k,g.selected.includes(k)?'chosen':'',i)).join(''):`<div class="emptyhand">${icon(lock?'LockKeyhole':c.bad.length?'CircleAlert':'CircleCheck',24)}${lock?(p==='send'?'等待确认结果':'本局牌面已锁定'):c.bad.length?'点击已放入的牌可撤回':'已摆齐 13 张，点牌可撤回'}</div>`}</div>
+ </div></section>`
+}
+function toolbar(){
+ return `<footer><div class="console"><div class="labtag">${icon('SlidersHorizontal',16)}原型演示</div>${btn('scenes',codes[g.n]+' · '+labels[g.n]+icon('ChevronDown',14),'','casebtn')}
+ ${btn('restart','重演','RotateCcw','tool')+btn('prepare','入座准备','Users','tool',room.closed||inRound())+btn('sample','示例摆法','LayoutGrid','tool',!editable())+btn('bad','倒水','TriangleAlert','tool',!editable())+btn('timeout','模拟超时','TimerOff','tool',!['play','preview'].includes(g.phase)||g.away)+btn('net',g.offline?'重连':'断线',g.offline?'Wifi':'WifiOff','tool',!inRound()||g.away)+btn('more','更多','Settings2','tool')}</div></footer>`
+}
+function waiting(){
+ let busy=g.phase==='checking',pool=(room.low?78*g.p-1:balances[g.me]),need=78*g.p;
+ return `<section class="playfield waiting">${rivals()}<div class="paper readycard">
+ <div class="minihead">四人系统房 · 规则版本 ${g.rev}</div><h2>${room.closed?'房间已关闭':busy?'正在核对开局条件':g.diff?'本房规则已更新':'入座准备'}</h2>
+ ${g.diff?`<p>每水 ${g.diff[0]} 分 → ${g.p} 分，预留 ${78*g.diff[0]} 分 → ${need} 分。<br>原准备已清空，请先确认新规则。</p>`:'<p>4 人 · 每人 13 张 · 60 秒 · 仅基础水翻倍</p>'}
+ <div class="figs"><span>每水分值<b>${g.p} 分</b></span><span>本局预留<b>${need} 分</b></span><span>可用积分<b>${pool} 分</b></span></div>
+ <p class="${pool<need?'neg':''}">${room.closed?'停止入座和续局':pool<need?'还差 '+(need-pool)+' 分，本局无法开始':busy?'已准备 4 / 4 · 正在核对预留':g.diff||g.reconfirm?'已准备 0 / 4 · 入场至少 '+need+' 分':'已准备 3 / 4 · 入场至少 '+need+' 分'}</p>
+ <div class="duo">${btn('rules','本房规则','BookOpen')+btn(busy?'cancelReady':g.diff?'agree':'ready',busy?'取消准备':g.diff?'确认新规则':'准备',busy?'X':'Check','primary',room.closed||pool<need)}</div>
+ </div></section>`
+}
+function lobby(){
+ return `<section class="middle"><div class="paper readycard"><div class="minihead">TZPoker · 游戏大厅</div><h2>十三水</h2>
+ <p>${inRound()?'局号 '+g.id+' · '+phaseLabel(g.phase):room.closed?'暂无开放房间':'四人系统房 · 每水 '+room.p+' 分 · 60 秒'}</p>
+ ${!inRound()&&!room.closed?`<div class="figs"><span>已入座<b>3 / 4</b></span><span>入场至少<b>${78*room.p} 分</b></span><span>本局预留<b>${78*room.p} 分</b></span></div>`:''}
+ <div class="duo">${btn('history','我的战绩','History')+btn('return',inRound()?'返回牌局':'加入房间','LogIn','primary',room.closed&&!inRound())}</div></div></section>`
+}
+
+const phaseLabel=p=>({send:'提交中',locked:'已锁牌',play:'摆牌中',deal:'发牌中',show:'比牌中',pending:'结算中',review:'复核中',done:'已结算',void:'已作废'}[p]||'等待准备');
+function reveal(){
+ const ordinary=ids.filter(i=>!g.sel[i]),s=g.step;
+ return `<section class="reveal"><div class="sectiontop"><div><p class="minihead">全员已锁牌</p><h2>${s<0?'特殊牌报到':'比牌 · '+rows[s]}</h2></div>
+ <div class="steps">${[...(g.sel.some(Boolean)?['报到']:[]),...(ordinary.length?rows:[])].map(z=>`<span class="${(s<0?'报到':rows[s])===z?'on':''}">${z}</span>`).join('')}</div>${btn('skip','跳过动画','ChevronsRight')}</div>
+ <div class="showgrid">${[g.me,...ids.filter(i=>i!==g.me)].map(i=>{
+  const id=g.sel[i];
+  return `<div class="showcol ${i===g.me?'mine':''}"><div class="who">${av(i)}<strong>${player(i)}</strong></div>
+  ${id?`<div class="wash">${icon('Crown',35)}<h3>${Engine.S[id].name}</h3><p>报到 · ${Engine.S[id].value} 水</p><div class="showall">${g.cards[i].map(cardsmall).join('')}</div></div>`:
+   g.cards[i].map((h,k)=>`<div class="showlane ${s===k?'focus':''}"><span>${rows[k]} · ${k<=s?Engine.name(h):'待揭牌'}</span>${k<=s?cardsmall(h):'<div class="rears">'+'<i></i>'.repeat(h.length)+'</div>'}</div>`).join('')}</div>`
+ }).join('')}</div></section>`
+}
+const timeStr=stamp=>new Date(stamp).toLocaleString('zh-CN',{hour12:false});
+function suspending(){
+ const v=g.phase==='void',r=g.phase==='review';
+ return `<section class="middle"><div class="paper readycard"><i class="statusicon">${icon(v?'CircleX':r?'ClipboardList':'Hourglass',43)}</i>
+ <div class="minihead">局号 ${g.id} · ${phaseLabel(g.phase)}</div><h2>${v?'本局已作废，不计分':r?'本局正在复核':'正在核对本局结果'}</h2>
+ <p>${v?'模拟异常记录无法恢复，已核实撤回并解除预留。<br>'+timeStr(g.completed):r?'复核完成后可在战绩中查看结果。':'正在核对四家记录与六组明细，请稍候。'}</p>
+ ${room.closed?'<p>房间已关闭</p>':''}
+ <div class="duo">${btn('lobby','返回大厅','LogOut')+btn(v?'history':'refresh',v?'查看战绩':'刷新进度',v?'History':'RefreshCw','primary')}</div></div></section>`
+}
+const pairFor=(q,i,j)=>q.data.pairs.find(a=>a.i===i&&a.j===j||a.i===j&&a.j===i);
+function pairList(q,who=q.me){
+ const me=who;
+ return ids.filter(i=>i!==me).map(i=>{
+   let a=pairFor(q,me,i),dir=a.i===me?1:-1,sc=a.net*dir;
+   const label= a.mult===4?(sc>0?'全垒打':'被全垒打'):a.mult===2?(sc>0?'打枪':'被打枪'):'';
+   let summary=a.delta.length?a.delta.map((d,k)=>`<span class="${tone(d*dir)}">${rows[k][0]} ${['负','平','胜'][d*dir+1]}</span>`).join(''):`<span>${q.sel[me]?Engine.S[q.sel[me]].name:'普通牌'} 对 ${q.sel[i]?Engine.S[q.sel[i]].name:'普通牌'}</span>`;
+   const bonus=a.bonuses.reduce((z,v)=>z+v.value*dir,0);
+   const info=a.delta.length?`基础 ${sign(a.base*dir)} × ${a.mult}　奖励 ${sign(bonus)}`:'按报到水数结算';
+   return `<button class="versus" data-act="pair:${me}:${i}"><span class="who">${av(i)}<strong>玩家${seats[i]}</strong></span><span class="summary"><span>${summary}</span><small>${info}</small></span><b class="flag">${label}</b><b class="net ${tone(sc)}">${sign(sc)} 水</b>${icon('ChevronRight')}</button>`
+ }).join('')
+}
+function summary(q){
+ const total=q.data.total,score=total[q.me];
+ return `<div class="resdata"><div class="winbox"><div class="minihead">${q.data.sweep===q.me?icon('Trophy',19)+'全垒打':q.sel[q.me]?Engine.S[q.sel[q.me]].name:score===0?'本局持平':'本局净得失'}</div>
+ <strong class="bigscore ${tone(score)}">${sign(score)}<small> 水</small></strong><span>每水 ${q.p} 分　合计 <b class="${tone(score)}">${sign(score*q.p)} 分</b></span>
+ <div class="netlist">${ids.map(i=>`<div><span>${player(i,q.me)}</span><strong class="${tone(total[i])}">${sign(total[i])} 水</strong></div>`).join('')}</div></div>
+ <div class="panelright"><div class="pairheader"><b>对手明细</b><span>${q.how} · 点开查看</span></div>${pairList(q)}</div></div>`
+}
+function result(){
+ return `<section class="finished" data-total="${JSON.stringify(g.data.total)}"><div class="sectiontop"><div><div class="minihead">已结算 · 局号 ${g.id}</div><h2>本局结算</h2></div>${btn('allpairs','六组对账','ClipboardList')}</div>${summary(g)}
+ <div class="resfoot"><div>${room.closed?'房间已关闭':'全桌 '+g.data.shots+' 组打枪 · '+(g.data.sweep<0?'无全垒打':'玩家'+seats[g.data.sweep]+' 全垒打')}</div><div class="duo">${btn('lobby','返回大厅','LogOut')+(!room.closed?btn('again','再来一局','Play','primary'):'')}</div></div></section>`
+}
+function details(q,i,j){
+ const a=pairFor(q,i,j),d=a.i===i?1:-1,n=a.net*d;
+ const h=`<div class="pairhead"><b>${player(i,q.me)}</b><span>对</span><b>${player(j,q.me)}</b></div>`;
+ let out=h;
+ if(a.delta.length){
+   out+=a.delta.map((r,k)=>`<div class="match"><div>${cardsmall(q.cards[i][k])}<small>${Engine.name(q.cards[i][k])}</small></div><strong>${rows[k]}<span class="${tone(r*d)}">${sign(r*d)}</span></strong><div>${cardsmall(q.cards[j][k])}<small>${Engine.name(q.cards[j][k])}</small></div></div>`).join('');
+   out+=entry('基础水',sign(a.base*d))+(a.mult>=2?entry('打枪后 · 基础 × 2',sign(a.base*d*2)):'')+(a.mult===4?entry('全垒打后 · 再 × 2',sign(a.base*d*4)):'');
+   out+=a.bonuses.map(b=>entry(b.id+'　'+Engine.J[b.id].name,sign(b.value*d))).join('')||entry('赢墩奖励','0');
+   out+='<p class="smallprint">取最后一步的基础水，加减各项奖励。奖励不翻倍。</p>';
+ }else{
+   out+=`<div class="both">${[i,j].map(k=>`<div><b>${q.sel[k]?Engine.S[q.sel[k]].name+' · '+Engine.S[q.sel[k]].value+' 水':'普通牌'}</b>${q.cards[k].map(cardsmall).join('')}</div>`).join('')}</div><p>${n===0?'双方报到水数相同，平局。':q.sel[i]&&q.sel[j]?'水数高者收自身全额。':'报到者向普通对手收全额。'}本组不逐墩比较，不另加水。</p>`;
+ }
+ return out+`<div class="totalrow">${player(i,q.me)}净得失 <b class="${tone(n)}">${sign(n)} 水　${sign(n*q.p)} 分</b></div>`
+}
+const entry=(a,b)=>`<div class="entry"><span>${a}</span><strong>${b}</strong></div>`;
+
+let hist=null,pairIdx=[0,1],fromList=false,tab=0;
+function openModal(name){
+  modal=name;
+  if(!['pair','record'].includes(name))hist=null;
+  if(name==='rules')tab=0;
+  renderPop();
+}
+function closeModal(){modal='';hist=null;renderPop()}
+function sheet(title,body,actions='',size='',back='close',hideClose=false){
+  let active=g.phase==='play';
+  return `<div class="veil" data-back="${hideClose?'':back}"><div role="dialog" aria-modal="true" aria-label="${title}" class="sheet ${size}"><div class="sheetbar">${back!=='close'?btn(back,'','ArrowLeft','icobtn',false,'返回'):''}<h2>${title}</h2>
+    ${active?'<span class="ticktag">'+icon('Clock3',16)+'<b data-time>'+left()+'</b> 秒</span>':''}${hideClose?'':btn('close','','X','icobtn',false,'关闭')}</div>
+    <div class="sheetbody">${body}</div>${actions?'<div class="sheetbuttons">'+actions+'</div>':''}</div></div>`
+}
+function choice(t,p,ok,a,back='close'){
+ return sheet(t,'<p>'+p+'</p>',btn(back,'取消')+btn(a,ok,'','primary'),'compact',back)
+}
+function rules(){
+ let q=g, s='';
+ if(tab===0)s=`<p>4 人 · 52 张 · 每人 13 张 · 60 秒</p><p>本房每水 ${q.p} 分，每人预留 ${78*q.p} 分。牌局版本 ${q.rev}，本局不另收费。</p>
+ <h4>如何摆牌</h4><p>点选手牌，再点要放入的墩。头墩 3 张，中墩、尾墩各 5 张。头墩 ≤ 中墩 ≤ 尾墩，相等合法。点击已放的牌可撤回。</p><p>倒水不能提交。推荐摆牌依次优先选最强的尾、中、头墩，仍可编辑。超时会锁定最后同步的合法草稿，否则自动代摆。断线和打开规则都不暂停计时。</p>
+ <h4>如何计分</h4><p>与三家分别比较，每墩胜得 1 水、负扣 1 水、平为 0。三胜打枪，基础从 3 变 6 水。四家均未报到且打枪另外三家即全垒打，每家基础变 12 水。只翻基础水，另加赢墩奖励。</p><p>结算时汇总对三家的净水，乘以每水分值。</p>`;
+ else if(tab===1)s=`<p>由弱到强排列，头墩仅有散牌、对子、冲三。所有比较项相同即平，不看花色。</p>${[['散牌','从最大点数逐张比'],['对子','先比对子，再比余牌'],['两对','大对、小对、单张'],['三条 / 冲三','三条点数、余牌'],['顺子','A2345 最小，10JQKA 最大'],['同花','从最大点数逐张比'],['葫芦','三条、对子'],['铁支','四条、单张'],['同花顺','按顺子最高点比较']].map(v=>entry(...v)).join('')}<p>点数 2 至 A，A 不能跨接 K 和 2。跨墩只比共有项。头墩同花、顺子按散牌。</p><h4>赢墩加水</h4><p>仅赢家加水。每墩最多一项，可跨墩相加，输家牌型不抵扣。</p>${Object.entries(Engine.J).map(([id,x])=>entry(id+'　'+x.name,q.off.includes(id)?'已关闭':'+'+x.value+' 水')).join('')}`;
+ else s=`<p>检测命中后由本人确认，报到免摆。只展示启用项中水数最高的一项，同分取最小编号。对普通对手收全额。双方都报到时高者收自身全额，同水平局，不另加水。</p>
+ <p>三组类需要找到一种 3、5、5 分组，免验倒水。特殊三张可认同花、顺子、同花顺，A23 最小，QKA 最大。计数类按实际分布，不拆四条。</p>${Object.entries(Engine.S).map(([id,x])=>entry(id+'　'+x.name,x.value+' 水')+'<p class="caption">'+DESC[id]+'</p>').join('')}`;
+ return sheet('本房规则',`<div class="tabs">${['玩法','普通牌与加水','特殊报到'].map((n,i)=>btn('tab:'+i,n,'',tab===i?'on':'')).join('')}</div>`+s);
+}
+function renderPop(){
+ const w=modal,q=(w==='record'||w==='pair')&&hist?hist:g;
+ let html='';
+ if(g.offline){
+   html=sheet('连接已断开',`<div class="centericon">${icon('WifiOff',36)}</div><p>正在重连，倒计时继续。恢复后以本局最后同步的状态为准。</p>`,
+    (g.phase==='play'?btn('timeout','模拟跨过截止'):'')+btn('net','恢复连接','Wifi','primary'),'compact','close',true)
+ }else if(w==='special'&&special()&&g.phase==='play'){
+   const spec=Engine.S[g.pick],proof=Engine.proof(g.deal,g.pick);
+   html=sheet('特殊牌报到',`<div class="specialtitle">${icon('Crown',37)}<h2>可报${spec.name}</h2><p>每名普通对手支付 <b>${spec.value} 水</b></p>
+    <div class="proof">${(proof||[g.deal.slice(0,7),g.deal.slice(7)]).map(cardsmall).join('')}</div>
+    <p>${DESC[g.pick]}</p></div><p>确认后免摆且不可更改。遇到其他报到牌型时比水数。倒计时结束未确认，按普通牌处理。</p>`,
+    btn('close','收起','','quiet')+btn('giveup','放弃报到')+btn('report','确认报到','Crown','primary'));
+ }else if(w==='giveup')html=choice('确认放弃报到？','放弃后本局只能按普通牌结算，无法恢复报到资格。你仍可继续编辑普通摆法。','确认放弃','giveupYes','special');
+ else if(w==='waiveLock')html=choice('放弃报到并确认摆牌？','你还有可报的'+Engine.S[g.pick].name+'。继续后将锁定当前普通摆法，不能再报到或改牌。','放弃报到并确认摆牌','waiveLockYes');
+ else if(w==='exit')html=choice('暂时离桌？','本局仍将继续，倒计时不会暂停。超时会自动处理，稍后可从大厅返回本局。','返回大厅','lobby');
+ else if(w==='rules')html=rules();
+ else if(w==='scenes'){
+   html=sheet('选择演示牌局','<p>切换将重置本轮演示，未结算的演示不记入战绩。选定后可点下方“示例摆法”复现结算表，也可自己摆牌。</p><div class="scenelist">'+labels.map((x,j)=>`<button data-act="scene:${j}" class="${j===g.n?'on':''}"><b>${codes[j]}</b><span>${x}</span><small>我 · ${seats[sceneSeat[j]]}</small></button>`).join('')+'</div>','','wide')
+ }else if(w==='more'){
+   const post=['pending','review'].includes(g.phase),ready=['ready','preview','checking'].includes(g.phase);
+   html=sheet('原型演示控制',`<p class="caption">本地模拟，操作只影响本页。三名对手由原型模拟，所有得失均为示例积分。</p>
+   <h4>${codes[g.n]} · ${labels[g.n]}</h4><p>${hints[g.n]}</p>
+   <div class="panelbtns">
+   ${btn('prepare','从入座准备演示','Users','soft',room.closed)+btn('scene:17','随机发牌','Dices')}
+   ${btn('changeRate','改为每水 '+(room.p===1?2:1)+' 分','Coins')+btn('low',room.low?'恢复足额积分':'模拟积分不足','CircleAlert','soft',!ready)}
+   ${btn('closeRoom',room.closed?'重新开放房间':'关闭房间','DoorOpen')+btn('delay',room.delay?'取消延迟':'延迟结算回执','Hourglass','soft',isFinal()||g.phase==='review')}
+   ${btn('resolve','核实并完成结算','CheckCheck','soft',!post)+btn('review','转人工复核','ClipboardList','soft',g.phase!=='pending')}
+   ${btn('void','模拟撤回并作废','CircleX','soft',g.phase!=='review')+btn('allhelp','走查说明','Info')+btn('funds','重置演示积分','Coins','soft',inRound())}
+   </div><p class="smallprint">改分值只影响未开局桌。开局后关房保留原局。要查看复核或作废，请在比牌结束前开启延迟结算回执。</p>`)
+ }else if(w==='void')html=choice('模拟作废此局？','模拟已核清在途回执、撤销四席暂记、净影响归零并释放预留。完成后不可恢复。','确认作废','voidYes','more');
+ else if(w==='allhelp')html=sheet('走查说明',`<h4>01　普通牌</h4><p>选 A，点手牌再点头、中、尾。或点“示例摆法”还原 10386 局。推荐摆牌会另选尾墩最强的合法方案，结果可能不同。</p><h4>02　倒水和超时</h4><p>选 D，点“倒水”，观察冲突两墩，再点“模拟超时”检查代摆。选 E 观察丁代摆后全垒打变化。倒计时为 60 秒。</p><h4>03　特殊牌</h4><p>选 H，比较确认报到和放弃后普通摆牌的结果。选 I 看同水报到。选 K 或 K2，按“示例摆法”并确认放弃。</p><h4>04　演示范围</h4><p>底部工具条仅供演示。切换场景、从准备演示或重演会重置当前演示。随机发牌可重复试玩。积分和战绩仅在本标签页模拟，刷新可恢复已有进度。无真实联网、资金或后台操作。</p>`,'','','more')
+ else if(w==='history'){
+   const list=log.filter(v=>v.me===g.me);
+   html=sheet('我的战绩 · '+seats[g.me],`<p>本标签页内该席位参与的最近对局</p>${inRound()?`<button class="hist" data-act="return"><strong>#${g.id}</strong><span>${phaseLabel(g.phase)}</span><b>返回本局</b>${icon('ChevronRight')}</button>`:''}${list.map(z=>`<button class="hist" data-act="record:${z.id}"><strong>#${z.id}</strong><span>系统房 · ${phaseLabel(z.phase)}<small>${timeStr(z.completed)}</small></span><b class="${tone(z.data?.total[z.me]||0)}">${z.data?sign(z.data.total[z.me]*z.p)+' 分':'不计分'}</b>${icon('ChevronRight')}</button>`).join('')}${!list.length&&!inRound()?'<p>还没有十三水对局</p>':''}`)
+ }else if(w==='record'&&hist)html=sheet('我的战绩 · #'+q.id,`<p>${timeStr(q.completed)}　每水 ${q.p} 分 · 规则版本 ${q.rev}</p>`+(q.data?summary(q):'<p>本局已作废，不计分。模拟异常记录无法恢复，已核实撤回并解除预留。</p>'),'','wide','history')
+ else if(w==='allpairs'&&q.data)html=sheet('四人六组对账',`<p>以左侧玩家为视角，点击任一组查看牌型与加水。</p>${q.data.pairs.map(a=>`<button class="hist" data-act="pair:${a.i}:${a.j}"><b>${seats[a.i]} 对 ${seats[a.j]}</b><span>${a.delta.length?a.delta.map(v=>['负','平','胜'][v+1]).join(' · '):'报到结算'}</span><strong class="${tone(a.net)}">${sign(a.net)} 水</strong>${icon('ChevronRight')}</button>`).join('')}<p>四人净水合计 0 水 · 折算积分合计 0 分</p>`);
+ else if(w==='pair'&&q.data)html=sheet('比牌明细 · #'+q.id,details(q,...pairIdx),'','detail',hist?'record':fromList?'allpairs':'close')
+ $('pop').innerHTML=html;
+ document.body.classList.toggle('popopen',!!html);
+ if(html)document.querySelector('.sheet button:not([disabled])')?.focus({preventScroll:true});
+}
+
+function render(){
+ let content=g.away?lobby():g.offline?'<section class="middle"></section>':['ready','checking'].includes(g.phase)?waiting():g.phase==='show'?reveal():g.phase==='done'?result():['pending','review','void'].includes(g.phase)?suspending():play();
+ $('app').innerHTML=bar()+'<main><div class="felt"></div>'+content+'</main>'+toolbar();
+ renderPop();save();
+}
+function action(a){
+ const [key,arg,arg2]=a.split(':'),i=Number(arg);
+ if(g.phase==='play'&&now()>=g.end){tick();return}
+ if(g.offline&&!['timeout','net'].includes(a))return;
+ switch(key){
+ case 'scenes':case 'rules':case 'history':case 'more':case 'special':case 'giveup':case 'allpairs':case 'allhelp':case 'void':openModal(key);return;
+ case 'tab':tab=i;renderPop();return;
+ case 'pair':fromList=modal==='allpairs';pairIdx=[i,Number(arg2)];openModal('pair');return;
+ case 'record':hist=log.find(v=>v.id===i&&v.me===g.me);if(hist)openModal('record');return;
+ case 'close':closeModal();return;
+ case 'exit':if(inRound()){openModal('exit');return}if(g.phase==='checking'){g.phase='ready';g.at=0;g.reconfirm=false;notice('已取消准备，未发牌')}g.away=true;break;
+ case 'lobby':g.away=true;modal='';hist=null;break;
+ case 'return':if(inRound()){g.away=false;hist=null;modal=''}else{ready();return}break;
+ case 'prepare':case 'again':if(room.closed){notice('房间已关闭');return}ready();return;
+ case 'changeRate':room.rev++;room.p=room.p===1?2:1;
+   if(!inRound()&&!isFinal()){
+      g.diff=[g.p,room.p];g.p=room.p;g.rev=room.rev;g.phase='ready';g.at=0;g.accept=false;g.reconfirm=false
+   }
+   modal='';notice('未开局桌更新为每水 '+room.p+' 分');break;
+ case 'agree':g.diff=null;g.reconfirm=true;notice('已确认新规则，请重新准备');break;
+ case 'ready':if(!admit())return;g.reconfirm=false;g.at=now()+1800;g.phase='checking';break;
+ case 'cancelReady':g.at=0;g.phase='ready';notice('已取消准备，未发牌');break;
+ case 'closeRoom':room.closed=!room.closed;modal='';
+   if(room.closed&&!inRound()&&!isFinal()){g.phase='ready';g.away=true;g.at=0}
+   notice(room.closed?'房间已关闭，在局玩家可继续':'房间已重新开放');break;
+ case 'funds':if(!inRound()){balances=ids.map(()=>1000);room.low=false;modal='';notice('已重置本地演示积分')}break;
+ case 'low':if(!inRound()){room.low=!room.low;g.phase='ready';g.at=0;modal=''}break;
+ case 'restart':case 'scene':if(room.closed){notice('请在“更多”中重新开放房间');return}
+   room.low=false;room.delay=false;setup(key==='scene'?i:g.n);return;
+ case 'start':begin(true);return;
+ case 'pick':choose(arg);return;
+ case 'back':if(editable()){sync(g.lanes.map(r=>r.filter(c=>c!==arg)))}return;
+ case 'zone':if(editable())move(i);return;
+ case 'sort':g.sorted=!g.sorted;break;
+ case 'best':if(g.phase==='preview')begin(true);
+   if(editable()&&!modal){sync(Engine.best(g.deal));notice('推荐摆法已填入，可继续调整')}return;
+ case 'reset':g.sorted=false;sync(empty());return;
+ case 'sample':case 'bad':applyDemo(key==='sample'?'example':'bad');return;
+ case 'confirm':commit('normal');return;
+ case 'giveupYes':if(g.phase==='play'){g.gaveUp=true;modal='';notice('本局已放弃报到，请按普通牌摆牌')}break;
+ case 'waiveLockYes':commit('waive');return;
+ case 'report':commit('special');return;
+ case 'timeout':if(g.phase==='preview')begin(true);if(g.phase==='play'){g.end=now();commit('',true)}return;
+ case 'net':if(!g.offline&&!inRound())return;g.offline=!g.offline;modal='';g.selected=[];
+  if(!g.offline){g.lanes=g.phase==='play'?cp(g.synced):g.lanes;notice('已恢复原局 · '+phaseLabel(g.phase))}break;
+ case 'skip':if(g.phase==='show')pending();return;
+ case 'delay':room.delay=!room.delay;modal='';if(g.phase==='pending')g.at=room.delay?0:now()+750;
+   notice(room.delay?'将保持结算中，可在“更多”里继续核对':'已取消延迟');break;
+ case 'review':if(g.phase==='pending'){g.phase='review';g.at=0;modal=''}break;
+ case 'resolve':modal='';finish();return;
+ case 'voidYes':modal='';if(g.phase==='review')finish(true);return;
+ case 'refresh':tick();notice('当前状态 · '+phaseLabel(g.phase));return;
+ }
+ render()
+}
+document.addEventListener('click',e=>{
+ const b=e.target.closest('[data-act]');
+ if(b){if(!b.disabled)action(b.dataset.act);return}
+ const zone=e.target.closest('[data-zone]');
+ if(zone){action('zone:'+zone.dataset.zone);return}
+ if(e.target.classList.contains('veil')&&e.target.dataset.back)action(e.target.dataset.back)
+});
+document.addEventListener('keydown',e=>{
+ if(e.key==='Escape'){if(modal&&!g.offline)closeModal();else if(g.selected.length){g.selected=[];render()}}
+ if(e.key==='Tab'&&(modal||g.offline)){
+   let bs=[...document.querySelectorAll('.sheet button:not([disabled])')];if(!bs.length)return;
+   if(e.shiftKey&&document.activeElement===bs[0]){e.preventDefault();bs.at(-1).focus()}
+   if(!e.shiftKey&&document.activeElement===bs.at(-1)){e.preventDefault();bs[0].focus()}
+ }
+});
+if(!restore())setup();else{tick();render()}
+setInterval(tick,175);
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)tick()});
+
+})();
+</script>
+</body>
+</html>
