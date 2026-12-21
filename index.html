@@ -17,7 +17,7 @@ svg{display:block;width:1.15em;height:1.15em;fill:none;stroke:currentColor;strok
 a{color:inherit;text-decoration:none;transition:background-color .18s,color .18s,border-color .18s}
 a:focus-visible{outline:3px solid #9edaff;outline-offset:4px}
 .wrap{width:min(1080px,90%);margin:auto}
-header,nav,.brand,nav a,.actions,.actions a,.section-head,.row,.sheets a,footer{display:flex;align-items:center}
+header,nav,.brand,nav a,.actions a,.section-head,.row,.sheets a,footer{display:flex;align-items:center}
 header,footer,.section-head{justify-content:space-between}
 header{height:76px;border-bottom:1px solid var(--line)}
 .brand{font:bold 21px/1 Arial,sans-serif;letter-spacing:-.7px;gap:10px}
@@ -30,14 +30,17 @@ nav a:hover,.row:hover,footer a:hover{color:var(--gold)}
 .eyebrow:before{content:"";width:26px;height:1px;background:var(--gold)}
 h1{font-size:clamp(56px,6.4vw,80px);font-weight:800;letter-spacing:.045em;line-height:1.16;margin:13px 0 18px}
 .lead{color:#c7d7ef;font-size:17px;line-height:1.75}
-.actions{gap:14px;margin:28px 0 14px}
+.lead span{display:inline-block}
+.actions p span{display:block}
+.actions p b{font-weight:inherit;white-space:nowrap}
+.actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;max-width:448px;margin-top:26px}
 .actions a{justify-content:center;gap:12px;border-radius:10px;height:54px;padding:0 27px;font-size:16px;font-weight:650}
 .play{background:linear-gradient(115deg,#ffe5ae,#f5bd63);color:#261a0c;box-shadow:0 4px 20px #f6bd6021}
 .play:hover{filter:brightness(1.07)}
 .lab{border:1px solid #8298bd80;background:#ffffff08}
 .lab:hover,.sheets a:hover{background:#ffffff0f;border-color:#a4b9d980}
-.note{font-size:13px;color:var(--dim);line-height:1.6}
-.preview{width:364px;height:355px;position:relative;justify-self:center;z-index:-1;pointer-events:none}
+.actions p{margin-top:12px;font-size:14px;color:#c2d3eb;line-height:1.7;text-align:center;text-wrap:balance}
+.preview{width:min(364px,37vw);aspect-ratio:364/355;position:relative;justify-self:center;z-index:-1;pointer-events:none}
 .preview:before{content:"";position:absolute;inset:7% -4%;border-radius:50%;border:1px solid #85b9fe30;box-shadow:0 0 0 20px #0b214131,0 0 0 21px #85b9fe18;transform:rotate(-23deg)}
 .preview img{position:absolute;display:block;width:51%;height:auto;top:8%;border-radius:16px;outline:1px solid #99bded7d;box-shadow:0 16px 44px #01071688}
 .preview img:first-child{left:3%;transform:rotate(-10deg)}
@@ -60,9 +63,11 @@ h3{display:flex;align-items:center;gap:10px;font-size:15px;letter-spacing:.075em
 .sheets svg{margin-left:auto;color:#9bb4d4}
 footer{border-top:1px solid var(--line);font-size:13px;color:var(--dim);padding:23px 0 35px;gap:20px}
 @media(max-width:910px){
- .preview{width:310px;height:300px}
+ .preview{width:min(310px,37vw)}
  .hero{min-height:386px}
- .actions a{padding:0 20px}
+ .actions{gap:14px}
+ .actions a{padding:0 12px}
+ .actions p{font-size:13px}
  .sheets a{padding:12px 10px;gap:6px}
  .group{padding:18px 16px 4px}
  .columns,.sheets{gap:12px}
@@ -92,13 +97,14 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--dim);padding:
 @media(max-width:560px){
  .preview{top:17%;right:1%;width:36%}
  .preview:before{box-shadow:none}
- .actions{margin:23px 0 11px;gap:10px}
- .actions a{font-size:15px;padding:0 6px;flex:1;gap:7px}
- .note{font-size:12px}
+ .actions{margin-top:23px;gap:12px}
+ .actions a{font-size:15px;padding:0 6px;gap:7px}
+ .actions p{margin-top:10px;font-size:clamp(12px,3.25vw,14px)}
  .nav-extra{display:none}
  .lead{max-width:214px}
  footer{font-size:12px}
 }
+@media(max-width:359px){.actions p span{display:inline}}
 @media(max-width:355px){.brand{font-size:16px}nav{gap:10px}nav a{font-size:12px}.row{font-size:14px}.eyebrow{letter-spacing:1px}.actions a{font-size:14px}}
 </style>
 </head>
@@ -120,12 +126,17 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--dim);padding:
   <div>
    <div class="eyebrow">H5 交互原型 · V1.3.3</div>
    <h1 id="title">十三水</h1>
-   <p class="lead">体验 2 至 4 人桌的摆牌、比牌与整局结算。</p>
+   <p class="lead">支持 2 至 4 人对局，<span>两版均使用模拟积分。</span></p>
    <div class="actions">
-    <a class="play" href="./play/">打开玩家版<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-    <a class="lab" href="./lab/">测试演示版<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+    <div>
+     <a class="play" href="./play/" aria-describedby="play-desc">打开玩家版<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+     <p id="play-desc">手动摆牌或选用<b>推荐方案</b>，<span>查看<b>逐墩输赢</b>和<b>结算明细</b>。</span></p>
+    </div>
+    <div>
+     <a class="lab" href="./lab/" aria-describedby="lab-desc">测试演示版<svg aria-hidden="true"><use href="#arrow"/></svg></a>
+     <p id="lab-desc">指定人数、牌例和<b>底注</b>，<span>调整抽水率，模拟<b>断线重连</b>。</span></p>
+    </div>
    </div>
-   <p class="note">使用模拟积分。测试演示版可指定人数与牌例。</p>
   </div>
   <div class="preview" aria-hidden="true"><img alt="" src="./static/deal.jpg" width="555" height="942"><img alt="" src="./static/auto.jpg" width="555" height="942"></div>
  </section>
