@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>验收清单 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../">♠ <b>TZPoker</b></a><nav><a href="../">资料首页</a><a href="../play/">玩家版</a><a href="../lab/">测试版</a><a href="../docs/TZPoker-十三水验收清单.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-验收范围与放行条件">1 验收范围与放行条件</a><a href="#2-需求界面与接口追溯">2 需求、界面与接口追溯</a><a href="#3-计分与续局复算基线">3 计分与续局复算基线</a><a href="#4-逐项验收用例">4 逐项验收用例</a><a href="#5-异常专项与证据管理">5 异常专项与证据管理</a><a href="#6-遗留事项与签收">6 遗留事项与签收</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a class="current" href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　/　验收清单</div><h1 id="tzpoker-十三水验收清单">TZPoker 十三水验收清单</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>验收清单 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水验收清单.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-验收范围与放行条件">1 验收范围与放行条件</a><a href="#2-需求界面与接口追溯">2 需求、界面与接口追溯</a><a href="#3-计分与续局复算基线">3 计分与续局复算基线</a><a href="#4-逐项验收用例">4 逐项验收用例</a><a href="#5-异常专项与证据管理">5 异常专项与证据管理</a><a href="#6-遗留事项与签收">6 遗留事项与签收</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a class="current" href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　/　验收清单</div><h1 id="tzpoker-十三水验收清单">TZPoker 十三水验收清单</h1>
 <p><strong>第 10 项 · 竖屏 H5 系统房 · 对照 H5 V1.3.3 · 2026-12-21 · 待评审</strong></p>
 <p><strong>正式验收待执行。</strong> 116 条主用例分为 §4.1–4.12 原有 108 条与 §4.13 联合验收 8 条。32 条 CC 追溯 PRD 异常，8 项 X 单列执行。两版 H5 V1.3.3 的本地复验见 §3.6–3.7，比牌与结算基准见 §3.8。正式设计稿、平台字段映射、研发构建及联调证据待补。</p>
 <p><a href="#1-%E9%AA%8C%E6%94%B6%E8%8C%83%E5%9B%B4%E4%B8%8E%E6%94%BE%E8%A1%8C%E6%9D%A1%E4%BB%B6">验收范围</a> · <a href="#2-%E9%9C%80%E6%B1%82%E7%95%8C%E9%9D%A2%E4%B8%8E%E6%8E%A5%E5%8F%A3%E8%BF%BD%E6%BA%AF">界面和接口</a> · <a href="#3-%E8%AE%A1%E5%88%86%E4%B8%8E%E7%BB%AD%E5%B1%80%E5%A4%8D%E7%AE%97%E5%9F%BA%E7%BA%BF">计分基线</a> · <a href="#37-%E6%BC%94%E7%A4%BA%E5%85%A5%E5%8F%A3%E4%B8%8E%E6%89%8B%E5%8A%A8%E6%91%86%E7%89%8C%E5%A4%8D%E6%B5%8B">演示与手动摆牌</a> · <a href="#38-%E6%AF%94%E7%89%8C%E7%BB%84%E5%90%88%E4%B8%8E%E7%BB%93%E7%AE%97%E5%A4%8D%E7%AE%97">比牌组合与复算</a> · <a href="#413-%E6%91%86%E7%89%8C%E4%B8%8E%E6%AF%94%E7%89%8C%E7%BB%93%E7%AE%97%E8%81%94%E5%90%88%E9%AA%8C%E6%94%B6">联合验收</a> · <a href="#4-%E9%80%90%E9%A1%B9%E9%AA%8C%E6%94%B6%E7%94%A8%E4%BE%8B">逐项执行</a> · <a href="#5-%E5%BC%82%E5%B8%B8%E4%B8%93%E9%A1%B9%E4%B8%8E%E8%AF%81%E6%8D%AE%E7%AE%A1%E7%90%86">异常与证据</a> · <a href="#53-%E5%BC%82%E5%B8%B8%E4%B8%8E%E8%BE%B9%E7%95%8C%E8%BF%BD%E6%BA%AF">异常追溯</a> · <a href="#6-%E9%81%97%E7%95%99%E4%BA%8B%E9%A1%B9%E4%B8%8E%E7%AD%BE%E6%94%B6">遗留与签收</a></p>
@@ -67,11 +67,11 @@
 <td>用牌例编号关联局、组、席三层结果，逐行比对普通组合、奖励和报到，T6 按 §3.8 区分底注。</td>
 </tr>
 <tr>
-<td><a href="../play/">核心交互原型 · H5 V1.3.3</a></td>
+<td><a href="../play/index.html">核心交互原型 · H5 V1.3.3</a></td>
 <td>核对五档卡片、投注记录、竖屏座位、选方案、手动编辑、桌内比牌与结清。宽屏左侧“结果演示”独立核对。</td>
 </tr>
 <tr>
-<td><a href="../lab/">测试演示版 · H5 V1.3.3</a></td>
+<td><a href="../lab/index.html">测试演示版 · H5 V1.3.3</a></td>
 <td>从“演示工具”复现指定牌例、模拟人数、后台调费和异常，不作为正式玩家入口。</td>
 </tr>
 <tr>
@@ -96,7 +96,7 @@
 <p><strong>先区分三个环境。</strong> 玩家版和测试演示版原型在桌面窗口宽度 ≥ 1,024 逻辑像素时，左侧空白区常驻“结果演示”，可直接点选场景，退出后回到原玩家画面。玩家版竖屏游戏区内没有演示入口，手机及窄屏不显示侧栏。测试演示版另保留牌桌顶部“演示工具”。正式玩家端无论宽窄均无侧栏、演示工具、模拟人数或调费入口。两版大厅与牌桌的“更多”均只有投注记录、游戏规则、音效设置。按 §3.7 分开留证。</p>
 <ol>
 <li>全新标签页打开 H5，查看五档卡片。点“更多 → 投注记录”，检查表头、示例行、底部说明和关闭入口，点行查只读详情并返回。关闭后确认“更多 → 音效设置”音乐 OFF、音效 ON。进入体验厅，检查正常牌桌不显示“入座准备”标题、人数选择器或演示牌局按钮。确认大厅与牌桌的“更多”均只含投注记录、游戏规则、音效设置。核对只读人数与预留，点“准备”，在首局 P 切换三套方案。点“手动摆牌”放牌后点“自动摆牌”，检查回到推荐首列，预览第三列后点“手动摆牌”恢复原稿。再点“方案”回首列，选第二列并确定。检查发牌、提交及等待期间的牌背、座位状态及桌心提示。</li>
-<li>单独打开<a href="../lab/">测试演示版</a>，进桌后点顶部中央“演示工具”。准备前用“模拟入座人数”复现各人数场景，切回四人。用“演示工具 → 演示牌局”选 A，按底注 1、费率 5% 核对结算。点“示例摆法 → 确认摆牌”，观察原桌翻牌、逐墩水数、5 次打枪、1 次全垒打及结清后甲 +45.60 的飘分。点本人头像看明细并进入“对账”，另点对手头像看双方结果。完整播完和跳过动画各测一次。自动续局与换桌分局测试。另在结清后由牌桌“战绩”和大厅或牌桌“更多 → 投注记录”查看同局，核对本人实记。</li>
+<li>单独打开<a href="../lab/index.html">测试演示版</a>，进桌后点顶部中央“演示工具”。准备前用“模拟入座人数”复现各人数场景，切回四人。用“演示工具 → 演示牌局”选 A，按底注 1、费率 5% 核对结算。点“示例摆法 → 确认摆牌”，观察原桌翻牌、逐墩水数、5 次打枪、1 次全垒打及结清后甲 +45.60 的飘分。点本人头像看明细并进入“对账”，另点对手头像看双方结果。完整播完和跳过动画各测一次。自动续局与换桌分局测试。另在结清后由牌桌“战绩”和大厅或牌桌“更多 → 投注记录”查看同局，核对本人实记。</li>
 <li>测试演示版的“演示工具 → 后台抽水设置”是运营端模拟入口。准备前选体验厅改为 2.50%，选择原因并保存发布。用同样 A 局复查甲费后 +46.80，核对原 5% 局仍为 +45.60。正式玩家端不得出现调费操作。</li>
 <li>建议先执行 <a href="#411-%E7%AB%96%E5%B1%8F-h5-%E6%91%86%E7%89%8C%E4%B8%8E%E6%A1%8C%E5%86%85%E7%BB%93%E7%AE%97">H5 专项</a>和<a href="#412-%E5%90%8E%E5%8F%B0%E6%8A%BD%E6%B0%B4%E8%AE%BE%E7%BD%AE%E4%B8%8E%E8%B7%A8%E5%B1%80%E7%94%9F%E6%95%88">后台调费专项</a>及<a href="#413-%E6%91%86%E7%89%8C%E4%B8%8E%E6%AF%94%E7%89%8C%E7%BB%93%E7%AE%97%E8%81%94%E5%90%88%E9%AA%8C%E6%94%B6">联合验收</a>，再走全部基准和异常场景。正式结果登记到第 4、5 节，评审与签字见第 6 节。</li>
 </ol>
@@ -2460,4 +2460,4 @@
 </tbody></table></div>
 <p><strong>清单评审</strong>　□ 确认　□ 修改后复审　日期 ______</p>
 <p><strong>业务验收</strong>　□ 通过　□ 暂缓　未关闭问题与影响范围 ______　复验日期 ______</p>
-<footer><a href="#top">返回顶部 ↑</a><a href="../">资料首页</a><a href="https://github.com/bala-luoluo/tzpoker-shisanshui/blob/main/docs/TZPoker-十三水验收清单.md">GitHub ↗</a></footer></article></main></body></html>
+<footer><a href="#top">返回顶部 ↑</a><a href="../index.html">资料首页</a><a href="https://github.com/bala-luoluo/tzpoker-shisanshui/blob/main/docs/TZPoker-十三水验收清单.md">GitHub ↗</a></footer></article></main></body></html>

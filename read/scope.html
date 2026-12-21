@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>提测范围核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../">♠ <b>TZPoker</b></a><nav><a href="../">资料首页</a><a href="../play/">玩家版</a><a href="../lab/">测试版</a><a href="../docs/TZPoker-十三水提测范围核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-交付登记">1 交付登记</a><a href="#2-已知问题">2 已知问题</a><a href="#3-功能范围">3 功能范围</a><a href="#4-首日验证">4 首日验证</a><a href="#5-待回归牌例">5 待回归牌例</a><a href="#6-异常专项">6 异常专项</a><a href="#7-首测交接">7 首测交接</a><a href="#8-依据">8 依据</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="acceptance.html">验收清单</a><a class="current" href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　/　提测范围核对表</div><h1 id="tzpoker-十三水提测范围核对表">TZPoker 十三水提测范围核对表</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>提测范围核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水提测范围核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-交付登记">1 交付登记</a><a href="#2-已知问题">2 已知问题</a><a href="#3-功能范围">3 功能范围</a><a href="#4-首日验证">4 首日验证</a><a href="#5-待回归牌例">5 待回归牌例</a><a href="#6-异常专项">6 异常专项</a><a href="#7-首测交接">7 首测交接</a><a href="#8-依据">8 依据</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="acceptance.html">验收清单</a><a class="current" href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　/　提测范围核对表</div><h1 id="tzpoker-十三水提测范围核对表">TZPoker 十三水提测范围核对表</h1>
 <p><strong>第 11 项 · 竖屏 H5 系统房 · 研发与测试交接稿</strong><br>对照 H5 V1.3.3、完整版 PRD 和《全部比牌结果与结算逻辑》　｜　核对日 2026-12-21　｜　计划提测 2027-01-29　｜　首测截至 2027-02-12</p>
 <p><strong>当前结论　原型已完成本地复验，研发初版待接测。</strong> 首日先用 P 核对发牌、手动与方案往返、提交和等待，再用 A 检查打枪与全垒打，最后按局号复核费后实记和原桌续局。现有资料未附研发构建、联调环境、正式提测说明和研发缺陷单。正式测试结果待核。</p>
 <div class="scroll"><table>
@@ -96,7 +96,7 @@
 </tbody></table></div>
 <p>先按<a href="fields.html#10-%E7%A1%AE%E8%AE%A4%E6%B8%85%E5%8D%95">字段表 §10</a>回填配置和接口差异。Q1、Q2、Q5 对应规则、限额与房间，Q3、Q7 对应交互和平台能力，Q4、Q6 对应报表和权限，Q8 对应下注及流水，<strong>字段表 Q9 对应 PRD Q10 的后台调费</strong>。投注额、有效投注额、派彩是否适用及算法待平台确认，未定值留空，不用底注、预留或 0 代填。</p>
 <h2 id="2-已知问题">2 已知问题</h2>
-<p><strong>H5-01 至 H5-03 均已在 V1.3.3 原型修复并复验通过，初版三项待测。</strong> 本轮 <a href="../play/">H5 核心交互原型 V1.3.3</a> 的 SHA-256 前 12 位为 <code>9c747523f5f7</code>，<a href="../lab/">测试演示版</a> 为 <code>d595adaab577</code>。指定牌例和故障注入用测试演示版。原型在本地模拟时钟、对手和存储，以下计时值仅供复现。正式测试按服务端公开、结清和续局事件核对。</p>
+<p><strong>H5-01 至 H5-03 均已在 V1.3.3 原型修复并复验通过，初版三项待测。</strong> 本轮 <a href="../play/index.html">H5 核心交互原型 V1.3.3</a> 的 SHA-256 前 12 位为 <code>9c747523f5f7</code>，<a href="../lab/index.html">测试演示版</a> 为 <code>d595adaab577</code>。指定牌例和故障注入用测试演示版。原型在本地模拟时钟、对手和存储，以下计时值仅供复现。正式测试按服务端公开、结清和续局事件核对。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -125,7 +125,7 @@
 <td>待测</td>
 </tr>
 </tbody></table></div>
-<p><strong>原型走查路径</strong>　单独打开<a href="../lab/">测试演示版</a>，进入体验厅，在准备阶段点牌桌顶部中央“演示工具 → 模拟入座人数 → 4 人”。每水 1 分，各分支分别开局，先设费率，再选“演示工具 → 演示牌局 → A → 示例摆法”。仅选 A 会停在演示预览。此处“示例摆法”填入 A 指定手牌。手动区“自动摆牌”只返回方案页，首列推荐与 A 指定摆法的结果不同。</p>
+<p><strong>原型走查路径</strong>　单独打开<a href="../lab/index.html">测试演示版</a>，进入体验厅，在准备阶段点牌桌顶部中央“演示工具 → 模拟入座人数 → 4 人”。每水 1 分，各分支分别开局，先设费率，再选“演示工具 → 演示牌局 → A → 示例摆法”。仅选 A 会停在演示预览。此处“示例摆法”填入 A 指定手牌。手动区“自动摆牌”只返回方案页，首列推荐与 A 指定摆法的结果不同。</p>
 <ol>
 <li><strong>费率恢复</strong>　开局前在“演示工具 → 后台抽水设置”选体验厅，输入 2.50，点“保存发布”，关闭设置窗。按上述路径填好 A，点“演示工具 → 模拟费率缺失”，再点“确认摆牌”。揭牌后进入“费率复核中”，刷新仍未入账、未释放预留、未续局。把体验厅费率改为 10.00% 并保存发布。点“查原单并结算”，甲费前 +48.00、费用 1.20、实记 +46.80，原单唯一，复核后不自动续局。</li>
 <li>重新开局前把体验厅费率恢复至 5.00% 并保存发布。A 按“示例摆法 → 确认摆牌”锁牌。首次亮头墩时点“跳过动画”。中墩、尾墩仍按原进度展示。另局确认前开启“演示工具 → 延迟结算回执”，等待期间不提前展示实记。</li>
@@ -1407,11 +1407,11 @@
 <td>§1–4、§8–11，奖励、报到、四人基准账本和各人数的费用。A 关闭 J05 对应 A2，F 初始对应 F3</td>
 </tr>
 <tr>
-<td><a href="../play/">H5 核心交互原型 V1.3.3</a></td>
+<td><a href="../play/index.html">H5 核心交互原型 V1.3.3</a></td>
 <td>大厅、记录、宽屏左侧独立演示、发牌与等候、方案往返、打枪和全垒打、头像飘分与明细、原桌续局</td>
 </tr>
 <tr>
-<td><a href="../lab/">测试演示版 V1.3.3</a></td>
+<td><a href="../lab/index.html">测试演示版 V1.3.3</a></td>
 <td>模拟入座、指定牌例、费率复核、模拟调费和故障处理</td>
 </tr>
 <tr>
@@ -1439,4 +1439,4 @@
 <td>§3.6–3.8 原型复验、演示和计分，§4 含联合验收的 116 条主用例、§5 异常专项、证据及 §5.3 CC 追溯、§6 待办和签收</td>
 </tr>
 </tbody></table></div>
-<footer><a href="#top">返回顶部 ↑</a><a href="../">资料首页</a><a href="https://github.com/bala-luoluo/tzpoker-shisanshui/blob/main/docs/TZPoker-十三水提测范围核对表.md">GitHub ↗</a></footer></article></main></body></html>
+<footer><a href="#top">返回顶部 ↑</a><a href="../index.html">资料首页</a><a href="https://github.com/bala-luoluo/tzpoker-shisanshui/blob/main/docs/TZPoker-十三水提测范围核对表.md">GitHub ↗</a></footer></article></main></body></html>
