@@ -1,6 +1,7 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>全部比牌结果与结算逻辑 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水全部比牌结果与结算逻辑.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-先选对结算路径">1　先选对结算路径</a><a href="#2-普通牌怎样比怎样加水">2　普通牌怎样比、怎样加水</a><a href="#3-普通对普通的-27-种有序结果">3　普通对普通的 27 种有序结果</a><a href="#4-打枪与全垒打如何改变基础水">4　打枪与全垒打如何改变基础水</a><a href="#5-特殊牌报到">5　特殊牌报到</a><a href="#6-从每组净水算到个人实记">6　从每组净水算到个人实记</a><a href="#7-完整算例">7　完整算例</a><a href="#8-结算状态桌面显示与异常">8　结算状态、桌面显示与异常</a><a href="#附录-a-47-个牌例的结算结果">附录 A　47 个牌例的结算结果</a><a href="#附录-b-用一套双人牌验证-27-种结果">附录 B　用一套双人牌验证 27 种结果</a><a href="#依据与核对入口">依据与核对入口</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a class="current" href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">注单规则更新　2026-12-22　/　全部比牌结果与结算逻辑</div><h1 id="十三水全部比牌结果与结算逻辑">十三水全部比牌结果与结算逻辑</h1>
-<p><strong>TZPoker · 2 至 4 人系统房</strong>　适用于产品、研发与测试。依据《十三水玩法产品需求文档（完整版）》评审稿，配合 H5 V1.3.2 的牌例复算。文中“甲对乙”以甲为记分方，乙取相反数。水表示比牌得失，分表示积分。</p>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>全部比牌结果与结算逻辑 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水全部比牌结果与结算逻辑.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-先选对结算路径">1　先选对结算路径</a><a href="#2-普通牌怎样比怎样加水">2　普通牌怎样比、怎样加水</a><a href="#3-普通对普通的-27-种有序结果">3　普通对普通的 27 种有序结果</a><a href="#4-打枪与全垒打如何改变基础水">4　打枪与全垒打如何改变基础水</a><a href="#5-特殊牌报到">5　特殊牌报到</a><a href="#6-从每组净水算到个人实记">6　从每组净水算到个人实记</a><a href="#7-完整算例">7　完整算例</a><a href="#8-结算状态桌面显示与异常">8　结算状态、桌面显示与异常</a><a href="#附录-a-47-个牌例的结算结果">附录 A　47 个牌例的结算结果</a><a href="#附录-b-用一套双人牌验证-27-种结果">附录 B　用一套双人牌验证 27 种结果</a><a href="#依据与核对入口">依据与核对入口</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a class="current" href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　注单与交互校验　2026-12-22　/　全部比牌结果与结算逻辑</div><h1 id="十三水全部比牌结果与结算逻辑">十三水全部比牌结果与结算逻辑</h1>
+<p><strong>TZPoker · 2 至 4 人系统房</strong>　适用于产品、研发与测试。依据《十三水玩法产品需求文档（完整版）》评审稿，配合 H5 V1.3.3 的牌例复算。文中“甲对乙”以甲为记分方，乙取相反数。水表示比牌得失，分表示积分。</p>
 <p><strong>先看双方是否已报到，再算每组净水，最后按个人整局净赢抽水一次。</strong> 逐墩胜负决定打枪，全部对手组的结果决定全垒打。某一组的净水、某一席的整局净水、头像上的费后实记是三个不同的数。</p>
+<p><strong>2026-12-22 复核</strong>　H5 V1.3.3 注单详情版（玩家版 <code>b67037756ca1</code>、测试演示版 <code>076dfed29860</code>，均为 SHA-256 前 12 位）。<a href="prd.html#453-%E6%8A%95%E6%B3%A8%E8%AE%B0%E5%BD%95%E8%AF%A6%E6%83%85%E4%B8%8E%E6%9C%AC%E4%BA%BA%E6%B3%A8%E5%8D%95">投注详情 §4.5.3</a> · <a href="examples.html#73-%E9%80%90%E5%B8%AD%E6%B3%A8%E5%8D%95%E9%A2%84%E6%9C%9F">逐席金额 §7.3</a> · <a href="acceptance.html#39-%E6%B3%A8%E5%8D%95%E4%B8%8E%E6%8A%95%E6%B3%A8%E8%AF%A6%E6%83%85%E5%A4%8D%E9%AA%8C">验收分支 §3.9</a></p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -31,6 +32,10 @@
 <tr>
 <td>如何从各组水数算到每人余额？</td>
 <td><a href="#ledger">6　整局入账</a> · <a href="#examples">7　逐局算例</a></td>
+</tr>
+<tr>
+<td>什么时候建单、三项金额如何计算？</td>
+<td><a href="#64-%E6%B3%A8%E5%8D%95%E9%87%91%E9%A2%9D%E4%B8%8E%E5%AF%B9%E8%B4%A6">6.4　注单金额与对账</a></td>
 </tr>
 <tr>
 <td>结算中、复核、作废与续局怎么处理？</td>
@@ -1266,7 +1271,7 @@
 <tbody><tr>
 <td>选场至预留核对</td>
 <td>只记录开局尝试与占用。取消或任一席失败则整批撤回</td>
-<td>无注单，不产生金额流水</td>
+<td>无注单和投注发生额，撤回占用并保留核销凭据</td>
 </tr>
 <tr>
 <td>正式开局</td>
@@ -1583,7 +1588,7 @@
 </tr>
 <tr>
 <td>打枪与全垒打</td>
-<td>H5 V1.3.2 按实际胜负双方播放打枪，全垒打另播一次专属特效</td>
+<td>H5 V1.3.3 按实际胜负双方播放打枪，全垒打另播一次专属特效</td>
 <td>尾墩揭示后触发，跳过只关本人剩余动效。不可按动画次数再次加水或收费</td>
 </tr>
 <tr>
@@ -1603,6 +1608,7 @@
 </tr>
 </tbody></table></div>
 <p>原桌续局至少 2 人且资格、准备、版本、余额和预留均通过。名单变化重算人数和额度，满足条件后重新计时。只改费率时展示新费率并重新给足 5 秒，重复通知不重置。玩法改版要求重新确认，关房不新开局。已开始的原局仍按开局快照完成。</p>
+<p><strong>记录回看</strong>　大厅和牌桌“更多 → 投注记录”只列本人终态，保留时间（UTC+8）、场次、底注和输赢四列。点行或从战绩回看同一终态局，详情依次显示投注金额、有效投注金额、派彩金额，单位为分，保留两位小数。A 局甲为 78.00 / 48.00 / 123.60，派彩含本金，列表和头像旁仍为 +45.60。未结清两项终值为空，作废全额返还与平台单独冲正互斥。缺原费率凭据时按原账核查，两项金额显示“待核实”，不得填零或按现值重算。</p>
 <h3 id="82-结清前必须核对">8.2　结清前必须核对</h3>
 <ol>
 <li><strong>核原局</strong>　局号、N 名不同玩家与席位、底注、规则及费率版本一致。每人原手 13 张，连同留底恰好组成一副 52 张牌。普通锁牌合法，报到项有效。</li>
@@ -2136,7 +2142,8 @@
 <td align="right">0.45</td>
 </tr>
 </tbody></table></div>
-<p><strong>T6 复现条件</strong>　按 PRD 的 AC-46 和《玩法规则与结算表》§11.5，S01 为 30 水，底注 2，每席预留 180 分。四席净水 +90、−18、−36、−36，甲费前 +180.00、费用 9.00、实记 +171.00。H5 V1.3.2 左侧演示固定底注 1，相同净水下甲实记 +85.50，其他三家 −18.00、−36.00、−36.00，费用 4.50。核对时应先看底注。</p>
+<p><strong>T6 复现条件</strong>　按 PRD 的 AC-46 和《玩法规则与结算表》§11.5，S01 为 30 水，底注 2，每席预留 180 分。四席净水 +90、−18、−36、−36，甲费前 +180.00、费用 9.00、实记 +171.00。H5 V1.3.3 左侧演示固定底注 1，相同净水下甲实记 +85.50，其他三家 −18.00、−36.00、−36.00，费用 4.50。核对时应先看底注。</p>
+<p><strong>原单合计</strong>　按底注 1、T6 底注 2、开局费率 5.00% 复核 47 局、274 组、185 笔。投注 14,656.00 分，有效投注 3,636.00 分，含本金派彩 14,564.95 分，投注减派彩等于费用 91.05 分。17 局是其中的子集。侧栏 T6 底注 1 仅作演示，不计入此批。</p>
 <p><strong>验算范围</strong>　按 PRD 和配套表复算 47 个牌例，共 274 组对手、185 席。其中普通对普通 178 组，报到对普通 78 组，报到互比 18 组。仅取 PRD §9.6 的 17 局基准时，共 102 组、68 席、47 组打枪、7 次全垒打、14 人次报到。费前正净赢共 868.00 分，平台费用 43.40 分，赢家费后合计 824.60 分。以上为规则复算与离线原型核对，未涉及线上账户实测。</p>
 <p><a id="fixtures"></a></p>
 <h2 id="附录-b-用一套双人牌验证-27-种结果">附录 B　用一套双人牌验证 27 种结果</h2>
@@ -2177,13 +2184,13 @@
 <td>K / A</td>
 </tr>
 </tbody></table></div>
-<p>例如 R06“胜平负”用甲 9D、JC、KC，乙 8S、JD、AH 替换各位置。甲的基础水为 +1 ＋ 0 − 1 = 0，无奖励、无打枪，双方净水为 0。三墩分别选胜、平、负，共 27 种，均已通过 H5 V1.3.2 的双人牌力与计分校验。这些测试牌独立于附录 A 的 47 个演示场景。</p>
+<p>例如 R06“胜平负”用甲 9D、JC、KC，乙 8S、JD、AH 替换各位置。甲的基础水为 +1 ＋ 0 − 1 = 0，无奖励、无打枪，双方净水为 0。三墩分别选胜、平、负，共 27 种，原 27 组构造沿用，现按 H5 V1.3.3 及完整版 PRD §9.9.2 核对。这些测试牌独立于附录 A 的 47 个演示场景。</p>
 <h2 id="依据与核对入口">依据与核对入口</h2>
 <ul>
-<li><a href="prd.html">完整版 PRD</a>　§4.2 至 §4.4、§4.6、§7.9.2、§9.5 至 §9.8、附录 A12。文档标注原型 V1.3.1，规则按该评审稿执行。</li>
+<li><a href="prd.html">完整版 PRD</a>　§4.2 至 §4.4、§4.6、§7.9.2、§9.5 至 §9.8、附录 A12。当前核对 H5 V1.3.3，注单见 §4.6.4，批次见 §9.9.4。</li>
 <li><a href="rules.html">玩法规则与结算表</a>　§2 至 §4、§8、§10 至 §11，含牌型开关、计分上界、固定手牌和变体。</li>
 <li><a href="examples.html">结算验收样例与界面核对表</a>　§2、§5、§6 的逐局核对与异常处理。</li>
-<li><a href="../docs/TZPoker-十三水核心交互原型-H5版-V1.3.2.html">H5 核心交互原型 V1.3.2</a>　宽屏左侧“结果演示”可重放，动效与计分独立。</li>
-<li><a href="../downloads/scoring.xlsx">配套 Excel 核对表</a>　按牌例编号筛选，查看逐组和逐席结果。</li>
+<li><a href="../play/index.html">H5 核心交互原型 V1.3.3</a>　宽屏左侧“结果演示”可重放，动效与计分独立。</li>
+<li><a href="../downloads/scoring.xlsx">配套 Excel 核对表</a>　按牌例编号筛选，查看逐组和逐席结果。“逐组比牌”注明最初取数版本，当前复核以两版 H5 V1.3.3 对照“注单核对”工作表。</li>
 </ul>
 <footer><a href="#top">返回顶部 ↑</a><a href="../index.html">资料首页</a><a href="https://github.com/bala-luoluo/tzpoker-shisanshui/blob/main/docs/TZPoker-十三水全部比牌结果与结算逻辑.md">GitHub ↗</a></footer></article></main></body></html>

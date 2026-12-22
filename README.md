@@ -8,6 +8,12 @@
 
 2026-12-22 更新。确认开局时每人一单，结清时回填有效投注和含本金派彩。[完整版 PRD §4.6.4](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#464-下注笔数与金额统计) 说明业务时点，[玩法规则与结算表 §8.7](https://bala-luoluo.github.io/tzpoker-shisanshui/read/rules.html#87-注单金额与派彩) 提供算例，[接入字段 §4.3](https://bala-luoluo.github.io/tzpoker-shisanshui/read/fields.html#43-注单金额与状态) 说明状态和字段。用[比牌结算核对表](./downloads/scoring.xlsx)的“注单核对”工作表复算 47 局、185 笔。正式包网回执待联调。
 
+## 本次校验
+
+H5 V1.3.3 注单详情版（玩家版 `b67037756ca1`、测试演示版 `076dfed29860`，均为 SHA-256 前 12 位）。按底注 1、T6 底注 2、开局费率 5.00% 复核 47 局、274 组、185 笔。投注 14,656.00 分，有效投注 3,636.00 分，含本金派彩 14,564.95 分，投注减派彩等于费用 91.05 分。17 局是其中的子集。侧栏 T6 底注 1 仅作演示，不计入此批。
+
+从“更多 → 投注记录”点开单局，查看本人投注金额、有效投注金额、派彩金额。体验厅样例分别为 78.00、48.00、123.60 分，费后输赢为 +45.60 分。可直接查看[详情显示规则](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#453-投注记录详情与本人注单)和[47 局逐席预期](https://bala-luoluo.github.io/tzpoker-shisanshui/read/examples.html#73-逐席注单预期)。
+
 ## 阅读资料
 
 网页版适配手机和电脑。Markdown 源文档和配图在 [docs](./docs) 下。
@@ -22,6 +28,13 @@
 | 玩法规则与结算表 | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/rules.html) | [Markdown](./docs/TZPoker-十三水玩法规则与结算表.md) |
 | 结算验收样例与界面核对表 | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/examples.html) | [Markdown](./docs/TZPoker-十三水结算验收样例与界面核对表.md) |
 | 接入字段核对表 | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/fields.html) | [Markdown](./docs/TZPoker-十三水接入字段核对表.md) |
+
+## 历史评审资料
+
+以下四份文档及早期确认表保留评审时的设定。开发与验收请使用上方八份现行资料。旧版牌例的取数版本仅用于追溯。
+
+| 文档 | 网页 | 源文件 |
+| --- | --- | --- |
 | 玩法规则与产品需求文档 · 修订稿 | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/revision.html) | [Markdown](./docs/TZPoker-十三水玩法规则与产品需求文档-修订稿.md) |
 | 规则与 PRD 审查清单 | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/review.html) | [Markdown](./docs/TZPoker-十三水规则与PRD审查清单.md) |
 | 原型校验与补充记录 | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/verification.html) | [Markdown](./docs/TZPoker-十三水原型校验与补充记录.md) |
@@ -29,12 +42,12 @@
 
 ## 表格与原稿
 
-[比牌结算核对表](./downloads/scoring.xlsx) · [玩法规则与计分确认表](./downloads/rules.xlsx) · [需求提交计划](./downloads/plan.xlsx) · [历史 Word 需求文档](./docs/TZPoker-十三水玩法需求文档.docx)
+[比牌结算核对表](./downloads/scoring.xlsx) · [早期玩法规则与计分确认表](./downloads/rules.xlsx) · [需求提交计划](./downloads/plan.xlsx) · [历史 Word 需求文档](./docs/TZPoker-十三水玩法需求文档.docx)
 
 本次以 V1.3.3 和最新注单规则为准。离线复验与正式验收分开登记，研发候选版本仍待验收。参考资料中的早期截图、版本及操作仅供追溯。
 
 ## 下载与归档
 
-- [V1.3.3 完整离线包](https://bala-luoluo.github.io/tzpoker-shisanshui/downloads/tzpoker-v1.3.3.zip) 包含最新四份 Markdown、两版 H5、配图、结算逻辑与配套表格。解压后从「00-阅读说明」开始。
+- [V1.3.3 完整离线包](https://bala-luoluo.github.io/tzpoker-shisanshui/downloads/tzpoker-v1.3.3.zip) 包含八份现行 Markdown、两版 H5、配图、结算逻辑与配套表格。解压后从「00-阅读说明」开始。
 - [全部原始交付文件与版本归档](https://github.com/bala-luoluo/tzpoker-shisanshui/releases/tag/v1.3.3) 包括 38 份原始交付文件和历史压缩包。[原始 SHA-256 清单](./downloads/SHA256SUMS.txt) 仅适用于首次归档。本次修订请使用上面的最新版离线包。
 - 在线版将 Markdown 内嵌图保存至 [配图目录](./docs/images)，保留原文与可复算牌例。网页阅读版可单独打开插图和流程图。
