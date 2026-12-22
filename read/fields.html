@@ -1,6 +1,10 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>接入字段核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水接入字段核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-大厅入口">1 大厅入口</a><a href="#2-系统房">2 系统房</a><a href="#3-配置与发布">3 配置与发布</a><a href="#4-下注与预留">4 下注与预留</a><a href="#5-对局记录">5 对局记录</a><a href="#6-结算与流水">6 结算与流水</a><a href="#7-战绩与权限">7 战绩与权限</a><a href="#8-统计字段">8 统计字段</a><a href="#9-联调样例">9 联调样例</a><a href="#10-确认清单">10 确认清单</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a class="current" href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　发牌与注单规则　2026-12-22　/　接入字段核对表</div><h1 id="tzpoker-十三水接入字段核对表">TZPoker 十三水接入字段核对表</h1>
+<p><strong>V1.3.3 策略推荐版</strong>　普通摆牌按综合收益型、稳健防守型、进攻型依次选取，后两列从剩余方案中选择。首列供无有效同步稿时自动代摆。预览不写稿。测试演示版在宽度 ≥ 1,024 CSS 像素的牌桌右侧展示“演示工具”，左侧仍为“结果演示”。窄屏从牌桌顶部打开工具。玩家版无演示工具。</p>
+<blockquote>
+<p><strong>区分实算与回放</strong>　测试演示版从“演示工具 → 演示牌局 → P → 开始摆牌”核对新策略。四人默认规则、底注 1、费率 5% 下三列甲实记依次为 +34.20、+34.20、+12.35。左侧 P1–P3 是原 47 个固定牌例中的三种基准摆法，金额保持 +34.20、+12.35、+2.85。17 局基准中的 D、E 使用“基准回放”，实时代摆另开局验证。</p>
+</blockquote>
 <p><strong>注单修订（2026-12-22）</strong>　按 H5 V1.3.3 完整版 PRD §4.6.4 确定生成时点与金额。见 <a href="#43-%E6%B3%A8%E5%8D%95%E9%87%91%E9%A2%9D%E4%B8%8E%E7%8A%B6%E6%80%81">§4.3 注单金额与状态</a> 和 §9 报文。正式场次、平台字段映射及回执待核。</p>
-<p><strong>第 9 项　界面对照 <a href="../play/index.html">H5 核心交互原型 V1.3.3</a> 和<a href="prd.html">完整版 PRD</a></strong>　核对日 2026-12-22。H5 V1.3.3 随机发牌版（玩家版 <code>059222fa277c</code>、测试演示版 <code>342caa0df90c</code>，均为 SHA-256 前 12 位）。建议 2027 年 1 月 19 日完成字段核对，供 1 月 20 日大厅与后台接入使用。</p>
+<p><strong>第 9 项　界面对照 <a href="../play/index.html">H5 核心交互原型 V1.3.3</a> 和<a href="prd.html">完整版 PRD</a></strong>　核对日 2026-12-22。H5 V1.3.3 随机发牌版 + 策略推荐（玩家版 <code>0d343b04afd5</code>、测试演示版 <code>d9d4824fbdd0</code>，均为 SHA-256 前 12 位）。建议 2027 年 1 月 19 日完成字段核对，供 1 月 20 日大厅与后台接入使用。</p>
 <p><a href="prd.html#453-%E6%8A%95%E6%B3%A8%E8%AE%B0%E5%BD%95%E8%AF%A6%E6%83%85%E4%B8%8E%E6%9C%AC%E4%BA%BA%E6%B3%A8%E5%8D%95">投注详情 §4.5.3</a> · <a href="examples.html#73-%E9%80%90%E5%B8%AD%E6%B3%A8%E5%8D%95%E9%A2%84%E6%9C%9F">逐席金额 §7.3</a> · <a href="acceptance.html#39-%E6%B3%A8%E5%8D%95%E4%B8%8E%E6%8A%95%E6%B3%A8%E8%AF%A6%E6%83%85%E5%A4%8D%E9%AA%8C">验收分支 §3.9</a></p>
 <p><strong>签收状态</strong>　五档正式参数和 13 类字段映射待补，6 项业务输入待确认，3 项待联调。下表列出本次同步涉及的接口和验收项。原型使用本地模拟数据，正式平台回执、权限和签收均待验证。</p>
 <div class="scroll"><table>
@@ -310,7 +314,7 @@
 </tr>
 </tbody></table></div>
 <p><strong>人数为服务端只读数据。</strong> 房间服务根据当前在座名单计算并下发 <code>seated_count</code> 和 <code>ready_count</code>，开局锁定的参局名单决定 <code>player_count</code>。入座与准备请求不传目标人数，不以客户端数值改写名单、预留或计分。正常牌桌不显示“入座准备”标题、人数选择器或“演示牌局”按钮，保留“准备”“换桌”。</p>
-<p><strong>模拟入口</strong>　在<a href="../lab/index.html">测试演示版</a>进桌后，点顶部中央“演示工具 → 模拟入座人数”或“演示工具 → 演示牌局”。仅作用于本地测试数据，不写入正式接口。</p>
+<p><strong>模拟入口</strong>　在<a href="../lab/index.html">测试演示版</a>进桌后，点“演示工具 → 模拟入座人数”或“演示工具 → 演示牌局”。仅作用于本地测试数据，不写入正式接口。</p>
 <p>两版原型在桌面宽度 ≥ 1,024 逻辑像素时均有独立的左侧“结果演示”。侧栏回放不改本人余额、记录或原局，不可用作平台注单证据。正式玩家端不提供侧栏和演示工具。</p>
 <p><strong>入座前先查原局与现有座位。</strong> 首次准备按钮旁明示“本局结算后留在原桌将自动开始下一局。倒计时结束前可换桌或离桌。”同时显示人数、底注、准入、每席预留、实际最低所需积分及实时场次费率。准备只用于当前桌。开局前及续局期间的可用分均取本人实时值。</p>
 <div class="scroll"><table>
@@ -1430,6 +1434,21 @@
 <td><code>selected_plan_index</code>、<code>recommended_plan_index</code></td>
 <td>本地选中项、推荐标记</td>
 <td>示例按界面从 1 编号。初始选中首列，首列标推荐。单击别列只刷新预览和选中标记。没有候选时两项为空，可手动编辑。锁牌结果不得依赖列号</td>
+</tr>
+<tr>
+<td><code>plans[].strategy</code></td>
+<td>建议新增，枚举</td>
+<td><code>balanced</code> 综合收益型、<code>defensive</code> 稳健防守型、<code>offensive</code> 进攻型，顺序固定，最多各一项。第二、三列从剩余方案取优。牌型一致但点数有区别时保留。前端按实际三墩确认</td>
+</tr>
+<tr>
+<td><code>strategy_version</code>、<code>sample_count</code></td>
+<td>建议纳入推荐响应与审计快照</td>
+<td>当前 <code>SSS1</code>、100。按局号、本人、原始牌序、人数、规则及策略版本验证响应。超时无有效同步稿时按同版综合收益型回算，忽略客户端选中项</td>
+</tr>
+<tr>
+<td><code>net_sum</code>、<code>risk_sum</code>、<code>attack_sum</code></td>
+<td>建议仅内部验算，整数</td>
+<td>依 PRD §4.2.4 保留三项分子，除 100 为展示值。不得据此生成或修改投注、有效投注、派彩。真实对手牌、留底和发牌随机源不进入策略接口</td>
 </tr>
 <tr>
 <td><code>arrange_view</code>、<code>editor_snapshot</code></td>
@@ -2617,8 +2636,8 @@
 </thead>
 <tbody><tr>
 <td>AC-95、96</td>
-<td>原始牌序 <code>8H QH KD 3S 4S 5S 6H 7S AD AC AH 2D 2H</code>，依次选三列，最后确认第二列</td>
-<td>依次为散牌/顺子/葫芦、散牌/顺子/同花、对子/三条/顺子。首列为推荐。第二列头为 <code>7S KD AD</code>、中为 <code>AC 2D 3S 4S 5S</code>，第三列头为 <code>2D 2H 3S</code>、中为 <code>AD AC AH KD QH</code>。切换时 <code>draft_version</code> 不变。最终 <code>locked_rows</code> 与第二列实际牌面一致，<code>lock_method</code> 为 <code>manual</code>，只锁一次</td>
+<td>四人默认 P，依次选三列，最后确认防守列</td>
+<td>三列模拟净水分子依次为 1958、1917、758。防守列头 <code>8H QH KD</code>、中 <code>3S 4S 5S 6H 7S</code>、尾 <code>AD AC AH 2D 2H</code>。切换时 <code>draft_version</code> 不变。最终 <code>locked_rows</code> 与所选三墩一致，<code>lock_method</code> 为 <code>manual</code>，只锁一次</td>
 </tr>
 <tr>
 <td>AC-97、98</td>

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>TZPoker · 十三水 · 竖屏 H5 · 桌内比牌与结算 · V1.3.3 随机发牌版</title>
+<title>TZPoker · 十三水 · 竖屏 H5 · 桌内比牌与结算 · V1.3.3 随机发牌与策略推荐版</title>
 <style>:root{color-scheme:dark;--ink:#092e26;--gold:#ffda8b;--mint:#9befc6;--sub:#b5d3cb;--text:#f5faf7;--panel:#0d2927;--line:#ffffff25;--neg:#ffb0a4;--lane:clamp(50px,min(7vw,8.05vh),84px);--hand:clamp(63px,min(6.58vw,10.9vh),108px);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);background:#061b19;font-variant-numeric:tabular-nums}
 *{box-sizing:border-box}
 body,h1,h2,h3,h4,p{margin:0}
@@ -1042,7 +1042,37 @@ footer{background:#081b1b;border-top:1px solid #d3fff11f}
 }
 
 </style>
-</head>
+<style>.picklist .popt{grid-template-rows:24% repeat(3,1fr);font-size:clamp(14px,4cqw,22px)}
+.popt>b{display:grid;place-items:center;height:100%;font-size:clamp(11px,3.35cqw,18px);background:#5982c02b;border-radius:inherit;letter-spacing:.06em}
+.popt[aria-pressed=true]>b{background:#ffcc4319}
+.popt span{display:flex;align-items:center;justify-content:center;gap:1.2cqw}
+.popt small{font-size:.8em;font-weight:600;opacity:.8}
+.picklist .popt i{top:-1.66cqh;font-size:clamp(9px,2.65cqw,14px);line-height:1.1}
+.picklist .popt svg{top:2.6%;left:.9cqw;width:3.2cqw}
+.pickhint .plink{padding:0;color:#ffdb89;text-decoration:underline;text-underline-offset:3px}
+#labRail{display:none}
+@media(min-width:1024px){
+#labRail:not([hidden]){--margin:calc((100vw - min(555px,max(335px,63dvh)))/2);position:fixed;right:calc(var(--margin)/2);top:50%;transform:translate(50%,-50%);z-index:8;width:min(312px,calc(var(--margin) - 36px));height:min(698px,calc(100dvh - 48px));display:flex;flex-direction:column;padding:18px 0 12px;font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#edf3ff;border-radius:20px;border:1px solid #a9bdff3d;background:radial-gradient(ellipse at 0 0,#344e8057,transparent 56%),linear-gradient(163deg,#111b39f5,#080f23ef);box-shadow:inset 0 1px #e3efff0e,0 16px 48px #00042b56;backdrop-filter:blur(20px)}
+.tooltitle{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:.08em;margin:0 16px 8px;padding-bottom:14px;border-bottom:1px solid #a0b9ff29}
+.tooltitle svg{color:#ffdb89;width:28px;height:28px}
+.tooltitle small{margin-left:auto;font:11px/1.65 sans-serif;padding:0 6px;border:1px solid #9ebaff52;border-radius:6px;color:#c5d3ee}
+.toolbody{overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#849fe467 transparent;padding:0 14px 12px}
+.toolbody p{color:#becce8;font-size:12px;margin:5px 0;overflow-wrap:anywhere}
+.toolbody .caption{display:none}
+.toolbody h4{font-size:14px;margin:12px 0 8px;color:#ffdb89}
+.toolbody h4:nth-child(2){margin-top:4px}
+.toolbody .sizes{background:#040c22a6;border:1px solid #a0b9ff29}
+.toolbody .sizes button{background:none;min-height:32px;font-size:14px;color:#c5d3ee;padding:6px}
+.toolbody .sizes button[aria-pressed=true]{color:white;background:linear-gradient(#4782dc,#2455a7)}
+.toolbody .panelbtns{gap:7px;margin:14px 0;grid-template-columns:repeat(2,minmax(0,1fr))}
+.toolbody .panelbtns button{min-width:0;min-height:41px;white-space:normal;line-height:1.4;background:#263c695c;color:#edf3ff;border:1px solid #a0b9ff29;border-radius:9px;padding:7px 5px;gap:5px;font-size:12px;font-weight:500;letter-spacing:0;text-align:left}
+.toolbody .panelbtns button:nth-child(-n+2){color:#ffdc8c;border-color:#ffdc8c66}
+.toolbody .panelbtns svg{width:16px;height:16px;flex:none}
+.toolbody button:enabled:hover{background:#31528a}
+.toolbody button:disabled{opacity:.46}
+.toolbody button:focus-visible{outline:2px solid #ffdb89}
+}
+</style></head>
 <body>
 <div id="app"></div>
 <div id="pop"></div>
@@ -1203,10 +1233,10 @@ const Engine = (() => {
     const d=a.length===b.length ? x-y : a.length===3 ? cross(x,y) : -cross(y,x);
     return d>0?1:d<0?-1:0;
   }
-  function analyze(cards) {
+  function analyze(cards,probe=false,visit=null) {
     check(cards,13);
     const key = cards.join('');
-    if (cache.has(key)) return cache.get(key);
+    if (!probe&&cache.has(key)) return cache.get(key);
     const rr=ranksOf(cards), ss=suitsOf(cards);
     const count = new Uint8Array(15);
     for (const r of rr) count[r]++;
@@ -1223,7 +1253,7 @@ const Engine = (() => {
     for (const h of heads) val[h]=evaluate(rr,ss,h,3,flags);
     for (const f of fives) val[f]=evaluate(rr,ss,f,5,flags);
     const proofMasks = {};
-    const representatives = new Map();
+    let wh=-1,wm=-1,wt=-1,winner=null;
     for (let p=0; p<layouts.length; p++) {
       const packed=layouts[p], h=packed&all, m=packed>>>13, t=all^h^m;
       const match=flags[h]&flags[m]&flags[t];
@@ -1234,47 +1264,136 @@ const Engine = (() => {
       }
       const tail=val[t], mid=val[m], head=val[h];
       if (mid>tail || cross(head,mid)>0) continue;
-      // 同一组普通牌型只留尾、中、头依次最强者。全等时保留按发牌序遍历到的第一套。
-      const key=((head>>>20)<<8) | ((mid>>>20)<<4) | (tail>>>20);
-      const prev=representatives.get(key);
-      if (!prev || (tail-prev.tail || mid-prev.mid || head-prev.head)>0) {
-        representatives.set(key,{head,mid,tail,masks:[h,m,t]});
-      }
+      if(visit)visit(h,m,t,head,mid,tail,p);
+      if((tail-wt||mid-wm||head-wh)>0){winner=[h,m,t];wh=head;wm=mid;wt=tail}
     }
-    if (!representatives.size) throw Error('未找到可用摆法');
-    const pool=[...representatives.values()].sort((a,b)=>
-      b.tail-a.tail || b.mid-a.mid || b.head-a.head);
-    // 第一套与原推荐和超时代摆一致。第二套优先展示另一种尾墩。
-    const first=pool.shift(), winner=first.masks, alternatives=[winner];
-    if (pool.length) {
-      const at=pool.findIndex(x=>(x.tail>>>20)!==(first.tail>>>20));
-      const second=pool.splice(at<0 ? 0 : at,1)[0];
-      alternatives.push(second.masks);
-      if (pool.length) {
-        // 第三套优先展示尚未出现的头墩类型，再依次比较中、尾、头。
-        const seen=new Set([first.head>>>20,second.head>>>20]);
-        pool.sort((a,b)=>Number(seen.has(a.head>>>20))-Number(seen.has(b.head>>>20))
-          || b.mid-a.mid || b.tail-a.tail || b.head-a.head);
-        alternatives.push(pool[0].masks);
-      }
-    }
-    const entry = {winner,hits,proofMasks,alternatives};
+    if(!winner)throw Error('未找到可用摆法');
+    const entry={winner,hits,proofMasks,strength:[wh,wm,wt]};
+    if(probe)return entry;
     if (cache.size>=40) cache.delete(cache.keys().next().value);
     cache.set(key,entry);
     return entry;
   }
   function pick(cards,off=[],values={}) {
-    const hits=analyze(cards).hits;
+    return pickHit(analyze(cards).hits,off,values);
+  }
+  function pickHit(hits,off,values){
     return Object.keys(S).filter(id=>hits[id]&&!off.includes(id))
       .sort((a,b)=>amount(b,values)-amount(a,values)||a.localeCompare(b))[0] || null;
   }
   function unpack(cards,masks) {
     return masks.map(mask=>cards.filter((_,i)=>mask&(1<<i)));
   }
-  function best(cards) {return unpack(cards,analyze(cards).winner);}
-  function choices(cards) {
-    return analyze(cards).alternatives.map(masks=>unpack(cards,masks));
+  // 策略 v1。只接收本人原手牌、人数和公开规则。模拟抽样与发牌随机源完全隔离。
+  const NTRIAL=100, policyCache=new Map();
+  function rivalDecks(cards,count){
+    const rest=[...ranks].flatMap(r=>[...suits].map(s=>r+s)).filter(c=>!cards.includes(c));
+    let state=2166136261;
+    for(const ch of 'SSS1/'+count+'/'+cards.slice().sort().join(''))state=Math.imul(state^ch.charCodeAt(0),16777619)>>>0;
+    function word(){
+      state=(state+0x6D2B79F5)>>>0;
+      let z=state;
+      z=Math.imul(z^(z>>>15),z|1);
+      z^=z+Math.imul(z^(z>>>7),z|61);
+      return (z^(z>>>14))>>>0;
+    }
+    return Array.from({length:NTRIAL},()=>{
+      const pool=rest.slice();
+      for(let i=pool.length-1;i>0;i--){
+        const m=i+1, limit=Math.floor(4294967296/m)*m;
+        let x;do{x=word()}while(x>=limit);
+        const j=x%m;
+        [pool[i],pool[j]]=[pool[j],pool[i]];
+      }
+      return Array.from({length:count-1},(_,i)=>pool.slice(i*13,i*13+13));
+    });
   }
+  function model(cards,count,off,values,bonus){
+    return rivalDecks(cards,count).map(batch=>{
+      const opp=batch.map(hand=>{
+        const a=analyze(hand,true),id=pickHit(a.hits,off,values);
+        return {v:a.strength,b:a.strength.map(bonus),special:id?amount(id,values):null};
+      });
+      // 先算模拟对手之间的胜负，以便计入对手全垒打对本人的影响。
+      const sweepable=count===4&&opp.every(r=>r.special===null);
+      for(const rival of opp)rival.canSweep=sweepable&&opp.every(o=>o===rival||
+        (rival.v[0]>o.v[0]&&rival.v[1]>o.v[1]&&rival.v[2]>o.v[2]));
+      return opp;
+    });
+  }
+  function simulate(c,opp){
+    let water=0,shots=0,hit=0,bonus=0;
+    for(const o of opp){
+      if(o.special!==null){water-=o.special;continue}
+      let base=0;
+      for(let j=0;j<3;j++){
+        if(c.v[j]>o.v[j]){base++;water+=c.b[j];bonus+=c.b[j]}
+        else if(c.v[j]<o.v[j]){base--;water-=o.b[j]}
+      }
+      if(base===3){shots++;water+=6}
+      else if(base===-3){hit=1;water-=o.canSweep?12:6}
+      else water+=base;
+    }
+    const sweep=Number(shots===3);
+    if(sweep)water+=18;
+    return {water,shots,hit,sweep,bonus};
+  }
+  function assess(c,worlds){
+    let net=0,losses=0,hits=0,attack=0,shots=0,sweeps=0,rewards=0;
+    const downside=[];
+    for(const w of worlds){
+      const t=simulate(c,w);
+      net+=t.water;hits+=t.hit;shots+=t.shots;sweeps+=t.sweep;rewards+=t.bonus;
+      if(t.water<0){losses++;downside.push(-t.water)}
+      attack+=Math.max(0,t.water)+3*t.shots+6*t.sweep+t.bonus;
+    }
+    downside.sort((a,b)=>b-a);
+    const worst=downside.slice(0,20).reduce((s,n)=>s+n,0);
+    const risk=5*worst+4*hits+losses;
+    return {...c,net,risk,attack,hits,losses,worst,shots,sweeps,rewards};
+  }
+  function policy(cards,count=4,off=[],values={}){
+    check(cards,13);
+    if(![2,3,4].includes(count))throw Error('参局人数异常');
+    const key=JSON.stringify([cards,count,[...off].sort(),Object.entries(values).sort()]);
+    if(policyCache.has(key))return policyCache.get(key);
+    const bonus=(v,k)=>{
+      const id=awards[k][v>>>20];
+      return id&&!off.includes(id)?amount(id,values):0;
+    };
+    // 同型的不同点数仍有价值。只淘汰三墩牌力、可得奖励都没有优势的方案。
+    const frontier=[];
+    const dominates=(a,b)=>a.v[0]>=b.v[0]&&a.v[1]>=b.v[1]&&a.v[2]>=b.v[2]&&
+      a.b[0]>=b.b[0]&&a.b[1]>=b.b[1]&&a.b[2]>=b.b[2];
+    analyze(cards,true,(h,m,t,hv,mv,tv,index)=>{
+      const v=[hv,mv,tv],candidate={v,b:v.map(bonus),index,masks:[h,m,t]};
+      for(const a of frontier)if(dominates(a,candidate))return;
+      for(let i=frontier.length-1;i>=0;i--)if(dominates(candidate,frontier[i]))frontier.splice(i,1);
+      frontier.push(candidate);
+    });
+    const worlds=model(cards,count,off,values,bonus);
+    const pool=frontier.map(c=>assess(c,worlds));
+    const tie=(a,b)=>a.index-b.index;
+    const byEV=(a,b)=>b.net-a.net||a.risk-b.risk||b.attack-a.attack||tie(a,b);
+    const bySafe=(a,b)=>a.risk-b.risk||b.net-a.net||b.attack-a.attack||tie(a,b);
+    const byAttack=(a,b)=>b.attack-a.attack||b.net-a.net||a.risk-b.risk||tie(a,b);
+    const plans=[];
+    for(const cmp of [byEV,bySafe,byAttack]){
+      if(!pool.length)break;
+      pool.sort(cmp);
+      const chosen=pool.shift();
+      plans.push(chosen);
+    }
+    if(!plans.length)throw Error('没有合法摆法');
+    if(policyCache.size>=16)policyCache.delete(policyCache.keys().next().value);
+    policyCache.set(key,plans);
+    return plans;
+  }
+  function choices(cards,count=4,off=[],values={}){
+    return policy(cards,count,off,values).map(p=>unpack(cards,p.masks));
+  }
+  function best(cards,count=4,off=[],values={}){return choices(cards,count,off,values)[0]}
+  function reference(cards){return unpack(cards,analyze(cards).winner)}
   function proof(cards,id) {
     if (!['S04','S12','S13'].includes(id)) return null;
     const masks=analyze(cards).proofMasks[id];
@@ -1330,7 +1449,7 @@ const Engine = (() => {
     if (pairs.length!==cards.length*(cards.length-1)/2 || total.reduce((s,n)=>s+n,0)!==0) throw Error('结算数据不完整');
     return {total,shots,sweep,pairs};
   }
-  return {S,J,name,compare,pick,best,choices,proof,score,limits,amount};
+  return {S,J,name,compare,pick,best,choices,policy,reference,proof,score,limits,amount};
 })();
 
 function portrait(index) {
@@ -1479,7 +1598,7 @@ const codes=['A','A2','B','C','D','E','F1','F2','F3','F4','F5','G','H','I','J','
 const sceneSeat=[0,0,2,2,0,3,0,0,0,0,0,0,0,0,0,3,2,0];
 const hints=[
 '按示例摆法确认，观察打枪与尾墩铁支奖励。仅四人局可触发全垒打。',
-'同样的牌，尾墩铁支仍会赢牌，但 J05 已停用。','观察丙对丁头墩平局，中尾均胜。','观察丙对丁三墩同点，双方均不加水。','甲倒水后模拟超时，或直接使用推荐摆牌。','丁的代摆会改变其他组合是否全垒打。',
+'同样的牌，尾墩铁支仍会赢牌，但 J05 已停用。','观察丙对丁头墩平局，中尾均胜。','观察丙对丁三墩同点，双方均不加水。','基准回放复现甲 +13 水。开始摆牌后模拟超时，按新策略代摆。','丁的代摆会改变其他组合是否全垒打。',
 '甲仅以尾墩铁支加水，未全垒打。','甲只获尾墩铁支奖励，同时全垒打。','甲获冲三、中墩葫芦、尾墩铁支奖励。','三墩奖金叠加，甲全垒打。','观察中墩铁支与尾墩铁支奖励的差别。','冲三与两墩同花顺同时获奖。',
 '确认至尊青龙报到，或放弃后尝试普通摆牌。','四家分别报到，检查同水不同编号。','检查高水报到者能否收取自身全额水数。','丁放弃报到，按普通牌结算。','丙放弃报到与丁逐墩比较。','确认开局后随机洗牌，随机选定起发席，顺时针每人每轮 1 张，共 13 轮。'];
 const cp=x=>JSON.parse(JSON.stringify(x)), ids=[0,1,2,3], now=()=>Date.now(), sign=n=>n>0?'+'+n:String(n).replace('-','−'),tone=n=>n>0?'pos':n<0?'neg':'';
@@ -1567,7 +1686,7 @@ function customCase(n){
   const j=seed%(i+1);[rest[i],rest[j]]=[rest[j],rest[i]];
  }
  while(rest.length)hands.push(rest.splice(0,13));
- return {cards:hands.map(h=>Engine.best(h)),ordered:hands[0],sel:[null,test.second?Engine.pick(hands[1],test.off,test.values):null,null,null]};
+ return {cards:hands.map(h=>Engine.reference(h)),ordered:hands[0],sel:[null,test.second?Engine.pick(hands[1],test.off,test.values):null,null,null]};
 }
 const active=q=>ids.slice(0,q.cards.length),groups=q=>q.cards.length*(q.cards.length-1)/2,groupName=q=>['','一','','三','','','六'][groups(q)]+'组对账';
 const getLimits=q=>Engine.limits(q.off,q.values,q.cards.length), reserve=(q=g)=>getLimits(q).L*q.p;
@@ -1632,7 +1751,7 @@ function drawForRound(q){
   const {hands,order,undealt}=distribute(deck,clockwise,first);
   const deals=hands.slice(0,clockwise.length);
   const sel=deals.map(h=>Engine.pick(h.slice(),q.off,q.values));
-  const cards=deals.map((h,i)=>(i!==q.me&&sel[i]&&Engine.proof(h.slice(),sel[i]))||Engine.best(h.slice()));
+  const cards=deals.map((h,i)=>(i!==q.me&&sel[i]&&Engine.proof(h.slice(),sel[i]))||Engine.reference(h.slice()));
   const deal=deals[q.me].slice(),target=cards[q.me],pick=sel[q.me];
   sel[q.me]=null;cards[q.me]=split13(deal);
   const distribution={version:'FY-13-v1',round:q.id,table:q.table,me:q.me,clockwise,first,order,deck,deals,
@@ -1786,12 +1905,12 @@ function applyDemo(key){
   modal='';
   if(key==='example'){
     if(codes[g.n]==='U'&&g.gaveUp){sync(split13(g.deal));return}
-    if(g.pick&&(SETS[g.n]?.sel[g.me]||g.n>=17)){if(special()){modal='special';render();return}sync(Engine.best(g.deal));return}
-    sync(cp(g.target));notice('已填入示例摆法，可继续调整');
+    if(g.pick&&(SETS[g.n]?.sel[g.me]||g.n>=17)){if(special()){modal='special';render();return}sync(Engine.best(g.deal,g.cards.length,g.off,g.values));return}
+    sync(g.randomDeal||codes[g.n]==='P'?Engine.best(g.deal,g.cards.length,g.off,g.values):cp(g.target));notice('已填入示例摆法，可继续调整');
   }else{
-    let v=[4,5].includes(g.n)?cp(SETS[0].cards[g.me]):(g.pick?Engine.best(g.deal):cp(g.target));
+    let v=[4,5].includes(g.n)?cp(SETS[0].cards[g.me]):(g.pick?Engine.best(g.deal,g.cards.length,g.off,g.values):cp(g.target));
     let b=[v[0],v[2],v[1]];
-    if(!check(b).bad.length){const top=Engine.best(g.deal);b=[top[0],top[2],top[1]]}
+    if(!check(b).bad.length){const top=Engine.best(g.deal,g.cards.length,g.off,g.values);b=[top[0],top[2],top[1]]}
     sync(b);
   }
 }
@@ -1814,8 +1933,8 @@ function commit(mode,force=false,session=g.session){
   if(!timed&&session!==g.session)return;
   if(timed){
     const legal=check(g.synced).ok;
-    g.lanes=legal?cp(g.synced):Engine.best(g.deal);
-    g.how=legal?'超时沿用草稿':'超时自动代摆';
+    g.lanes=g.fixtureReplay?cp(SETS[g.n].cards[g.me]):legal?cp(g.synced):Engine.best(g.deal,g.cards.length,g.off,g.values);
+    g.how=g.fixtureReplay?'基准回放 · 超时自动代摆':legal?'超时沿用草稿':'超时自动代摆';
     g.cards[g.me]=cp(g.lanes);g.sel[g.me]=null;
   }else if(mode==='special'){
     if(!special())return;
@@ -3124,7 +3243,7 @@ function choice(t,p,ok,a,back='close'){
 function rules(q=g,fromRecord=false){
  let s='';
  if(tab===0)s=`<p>2–4 人 · 每人 13 张 · 60 秒，余牌不发</p><p>${q.hname} · 本房每水 ${q.p} 分，${q.cards.length} 人每人预留 ${reserve(q)} 分。牌局版本 ${q.rev}，${feeLabel(q)}。按本人单局净赢计算费用，四舍五入至 0.01 分。</p>
- <h4>如何摆牌</h4><p>先点选一列预览，按“确定”锁定。首次点“手动摆牌”时三墩为空，可按大小或花色整理手牌。点牌型可快速选牌，再点亮黄框的墩放入。拖动两张牌即可交换，点蓝色箭头撤回整墩。点“自动摆牌”回到方案页，默认预览推荐列。再次点“手动摆牌”可继续编辑原草稿。头墩 3 张，中墩、尾墩各 5 张。头墩 ≤ 中墩 ≤ 尾墩，相等合法。点击已放的牌可撤回。</p><p>倒水不能提交。推荐方案按尾、中、头的顺序比较牌力。切换模式不锁牌，倒计时照常进行。超时会锁定最近一次已同步的草稿。若该版不合法或未摆齐，则自动代摆。断线和打开规则都不暂停计时。</p>
+ <h4>如何摆牌</h4><p>先点选一列预览，按“确定”锁定。首次点“手动摆牌”时三墩为空，可按大小或花色整理手牌。点牌型可快速选牌，再点亮黄框的墩放入。拖动两张牌即可交换，点蓝色箭头撤回整墩。点“自动摆牌”回到方案页，默认预览推荐列。再次点“手动摆牌”可继续编辑原草稿。头墩 3 张，中墩、尾墩各 5 张。头墩 ≤ 中墩 ≤ 尾墩，相等合法。点击已放的牌可撤回。</p><p>倒水不能提交。依次提供综合收益型、稳健防守型、进攻型，后两列从剩余方案中选取。仅按模拟结果排序。切换模式不锁牌，倒计时照常进行。超时会锁定最近一次已同步的草稿。若该版不合法或未摆齐，则按综合收益型代摆。断线和打开规则都不暂停计时。</p>
  <h4>原桌续局</h4><p>正常结算后，原桌倒计时 5 秒自动开新局，查看明细时倒计时继续。换桌或返回大厅可取消。每局重新核验人数、规则和积分，再预留并重新洗牌。少于 2 人时等待。离线演示页面切到后台时暂停续局，返回后重新计时。</p>
  <h4>如何计分</h4><p>与每名在局对手分别比较，每墩胜得 1 水、负扣 1 水、平为 0。三胜打枪，基础从 3 变 6 水。两人和三人局不会触发全垒打。四人局全员未报到且一人打枪另外三家即全垒打，每家基础变 12 水。只翻基础水，另加赢墩奖励。</p><p>各组净水合计乘以每水分值，得到费前积分。只对正数计费一次，净输、持平和作废不收费。积分精确到 0.01 分。</p>`;
  else if(tab===1)s=`<p>由弱到强排列，头墩仅有散牌（乌龙）、对子、冲三。所有比较项相同即平，不看花色。</p>${[['散牌','从最大点数逐张比'],['对子','先比对子，再比余牌'],['两对','大对、小对、单张'],['三条 / 冲三','三条点数、余牌'],['顺子','A2345 最小，10JQKA 最大'],['同花','从最大点数逐张比'],['葫芦','三条、对子'],['铁支','四条、单张'],['同花顺','按顺子最高点比较']].map(v=>entry(...v)).join('')}<p>点数 2 至 A，A 不能跨接 K 和 2。跨墩只比共有项。头墩同花、顺子按散牌。</p><h4>赢墩加水</h4><p>仅赢家加水。每墩最多一项，可跨墩相加，输家牌型不抵扣。</p>${Object.entries(Engine.J).map(([id,x])=>entry(id+'　'+x.name,q.off.includes(id)?'已关闭':'+'+Engine.amount(id,q.values)+' 水')).join('')}`;
@@ -3139,7 +3258,7 @@ function baseline(q){
  const preset=SETS[q.n];
  if(q.p!==1||!preset||q.n>16||q.phase!=='done')return false;
  const how=q.sel[q.me]?'确认报到':[4,5].includes(q.n)?'超时自动代摆':'手动摆牌';
- if(how!==q.how||JSON.stringify(q.off)!==JSON.stringify(q.n===1?['J05']:[])||Object.keys(q.values||{}).length)return false;
+ if(how!==(q.fixtureReplay?q.how.replace('基准回放 · ',''):q.how)||JSON.stringify(q.off)!==JSON.stringify(q.n===1?['J05']:[])||Object.keys(q.values||{}).length)return false;
  return ids.every(i=>{
   const declared=q.sel[i]||null;
   if(declared!==(preset.sel[i]||null))return false;
@@ -3154,10 +3273,10 @@ function localStats(){
  for(const x of completed)if(baseline(x)&&!bases.has(x.n))bases.set(x.n,x);
  const list=statsMode?[...bases.values()]:completed, count=list.length,seatCount=sum(list.map(q=>q.cards.length)), pairs=list.flatMap(x=>x.data.pairs);
  const number=fn=>list.filter(fn).length,gun=sum(list.map(x=>x.data.shots)),sweep=number(x=>x.data.sweep>=0);
- const reports=sum(list.map(x=>x.sel.filter(Boolean).length)),played=number(x=>x.how==='超时沿用草稿'),auto=number(x=>x.how==='超时自动代摆');
+ const reports=sum(list.map(x=>x.sel.filter(Boolean).length)),played=number(x=>x.how==='超时沿用草稿'),auto=number(x=>x.how?.endsWith('超时自动代摆'));
  const awards=pairs.flatMap(a=>a.bonuses),ordinary=pairs.filter(a=>a.delta.length);
  const missing=codes.slice(0,17).filter((_,i)=>!bases.has(i));
- const header=statsMode?`<p>每水 1 分，抽水 5%，按牌面、锁牌方式和报到结果匹配各编号，每个编号取最近一局。${missing.length?'还缺 '+missing.join('、')+'。':'17 个基准局已齐。'}</p>`:
+ const header=statsMode?`<p>每水 1 分，抽水 5%，按牌面、锁牌方式和报到结果匹配各编号，每个编号取最近一局。D、E 请点“基准回放”。${missing.length?'还缺 '+missing.join('、')+'。':'17 个基准局已齐。'}</p>`:
   `<p>仅统计本标签页保留的最近 ${log.length} 条终态记录，最多 80 条。作废 ${log.filter(x=>x.phase==='void').length} 局，在局 ${inRound()?1:0} 局，均不计入下方数据。示例不入账。</p>`;
  return sheet('演示统计',`<div class="tabs">${['全部记录','17 局基准'].map((s,i)=>btn('statsMode:'+i,s,'',i===statsMode?'on':'')).join('')}</div>${header}${unverified?`<p>另有 ${unverified} 局开局费率待核实，暂不计入统计。</p>`:''}
   ${entry('有效局 / 参局人次 / 对手组',count+' / '+seatCount+' / '+pairs.length)}
@@ -3181,6 +3300,12 @@ function renderPop(){
    html=sheet('连接已断开',`<div class="centericon">${icon('WifiOff',36)}</div><p>${inRound()||isFinal()?'正在重连，牌局继续。重连后恢复本局最近一次同步的状态。':'开局前断线，准备已取消。恢复后请重新准备。'}</p>`,
     (g.phase==='play'?btn('timeout','模拟跨过截止'):'')+btn('net','恢复连接','Wifi','primary'),'compact','close',true)
  }else if(labMode&&w==='feeConfig'){html=feeWindow()
+ }else if(w==='planHelp'){
+   html=sheet('策略说明',`<p>仅用你的 13 张牌、参局人数和本局规则，按同一批 100 局模拟对手评估合法摆法。模拟结果仅供参考。</p>
+   <h4>综合收益型 · 默认推荐</h4><p>选择模拟平均净水最高的摆法。超时时若最近同步的草稿无效，采用这一列。</p>
+   <h4>稳健防守型</h4><p>从剩余方案中选出风险最低的一套，考虑损失最重的 20 局、被打枪次数和负分局数。</p>
+   <h4>进攻型</h4><p>从剩余方案中优先争取高正水、打枪、全垒打和额外加水。</p>
+   <p>数字或字母表示主要点数。相同牌型也可能有不同点数。可用方案不足三套时按实际数量展示。点选只预览，按确定才锁牌。查看说明时倒计时继续。</p>`)
  }else if(w==='special'&&special()&&g.phase==='play'){
    const spec=Engine.S[g.pick],proof=Engine.proof(g.deal,g.pick);
    html=sheet('特殊牌报到',`<div class="specialtitle">${icon('Crown',37)}<h2>可报${spec.name}</h2><p>每名普通对手支付 <b>${Engine.amount(g.pick,g.values)} 水</b></p>
@@ -3216,7 +3341,7 @@ const h5Order=h=>{
  let order=h.map(c=>c[0]).sort().join('')==='2345A'?'A2345':ranks;
  return h.slice().sort((a,b)=>freq(b[0])-freq(a[0])||order.indexOf(a[0])-order.indexOf(b[0]));
 };
-function h5Choices(){try{return Engine.choices(g.deal)}catch{return []}}
+function h5Choices(){try{return Engine.choices(g.deal,g.cards.length,g.off,g.values)}catch{return []}}
 function h5UsePlan(mode){
  if(!editable()||g.phase!=='play'||g.manual)return;
  const hand=h5Choices()[g.option||0];
@@ -3232,14 +3357,21 @@ function h5ShowPlans(){
  if(!first||!check(first).ok){notice('暂无可用方案，请继续手动摆牌');return}
  g.option=0;g.manual=false;g.fromEdit=true;
 }
+const strategies=['综合收益型','稳健防守型','进攻型'];
+const planTips=['优先考虑平均净水','优先降低大额损失与被打枪风险','优先争取大胜、打枪和加水'];
+function planRank(h){
+ const a=h.map(c=>c[0]).sort((x,y)=>aCount(y)-aCount(x)||'23456789TJQKA'.indexOf(y)-'23456789TJQKA'.indexOf(x));
+ function aCount(x){return h.filter(c=>c[0]===x).length}
+ return (a[0]==='A'&&a.join('')==='A5432'?'5':a[0]).replace('T','10')
+}
 function h5ChoiceView(){
- const options=h5Choices(),pick=options[g.option||0],s=left();
+ const options=h5Choices();if(!options[g.option])g.option=0;const pick=options[g.option],s=left();
  if(!pick){g.manual=true;notice('暂无方案，请手动摆牌');return h5Manual()}
  const clock=`<div class="timer ${s<=10?'last':''} ${s<=20?'soon':''}" role="timer" aria-label="摆牌剩余时间" style="--pro:${s/60}"><div><b data-time>${s}</b> s</div></div>`;
  return `<section class="pickbox" aria-label="摆牌方案">
   <div class="pickarea">${pick.map((h,k)=>`<div class="pickline"><b>${rows[k]}</b><div class="pickcards">${h5Order(h).map(c=>card(c)).join('')}<span>${labelHand(h)}</span></div>${k?'':clock}</div>`).join('')}</div>
-  <div class="picklist" role="group" aria-label="选择头、中、尾墩组合">${options.map((a,j)=>`<button class="popt" data-act="pickPlan:${j}" aria-pressed="${j===(g.option||0)}">${a.map(h=>`<span>${labelHand(h)}</span>`).join('')}${j===0?'<i>推荐</i>':''}${j===(g.option||0)?icon('Check',16):''}</button>`).join('')}</div>
-  <div class="pickhint">${special()?btn('special','可报'+Engine.S[g.pick].name,'Crown','plink'):'点选一列，预览三墩摆法'}</div>
+  <div class="picklist" role="group" aria-label="选择头、中、尾墩组合">${options.map((a,j)=>`<button class="popt" data-act="pickPlan:${j}" aria-pressed="${j===(g.option||0)}"><b>${strategies[j]}</b>${a.map(h=>`<span>${labelHand(h)}<small>${planRank(h)}</small></span>`).join('')}${j===0?'<i>推荐</i>':''}${j===(g.option||0)?icon('Check',16):''}</button>`).join('')}</div>
+  <div class="pickhint">${special()?btn('special','可报'+Engine.S[g.pick].name,'Crown','plink'):planTips[g.option||0]}${btn('planHelp','策略说明','','plink')}</div>
   <div class="pacts">${btn('manualPlan','手动摆牌','','pone')+btn('lockPlan','确定','','ptwo')}</div>
  </section>`
 }
@@ -3561,7 +3693,7 @@ function action(a){
  if(g.at&&g.at<=now()){const before=g.phase;tick();if(before!==g.phase&&!['net','hquick','return','hclose','close'].includes(key))return}
  if(g.offline&&!['timeout','net'].includes(a))return;
  if(key==='audiomusic'||key==='audiosound'){setAudioSwitch(key==='audiomusic'?'music':'sound',!!i);return}hbeep();if(haction(key,i))return;switch(key){
- case 'scenes':case 'rules':case 'history':case 'lab':case 'special':case 'giveup':case 'allpairs':case 'allhelp':case 'void':openModal(key);return;
+ case 'planHelp':case 'scenes':case 'rules':case 'history':case 'lab':case 'special':case 'giveup':case 'allpairs':case 'allhelp':case 'void':openModal(key);return;
  case 'tab':tab=i;renderPop();return;
  case 'oldrules':if(hist){tab=0;openModal('oldrules')}return;
  case 'stats':statsMode=0;openModal('stats');return;
@@ -3716,10 +3848,10 @@ const railMedia=window.matchMedia?.('(min-width: 1024px)');
 let parked=null,chosenResult='',rrTab=0,rrDirect=false;
 const resultSets=[
  ['常用',[
- ['A','全垒打'],['F1','打枪'],['W','两墩加水'],['B','一墩打平'],['I','同水打平'],['H','至尊青龙报到'],['K','三家报到 · 负分'],['D','超时自动代摆'],['2人','双人比牌'],['3人','三人比牌']
+ ['A','全垒打'],['F1','打枪'],['W','两墩加水'],['B','一墩打平'],['I','同水打平'],['H','至尊青龙报到'],['K','三家报到 · 负分'],['D','甲代摆回放'],['2人','双人比牌'],['3人','三人比牌']
  ]],
  ['普通',[
- ['A','全垒打'],['A2','停用尾墩铁支奖励'],['B','一墩打平'],['C','三墩打平'],['D','甲超时代摆'],['E','丁超时代摆'],['F1','打枪'],['F2','换牌后全垒打'],['F3','三墩加水'],['F4','加水与全垒打'],['F5','中墩铁支'],['G','普通牌最高奖励'],['V','同顺平墩'],['W','两墩加水'],['P1','摆牌方案一'],['P2','摆牌方案二'],['P3','摆牌方案三']
+ ['A','全垒打'],['A2','停用尾墩铁支奖励'],['B','一墩打平'],['C','三墩打平'],['D','甲代摆回放'],['E','丁代摆回放'],['F1','打枪'],['F2','换牌后全垒打'],['F3','三墩加水'],['F4','加水与全垒打'],['F5','中墩铁支'],['G','普通牌最高奖励'],['V','同顺平墩'],['W','两墩加水'],['P1','基准摆法一'],['P2','基准摆法二'],['P3','基准摆法三']
  ]],
  ['特殊',Object.keys(Engine.S).map(k=>[k,Engine.S[k].name]).concat([['U','三同花示例']])],
  ['变体',[['H','特殊对普通'],['I','同水打平'],['J','不同水数报到'],['K','三家报到'],['K2','两家报到'],...Array.from({length:9},(_,i)=>['T'+(i+1),labels[codes.indexOf('T'+(i+1))]])]]
@@ -3775,6 +3907,13 @@ function exitResult(){
  if(!g.away&&g.fx&&!g.offline)h5Paint();
  if(haCtx)syncAudio();
 }
+const fixedLayouts={"P1":[["QH","KD","3S"],["8H","4S","5S","6H","7S"],["AD","AC","AH","2D","2H"]],"P2":[["KD","7S","AD"],["3S","4S","5S","AC","2D"],["8H","QH","6H","AH","2H"]],"P3":[["3S","2D","2H"],["QH","KD","AD","AC","AH"],["8H","4S","5S","6H","7S"]],"T4":[["2S","3S","4S"],["5H","6H","7H","8H","9H"],["TD","JD","QD","KD","AD"]]};
+function replayTimeout(){
+ if(!(parked||labMode)||g.phase!=='play'||![4,5].includes(g.n)||g.me!==sceneSeat[g.n])return;
+ const b=cp(SETS[g.n].cards[g.me]);
+ if(!check(b).ok)return;
+ g.fixtureReplay=true;g.end=now();commit('',true)
+}
 function playResult(id){
  if(!railMedia?.matches||!resultSets.some(([,list])=>list.some(r=>r[0]===id)))return;
  if(!parked)parkRound();
@@ -3786,8 +3925,8 @@ function playResult(id){
   hp={...parked.hp,fees:undefined,feeChanges:[],openingFees:{},rates:tiers.map(r=>r[1]),revs:tiers.map(()=>1),full:tiers.map(()=>false),shut:tiers.map(()=>false)};
   log=[];balances=ids.map(()=>100000);nextId=10386;modal='';hist=null;pairIdx=[0,1];tab=0;
   setup(k);if(!begin(true))throw Error('无法开始演示');
-  if(['D','E'].includes(type)){g.end=now();commit('',true)}
-  else if(type==='P'||type==='T4'){g.option=type==='P'?Number(id[1])-1:0;h5UsePlan('normal')}
+  if(['D','E'].includes(type))replayTimeout();
+  else if(type==='P'||type==='T4'){sync(cp(fixedLayouts[id]));commit('normal')}
   else if((k<17&&SETS[k].sel[g.me])||/^[STU]/.test(type))commit('special');
   else{g.gaveUp=!!g.pick;modal='';sync(cp(g.target));commit('normal')}
   if(!['send','locked'].includes(g.phase))throw Error('示例未锁牌');
