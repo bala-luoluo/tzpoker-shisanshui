@@ -6,6 +6,8 @@
 
 ## 运营后台原型
 
+[查看文档复核与勘误](https://bala-luoluo.github.io/tzpoker-shisanshui/read/consistency.html) · [Markdown](./docs/TZPoker-十三水后台与全套文档一致性复核.md)
+
 进入[验收场景版后台](https://bala-luoluo.github.io/tzpoker-shisanshui/admin/index.html)，点击右上角“验收场景”。按 SC-01 至 SC-24、局号或关键词搜索，点标题预览初始数据、操作和预期结果。演示使用独立数据，可以重置或退出。
 
 [运营统计与动态更新](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#4610-运营统计口径与动态数据更新规则) · [24 个场景与模拟数据规则](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#4611-后台验收场景与模拟数据规则) · [交互说明](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#763-验收场景交互说明) · [场景复测记录](https://bala-luoluo.github.io/tzpoker-shisanshui/read/cases.html)

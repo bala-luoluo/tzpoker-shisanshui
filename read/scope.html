@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>提测范围核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水提测范围核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-交付登记">1 交付登记</a><a href="#2-已知问题">2 已知问题</a><a href="#3-功能范围">3 功能范围</a><a href="#4-首日验证">4 首日验证</a><a href="#5-待回归牌例">5 待回归牌例</a><a href="#6-异常专项">6 异常专项</a><a href="#7-首测交接">7 首测交接</a><a href="#8-依据">8 依据</a><h3>全部资料</h3><a href="../admin/index.html">打开后台原型 ↗</a><a href="cases.html">后台 24 个验收场景校验记录</a><a href="statscheck.html">运营统计校验记录</a><a href="audit.html">后台注单列表校验记录</a><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a class="current" href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　运营统计与 24 个后台验收场景　2026-12-22　/　提测范围核对表</div><h1 id="tzpoker-十三水提测范围核对表">TZPoker 十三水提测范围核对表</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>提测范围核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水提测范围核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-交付登记">1 交付登记</a><a href="#2-已知问题">2 已知问题</a><a href="#3-功能范围">3 功能范围</a><a href="#4-首日验证">4 首日验证</a><a href="#5-待回归牌例">5 待回归牌例</a><a href="#6-异常专项">6 异常专项</a><a href="#7-首测交接">7 首测交接</a><a href="#8-依据">8 依据</a><h3>全部资料</h3><a href="../admin/index.html">打开后台原型 ↗</a><a href="consistency.html">文档复核与勘误</a><a href="cases.html">后台 24 个验收场景校验记录</a><a href="statscheck.html">运营统计校验记录</a><a href="audit.html">后台注单列表校验记录</a><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a class="current" href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　运营统计与 24 个后台验收场景　2026-12-22　/　提测范围核对表</div><h1 id="tzpoker-十三水提测范围核对表">TZPoker 十三水提测范围核对表</h1>
 <p><strong>V1.3.3 策略推荐版 · SSS1</strong>　普通牌默认预览第一列。每列按头、中、尾显示牌型。红色“推荐”角标固定在第一列右上角，黄框、勾选和黄字跟随当前选中列。方案列不显示策略名或点数，普通方案下方不显示选列提示。算法依次选出综合收益型、稳健防守型和进攻型，后两列从剩余候选中选取。切列只预览。到点未锁定时，只检查最后一次同步成功的草稿。完整合法就沿用。若没有同步稿，或最后一稿不完整、倒水，按综合收益型代摆，不自动报到。</p>
 <blockquote>
 <p><strong>复测入口</strong>　测试演示版进桌后用“演示工具 → 演示牌局 → P → 开始摆牌”。工具位于宽屏牌桌右侧，窄屏从顶部打开。四人默认规则、底注 1、费率 5% 时三列甲实记依次 +34.20、+34.20、+12.35。宽屏左侧 P1–P3 是固定摆法，依次 +34.20、+12.35、+2.85。D、E 的固定账本用“基准回放”核对，实时代摆另开局测。</p>
@@ -18,7 +18,7 @@
 </thead>
 <tbody><tr>
 <td>功能范围</td>
-<td>12 个模块的 108 条用例，加 8 条联合验收，共 <strong>116 条 AC 待测</strong>。32 个 CC 关联到用例，8 项 X 单列待测</td>
+<td>12 个模块的 108 条用例，加 8 条联合验收，共 <strong>116 条 AC 待测</strong>。32 个 CC 关联到用例，8 项 X 和 53 项后台检查分组待测</td>
 <td>研发逐项填交付状态、模拟接口与版本。测试在第 10 项逐例登记正式证据</td>
 </tr>
 <tr>
@@ -107,6 +107,7 @@
 </tr>
 </tbody></table></div>
 <p>先按<a href="fields.html#10-%E7%A1%AE%E8%AE%A4%E6%B8%85%E5%8D%95">字段表 §10</a>回填配置和接口差异。Q1、Q2、Q5 对应规则、限额与房间，Q3、Q7 对应交互和平台能力，Q4、Q6 对应报表和权限，Q8 对应下注及流水，<strong>字段表 Q9 对应 PRD Q10 的后台调费</strong>。按 PRD §4.6.4、字段表 §4.3 查发牌前每人一单、L × p 投注、按费前绝对值逐席封顶的有效投注及含本金派彩。待结清两项终值为空，正式映射和冲正回执待联调。</p>
+<p>字段表 Q3、Q7、Q8 待联调，另 6 项待确认。五档参数和 19 项业务映射待补，本地场景隔离单独检查。</p>
 <h2 id="2-已知问题">2 已知问题</h2>
 <p><strong>历史复验与本次提测</strong>　H5-01 至 H5-03 曾在早期 V1.3.3 原型修复并复验（原文件摘要 <code>9c747523f5f7</code>、<code>d595adaab577</code>），初版三项仍待测。当前两版按文首摘要识别。指定牌例和故障注入用测试演示版。正式测试按服务端公开、结清和续局事件核对。</p>
 <div class="scroll"><table>
@@ -1647,7 +1648,7 @@
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>问题号 / AC 或 X</th>
+<th>问题号 / AC、X 或后台专项编号 / 关联 SC</th>
 <th>环境与构建 / 局号</th>
 <th>操作、预期、实测及证据</th>
 <th>影响完整对局</th>
@@ -1672,7 +1673,7 @@
 <li><strong>部分接测</strong>　明确列出可执行模块、模拟项、缺失依赖、责任人和补齐日。能独立执行的部分继续测，受影响的正式用例记阻塞。</li>
 <li><strong>暂缓相关范围</strong>　无法完成一局、提前泄牌、越权、重复下注、错分错费、占用未核清或结果不一致。记录问题并修复复测，不用演示结果代替正式通过。</li>
 </ul>
-<p>以 116 条 AC、8 项 X 分别统计。每个 AC 的适用分支全部通过才算通过。32 个 CC、27 种普通结果、12 种人数结构、195 个规则格和 47 例均作为对应项下的证据。因环境、权限或接口缺失而无法执行的项，接测时标记阻塞并写明原因。不适用须记录范围、理由和确认人。下表是<strong>收到初版前的初始状态</strong>，五列之和应等于总数。尚未执行正式用例，暂不计算通过率。</p>
+<p>主用例、异常专项与各组后台专项分别统计。每个 AC 的适用分支全部通过才算通过。32 个 CC、27 种普通结果、12 种人数结构、195 个规则格和 47 例均作为对应项下的证据。因环境、权限或接口缺失而无法执行的项，接测时标记阻塞并写明原因。不适用须记录范围、理由和确认人。下表是<strong>收到初版前的初始状态</strong>，五列之和应等于总数。尚未执行正式用例，暂不计算通过率。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -1703,7 +1704,53 @@
 <td align="right">0</td>
 <td align="right">8</td>
 </tr>
+<tr>
+<td>牌局查询与动态更新 DQ</td>
+<td align="right">10</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">10</td>
+</tr>
+<tr>
+<td>结算复核 RV</td>
+<td align="right">12</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">12</td>
+</tr>
+<tr>
+<td>开局异常记录 OA</td>
+<td align="right">7</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">7</td>
+</tr>
+<tr>
+<td>注单列表 BL</td>
+<td align="right">12</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">12</td>
+</tr>
+<tr>
+<td>运营统计 ST</td>
+<td align="right">12</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">0</td>
+<td align="right">12</td>
+</tr>
 </tbody></table></div>
+<p>后台 5 组共 53 项专项检查分别登记，和 116 条 AC、8 项 X 分开统计。同一证据可关联多项，不合并计算通过率。SC-01 至 SC-24 是离线场景入口，不能替代正式环境的权限、接口和流水验证。</p>
 <p><strong>实际接测结论</strong>　待核　｜　可测模块 ______　｜　受阻模块及依赖 ______　｜　预计补齐 ______<br><strong>首测收口</strong>　截至 2027-02-12，汇总通过证据、失败与阻塞项、影响对局或算分的问题、修复版本和待回归牌例。产品 ______　研发 ______　测试 ______<br><strong>移交<a href="release.html">第 12 项验收结论与上线建议</a></strong>　计划 2 月 22–23 日跟进回归，2 月 24–25 日验收，2 月 25 日按候选版本给出上线建议。本表只记录提测范围和首测结果。</p>
 <h2 id="8-依据">8 依据</h2>
 <p>以<a href="../downloads/plan.xlsx">提交计划第 11 项</a>为交付范围。牌桌入口、手动与方案往返、无底栏阶段及效果按 H5 V1.3.3 和完整版 PRD 核对。比牌、报到、逐组净水和逐席实记按本轮结算逻辑与核对表复算。旧资料中的配图、按钮、原型版本号与本轮不一致时，仅引用仍适用的定牌、规则和字段。早期未扣费金额仅供费前对照。</p>
@@ -1716,7 +1763,7 @@
 </thead>
 <tbody><tr>
 <td><a href="revision.html">玩法规则修订稿</a></td>
-<td>§4.2–4.4，普通牌大小、跨墩、报到与放弃</td>
+<td>仅作历史规则编号和变更追溯。现行口径以完整版 PRD 和玩法规则与结算表为准</td>
 </tr>
 <tr>
 <td><a href="rules.html">玩法规则与结算表</a></td>
@@ -1732,7 +1779,7 @@
 </tr>
 <tr>
 <td><a href="prd.html">完整版 PRD</a></td>
-<td>§4 玩法、§7.9 竖屏牌桌及 §7.9.7 动效、§8 边界、§9.4–9.9 验收与计分</td>
+<td>后台见 §4.6.6 至 §4.6.11、§7.6 至 §7.6.3。另见 §4 玩法、§7.9 竖屏牌桌及 §7.9.7 动效、§8 边界、§9.4–9.9 验收与计分</td>
 </tr>
 <tr>
 <td><a href="scoring.html">全部比牌结果与结算逻辑</a></td>

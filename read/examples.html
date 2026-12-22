@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>结算验收样例与界面核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水结算验收样例与界面核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-投注记录示例">1 投注记录示例</a><a href="#2-四人结算示范">2 四人结算示范</a><a href="#3-界面展示与状态">3 界面展示与状态</a><a href="#4-场景速查">4 场景速查</a><a href="#5-逐局验收明细">5 逐局验收明细</a><a href="#6-异常与变体验收">6 异常与变体验收</a><a href="#7-批量核对与签收">7 批量核对与签收</a><h3>全部资料</h3><a href="../admin/index.html">打开后台原型 ↗</a><a href="cases.html">后台 24 个验收场景校验记录</a><a href="statscheck.html">运营统计校验记录</a><a href="audit.html">后台注单列表校验记录</a><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a class="current" href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　运营统计与 24 个后台验收场景　2026-12-22　/　结算验收样例与界面核对表</div><h1 id="tzpoker-十三水结算验收样例与界面核对表">TZPoker 十三水结算验收样例与界面核对表</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>结算验收样例与界面核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水结算验收样例与界面核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-投注记录示例">1 投注记录示例</a><a href="#2-四人结算示范">2 四人结算示范</a><a href="#3-界面展示与状态">3 界面展示与状态</a><a href="#4-场景速查">4 场景速查</a><a href="#5-逐局验收明细">5 逐局验收明细</a><a href="#6-异常与变体验收">6 异常与变体验收</a><a href="#7-批量核对与签收">7 批量核对与签收</a><h3>全部资料</h3><a href="../admin/index.html">打开后台原型 ↗</a><a href="consistency.html">文档复核与勘误</a><a href="cases.html">后台 24 个验收场景校验记录</a><a href="statscheck.html">运营统计校验记录</a><a href="audit.html">后台注单列表校验记录</a><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a class="current" href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　运营统计与 24 个后台验收场景　2026-12-22　/　结算验收样例与界面核对表</div><h1 id="tzpoker-十三水结算验收样例与界面核对表">TZPoker 十三水结算验收样例与界面核对表</h1>
 <p><strong>V1.3.3 策略推荐版 · SSS1</strong>　普通牌默认预览第一列。每列按头、中、尾显示牌型。红色“推荐”角标固定在第一列右上角，黄框、勾选和黄字跟随当前选中列。方案列不显示策略名或点数，普通方案下方不显示选列提示。算法依次选出综合收益型、稳健防守型和进攻型，后两列从剩余候选中选取。切列只预览。到点未锁定时，只检查最后一次同步成功的草稿。完整合法就沿用。若没有同步稿，或最后一稿不完整、倒水，按综合收益型代摆，不自动报到。</p>
 <blockquote>
 <p><strong>复测入口</strong>　测试演示版进桌后用“演示工具 → 演示牌局 → P → 开始摆牌”。工具位于宽屏牌桌右侧，窄屏从顶部打开。四人默认规则、底注 1、费率 5% 时三列甲实记依次 +34.20、+34.20、+12.35。宽屏左侧 P1–P3 是固定摆法，依次 +34.20、+12.35、+2.85。D、E 的固定账本用“基准回放”核对，实时代摆另开局测。</p>
@@ -6188,7 +6188,7 @@
 </tbody></table></div>
 <p>每 10 秒新增一局，最多 8 局，独立账号，按各自开局配置计算。结束演示后再核对原统计。#10855 跨日结清、#10856 跨日独立冲正、#10857 全额返还分别核查。#10860 复核时检查原因输入保留。列表查询失败用 G07，原行及上次成功时间不能被清空。</p>
 <h3 id="69-结算复核操作样例">6.9 结算复核操作样例</h3>
-<p>以下各例独立执行。涉及 #10861 的不同结果可先重置演示，重置将清除本地演示操作。金额单位为分。原型入口为“数据中心 → 结算复核”。</p>
+<p>以下各例独立执行。验证 #10861 的不同分支时进入 SC-07，每轮用“重置场景”恢复初始数据。普通工作区的“重置演示”会清除其本地操作。金额单位为分。原型入口为“数据中心 → 结算复核”。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -6282,7 +6282,7 @@
 </tbody></table></div>
 <p>对照正式局 #10386 可查到 4 笔原注单。上述异常处理前后，正式牌局、逐席注单、投注、派彩及费用合计不变。开局后的作废局 #10856 仍在牌局列表，不进入开局异常记录。</p>
 <h3 id="611-后台注单列表核对">6.11 后台注单列表核对</h3>
-<p>按 PRD §4.6.9、§7.6.1 和字段表 §8.5 执行。以下为合并版后台初始模拟数据，单位为分。使用独立空白会话，关闭动态演示，不进行复核写入。入口为“数据中心 → 注单列表”。切换用例前重置条件及标签。</p>
+<p>按 PRD §4.6.9、§7.6.1 和字段表 §8.5 执行。以下为验收场景版后台初始模拟数据，单位为分。使用独立空白会话，关闭动态演示，不进行复核写入。入口为“数据中心 → 注单列表”。切换用例前重置条件及标签。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -6474,7 +6474,7 @@
 </tr>
 <tr>
 <td>历史费率待核</td>
-<td>12 月 15 日娱乐厅，旧账待核 1 局。点标识仅查 #10868，甲原费用 6.50，不用当前配置重算</td>
+<td>SC-02 取 12 月 15 日娱乐厅。25 个有效局、83 笔已结算注单，有效投注 7,170.00。投注 27,040.00 − 派彩 26,872.75 = 费用 167.25。点待核标识只查 #10868，该局投注 1,560.00，派彩 1,551.00，甲费用 6.50、丁 2.50，合计 9.00 已在 167.25 内</td>
 </tr>
 <tr>
 <td>对账差额</td>
@@ -6490,6 +6490,7 @@
 </tr>
 </tbody></table></div>
 <h3 id="613-后台-24-个场景与模拟数据核对">6.13 后台 24 个场景与模拟数据核对</h3>
+<p><strong>失败复测</strong>　SC-04 在运营统计页沿用当前已应用条件，从其他页进入取默认近 7 天。SC-24 沿用牌局列表、开局异常记录、注单列表或结算复核的查询，从运营统计等其他页进入时落到牌局列表。点“继续”保留进度。成功重试后要重现故障，请用“重置场景”。</p>
 <p>按 PRD §4.6.11 进入，按 §7.6.3 重置。金额均为分，正负为玩家视角，账本差额按投注减派彩再减费用计算。每行独立执行。动态局用启动后的相对秒数，日期均按 UTC+8。</p>
 <div class="scroll"><table>
 <thead>
@@ -6808,6 +6809,48 @@
 <td>AC-105 至 108</td>
 <td>费率精度、权限、版本、原单核实、历史回看、跨局时序和审计有据</td>
 <td>待测</td>
+</tr>
+<tr>
+<td>发牌与摆牌、比牌和结算</td>
+<td>AC-109 至 116</td>
+<td>核对发牌、模式往返与截止时间，覆盖 27 种普通结果、人数与报到矩阵、打枪及全垒打动效，逐席核算 47 局</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>牌局查询与动态更新 · §6.8</td>
+<td>§4.6.6</td>
+<td>DQ-01 至 DQ-10，分页锚点、实时推送与明牌权限</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>结算复核 · §6.9</td>
+<td>§4.6.7</td>
+<td>RV-01 至 RV-12，查单、恢复、撤回与审计</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>开局异常记录 · §6.10</td>
+<td>§4.6.8</td>
+<td>OA-01 至 OA-07，未成局判定、占用核实与释放</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>注单列表 · §6.11</td>
+<td>§4.6.9</td>
+<td>BL-01 至 BL-12，逐笔金额、状态、汇总与导出</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>运营统计 · §6.12</td>
+<td>§4.6.10</td>
+<td>ST-01 至 ST-12，日期归属、动态更新、下钻与报表</td>
+<td>待测</td>
+</tr>
+<tr>
+<td>离线场景 · §6.13</td>
+<td>§4.6.11、§7.6.3</td>
+<td>SC-01 至 SC-24 记录独立数据、重置及退出结果，不抵扣正式用例</td>
+<td>单独记录</td>
 </tr>
 </tbody></table></div>
 <p>复制下表记录每次实测。若有差异，至少记录首个不一致的对手组、墩位或积分处理步骤。</p>

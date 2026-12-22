@@ -1,0 +1,107 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>文档复核与勘误 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水后台与全套文档一致性复核.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#修正内容">修正内容</a><a href="#离线复算">离线复算</a><a href="#验收边界">验收边界</a><h3>全部资料</h3><a href="../admin/index.html">打开后台原型 ↗</a><a class="current" href="consistency.html">文档复核与勘误</a><a href="cases.html">后台 24 个验收场景校验记录</a><a href="statscheck.html">运营统计校验记录</a><a href="audit.html">后台注单列表校验记录</a><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　运营统计与 24 个后台验收场景　2026-12-22　/　文档复核与勘误</div><h1 id="十三水后台与全套文档一致性复核">十三水后台与全套文档一致性复核</h1>
+<p>本次以验收场景版后台和完整版 PRD 为准，修订 8 份现行文档。自动摆牌说明复核后沿用。后台、玩家版、测试演示版均沿用原发布文件，未改变业务计算。</p>
+<h2 id="修正内容">修正内容</h2>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>核对事项</th>
+<th>修正后的判断</th>
+<th>复测位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>未成局与已开局</td>
+<td>开局结果不明先查原尝试。确认未成局且有异常才入开局异常记录。已开局作废仍保留原单和开局发生额</td>
+<td>PRD §4.6.8、§4.6.10，样例表 §6.10</td>
+</tr>
+<tr>
+<td>状态与复核</td>
+<td>四种待处理状态互斥。分别用 #10861 验结清、#10870 验作废、#10869 验原牌恢复，不串成同一局的顺序步骤</td>
+<td>PRD §4.6.7、§4.6.10，验收清单 ST-09</td>
+</tr>
+<tr>
+<td>超时与告警</td>
+<td>默认以首次请求为起点，5 秒超时，10、15、20 秒查单，30 秒仍未知转人工。复核开始后另计 300 秒告警</td>
+<td>接入字段核对表 §6.4</td>
+</tr>
+<tr>
+<td>旧账待核</td>
+<td>已结算且金额完整时，后台保留原账并标记费率待核。H5 测试演示版的本地统计暂排除该类旧局</td>
+<td>玩法规则与结算表 §8.11、全部比牌结果与结算逻辑 §8.7、样例表 §6.12</td>
+</tr>
+<tr>
+<td>报表与查单</td>
+<td>六张报表各有独立列序。页尾的特殊牌分布、作废原因分布不导出。逐笔注单另有 24 列，作废返还与正常派彩分开汇总</td>
+<td>接入字段核对表 §8.5–8.6</td>
+</tr>
+<tr>
+<td>失败与重置</td>
+<td>SC-04 验统计刷新失败，SC-24 验查询失败。多分支复测用“重置场景”，避免清掉普通工作区操作</td>
+<td>PRD §7.6.3，样例表 §6.9、§6.13</td>
+</tr>
+<tr>
+<td>交付与签收</td>
+<td>补查局、复核和开局异常三组映射。Q3、Q7、Q8 待联调，其余 6 项待确认。五档正式参数、19 项业务映射待补，另验 1 项本地隔离</td>
+<td>字段表 §10、验收清单 §6、提测范围核对表 §7、验收结论与上线建议 §7</td>
+</tr>
+<tr>
+<td>验收覆盖</td>
+<td>补 AC-109 至 AC-116 的实测记录位置。DQ 10、RV 12、OA 7、BL 12、ST 12 共 53 项后台检查分组记录，独立于 116 条 AC 和 8 项 X</td>
+<td>样例表 §7.2、验收清单 §5–6</td>
+</tr>
+</tbody></table></div>
+<h2 id="离线复算">离线复算</h2>
+<p>以下金额单位为分，模拟业务时点为 2026-12-22 14:00（UTC+8）。使用未修改的初始数据，关闭动态演示。各行有包含关系，不相加。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>取数范围</th>
+<th align="right">有效局</th>
+<th align="right">已结算注单</th>
+<th align="right">投注</th>
+<th align="right">含本金派彩</th>
+<th align="right">平台费用</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>全量中已结算部分</td>
+<td align="right">1,164</td>
+<td align="right">3,868</td>
+<td align="right">5,684,424.00</td>
+<td align="right">5,646,791.85</td>
+<td align="right">37,632.15</td>
+</tr>
+<tr>
+<td>12 月 16–22 日，全部场次</td>
+<td align="right">579</td>
+<td align="right">1,905</td>
+<td align="right">3,014,128.00</td>
+<td align="right">2,993,481.35</td>
+<td align="right">20,646.65</td>
+</tr>
+<tr>
+<td>12 月 15 日，娱乐厅</td>
+<td align="right">25</td>
+<td align="right">83</td>
+<td align="right">27,040.00</td>
+<td align="right">26,872.75</td>
+<td align="right">167.25</td>
+</tr>
+<tr>
+<td>上一行中的 #10868</td>
+<td align="right">1</td>
+<td align="right">4</td>
+<td align="right">1,560.00</td>
+<td align="right">1,551.00</td>
+<td align="right">9.00</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>按局号和席位检查全量 1,178 局、3,919 笔注单。已结算整局逐局核对投注减含本金派彩等于费用，费后实记合计加费用等于零。</li>
+<li>核对全部 24 个验收场景入口、分支与隔离行为，检查六张运营统计 CSV 的列序和基准数据。SC 编号代表模拟入口，不计为生产通过数。</li>
+<li>玩家版和测试演示版重放 47 个固定牌例，核对 274 组对手、185 个参局席位。对其中 17 局逐席复核牌面、费用、实记和双向比牌明细。</li>
+<li>保留历史修订稿和历史校验记录以追溯原版本。工作簿检查文件完整性、已保存的错误值和失效公式引用，未接入正式平台复算。</li>
+</ul>
+<h2 id="验收边界">验收边界</h2>
+<p>本次结果仅适用于离线原型与文档一致性。正式接口、权限、资金流水、真实时钟及签收仍需联调验证。维持暂缓上线建议。</p>
+<footer><a href="#top">返回顶部 ↑</a><a href="../index.html">资料首页</a><a href="https://github.com/bala-luoluo/tzpoker-shisanshui/blob/main/docs/TZPoker-十三水后台与全套文档一致性复核.md">GitHub ↗</a></footer></article></main></body></html>
