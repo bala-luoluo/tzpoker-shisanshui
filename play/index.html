@@ -1042,14 +1042,7 @@ footer{background:#081b1b;border-top:1px solid #d3fff11f}
 }
 
 </style>
-<style>.picklist .popt{grid-template-rows:24% repeat(3,1fr);font-size:clamp(14px,4cqw,22px)}
-.popt>b{display:grid;place-items:center;height:100%;font-size:clamp(11px,3.35cqw,18px);background:#5982c02b;border-radius:inherit;letter-spacing:.06em}
-.popt[aria-pressed=true]>b{background:#ffcc4319}
-.popt span{display:flex;align-items:center;justify-content:center;gap:1.2cqw}
-.popt small{font-size:.8em;font-weight:600;opacity:.8}
-.picklist .popt i{top:-1.66cqh;font-size:clamp(9px,2.65cqw,14px);line-height:1.1}
-.picklist .popt svg{top:2.6%;left:.9cqw;width:3.2cqw}
-.pickhint .plink{padding:0;color:#ffdb89;text-decoration:underline;text-underline-offset:3px}
+<style>
 #labRail{display:none}
 @media(min-width:1024px){
 #labRail:not([hidden]){--margin:calc((100vw - min(555px,max(335px,63dvh)))/2);position:fixed;right:calc(var(--margin)/2);top:50%;transform:translate(50%,-50%);z-index:8;width:min(312px,calc(var(--margin) - 36px));height:min(698px,calc(100dvh - 48px));display:flex;flex-direction:column;padding:18px 0 12px;font:14px/1.45 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:#edf3ff;border-radius:20px;border:1px solid #a9bdff3d;background:radial-gradient(ellipse at 0 0,#344e8057,transparent 56%),linear-gradient(163deg,#111b39f5,#080f23ef);box-shadow:inset 0 1px #e3efff0e,0 16px 48px #00042b56;backdrop-filter:blur(20px)}
@@ -3300,12 +3293,6 @@ function renderPop(){
    html=sheet('连接已断开',`<div class="centericon">${icon('WifiOff',36)}</div><p>${inRound()||isFinal()?'正在重连，牌局继续。重连后恢复本局最近一次同步的状态。':'开局前断线，准备已取消。恢复后请重新准备。'}</p>`,
     (g.phase==='play'?btn('timeout','模拟跨过截止'):'')+btn('net','恢复连接','Wifi','primary'),'compact','close',true)
  }else if(labMode&&w==='feeConfig'){html=feeWindow()
- }else if(w==='planHelp'){
-   html=sheet('策略说明',`<p>仅用你的 13 张牌、参局人数和本局规则，按同一批 100 局模拟对手评估合法摆法。模拟结果仅供参考。</p>
-   <h4>综合收益型 · 默认推荐</h4><p>选择模拟平均净水最高的摆法。超时时若最近同步的草稿无效，采用这一列。</p>
-   <h4>稳健防守型</h4><p>从剩余方案中选出风险最低的一套，考虑损失最重的 20 局、被打枪次数和负分局数。</p>
-   <h4>进攻型</h4><p>从剩余方案中优先争取高正水、打枪、全垒打和额外加水。</p>
-   <p>数字或字母表示主要点数。相同牌型也可能有不同点数。可用方案不足三套时按实际数量展示。点选只预览，按确定才锁牌。查看说明时倒计时继续。</p>`)
  }else if(w==='special'&&special()&&g.phase==='play'){
    const spec=Engine.S[g.pick],proof=Engine.proof(g.deal,g.pick);
    html=sheet('特殊牌报到',`<div class="specialtitle">${icon('Crown',37)}<h2>可报${spec.name}</h2><p>每名普通对手支付 <b>${Engine.amount(g.pick,g.values)} 水</b></p>
@@ -3357,21 +3344,14 @@ function h5ShowPlans(){
  if(!first||!check(first).ok){notice('暂无可用方案，请继续手动摆牌');return}
  g.option=0;g.manual=false;g.fromEdit=true;
 }
-const strategies=['综合收益型','稳健防守型','进攻型'];
-const planTips=['优先考虑平均净水','优先降低大额损失与被打枪风险','优先争取大胜、打枪和加水'];
-function planRank(h){
- const a=h.map(c=>c[0]).sort((x,y)=>aCount(y)-aCount(x)||'23456789TJQKA'.indexOf(y)-'23456789TJQKA'.indexOf(x));
- function aCount(x){return h.filter(c=>c[0]===x).length}
- return (a[0]==='A'&&a.join('')==='A5432'?'5':a[0]).replace('T','10')
-}
 function h5ChoiceView(){
  const options=h5Choices();if(!options[g.option])g.option=0;const pick=options[g.option],s=left();
  if(!pick){g.manual=true;notice('暂无方案，请手动摆牌');return h5Manual()}
  const clock=`<div class="timer ${s<=10?'last':''} ${s<=20?'soon':''}" role="timer" aria-label="摆牌剩余时间" style="--pro:${s/60}"><div><b data-time>${s}</b> s</div></div>`;
  return `<section class="pickbox" aria-label="摆牌方案">
   <div class="pickarea">${pick.map((h,k)=>`<div class="pickline"><b>${rows[k]}</b><div class="pickcards">${h5Order(h).map(c=>card(c)).join('')}<span>${labelHand(h)}</span></div>${k?'':clock}</div>`).join('')}</div>
-  <div class="picklist" role="group" aria-label="选择头、中、尾墩组合">${options.map((a,j)=>`<button class="popt" data-act="pickPlan:${j}" aria-pressed="${j===(g.option||0)}"><b>${strategies[j]}</b>${a.map(h=>`<span>${labelHand(h)}<small>${planRank(h)}</small></span>`).join('')}${j===0?'<i>推荐</i>':''}${j===(g.option||0)?icon('Check',16):''}</button>`).join('')}</div>
-  <div class="pickhint">${special()?btn('special','可报'+Engine.S[g.pick].name,'Crown','plink'):planTips[g.option||0]}${btn('planHelp','策略说明','','plink')}</div>
+  <div class="picklist" role="group" aria-label="选择头、中、尾墩组合">${options.map((a,j)=>`<button class="popt" data-act="pickPlan:${j}" aria-pressed="${j===(g.option||0)}">${a.map(h=>`<span>${labelHand(h)}</span>`).join('')}${j===0?'<i>推荐</i>':''}${j===(g.option||0)?icon('Check',16):''}</button>`).join('')}</div>
+  <div class="pickhint">${special()?btn('special','可报'+Engine.S[g.pick].name,'Crown','plink'):'点选一列，预览三墩摆法'}</div>
   <div class="pacts">${btn('manualPlan','手动摆牌','','pone')+btn('lockPlan','确定','','ptwo')}</div>
  </section>`
 }
@@ -3693,7 +3673,7 @@ function action(a){
  if(g.at&&g.at<=now()){const before=g.phase;tick();if(before!==g.phase&&!['net','hquick','return','hclose','close'].includes(key))return}
  if(g.offline&&!['timeout','net'].includes(a))return;
  if(key==='audiomusic'||key==='audiosound'){setAudioSwitch(key==='audiomusic'?'music':'sound',!!i);return}hbeep();if(haction(key,i))return;switch(key){
- case 'planHelp':case 'scenes':case 'rules':case 'history':case 'lab':case 'special':case 'giveup':case 'allpairs':case 'allhelp':case 'void':openModal(key);return;
+ case 'scenes':case 'rules':case 'history':case 'lab':case 'special':case 'giveup':case 'allpairs':case 'allhelp':case 'void':openModal(key);return;
  case 'tab':tab=i;renderPop();return;
  case 'oldrules':if(hist){tab=0;openModal('oldrules')}return;
  case 'stats':statsMode=0;openModal('stats');return;
