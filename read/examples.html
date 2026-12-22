@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>结算验收样例与界面核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水结算验收样例与界面核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-投注记录示例">1 投注记录示例</a><a href="#2-四人结算示范">2 四人结算示范</a><a href="#3-界面展示与状态">3 界面展示与状态</a><a href="#4-场景速查">4 场景速查</a><a href="#5-逐局验收明细">5 逐局验收明细</a><a href="#6-异常与变体验收">6 异常与变体验收</a><a href="#7-批量核对与签收">7 批量核对与签收</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a class="current" href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　注单与交互校验　2026-12-22　/　结算验收样例与界面核对表</div><h1 id="tzpoker-十三水结算验收样例与界面核对表">TZPoker 十三水结算验收样例与界面核对表</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>结算验收样例与界面核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水结算验收样例与界面核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-投注记录示例">1 投注记录示例</a><a href="#2-四人结算示范">2 四人结算示范</a><a href="#3-界面展示与状态">3 界面展示与状态</a><a href="#4-场景速查">4 场景速查</a><a href="#5-逐局验收明细">5 逐局验收明细</a><a href="#6-异常与变体验收">6 异常与变体验收</a><a href="#7-批量核对与签收">7 批量核对与签收</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a class="current" href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　发牌与注单规则　2026-12-22　/　结算验收样例与界面核对表</div><h1 id="tzpoker-十三水结算验收样例与界面核对表">TZPoker 十三水结算验收样例与界面核对表</h1>
 <p><strong>第 8 项 · 竖屏 H5 V1.3.3 · 2026-12-22 核对 · 建议提交日 2027 年 1 月 14 日</strong></p>
 <p><a href="../play/index.html">打开玩家版</a> · <a href="prd.html">完整版 PRD</a> · <a href="rules.html">结算表</a> · <a href="fields.html">接入字段</a> · <a href="acceptance.html">登记验收结果</a></p>
 <p><strong>选择核对方式</strong>　玩家版用于检查玩家操作。固定牌例、人数变化和异常分支在<a href="../lab/index.html">测试演示版</a>内复现，进桌后点顶部中央的“演示工具”。两版大厅和牌桌的“更多”均只含投注记录、游戏规则、音效设置。</p>
@@ -489,6 +489,75 @@
 </tr>
 </tbody></table></div>
 <p><strong>移动端取证</strong>　至少留存窄屏和常用竖屏的锁牌、揭牌中、结清、单组详情、对账和续局截图。核对浏览器工具栏伸缩、切后台恢复、断线重连及旋转后的可读性。倒计时、差额、关闭和退出入口均不能被安全区或展开层遮住。正式端以服务端时间为准，离线演示的计时不能用作生产回执。</p>
+<h3 id="33-按牌序复算每席手牌">3.3 按牌序复算每席手牌</h3>
+<p><strong>隔离测试输入</strong>　为了逐张核对，将以下有序牌堆当作已完成随机洗牌的输出，指定起发席。顺时针固定座位为 1 → 2 → 3 → 4 → 1。牌堆位置从 1 计，每行 13 张。此例只测分配，不计入 47 局结算样本，也不用于判断随机性。</p>
+<pre><code class="language-text">2S 3S 4S 5S 6S 7S 8S 9S TS JS QS KS AS
+2H 3H 4H 5H 6H 7H 8H 9H TH JH QH KH AH
+2D 3D 4D 5D 6D 7D 8D 9D TD JD QD KD AD
+2C 3C 4C 5C 6C 7C 8C 9C TC JC QC KC AC
+</code></pre>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>在座席位</th>
+<th>从起发席开始的每轮顺序</th>
+<th>第 1 轮</th>
+<th>第 13 轮</th>
+<th>留底</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>1、3</td>
+<td>3 → 1</td>
+<td>2S、3S</td>
+<td>KH、AH</td>
+<td>第 27 至 52 张，共 26 张</td>
+</tr>
+<tr>
+<td>1、3、4</td>
+<td>3 → 4 → 1</td>
+<td>2S、3S、4S</td>
+<td>QD、KD、AD</td>
+<td>第 40 至 52 张，共 13 张</td>
+</tr>
+<tr>
+<td>1、2、3、4</td>
+<td>4 → 1 → 2 → 3</td>
+<td>2S、3S、4S、5S</td>
+<td>JC、QC、KC、AC</td>
+<td>无</td>
+</tr>
+</tbody></table></div>
+<p><strong>三人局完整预期</strong>　2 号席为空，直接跳过。以下是各席按收到顺序保存的 <code>deal_order</code>，同一行相邻牌在整副中的位置差为 3。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>席位</th>
+<th>牌堆位置</th>
+<th>本人原发 13 张</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>3</td>
+<td>1、4、…、37</td>
+<td><code>2S 5S 8S JS AS 4H 7H TH KH 3D 6D 9D QD</code></td>
+</tr>
+<tr>
+<td>4</td>
+<td>2、5、…、38</td>
+<td><code>3S 6S 9S QS 2H 5H 8H JH AH 4D 7D TD KD</code></td>
+</tr>
+<tr>
+<td>1</td>
+<td>3、6、…、39</td>
+<td><code>4S 7S TS KS 3H 6H 9H QH 2D 5D 8D JD AD</code></td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>发牌时各端只取本人手牌和允许的公开信息。2 号席无手牌、无注单、不等待。本人切换大小和花色排序再重连，核对原序、草稿与实际剩余时间。揭牌前从任何一端都拿不到 13 张留底。</li>
+<li>将 3、4 号席第一张互换，虽然全副仍有 52 张不同牌，归属复算应失败。另测重复牌、留底混入、非法起发席和保存超时，均不得以重洗或新注单修复。</li>
+<li>正式规则见<a href="prd.html#416-%E9%9A%8F%E6%9C%BA%E6%B4%97%E7%89%8C%E4%B8%8E%E6%89%8B%E7%89%8C%E5%88%86%E9%85%8D">完整版 PRD §4.1.6</a>。检查<a href="fields.html#511-%E5%8F%91%E7%89%8C%E8%AE%B0%E5%BD%95%E4%B8%8E%E5%8F%AF%E8%A7%81%E8%8C%83%E5%9B%B4">接入字段核对表 §5.1.1</a>时应区分用来复核的整副牌序和玩家可见的本人牌序。</li>
+</ul>
 <h2 id="4-场景速查">4 场景速查</h2>
 <p>点击编号进入该局的牌面和 12 条个人明细。表中甲、乙、丙、丁均为净水，打枪按赢家与对手的组合计。测试演示版的“本人”由场景指定。每组可切换双向明细，多人账号与各自的战绩归属需另行联调。</p>
 <div class="scroll"><table>

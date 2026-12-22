@@ -4,6 +4,10 @@
 
 竖屏 H5 交互原型 V1.3.3，使用模拟积分，可体验 2 至 4 人摆牌、比牌、结算与原桌续局。桌面宽屏左侧提供 47 种结果演示。测试演示版另有指定牌例、人数及异常模拟工具。
 
+## 随机洗牌与发牌
+
+每局从实际参局者中随机选起发席，顺时针跳过空位，每轮每人一张，共 13 轮。[完整版 PRD §4.1.6](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#416-随机洗牌与手牌分配) 说明正式服务端要求。[分牌样例](https://bala-luoluo.github.io/tzpoker-shisanshui/read/examples.html#33-按牌序复算每席手牌) 可逐张复算三人局，[接入字段](https://bala-luoluo.github.io/tzpoker-shisanshui/read/fields.html#511-发牌记录与可见范围) 和 [验收清单](https://bala-luoluo.github.io/tzpoker-shisanshui/read/acceptance.html#310-洗牌与发牌专项验收) 用于联调。H5 仍为本地模拟，正式发牌服务待验。
+
 ## 注单与对账
 
 2026-12-22 更新。确认开局时每人一单，结清时回填有效投注和含本金派彩。[完整版 PRD §4.6.4](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#464-下注笔数与金额统计) 说明业务时点，[玩法规则与结算表 §8.7](https://bala-luoluo.github.io/tzpoker-shisanshui/read/rules.html#87-注单金额与派彩) 提供算例，[接入字段 §4.3](https://bala-luoluo.github.io/tzpoker-shisanshui/read/fields.html#43-注单金额与状态) 说明状态和字段。用[比牌结算核对表](./downloads/scoring.xlsx)的“注单核对”工作表复算 47 局、185 笔。正式包网回执待联调。

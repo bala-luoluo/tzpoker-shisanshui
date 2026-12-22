@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>验收清单 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水验收清单.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-验收范围与放行条件">1 验收范围与放行条件</a><a href="#2-需求界面与接口追溯">2 需求、界面与接口追溯</a><a href="#3-计分与续局复算基线">3 计分与续局复算基线</a><a href="#4-逐项验收用例">4 逐项验收用例</a><a href="#5-异常专项与证据管理">5 异常专项与证据管理</a><a href="#6-遗留事项与签收">6 遗留事项与签收</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a class="current" href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　注单与交互校验　2026-12-22　/　验收清单</div><h1 id="tzpoker-十三水验收清单">TZPoker 十三水验收清单</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>验收清单 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水验收清单.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-验收范围与放行条件">1 验收范围与放行条件</a><a href="#2-需求界面与接口追溯">2 需求、界面与接口追溯</a><a href="#3-计分与续局复算基线">3 计分与续局复算基线</a><a href="#4-逐项验收用例">4 逐项验收用例</a><a href="#5-异常专项与证据管理">5 异常专项与证据管理</a><a href="#6-遗留事项与签收">6 遗留事项与签收</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a class="current" href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　发牌与注单规则　2026-12-22　/　验收清单</div><h1 id="tzpoker-十三水验收清单">TZPoker 十三水验收清单</h1>
 <p><strong>第 10 项 · 竖屏 H5 系统房 · 对照 H5 V1.3.3 · 2026-12-22 · 待评审</strong></p>
 <p><strong>正式验收待执行。</strong> 116 条主用例分为 §4.1–4.12 原有 108 条与 §4.13 联合验收 8 条。32 条 CC 追溯 PRD 异常，8 项 X 单列执行。两版 H5 V1.3.3 的本地复验见 §3.6–3.7，比牌与结算基准见 §3.8。正式设计稿、平台字段映射、研发构建及联调证据待补。</p>
 <p><strong>本次增补</strong>　<a href="#39-%E6%B3%A8%E5%8D%95%E4%B8%8E%E6%8A%95%E6%B3%A8%E8%AF%A6%E6%83%85%E5%A4%8D%E9%AA%8C">§3.9 注单与投注详情复验</a> 将建单、金额、终态与回执核对归入现有 AC。本次核对 <a href="https://github.com/bala-luoluo/tzpoker-shisanshui/commit/b8226cc15272360db7c17734dd81baf1ff7a45d9">H5 V1.3.3 注单详情版</a>，玩家版和测试演示版的 SHA-256 前 12 位分别为 <code>b67037756ca1</code>、<code>076dfed29860</code>。下文旧版测试记录保留各自的证据范围。</p>
@@ -1010,6 +1010,48 @@
 <td>待测</td>
 </tr>
 </tbody></table></div>
+<h3 id="310-洗牌与发牌专项验收">3.10 洗牌与发牌专项验收</h3>
+<p>在原有用例下补充以下检查，逐项留证。正式服务端均待测。固定输入只在隔离测试环境使用，正式路径须单独验证。依据为<a href="prd.html#416-%E9%9A%8F%E6%9C%BA%E6%B4%97%E7%89%8C%E4%B8%8E%E6%89%8B%E7%89%8C%E5%88%86%E9%85%8D">完整版 PRD §4.1.6</a>，预期牌面见<a href="examples.html#33-%E6%8C%89%E7%89%8C%E5%BA%8F%E5%A4%8D%E7%AE%97%E6%AF%8F%E5%B8%AD%E6%89%8B%E7%89%8C">结算验收样例与界面核对表 §3.3</a>。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>关联用例</th>
+<th>操作与取证</th>
+<th>通过条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>AC-01、AC-70</td>
+<td>分别中断预留、成功开局、并发重试。核对开局、注单、发牌保存及统一开放时间</td>
+<td>确认前不发牌。确认后每局仅一份生效记录，N 笔原单。完整校验后才下发，全部检测后统一起算 60 秒</td>
+</tr>
+<tr>
+<td>AC-01、AC-89</td>
+<td>评审随机源与 Fisher–Yates 实现。隔离测试覆盖每步抽到 0 和 i、起发下标首尾、随机源报错、续局</td>
+<td>从 51 到 1 共 51 次无偏有界抽取，允许自交换。另从实际 N 席等概率抽起发席，无画像或结果干预。新局独立，允许自然重复。随机源故障暂停复核</td>
+</tr>
+<tr>
+<td>AC-01、AC-100</td>
+<td>四个座位选 2、3、4 席，各自遍历全部起发席，分别有 12、12、4 种。用 28 种分配逐张复原牌堆</td>
+<td>顺时针跳空位，每轮 1 张，13 轮。各席 13 张，留底 26、13、0 张。每一位置与原堆一致，视角和网络先后无影响</td>
+</tr>
+<tr>
+<td>AC-14、AC-109</td>
+<td>检查各席首次响应、断线恢复、广播、报错、日志、埋点、桌面录屏</td>
+<td>本人取本人牌，对手只见公开状态。不得外泄整副、留底、他人私牌或随机源内部状态。发牌无底栏，动画不控制计时</td>
+</tr>
+<tr>
+<td>AC-36、AC-55</td>
+<td>排序、切换推荐、跨截止重连，模拟写入成功但应答丢失</td>
+<td>同局按原席回查，原发序号、原单、截止和既有锁牌不变。超时按已接收稿或原手牌代摆</td>
+</tr>
+<tr>
+<td>AC-01、AC-14</td>
+<td>交换两席的牌，混入留底，注入缺牌、重牌、无效起发席、无法确认的记录。检查正式入口</td>
+<td>阻断异常发牌或结算，整局复核，不重洗、不重复记账。正式入口无法指定牌序、座位起发或结果</td>
+</tr>
+</tbody></table></div>
+<p><strong>验收记录</strong>　逐项附构建号、规则及洗牌版本、脱敏局号、席序与起发席、每席张数、留底数、逐位核对结果及受限证据索引。不得在公开报告粘贴真实玩家牌堆。多局分布检查可辅助发现异常，不能代替实现评审和逐位核验。</p>
 <h2 id="4-逐项验收用例">4 逐项验收用例</h2>
 <p>涉及实记与费用的固定样例，除另有说明外，先将测试场次费率设为 5.00%。调整费率后按该局开局快照复算，核对方式见 §3.5。</p>
 <h3 id="41-大厅场次与工具">4.1 大厅、场次与工具</h3>
@@ -1075,7 +1117,7 @@
 <tbody><tr>
 <td>AC-01</td>
 <td>四人先入座，再逐席准备。另一次在预留期间取消。</td>
-<td>最后一人准备前不发牌。全员按最新规则和费率准备，到点核实后只开一局，四手各 13 张无重漏。取消先于开局生效则全撤销。</td>
+<td>最后一人准备前不发牌。全员按最新规则和费率准备，到点核实后只开一局，四手各 13 张无重漏。取消先于开局生效则全撤销。另按§3.10核验随机起发、跳空位、13 轮归属及留底。</td>
 <td>待测</td>
 <td></td>
 </tr>
@@ -1258,7 +1300,7 @@
 <tr>
 <td>AC-36</td>
 <td>A 甲按 PRD §9.5.2 原牌序，重排显示、多次打开推荐首列，另以空稿超时。</td>
-<td>推荐首列与代摆均取原序号 3、8、13 / 1、2、4、6、7 / 5、9、10、11、12。手牌排序和对手牌面不改变结果。</td>
+<td>推荐首列与代摆均取原序号 3、8、13 / 1、2、4、6、7 / 5、9、10、11、12。手牌排序和对手牌面不改变结果。本人第 r 轮收到的牌始终为本人第 r 张。</td>
 <td>待测</td>
 <td></td>
 </tr>
@@ -1597,7 +1639,7 @@
 <tr>
 <td>AC-89</td>
 <td>分别以 2、3、4 人完成一局后留桌不操作，含有效零分局。</td>
-<td>符合条件者无需再点准备，正常桌面无续局提示。从开局快照核对下局费率。费率和名单不变时只计时 5 秒，不叠加首次 3 秒。到点重新核验，另建局号、下注和预留，重新发牌并独立计时。</td>
+<td>符合条件者无需再点准备，正常桌面无续局提示。从开局快照核对下局费率。费率和名单不变时只计时 5 秒，不叠加首次 3 秒。到点重新核验，另建局号、下注和预留，重新发牌并独立计时。按新名单独立洗牌、随机选起发席，允许自然重复。</td>
 <td>待测</td>
 <td></td>
 </tr>
@@ -1652,7 +1694,7 @@
 <tbody><tr>
 <td>AC-14</td>
 <td>从四个账号检查发牌至统一揭牌前的画面、同步、重连接口与提示。</td>
-<td>只收到本人手牌、草稿及资格。对手仅公开进度，不能从牌背、音效、状态或响应识别报到。</td>
+<td>只收到本人手牌、草稿及资格。对手仅公开进度，不能从牌背、音效、状态或响应识别报到。检查首次下发、重连、普通日志和埋点，均不得泄露全副牌序、留底或随机源内部状态。</td>
 <td>待测</td>
 <td></td>
 </tr>

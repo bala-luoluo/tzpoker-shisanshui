@@ -364,6 +364,24 @@ tags: [TZPoker, 十三水, 接入字段, 系统房, 竖屏 H5, 自动续局, 下
 
 **截止边界**　系统在截止前收到有效确认才能按手动路径锁牌。到点或更晚，未锁定者只看最后接收版。合法则沿用，未齐或倒水则自动代摆。禁止回退老版本、自动报到或用本地未同步牌面。仅预览的方案不算已同步稿。揭牌前只下发本人牌面及对手公开状态。首列推荐和自动代摆均按 PRD §4.2.4，只有无可沿用稿才代摆。
 
+#### 5.1.1 发牌记录与可见范围
+
+以下为正式服务端建议字段，实际名称及保存方式待联调。按[完整版 PRD §4.1.6](./TZPoker-十三水玩法产品需求文档-完整版.md#416-随机洗牌与手牌分配)一次完成安全随机洗牌、独立随机选起发席与顺时针 13 轮分配。已有 `deal_order` 继续表示单席原发顺序。新增整副牌序只供受控核验，禁止把整张审计记录作为 H5 响应。
+
+| 建议字段 | 类型、时点 | 检查与权限 |
+| --- | --- | --- |
+| `round_id`、`deal_id` | 字符串，按局唯一 | 关联同一局已确认的 N 份注单。每局只有一份生效分配，重试返回同一记录。发牌记录缺失时不能假造标识 |
+| `shuffle_version` | 字符串，正式发牌时 | 标识安全随机源接口、Fisher–Yates 算法与分配规则的版本。不得记录随机源内部状态或种子 |
+| `clockwise_seat_ids` | 有序席位标识数组，锁定时 | 长度 N，与 `locked_seat_ids` 集合一致且无重复。按服务端牌桌顺时针顺序排除空席，冻结席位与玩家的对应关系。禁止按客户端视角重排 |
+| `first_deal_seat_id` | 单个席位标识，洗牌后 | 独立等概率抽取，须在上述数组中。以其为首位循环发牌，按 1 至 13 轮记录归属 |
+| `shuffled_deck` | 52 个有序牌码或等价的不可变存储引用 | 服务端受限保存。牌码取 23456789TJQKA 与 S、H、D、C 的组合，52 张各一次。前 13N 张已发，其余按原序密封留底。空留底长度为 0 |
+| `deal_order` | 每席 13 个有序牌码 | 依轮次从整副牌序抽取。第 r 轮为本人第 r 张。本人可取自己的牌序，揭牌前禁止返回他人牌面。全局位置仅供服务端核验 |
+| `deal_committed_at` | 服务端时间，整副校验并保存成功时 | `started_at ≤ deal_committed_at ≤ play_opened_at < deadline_at`。未到相应阶段的时间留空。发牌不改变下注确认时间，开放后倒计时 60 秒 |
+
+**复算与重试**　把顺时针数组旋转至起发席排第一。第 t 席（从 1 计）在第 r 轮应取整副第 (r−1)×N+t 张。逐席比对 `deal_order`，核对 `dealt_count` 和 `undealt_count`。先写入完整结果再对各席发送本人视图。并发或写入超时先按 `round_id` 回查，不另抽牌。检测服务异常、起发席无效、串席或无法核实时转复核，保留原单及可核实的记录。
+
+**数据边界**　整副牌序、发牌归属及留底仅限获授权的服务端处理和审计，保留访问记录。大厅、投注记录、包网注单、广播、普通日志、埋点及错误响应不附带这些数据。重连按认证账号与原席位恢复，客户端提交的玩家号、牌堆、起发席和测试牌例不得决定发牌。正式环境关闭固定输入，联调仅用隔离牌例，见[结算验收样例与界面核对表 §3.3](./TZPoker-十三水结算验收样例与界面核对表.md#33-按牌序复算每席手牌)。
+
 ### 5.2 牌局与个人状态对照
 
 下表为建议枚举。个人已经锁牌而其他人仍在摆牌时，整局保持 `playing`。待处理队列按局号只记当前状态一次。
@@ -1005,6 +1023,7 @@ U 见[完整版 PRD 的牌桌补图](./TZPoker-十三水玩法产品需求文档
 | 入口、恢复及记录 | `game_code`、`active_round_id`、`tier_id`、`started_at`、`round_status`、`final_net_points` | 待填 | 待填 | 待填 | 待核对 |
 | 开局与人数 | `room_capacity`、`enabled_player_counts`、`player_count`、`pair_count` | 待填 | 待填 | 待填 | 待核对 |
 | 名单与倒计时 | `roster_version`、`start_countdown_id`、`start_countdown_ends_at`、`locked_seat_ids` | 待填 | 待填 | 待填 | 待核对 |
+| 洗牌与发牌审计（仅服务端） | `deal_id`、`shuffle_version`、`clockwise_seat_ids`、`first_deal_seat_id`、`shuffled_deck`、`dealt_count`、`undealt_count`、`deal_committed_at` | 待填 | 待填 | 待填 | 待核对 |
 | 留桌与退出 | `start_mode`、`previous_round_id`、`continuation_id`、`ready_source`、`exit_request_id`、`exit_result`、`entry_required_points`、`available_points`、`shortfall_points`、`block_reason` | 待填 | 待填 | 待填 | 待核对 |
 | 场次抽水 | `fee_rate_bps`、`fee_version`、`ready_fee_version`、`round_fee_version`、`next_fee_version`、`next_fee_rate_bps` | 待填 | 待填 | 待填 | 待核对 |
 | 同版计分 | `round_rule_version`、`point_per_water`、`fee_rate_bps`、`opening_fee_ref`、`fee_verification_status`、`fee_verified_at` | 待填 | 待填 | 待填 | 待核对 |

@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>接入字段核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水接入字段核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-大厅入口">1 大厅入口</a><a href="#2-系统房">2 系统房</a><a href="#3-配置与发布">3 配置与发布</a><a href="#4-下注与预留">4 下注与预留</a><a href="#5-对局记录">5 对局记录</a><a href="#6-结算与流水">6 结算与流水</a><a href="#7-战绩与权限">7 战绩与权限</a><a href="#8-统计字段">8 统计字段</a><a href="#9-联调样例">9 联调样例</a><a href="#10-确认清单">10 确认清单</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a class="current" href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　注单与交互校验　2026-12-22　/　接入字段核对表</div><h1 id="tzpoker-十三水接入字段核对表">TZPoker 十三水接入字段核对表</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>接入字段核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水接入字段核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-大厅入口">1 大厅入口</a><a href="#2-系统房">2 系统房</a><a href="#3-配置与发布">3 配置与发布</a><a href="#4-下注与预留">4 下注与预留</a><a href="#5-对局记录">5 对局记录</a><a href="#6-结算与流水">6 结算与流水</a><a href="#7-战绩与权限">7 战绩与权限</a><a href="#8-统计字段">8 统计字段</a><a href="#9-联调样例">9 联调样例</a><a href="#10-确认清单">10 确认清单</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a class="current" href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　发牌与注单规则　2026-12-22　/　接入字段核对表</div><h1 id="tzpoker-十三水接入字段核对表">TZPoker 十三水接入字段核对表</h1>
 <p><strong>注单修订（2026-12-22）</strong>　按 H5 V1.3.3 完整版 PRD §4.6.4 确定生成时点与金额。见 <a href="#43-%E6%B3%A8%E5%8D%95%E9%87%91%E9%A2%9D%E4%B8%8E%E7%8A%B6%E6%80%81">§4.3 注单金额与状态</a> 和 §9 报文。正式场次、平台字段映射及回执待核。</p>
 <p><strong>第 9 项　界面对照 <a href="../play/index.html">H5 核心交互原型 V1.3.3</a> 和<a href="prd.html">完整版 PRD</a></strong>　核对日 2026-12-22。H5 V1.3.3 注单详情版（玩家版 <code>b67037756ca1</code>、测试演示版 <code>076dfed29860</code>，均为 SHA-256 前 12 位）。建议 2027 年 1 月 19 日完成字段核对，供 1 月 20 日大厅与后台接入使用。</p>
 <p><a href="prd.html#453-%E6%8A%95%E6%B3%A8%E8%AE%B0%E5%BD%95%E8%AF%A6%E6%83%85%E4%B8%8E%E6%9C%AC%E4%BA%BA%E6%B3%A8%E5%8D%95">投注详情 §4.5.3</a> · <a href="examples.html#73-%E9%80%90%E5%B8%AD%E6%B3%A8%E5%8D%95%E9%A2%84%E6%9C%9F">逐席金额 §7.3</a> · <a href="acceptance.html#39-%E6%B3%A8%E5%8D%95%E4%B8%8E%E6%8A%95%E6%B3%A8%E8%AF%A6%E6%83%85%E5%A4%8D%E9%AA%8C">验收分支 §3.9</a></p>
@@ -1221,6 +1221,54 @@
 </tr>
 </tbody></table></div>
 <p><strong>截止边界</strong>　系统在截止前收到有效确认才能按手动路径锁牌。到点或更晚，未锁定者只看最后接收版。合法则沿用，未齐或倒水则自动代摆。禁止回退老版本、自动报到或用本地未同步牌面。仅预览的方案不算已同步稿。揭牌前只下发本人牌面及对手公开状态。首列推荐和自动代摆均按 PRD §4.2.4，只有无可沿用稿才代摆。</p>
+<h4 id="511-发牌记录与可见范围">5.1.1 发牌记录与可见范围</h4>
+<p>以下为正式服务端建议字段，实际名称及保存方式待联调。按<a href="prd.html#416-%E9%9A%8F%E6%9C%BA%E6%B4%97%E7%89%8C%E4%B8%8E%E6%89%8B%E7%89%8C%E5%88%86%E9%85%8D">完整版 PRD §4.1.6</a>一次完成安全随机洗牌、独立随机选起发席与顺时针 13 轮分配。已有 <code>deal_order</code> 继续表示单席原发顺序。新增整副牌序只供受控核验，禁止把整张审计记录作为 H5 响应。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>建议字段</th>
+<th>类型、时点</th>
+<th>检查与权限</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>round_id</code>、<code>deal_id</code></td>
+<td>字符串，按局唯一</td>
+<td>关联同一局已确认的 N 份注单。每局只有一份生效分配，重试返回同一记录。发牌记录缺失时不能假造标识</td>
+</tr>
+<tr>
+<td><code>shuffle_version</code></td>
+<td>字符串，正式发牌时</td>
+<td>标识安全随机源接口、Fisher–Yates 算法与分配规则的版本。不得记录随机源内部状态或种子</td>
+</tr>
+<tr>
+<td><code>clockwise_seat_ids</code></td>
+<td>有序席位标识数组，锁定时</td>
+<td>长度 N，与 <code>locked_seat_ids</code> 集合一致且无重复。按服务端牌桌顺时针顺序排除空席，冻结席位与玩家的对应关系。禁止按客户端视角重排</td>
+</tr>
+<tr>
+<td><code>first_deal_seat_id</code></td>
+<td>单个席位标识，洗牌后</td>
+<td>独立等概率抽取，须在上述数组中。以其为首位循环发牌，按 1 至 13 轮记录归属</td>
+</tr>
+<tr>
+<td><code>shuffled_deck</code></td>
+<td>52 个有序牌码或等价的不可变存储引用</td>
+<td>服务端受限保存。牌码取 23456789TJQKA 与 S、H、D、C 的组合，52 张各一次。前 13N 张已发，其余按原序密封留底。空留底长度为 0</td>
+</tr>
+<tr>
+<td><code>deal_order</code></td>
+<td>每席 13 个有序牌码</td>
+<td>依轮次从整副牌序抽取。第 r 轮为本人第 r 张。本人可取自己的牌序，揭牌前禁止返回他人牌面。全局位置仅供服务端核验</td>
+</tr>
+<tr>
+<td><code>deal_committed_at</code></td>
+<td>服务端时间，整副校验并保存成功时</td>
+<td><code>started_at ≤ deal_committed_at ≤ play_opened_at &lt; deadline_at</code>。未到相应阶段的时间留空。发牌不改变下注确认时间，开放后倒计时 60 秒</td>
+</tr>
+</tbody></table></div>
+<p><strong>复算与重试</strong>　把顺时针数组旋转至起发席排第一。第 t 席（从 1 计）在第 r 轮应取整副第 (r−1)×N+t 张。逐席比对 <code>deal_order</code>，核对 <code>dealt_count</code> 和 <code>undealt_count</code>。先写入完整结果再对各席发送本人视图。并发或写入超时先按 <code>round_id</code> 回查，不另抽牌。检测服务异常、起发席无效、串席或无法核实时转复核，保留原单及可核实的记录。</p>
+<p><strong>数据边界</strong>　整副牌序、发牌归属及留底仅限获授权的服务端处理和审计，保留访问记录。大厅、投注记录、包网注单、广播、普通日志、埋点及错误响应不附带这些数据。重连按认证账号与原席位恢复，客户端提交的玩家号、牌堆、起发席和测试牌例不得决定发牌。正式环境关闭固定输入，联调仅用隔离牌例，见<a href="examples.html#33-%E6%8C%89%E7%89%8C%E5%BA%8F%E5%A4%8D%E7%AE%97%E6%AF%8F%E5%B8%AD%E6%89%8B%E7%89%8C">结算验收样例与界面核对表 §3.3</a>。</p>
 <h3 id="52-牌局与个人状态对照">5.2 牌局与个人状态对照</h3>
 <p>下表为建议枚举。个人已经锁牌而其他人仍在摆牌时，整局保持 <code>playing</code>。待处理队列按局号只记当前状态一次。</p>
 <div class="scroll"><table>
@@ -2871,6 +2919,14 @@
 <tr>
 <td>名单与倒计时</td>
 <td><code>roster_version</code>、<code>start_countdown_id</code>、<code>start_countdown_ends_at</code>、<code>locked_seat_ids</code></td>
+<td>待填</td>
+<td>待填</td>
+<td>待填</td>
+<td>待核对</td>
+</tr>
+<tr>
+<td>洗牌与发牌审计（仅服务端）</td>
+<td><code>deal_id</code>、<code>shuffle_version</code>、<code>clockwise_seat_ids</code>、<code>first_deal_seat_id</code>、<code>shuffled_deck</code>、<code>dealt_count</code>、<code>undealt_count</code>、<code>deal_committed_at</code></td>
 <td>待填</td>
 <td>待填</td>
 <td>待填</td>
