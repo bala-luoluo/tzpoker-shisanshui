@@ -4,6 +4,10 @@
 
 竖屏 H5 交互原型 V1.3.3，使用模拟积分，可体验 2 至 4 人摆牌、比牌、结算与原桌续局。桌面宽屏左侧提供 47 种结果演示。测试演示版另有指定牌例、人数及异常模拟工具。
 
+**Q6 已确认**　本人战绩在结算或作废后可回看 180 天，每页 20 条。投注记录简表按 UTC+8 开局时间取近两个日历月内最新 20 条本人终态局。服务端复查明细保存 366 天。 [查看个人记录与可见范围](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#454-保存期限与可见范围) · [查看验收用例](https://bala-luoluo.github.io/tzpoker-shisanshui/read/acceptance.html#q6-个人记录专项) · [查看联调清单](https://bala-luoluo.github.io/tzpoker-shisanshui/read/pending.html)
+
+后台可通过“牌局查询 → 详情 → 可见范围预览”核对不同身份与时点，使用模拟数据。正式权限、跨设备同步及数据清理待联调。
+
 **Q5 已确认**　各场次的开放状态、底注 p 和准入门槛 M 均读取后台已发布的生效配置。草稿、预览和验收场景不改变大厅。Q2 表内数值是首版基准，p 与 M 独立配置，改底注不自动改门槛。 [查看房间与匹配规则](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#412-大厅场次与快速开始) · [查看专项验收](https://bala-luoluo.github.io/tzpoker-shisanshui/read/acceptance.html#q5-房间与匹配专项)。
 
 **原型联动**　后台普通工作区在“玩法配置”修改后预览并发布，从“房间管理 → 系统房列表 → 大厅联动”打开玩家版或测试演示版。同浏览器、同站点且允许本地存储时共享已发布快照，未发布过时使用内置首版快照。离线包从后台入口打开时携带当时快照，再次发布后重新打开。后台验收场景、演示版临时设置与真实平台隔离。

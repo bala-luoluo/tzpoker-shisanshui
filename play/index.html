@@ -1066,7 +1066,22 @@ footer{background:#081b1b;border-top:1px solid #d3fff11f}
 .toolbody button:disabled{opacity:.46}
 .toolbody button:focus-visible{outline:2px solid #ffdb89}
 }
-</style><script type="application/json" id="roomSnapshot">[{"id":"TIER-01","open":true,"p":1,"m":26,"rev":1,"fee":500,"fv":1,"on":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],"water":[2,1,7,9,4,5,26,13,12,18,16,10,10,10,6,5,3,3,3]},{"id":"TIER-02","open":true,"p":5,"m":130,"rev":1,"fee":500,"fv":1,"on":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],"water":[2,1,7,9,4,5,26,13,12,18,16,10,10,10,6,5,3,3,3]},{"id":"TIER-03","open":true,"p":20,"m":520,"rev":1,"fee":500,"fv":1,"on":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],"water":[2,1,7,9,4,5,26,13,12,18,16,10,10,10,6,5,3,3,3]},{"id":"TIER-04","open":true,"p":50,"m":1300,"rev":1,"fee":500,"fv":1,"on":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],"water":[2,1,7,9,4,5,26,13,12,18,16,10,10,10,6,5,3,3,3]},{"id":"TIER-05","open":true,"p":100,"m":2600,"rev":1,"fee":500,"fv":1,"on":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],"water":[2,1,7,9,4,5,26,13,12,18,16,10,10,10,6,5,3,3,3]}]</script><style>.hcompact .hsub .hgold{margin:6px 4px}.hcompact .hsub .hgold+.hgold{background:#243b64;color:#fff}.hcompact .hsub h3{margin:6px 0;color:#ffd27d}.hcompact .hsub{line-height:1.6}.htierinfo{white-space:nowrap}</style></head>
+</style><script type="application/json" id="roomSnapshot">[{"id":"TIER-01","open":true,"p":1,"m":26,"rev":1,"fee":500,"fv":1,"on":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],"water":[2,1,7,9,4,5,26,13,12,18,16,10,10,10,6,5,3,3,3]},{"id":"TIER-02","open":true,"p":5,"m":130,"rev":1,"fee":500,"fv":1,"on":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],"water":[2,1,7,9,4,5,26,13,12,18,16,10,10,10,6,5,3,3,3]},{"id":"TIER-03","open":true,"p":20,"m":520,"rev":1,"fee":500,"fv":1,"on":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],"water":[2,1,7,9,4,5,26,13,12,18,16,10,10,10,6,5,3,3,3]},{"id":"TIER-04","open":true,"p":50,"m":1300,"rev":1,"fee":500,"fv":1,"on":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],"water":[2,1,7,9,4,5,26,13,12,18,16,10,10,10,6,5,3,3,3]},{"id":"TIER-05","open":true,"p":100,"m":2600,"rev":1,"fee":500,"fv":1,"on":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],"water":[2,1,7,9,4,5,26,13,12,18,16,10,10,10,6,5,3,3,3]}]</script><style>.hcompact .hsub .hgold{margin:6px 4px}.hcompact .hsub .hgold+.hgold{background:#243b64;color:#fff}.hcompact .hsub h3{margin:6px 0;color:#ffd27d}.hcompact .hsub{line-height:1.6}.htierinfo{white-space:nowrap}</style><style>
+.my-history .my-note{color:#c5d7e9;line-height:1.65;font-size:14px}
+.my-search{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0}
+.my-search label,#myStatus{color:#aec6da;font-size:13px}
+.my-search :is(select,input){display:block;box-sizing:border-box;min-width:0;width:100%;max-width:100%;min-height:40px;background:#0a1c33;color:#ecf5ff;color-scheme:dark;border:1px solid #405675;border-radius:8px;padding:6px;font:inherit;font-size:14px}
+.my-search input::placeholder{color:#aabed5}
+.my-search input[type=date]{margin-top:5px;appearance:none}
+.my-search>div{display:flex;gap:5px}
+.my-search button{flex:1;padding:5px 0;min-height:38px;font-size:14px}
+#myStatus{padding-bottom:10px;color:#f2ce83}
+#pop .my-item{display:grid;grid-template-columns:minmax(0,1fr) auto 16px;gap:5px;line-height:1.55}
+.my-item span:nth-child(2){text-align:right}
+.my-item span small{display:block;color:#adc3da;font-size:12px}
+#pop .my-more{display:block;margin:10px auto;color:#ffda87}
+@media(max-width:365px){.my-search :is(select,input){font-size:12px;padding:4px}.my-item span small{font-size:11px}}
+</style></head>
 <body>
 <div id="app"></div>
 <div id="pop"></div>
@@ -1626,6 +1641,7 @@ function restore(){
     g.hmin=htier()[2];g.phase='ready';g.at=0;g.accept=false;
   }
   feeSetup();
+  log=log.filter(r=>recordFresh(r,now())).map(playerCopy);
   for(const old of log)verifyOpeningFee(old);
   if(inRound()||isFinal()){
     if(!verifyOpeningFee(g)){
@@ -2599,16 +2615,6 @@ function feeWarning(q){
  const amount=q.data?.ledger?.[q.me]?.net;
  return `<p class="caption">开局费率待核实。${Number.isSafeInteger(amount)?'原实记 '+smoney(amount)+' 分，保留原账。':'暂无可核实的入账记录。'}不按当前费率重算。</p>`
 }
-function ledgerTable(q){
- if(!knownFee(q))return feeWarning(q);
- const rows=active(q).map(i=>bill(q,i)),fees=sum(rows.map(x=>x.fee)),posted=sum(rows.map(x=>x.net));
- return `<h4>${q.cards.length} 人积分核对</h4><p>每水 ${q.p} 分 · 每人预留 ${reserve(q)} 分 · 仅按个人整局净赢收取 ${feeText(q)} · 费率 V${q.feeVersion}</p>
- <table class="fees"><thead><tr><th>席位</th><th>净水</th><th>费前</th><th>费用</th><th>实际入账</th><th>释放</th></tr></thead><tbody>${rows.map((x,i)=>`<tr><td>${seats[i]}</td><td>${sign(q.data.total[i])}</td><td>${smoney(x.gross)}</td><td>${money(x.fee)}</td><td class="${tone(x.net)}">${smoney(x.net)}</td><td>${reserve(q)+Math.min(0,x.net/100)}</td></tr>`).join('')}</tbody></table>
- ${entry('全桌费前合计',money(sum(rows.map(x=>x.gross)))+' 分')}
- ${entry('全桌实际入账合计',smoney(posted)+' 分')}
- ${entry('平台手续费',smoney(fees)+' 分')}
- ${entry('全桌实记 + 平台手续费',money(posted+fees)+' 分')}`
-}
 function finish(voided=false,at=now()){
   if(g.settled||!(voided?g.phase==='voiding':['pending','review'].includes(g.phase)))return;
   const old=log.find(a=>a.id===g.id);
@@ -2637,8 +2643,12 @@ function finish(voided=false,at=now()){
   if(data)balances=balances.map((b,i)=>b+(data.ledger[i]?.net??0));
   g.after=balances.slice();g.paidAt=now();
   countInactivity(normal);
-  const record=cp(g);delete record.distribution;delete record.queue;
-  log=[record,...log].slice(0,80);
+  if(voided){
+    g.publicCards=!g.dealIssue&&Number.isInteger(g.step)&&g.step>=-1
+    g.publicReason=g.dealIssue?'原牌无法核实':g.feeUnverified?'开局费率无法核实':'结算核对未通过'
+  }
+  const record=playerCopy(g);
+  log=[record,...log.filter(r=>recordFresh(r,now()))];
   // 续局只属于当前在桌会话，回看战绩和示例均不携带它。
   if(continuing&&g.offline&&!g.idleExit){g.resumeFive=true;g.holdUntil=now()+15000}
   else if(g.offline&&!parked){g.offline=false}
@@ -3249,12 +3259,99 @@ function sampleRecord(){
  const {cards,sel}=SETS[0];
  return {id:10386,demo:true,feeRateBps:500,feeVersion:1,phase:'done',start:demoStart,completed:demoStart+65000,me:0,p:1,rev:1,off:[],values:{},hname:'体验厅',how:'手动摆牌',cards,sel,data:Engine.score(cards,sel,[])};
 }
+const recordDay=86400000
+const recordDate=t=>new Date(t+28800000).toISOString().slice(0,10)
+const recordEnd=q=>q.completed??q.paidAt??q.start
+const recordFresh=(q,t)=>recordEnd(q)>=t-180*recordDay&&recordEnd(q)<=t
+// History needs only the final public cards, the opening rules and this seat's posting.
+function playerCopy(q){
+ const keys=['id','recordVersion','start','completed','paidAt','table','tier','rev','p','hmin','hname','me','phase','feeRateBps','feeVersion','feeUnverified','betAmount','n','how','off','values','sel','cards','data','fixtureReplay','settled','refund','publicReason','dealIssue','randomDeal','demo']
+ const r=cp(Object.fromEntries(keys.map(k=>[k,q[k]])))
+ if(r.data?.ledger)r.data.ledger=r.data.ledger.map((v,i)=>i===r.me?v:null)
+ if(r.phase==='void'){
+   r.data=null
+   if(q.dealIssue||!q.publicCards){r.cards=r.cards.map(()=>[[],[],[]]);r.sel=r.sel.map(()=>null)}
+   r.publicCards=!q.dealIssue&&!!q.publicCards
+ }
+ return r
+}
+function personalRows(t=now()){
+ const last=new Map()
+ for(const a of log){
+  if(a.me!==g.me||a.demo||!Number.isFinite(a.start)||a.start>t)continue
+  const prev=last.get(a.id)
+  if(!prev||(a.recordVersion||0)>(prev.recordVersion||0)||((a.recordVersion||0)===(prev.recordVersion||0)&&recordEnd(a)>recordEnd(prev)))last.set(a.id,a)
+ }
+ return [...last.values()].filter(q=>['done','void'].includes(q.phase)&&recordFresh(q,t)).sort((a,b)=>b.start-a.start||b.id-a.id)
+}
+const filterDefaults=()=>({since:'',until:'',tier:'',phase:'',id:'',limit:20})
+let historyScope=filterDefaults(),historyOwner=null
+function historySheet(){
+ if(historyOwner!==g.me){historyScope=filterDefaults();historyOwner=g.me}
+ const f=historyScope
+ const options=(a,v)=>a.map(([id,s])=>'<option value="'+id+'" '+(v===id?'selected':'')+'>'+s+'</option>').join('')
+ const match=q=>(!f.id||String(q.id)===f.id)&&(!f.tier||String(q.tier??hallNames.indexOf(q.hname))===f.tier)&&(!f.phase||f.phase===(q.phase==='done'?'done':q.phase==='void'?'void':['pending','review','voiding'].includes(q.phase)?'pending':'playing'))&&(!f.since||recordDate(q.start)>=f.since)&&(!f.until||recordDate(q.start)<=f.until)
+ const list=personalRows().filter(match),live=inRound()&&match(g)
+ const filters=`<div class="my-search">
+ <label>起始日期<input type="date" aria-label="开局起始日期" id="mySince" value="${f.since}"></label>
+ <label>结束日期<input type="date" aria-label="开局结束日期" id="myUntil" value="${f.until}"></label>
+ <select aria-label="场次" id="myTier">${options([['','全部场次'],...hallNames.map((n,i)=>[String(i),n])],f.tier)}</select>
+ <select aria-label="状态" id="myPhase">${options([['','全部状态'],['playing','进行中'],['pending','结算或复核中'],['done','已结算'],['void','已作废']],f.phase)}</select>
+ <input aria-label="局号" id="myId" inputmode="numeric" maxlength="20" placeholder="输入完整局号" value="${f.id}">
+ <div>${btn('myReset','重置')+btn('myApply','查询','','primary')}</div></div>`
+ const item=(z,here=false)=>`<button class="hist my-item" data-act="${here?'return':'record:'+z.id}"><span><strong>#${z.id} · ${z.hname}</strong><small>${timeStr(z.start).split(' (')[0]} · ${z.cards.length} 人</small></span><span><b class="${!here&&z.data&&knownFee(z)?tone(bill(z).net):''}">${here?'返回本局':z.phase==='void'?'不计分':postedText(z,' 分')}</b><small>${phaseLabel(z.phase)}</small></span>${icon('ChevronRight')}</button>`
+ return sheet('我的战绩 · '+seats[g.me],`<div class="my-note">按开局时间筛选 · UTC+8<br>已结算或作废后可回看 180 天</div>${filters}<div role="status" id="myStatus">${live?'当前局置顶 · ':''}${list.length?'已展示 '+Math.min(list.length,f.limit)+' / '+list.length+' 条历史记录':''}</div>${live?item(g,true):''}${list.slice(0,f.limit).map(q=>item(q)).join('')}${list.length>f.limit?btn('myMore','加载更多','','my-more'):''}${!list.length&&!live?'<p>'+(f.id||f.tier||f.phase||f.since||f.until?'没有符合条件的记录':'还没有十三水对局')+'</p>':''}`,'','my-history')
+}
+function filterHistory(a){
+ if(modal!=='history')return
+ const box=document.querySelector('#pop .sheetbody')
+ if(a==='myMore'){
+  const more=box?.querySelector('.my-more')
+  if(!more)return
+  historyScope.limit+=20
+  const view=document.createElement('template')
+  view.innerHTML=historySheet()
+  const rows=view.content.querySelectorAll('.my-item')
+  more.replaceWith(...Array.from(rows).slice(box.querySelectorAll('.my-item').length),view.content.querySelector('.my-more')||'')
+  $('myStatus').textContent=view.content.querySelector('#myStatus').textContent
+  return
+ }
+ if(a==='myReset')historyScope=filterDefaults()
+ else{
+  const f={since:$('mySince').value,until:$('myUntil').value,tier:$('myTier').value,phase:$('myPhase').value,id:$('myId').value.trim(),limit:20}
+  if(f.id&&!/^\d+$/.test(f.id)){$('myStatus').textContent='请输入数字局号';return}
+  if(f.since&&f.until&&f.since>f.until){$('myStatus').textContent='起始日期不能晚于结束日期';return}
+  historyScope=f
+ }
+ box.scrollTop=0;renderPop()
+}
+function ownedRecord(id){
+ return personalRows().find(q=>q.id===id)
+}
+function backToRecord(){
+ if(!hist)return false
+ if(hist.demo)return canShowExample()
+ hist=ownedRecord(hist.id)
+ return !!hist
+}
+function publicGroups(q){
+ return '<p class="caption">仅显示本局公开比牌结果。点击任一组核对牌面与水数，切换视角不改变本人实记。</p>'
+}
+
+document.addEventListener('scroll',e=>{
+ const box=e.target
+ if(modal==='history'&&box.matches?.('.my-history .sheetbody')&&box.scrollTop>0&&box.scrollHeight-box.clientHeight-box.scrollTop<=6){
+  filterHistory('myMore')
+ }
+},true)
+
+
 function hlog(){
  const d=new Date(now()+8*3600000),day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-2);d.setUTCDate(Math.min(day,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()));
- const mine=log.filter(t=>t.me===g.me&&t.start>=+d-8*3600000&&t.start<=now()).sort((a,b)=>b.start-a.start).slice(0,20);
+ const mine=personalRows().filter(t=>t.start>=+d-8*3600000).slice(0,20);
  const list=canShowExample()?[sampleRecord()]:mine;
  return `<div class="htable"><div class="hrow"><span>时间(UTC+8)</span><span>场次</span><span>底注</span><span>输赢</span></div>
- <div class="hbody">${list.length?list.map(t=>`<button class="hrow" data-act="${t.demo?'hdemo':'record:'+t.id}"><span>${hallTime(t.start,true)}</span><span>${t.hname}</span><span>${t.p}</span><span class="${t.data?tone(t.data.total[t.me]):''}">${t.data?postedText(t):'已作废'}</span></button>`).join(''):'<div class="hempty">暂无记录</div>'}</div></div>
+ <div class="hbody">${list.length?list.map(t=>`<button class="hrow" data-act="${t.demo?'hdemo':'record:'+t.id}"><span>${hallTime(t.start,true)}</span><span>${t.hname}</span><span>${t.p}</span><span class="${t.data&&knownFee(t)?tone(bill(t).net):''}">${t.phase==='void'?'已作废':postedText(t)}</span></button>`).join(''):'<div class="hempty">暂无记录</div>'}</div></div>
  <div class="hcap">输赢为费后实记 · 最多查看2个月内20条记录</div>`
 }
 function hpop(w){
@@ -3452,7 +3549,7 @@ function recordAmounts(q) {
  const bet=Number.isSafeInteger(stake)&&stake>0?stake:null;
  const amounts={bet,valid:null,payout:null};
  // 本原型作废时全额解除本局预留，按全额返还展示，不再发放积分。
- if(q.phase==='void')return {bet,valid:0,payout:bet};
+ if(q.phase==='void')return {bet,valid:0,payout:q.refund==='reverse'?null:bet};
  if(bet===null||q.phase!=='done'||!q.data||!knownFee(q))return amounts;
  const row=bill(q);
  if(!row||!Number.isSafeInteger(row.gross)||!Number.isSafeInteger(row.net)||
@@ -3461,8 +3558,8 @@ function recordAmounts(q) {
 }
 function recordAmountsView(q) {
  const {bet,valid,payout}=recordAmounts(q);
- const cell=(name,value)=>`<div><dt>${name}</dt><dd>${value===null?'待核实':money(value)}</dd></div>`;
- const note=q.phase==='void'?'本局已作废，预留已全额释放':'派彩金额含本金';
+ const cell=(name,value)=>`<div><dt>${name}</dt><dd>${value===null?(q.phase==='void'&&q.refund==='reverse'&&name==='派彩金额'?'—': '待核实'):money(value)}</dd></div>`;
+ const note=q.phase==='void'?(q.refund==='reverse'?'本局已作废，单独冲正':'本局已作废，预留已全额释放'):'派彩金额含本金';
  return `<section class="bet-summary" aria-label="本人注单金额">
    <dl>${cell('投注金额',bet)}${cell('有效投注金额',valid)}${cell('派彩金额',payout)}</dl>
    <div class="bet-caption"><span>单位为分</span><span>${note}</span></div>
@@ -3473,10 +3570,10 @@ function recordDetail(q){
  const title=(viaBets?'投注详情':'我的战绩')+' · #'+q.id;
  const meta=`<div class="bet-meta">
    <div><b>${q.hname} · ${q.cards.length} 人 · 每水 ${q.p} 分</b><span>${phaseLabel(q.phase)}</span></div>
-   <div>开局 ${hallTime(q.start,true)}${q.completed?'　'+(q.phase==='void'?'作废':'结算')+' '+hallTime(q.completed,true):''} (UTC+8)</div>
+   <div>开局 ${timeStr(q.start).split(' (')[0]}${q.completed?'　'+(q.phase==='void'?'作废':'结算')+' '+timeStr(q.completed).split(' (')[0]:''} (UTC+8)</div>
    <div>规则版本 ${q.rev}${configNote(q)?' · '+configNote(q):''}${q.demo?' · 示例数据，不计入战绩和积分':''}</div>
  </div>`;
- const body=q.data?summary(q):'<p>本局不计分，已核实撤回，账户净变动为 0.00 分。</p>';
+ const body=q.phase==='void'?'<p>本局不计分 · '+(q.dealIssue?'原牌无法核实':q.feeUnverified?'开局费率无法核实':'结算核对未通过')+'。账户净变动为 0.00 分。</p>'+(q.publicCards?'<h4>作废前已公开牌面</h4>'+active(q).map(i=>'<p>玩家'+seats[i]+'</p>'+q.cards[i].map(cardsmall).join('')).join(''):''):summary(q);
  const actions=(q.data?btn('allpairs',groupName(q),'ClipboardList'):'')+btn('oldrules','查看当局规则','BookOpen');
  return sheet(title,meta+recordAmountsView(q)+body,actions,'wide record-view',viaBets?'hrecords':'history');
 }
@@ -3506,7 +3603,11 @@ function details(q,i,j){
 const entry=(a,b)=>`<div class="entry"><span>${a}</span><strong>${b}</strong></div>`;
 
 let resetTo=0,hist=null,pairIdx=[0,1],fromList=false,tab=0;
+let failRecordsOnce=false,recordFailure=''
 function openModal(name){
+ recordFailure=''
+ if(failRecordsOnce&&['history','hrecords'].includes(name)){recordFailure=name;failRecordsOnce=false}
+
   hmStop();
   if($('notices').textContent){clearTimeout(noticeTimer);$('notices').textContent=''}
   modal=name;
@@ -3529,7 +3630,7 @@ function rules(q=g,fromRecord=false){
  if(tab===0)s=`<p>2–4 人 · 每人 13 张 · 60 秒，余牌不发</p><p>${q.hname} · 本房每水 ${q.p} 分，${q.cards.length} 人每人预留 ${reserve(q)} 分。牌局版本 ${q.rev}，${feeLabel(q)}。按本人单局净赢计算费用，四舍五入至 0.01 分。</p>
  <h4>积分与限额</h4>${pointRules(q.p,q.hmin??0,q.off,q.values,[q.cards.length])}<p>开局只预留一次。结清时扣除实际输分并释放余量。打平、净赢或作废全额释放，净赢另计费后积分。派彩含本金，不重复入账。续局积分不足时暂停，重新满足条件后计满 5 秒。</p>
  <h4>如何摆牌</h4><p>先点选一列预览，按“确定”锁定。首次点“手动摆牌”时三墩为空，可按大小或花色整理手牌。点牌型可快速选牌，再点亮黄框的墩放入。拖动两张牌即可交换，点蓝色箭头撤回整墩。点“自动摆牌”回到方案页，默认预览推荐列。再次点“手动摆牌”可继续编辑原草稿。头墩 3 张，中墩、尾墩各 5 张。头墩 ≤ 中墩 ≤ 尾墩，相等合法。点击已放的牌可撤回。</p><p>倒水不能提交。依次提供综合收益型、稳健防守型、进攻型，后两列从剩余方案中选取。仅按模拟结果排序。切换模式不锁牌，倒计时照常进行。超时会锁定最近一次已同步的草稿。若该版不合法或未摆齐，则按综合收益型代摆。断线和打开规则都不暂停计时。</p>
- <h4>原桌续局</h4><p>首次全员准备后倒计时 3 秒，摆牌限时 60 秒。正常结清后原桌优先，计时前按顺序补入已准备的玩家，不等满桌，不因补位让原玩家积分不足。仅剩 1 人时等待，原桌无人时重新开桌。续局 5 秒内不加人，减员后重验并重新计时。查看明细时计时继续。换桌或返回大厅可取消。每局重新核验人数、规则和积分，再预留并重新洗牌。少于 2 人时等待。离线演示页面切到后台时暂停续局，返回后重新计时。</p><h4>连续未操作</h4><p>仅计正常结清的牌局。有效摆牌变更已同步、主动确认或报到可清零。仅查看、切换预览和系统代摆不算操作。连续 3 局提醒，第 5 局结清后请离。离桌或换桌重置。</p>
+ <h4>原桌续局</h4><p>首次全员准备后倒计时 3 秒，摆牌限时 60 秒。正常结清后原桌优先，计时前按顺序补入已准备的玩家，不等满桌，不因补位让原玩家积分不足。仅剩 1 人时等待，原桌无人时重新开桌。续局 5 秒内不加人，减员后重验并重新计时。查看明细时计时继续。换桌或返回大厅可取消。每局重新核验人数、规则和积分，再预留并重新洗牌。少于 2 人时等待。离线演示页面切到后台时暂停续局，返回后重新计时。</p><h4>本人记录</h4><p>战绩可查看本人进行中的对局和结算或作废后 180 天内的记录。更多中的投注记录只列近两个日历月内最多 20 条终态记录。结清后可核对全桌已公开牌面与分组水数，个人注单和费用仅本人可查。</p><h4>连续未操作</h4><p>仅计正常结清的牌局。有效摆牌变更已同步、主动确认或报到可清零。仅查看、切换预览和系统代摆不算操作。连续 3 局提醒，第 5 局结清后请离。离桌或换桌重置。</p>
  <h4>如何计分</h4><p>与每名在局对手分别比较，每墩胜得 1 水、负扣 1 水、平为 0。三胜打枪，基础从 3 变 6 水。两人和三人局不会触发全垒打。四人局全员未报到且一人打枪另外三家即全垒打，每家基础变 12 水。只翻基础水，另加赢墩奖励。</p><p>各组净水合计乘以每水分值，得到费前积分。只对正数计费一次，净输、持平和作废不收费。积分精确到 0.01 分。</p>`;
  else if(tab===1)s=`<p>由弱到强排列，头墩仅有散牌（乌龙）、对子、冲三。所有比较项相同即平，不看花色。</p>${[['散牌','从最大点数逐张比'],['对子','先比对子，再比余牌'],['两对','大对、小对、单张'],['三条 / 冲三','三条点数、余牌'],['顺子','A2345 最小，10JQKA 最大'],['同花','从最大点数逐张比'],['葫芦','三条、对子'],['铁支','四条、单张'],['同花顺','按顺子最高点比较']].map(v=>entry(...v)).join('')}<p>点数 2 至 A，A 不能跨接 K 和 2。跨墩只比共有项。头墩同花、顺子按散牌。</p><h4>赢墩加水</h4><p>仅赢家加水。每墩最多一项，可跨墩相加，输家牌型不抵扣。</p>${rewardExample(q.off,q.values)}${Object.entries(Engine.J).map(([id,x])=>entry(id+'　'+x.name,q.off.includes(id)?'已关闭':'+'+Engine.amount(id,q.values)+' 水')).join('')}`;
  else s=`<p>检测命中后由本人确认，报到免摆。对普通对手收全额。双方都报到时高者收自身全额，同水平局，不看编号。报到组不打枪、不另加水。有人报到时全桌无全垒打，普通玩家间仍能打枪。</p><p>收起或手动摆牌保留资格。二次确认放弃后不能改报其他项。超时按普通牌锁定。</p>${reportHelp}
@@ -3553,7 +3654,7 @@ function baseline(q){
 }
 let statsMode=0;
 function localStats(){
- const settled=log.filter(x=>x.phase==='done'&&x.data&&!x.demo);
+ const recent=log.slice(0,80),settled=recent.filter(x=>x.phase==='done'&&x.data&&!x.demo);
  const completed=settled.filter(knownFee),unverified=settled.length-completed.length,bases=new Map();
  for(const x of completed)if(baseline(x)&&!bases.has(x.n))bases.set(x.n,x);
  const list=statsMode?[...bases.values()]:completed, count=list.length,seatCount=sum(list.map(q=>q.cards.length)), pairs=list.flatMap(x=>x.data.pairs);
@@ -3562,7 +3663,7 @@ function localStats(){
  const awards=pairs.flatMap(a=>a.bonuses),ordinary=pairs.filter(a=>a.delta.length);
  const missing=codes.slice(0,17).filter((_,i)=>!bases.has(i));
  const header=statsMode?`<p>每水 1 分，抽水 5%，按牌面、锁牌方式和报到结果匹配各编号，每个编号取最近一局。D、E 请点“基准回放”。${missing.length?'还缺 '+missing.join('、')+'。':'17 个基准局已齐。'}</p>`:
-  `<p>仅统计本标签页保留的最近 ${log.length} 条终态记录，最多 80 条。作废 ${log.filter(x=>x.phase==='void').length} 局，在局 ${inRound()?1:0} 局，均不计入下方数据。示例不入账。</p>`;
+  `<p>仅统计本标签页保留的最近 ${recent.length} 条终态记录，最多 80 条。作废 ${recent.filter(x=>x.phase==='void').length} 局，在局 ${inRound()?1:0} 局，均不计入下方数据。示例不入账。</p>`;
  return sheet('演示统计',`<div class="tabs">${['全部记录','17 局基准'].map((s,i)=>btn('statsMode:'+i,s,'',i===statsMode?'on':'')).join('')}</div>${header}${unverified?`<p>另有 ${unverified} 局开局费率待核实，暂不计入统计。</p>`:''}
   ${entry('有效局 / 参局人次 / 对手组',count+' / '+seatCount+' / '+pairs.length)}
   ${entry('打枪 / 全垒打 / 确认报到',gun+' / '+sweep+' / '+reports)}
@@ -3578,10 +3679,16 @@ function localStats(){
 function renderPop(){
  const previous=document.querySelector('#pop .hbody,#pop .sheetbody');
  if(previous&&['history','hrecords','record','allpairs'].includes(lastPop))scrollMemory[lastPop]=previous.scrollTop;
+ if(hist&&['record','pair','allpairs','oldrules'].includes(modal)&&!backToRecord()){
+  modal='';hist=null;notice('记录不存在或无权查看')
+ }
  if(!modal)for(const k of Object.keys(scrollMemory))delete scrollMemory[k];
  const w=modal,q=['record','pair','allpairs'].includes(w)&&hist?hist:g;
  let html='';
- if(w==='idleExit'&&g.away&&g.idleReturned){
+ if(recordFailure&&w===recordFailure&&!g.offline){
+   const retry='<div class="hsub" role="alert"><p>查询失败，请稍后重试</p>'+btn('recordsRetry','重试','','hgold')+'</div>'
+   html=w==='history'?sheet('我的战绩',retry):hwrap('投注记录',retry,'hcompact')
+ }else if(w==='idleExit'&&g.away&&g.idleReturned){
    html=sheet('已离开牌桌','<p>你已连续 5 局未操作。局号 '+g.id+' 已结清，座位已释放，未参加下一局。</p>',btn('close','知道了','','primary'),'compact')
  }else if((!g.offline||g.away)&&hpopName(w)){html=hpop(w)}else if(g.offline){
    html=sheet('连接已断开',`<div class="centericon">${icon('WifiOff',36)}</div><p>${onHold()?`准备已取消，原座还保留 <b data-hold-seconds>${Math.ceil((g.holdUntil-now())/1000)}</b> 秒。恢复后请重新准备。`:'本局继续，原倒计时不暂停。重连后恢复最新进度。'}</p>`,
@@ -3601,15 +3708,13 @@ function renderPop(){
  else if(w==='oldrules'&&hist)html=rules(hist,true);
 
  else if(w==='stats')html=localStats();
- else if(w==='history'){
-   const list=log.filter(v=>v.me===g.me);
-   html=sheet('我的战绩 · '+seats[g.me],`<p>展示本席最近对局的费后实记金额。</p>${inRound()?`<button class="hist" data-act="return"><strong>#${g.id}</strong><span>${phaseLabel(g.phase)}</span><b>返回本局</b>${icon('ChevronRight')}</button>`:''}${list.map(z=>`<button class="hist" data-act="record:${z.id}"><strong>#${z.id}</strong><span>${z.hname} · ${z.cards.length} 人 · ${phaseLabel(z.phase)}<small>${timeStr(z.start)}</small></span><b class="${tone(z.data?.total[z.me]||0)}">${z.data?postedText(z,' 分'):'不计分'}</b>${icon('ChevronRight')}</button>`).join('')}${!list.length&&!inRound()?'<p>还没有十三水对局</p>':''}`)
- }else if(w==='record'&&hist)html=recordDetail(q);
- else if(w==='allpairs'&&q.data)html=sheet(q.cards.length+' 人 · '+groupName(q)+(hist?' · #'+q.id:''),`<p>以左侧玩家为视角，点击任一组查看牌型与加水。</p>${q.data.pairs.map(a=>`<button class="hist" data-act="pair:${a.i}:${a.j}"><b>${seats[a.i]} 对 ${seats[a.j]}</b><span>${a.delta.length?a.delta.map(v=>['负','平','胜'][v+1]).join(' · '):'报到结算'}</span><strong class="${tone(a.net)}">${sign(a.net)} 水</strong>${icon('ChevronRight')}</button>`).join('')}${ledgerTable(q)}<p class="caption">${configNote(q)||'使用默认规则'} · 每水 ${q.p} 分</p>`,'','audit',hist?'record':'close');
+ else if(w==='history')html=historySheet();
+ else if(w==='record'&&hist)html=recordDetail(q);
+ else if(w==='allpairs'&&q.data)html=sheet(q.cards.length+' 人 · '+groupName(q)+(hist?' · #'+q.id:''),`<p>按左席视角显示 · 本局公开比牌明细</p>${q.data.pairs.map(a=>`<button class="hist" data-act="pair:${a.i}:${a.j}"><b>${seats[a.i]} 对 ${seats[a.j]}</b><span>${a.delta.length?a.delta.map(v=>['负','平','胜'][v+1]).join(' · '):'报到结算'}</span><strong class="${tone(a.net)}">${sign(a.net)} 水</strong>${icon('ChevronRight')}</button>`).join('')}${publicGroups(q)}<p class="caption">${configNote(q)||'使用默认规则'} · 每水 ${q.p} 分</p>`,'','audit',hist?'record':'close');
  else if(w==='pair'&&q.data)html=sheet((q.demo?'示例明细 · #':'比牌明细 · #')+q.id,details(q,...pairIdx),btn('flip','切换双方视角','ArrowDownUp'),'detail',fromList?'allpairs':hist?'record':'close')
  $('pop').innerHTML=html;
  const box=document.querySelector('#pop .hbody,#pop .sheetbody');
- if(box&&scrollMemory[w]&&['record','pair','oldrules',w].includes(lastPop))box.scrollTop=scrollMemory[w];
+ if(box&&scrollMemory[w]&&['record','pair','oldrules','allpairs',w].includes(lastPop))box.scrollTop=scrollMemory[w];
  lastPop=w;
  document.body.classList.toggle('popopen',!!html);
  if(html)document.querySelector('.sheet button:not([disabled]),.hdrop button,.hwindow button:not([disabled])')?.focus({preventScroll:true});
@@ -3667,7 +3772,7 @@ function h5Seat(pos,i){
    !rev?`<span class="tstate" ${!self&&!before&&p!=='deal'?'data-r="'+j+'"':''}>${text}</span>`:'';
  const identity=`<span class="identity ${done&&knownFee(g)&&bill(g,i).net>0?'paid-win':''}">${av(i)}<span><b>${self?'我 · '+seats[i]:'玩家'+seats[i]}</b>${tag}</span></span>`;
  let deck='';
- if(!before&&!g.dealIssue&&!(done&&g.scooped)){
+ if(!before&&!g.dealIssue&&!(done&&g.scooped)&&!(p==='void'&&!g.publicCards)){
   const separated=rev||(self&&locked)||(!self&&text==='已完成');
   deck=`<span class="tpack ${separated?'':'stack'}">${g.cards[i].map((h,k)=>{
     const up=rev&&(!sh||spec||k<=g.step);
@@ -3975,15 +4080,28 @@ function action(a){
  if(g.phase==='play'&&now()>=g.end){tick();if(!['net','return','hquick','hclose','close'].includes(key))return}
  if(g.at&&g.at<=now()){const before=g.phase;tick();if(before!==g.phase&&!['net','hquick','return','hclose','close'].includes(key))return}
  if(g.offline&&!['timeout','net'].includes(a))return;
+ if(['oldrules','allpairs','pair','flip'].includes(key)&&!backToRecord()){closeModal();notice('记录不存在或无权查看');return}
+ if(['allpairs','pair','flip'].includes(key)&&(!hist?.data||hist.phase!=='done'))return
+ if(key==='pair'&&!pairFor(hist,i,Number(arg2)))return
  if(key==='audiomusic'||key==='audiosound'){setAudioSwitch(key==='audiomusic'?'music':'sound',!!i);return}hbeep();if(haction(key,i))return;switch(key){
- case 'scenes':case 'rules':case 'history':case 'lab':case 'special':case 'giveup':case 'allpairs':case 'allhelp':case 'void':openModal(key);return;
+ case 'scenes':case 'rules':case 'lab':case 'special':case 'giveup':case 'allpairs':case 'allhelp':case 'void':openModal(key);return;
  case 'tab':tab=i;renderPop();return;
+ case 'recordsFail':if(labMode&&!parked){failRecordsOnce=!failRecordsOnce;closeModal();notice(failRecordsOnce?'下次查战绩或投注记录将模拟读取失败':'已取消读取失败模拟')}return;
+ case 'recordsRetry':if(['history','hrecords'].includes(modal)){recordFailure='';renderPop()}return;
+ case 'myApply':case 'myMore':case 'myReset':filterHistory(key);return;
+ case 'history':openModal('history');return;
  case 'oldrules':if(hist){tab=0;openModal('oldrules')}return;
  case 'stats':statsMode=0;openModal('stats');return;
  case 'statsMode':statsMode=i;renderPop();return;
  case 'flip':if(modal==='pair'){pairIdx.reverse();renderPop()}return;
  case 'pair':fromList=modal==='allpairs';pairIdx=[i,Number(arg2)];openModal('pair');return;
- case 'record':if(arg===undefined&&hist){openModal('record');return}hLast=modal==='hrecords'?'hrecords':'history';hist=log.find(v=>v.id===i&&v.me===g.me);if(hist)openModal('record');return;
+ case 'record':{
+   if(arg===undefined&&backToRecord()){openModal('record');return}
+   hLast=modal==='hrecords'?'hrecords':'history'
+   hist=ownedRecord(i)
+   if(!hist){closeModal();notice(log.some(r=>r.id===i&&r.me===g.me&&recordEnd(r)<now()-180*recordDay)?'已超出可回看期限':'记录不存在或无权查看');return}
+   openModal('record');return
+ }
  case 'close':closeModal();return;
  case 'exit':if(inRound()){openModal('exit');return}if(g.phase==='checking'){g.phase='ready';g.at=0;g.reconfirm=false;notice('已取消准备，未发牌')}leaveTable();break;
  case 'lobby':leaveTable();break;

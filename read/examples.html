@@ -1,10 +1,10 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>结算验收样例与界面核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水结算验收样例与界面核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-投注记录示例">1 投注记录示例</a><a href="#2-四人结算示范">2 四人结算示范</a><a href="#3-界面展示与状态">3 界面展示与状态</a><a href="#4-场景速查">4 场景速查</a><a href="#5-逐局验收明细">5 逐局验收明细</a><a href="#6-异常与变体验收">6 异常与变体验收</a><a href="#7-批量核对与签收">7 批量核对与签收</a><h3>全部资料</h3><a href="../admin/index.html">打开后台原型 ↗</a><a href="pending.html">待确认与联调清单</a><a href="consistency.html">文档复核与勘误</a><a href="cases.html">后台 24 个验收场景校验记录</a><a href="statscheck.html">运营统计校验记录</a><a href="audit.html">后台注单列表校验记录</a><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a class="current" href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　Q5 房间与匹配确认　2026-12-22　/　结算验收样例与界面核对表</div><h1 id="tzpoker-十三水结算验收样例与界面核对表">TZPoker 十三水结算验收样例与界面核对表</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>结算验收样例与界面核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水结算验收样例与界面核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-投注记录示例">1 投注记录示例</a><a href="#2-四人结算示范">2 四人结算示范</a><a href="#3-界面展示与状态">3 界面展示与状态</a><a href="#4-场景速查">4 场景速查</a><a href="#5-逐局验收明细">5 逐局验收明细</a><a href="#6-异常与变体验收">6 异常与变体验收</a><a href="#7-批量核对与签收">7 批量核对与签收</a><h3>全部资料</h3><a href="../admin/index.html">打开后台原型 ↗</a><a href="pending.html">待确认与联调清单</a><a href="consistency.html">文档复核与勘误</a><a href="cases.html">后台 24 个验收场景校验记录</a><a href="statscheck.html">运营统计校验记录</a><a href="audit.html">后台注单列表校验记录</a><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a class="current" href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　Q6 个人记录与可见范围确认　2026-12-22　/　结算验收样例与界面核对表</div><h1 id="tzpoker-十三水结算验收样例与界面核对表">TZPoker 十三水结算验收样例与界面核对表</h1>
 <p><strong>第 8 项 · 竖屏 H5 V1.3.3 · 2026-12-22 核对 · 建议提交日 2027 年 1 月 14 日</strong></p>
 <p><a href="../play/index.html">打开玩家版</a> · <a href="prd.html">完整版 PRD</a> · <a href="rules.html">结算表</a> · <a href="fields.html">接入字段</a> · <a href="acceptance.html">登记验收结果</a></p>
 <p><strong>选择核对方式</strong>　玩家版用于检查玩家操作。固定牌例、人数变化和异常分支在<a href="../lab/index.html">测试演示版</a>内复现，进桌后查看“演示工具”。两版大厅和牌桌的“更多”均只含投注记录、游戏规则、音效设置。</p>
 <p>两版原型在宽度不小于 1,024 逻辑像素时，左侧空白区可选“结果演示”。回放不写玩家记录。验证真实建单与历史时需在测试环境正常开局。正式玩家端不保留演示入口。</p>
 <p><strong>先看 A 局。</strong> 四人、底注 1、开局费率 5.00%。甲赢 48 水，费前 +48.00 分，收取 2.40 分，原座和投注记录均显示 <strong>+45.60</strong>。乙虽然赢了两家，全局仍净输 4 分，不收费用。换为两人或三人局须重新判定倍数、预留和计费。</p>
-<p><strong>核对范围</strong>　本次核对 H5 V1.3.3 Q5 房间与匹配确认版，玩家版和测试演示版的 SHA-256 前 12 位分别为 <code>ba311434880c</code>、<code>f0ff498ea647</code>。下文旧版测试记录保留各自的证据范围。17 个四人基准局共 68 席、102 个无序对手组、204 条双向明细。固定样例已与本地原型结果核对。实际系统支持 2、3、4 人开局。正式多端同步、平台记账、权限和运营报表仍待联调。除另注外，均以底注 1、场次费率 5.00% 测试。金额单位为分，水数单列。</p>
+<p><strong>核对范围</strong>　本次核对 H5 V1.3.3 Q6 个人记录与可见范围确认版，玩家版和测试演示版的 SHA-256 前 12 位分别为 <code>f176f4f949a7</code>、<code>90a54a1b2ec1</code>。下文旧版测试记录保留各自的证据范围。17 个四人基准局共 68 席、102 个无序对手组、204 条双向明细。固定样例已与本地原型结果核对。实际系统支持 2、3、4 人开局。正式多端同步、平台记账、权限和运营报表仍待联调。除另注外，均以底注 1、场次费率 5.00% 测试。金额单位为分，水数单列。</p>
 <p><strong>核对入口</strong>　<a href="prd.html#453-%E6%8A%95%E6%B3%A8%E8%AE%B0%E5%BD%95%E8%AF%A6%E6%83%85%E4%B8%8E%E6%9C%AC%E4%BA%BA%E6%B3%A8%E5%8D%95">完整版 PRD §4.5.3</a> · <a href="fields.html#71-%E5%90%8C%E4%B8%80%E5%B1%80%E7%9A%84%E5%B1%95%E7%A4%BA%E5%AD%97%E6%AE%B5">展示字段 §7.1</a> · <a href="scoring.html#64-%E6%B3%A8%E5%8D%95%E9%87%91%E9%A2%9D%E4%B8%8E%E5%AF%B9%E8%B4%A6">比牌与注单金额 §6.4</a></p>
 <p><strong>注单验收相关资料</strong>　<a href="acceptance.html#39-%E6%B3%A8%E5%8D%95%E4%B8%8E%E6%8A%95%E6%B3%A8%E8%AF%A6%E6%83%85%E5%A4%8D%E9%AA%8C">第 10 项 · 验收分支</a> · <a href="scope.html#45-%E9%A6%96%E6%97%A5%E6%B3%A8%E5%8D%95%E6%A0%B8%E5%AF%B9">第 11 项 · 首日提测</a> · <a href="release.html#36-%E6%B3%A8%E5%8D%95%E5%A4%8D%E9%AA%8C%E7%BB%93%E8%AE%BA">第 12 项 · 复验结论</a></p>
 <div class="scroll"><table>
@@ -52,6 +52,70 @@
 </tr>
 </tbody></table></div>
 <h2 id="1-投注记录示例">1 投注记录示例</h2>
+<p><strong>Q6 已确认</strong>　本人战绩在结算或作废后可回看 180 天，每页 20 条。投注记录简表按 UTC+8 开局时间取近两个日历月内最新 20 条本人终态局。服务端复查明细保存 366 天。</p>
+<p>原参局者可查看本局已公开牌面与分组结果，默认展示本人对手组。全桌对账只列公开比牌信息，不展示他人注单、单席费用明细、余额或释放流水。授权客服限指定房间的已结算脱敏记录，未参局者及跨房客服均拒绝。</p>
+<p><strong>六组状态与金额</strong>　下表按首版参数复算，分别在本人两个入口核对。</p>
+<p>标题分别使用“投注详情 · #局号”和“我的战绩 · #局号”。展示原场次、人数、底注、状态、开局与终态时间、规则版本。三项金额以分为单位保留两位小数，注明“派彩金额含本金”。下方展示本人结算明细、对手组和当局规则。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>情形</th>
+<th align="right">投注金额</th>
+<th align="right">有效投注金额</th>
+<th align="right">派彩金额</th>
+<th align="right">简表输赢</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>四人体验厅，费前 +48.00，按示例 5% 收费 2.40</td>
+<td align="right">78.00</td>
+<td align="right">48.00</td>
+<td align="right">123.60</td>
+<td align="right">+45.60</td>
+</tr>
+<tr>
+<td>双人娱乐厅，费前 −10.00</td>
+<td align="right">130.00</td>
+<td align="right">10.00</td>
+<td align="right">120.00</td>
+<td align="right">−10.00</td>
+</tr>
+<tr>
+<td>双人体验厅，正常净零</td>
+<td align="right">26.00</td>
+<td align="right">0.00</td>
+<td align="right">26.00</td>
+<td align="right">0.00</td>
+</tr>
+<tr>
+<td>双人体验厅，已作废并全额返还</td>
+<td align="right">26.00</td>
+<td align="right">0.00</td>
+<td align="right">26.00</td>
+<td align="right">已作废</td>
+</tr>
+<tr>
+<td>双人体验厅，已作废并单独冲正</td>
+<td align="right">26.00</td>
+<td align="right">0.00</td>
+<td align="right">—（单独冲正）</td>
+<td align="right">已作废</td>
+</tr>
+<tr>
+<td>双人旗舰厅，已结算但原费率无法核实</td>
+<td align="right">520.00</td>
+<td align="right">待核实</td>
+<td align="right">待核实</td>
+<td align="right">费率待核</td>
+</tr>
+</tbody></table></div>
+<ul>
+<li>正常局按原席开局预留确定投注金额。有效投注金额取本人整局费前净分绝对值与投注金额中的较小值。派彩金额等于原投注金额加本人费后实记。派彩不重复加到余额。</li>
+<li><strong>双人净零与全额返还可出现相同的三项金额</strong>，必须读取原单状态区分。作废局不计入有效局，单独冲正与全额返还互斥。</li>
+<li><strong>未结清缺费率</strong>先按原单查证，仍无法核实时进入复核，简表不新增。<strong>已结清旧局缺费率凭据</strong>保留原结算状态和时间，详情保留可核实的原投注及有凭据的原实记，缺失项不填零、不用当前配置补算、不重新记账。明确 0% 是有效费率。</li>
+<li><strong>示例隔离</strong>　全新 H5 原型会话可显示一条 +45.60 的只读示例，仅在详情标注“示例数据，不计入战绩和积分”。首次开局后隐藏，不与真实同号局混用。正式服务无示例行。</li>
+</ul>
+<p><strong>后台走查</strong>　在“牌局查询 → 详情 → 可见范围预览”切换本人各席、授权客服、跨房客服和未参局玩家。终态局可选择当前模拟时间、满 180 天、满 366 天及截止后 1 秒，并切换争议状态。以 #10386 看甲席与公开 6 组，#10868 看费率待核，#10856 看单独冲正，#10857 看全额返还，#10863 看揭牌前限制。点击“刷新预览”按原局最新状态重读。这里是管理端只读预览，角色选择器不向真实客服或玩家提供，不改变原局与统计。</p>
 <p>在全新标签页打开原型，点大厅右上角 <strong>更多 → 投注记录</strong>，再从牌桌同一入口复查。标题下为四列表头，表头下直接显示数据或空态。无示例横条或底部切换按钮。底部保留“输赢为费后实记 · 最多查看2个月内20条记录”和关闭入口。</p>
 <div class="scroll"><table>
 <thead>
@@ -497,7 +561,7 @@
 <tr>
 <td>点对账</td>
 <td>按授权展示 1、3 或 6 组。每行以左侧玩家为准，可换视角，明细独立滚动</td>
-<td>不按名次重排座位。看合计不能替代核对各组。关闭回到原位，越权访问拒绝。公开对手牌面范围按 PRD A9 的 Q6 确认</td>
+<td>不按名次重排座位。看合计不能替代核对各组。关闭回到原位，越权访问拒绝。按 PRD §4.5.4 仅展示原局已公开牌面及组结果，隐藏对手个人账务</td>
 </tr>
 <tr>
 <td>结清后留桌</td>
