@@ -277,7 +277,7 @@ tags: [TZPoker, 十三水, 接入字段, 系统房, 竖屏 H5, 自动续局, 下
 | --- | --- | --- |
 | 原桌续局 | `table_id + previous_round_id`，关联 `continuation_id` | 同一来源局的结算通知重复只恢复原流程。所有名单变化及计时重启均留痕，同一前局至多一次成功续局 |
 | 开局计时 | `start_countdown_id` | 首次和续局均绑定本次名单、玩法版本与费率版本。取消、重启不生成下注。单一有效计时到点最多创建一次开局尝试 |
-| 开局尝试 | `start_attempt_id` | 同桌同一轮开局核对只认一次。重试查询原结果，仅确认前次失败且所有占用撤回，重新通过相应校验并完成新计时后才可再次尝试 |
+| 开局尝试 | `start_attempt_id` | 同桌同一轮开局尝试只认一次。重试查询原结果，仅确认前次失败且所有占用撤回，重新通过相应校验并完成新计时后才可再次尝试 |
 | 玩家预留 | `start_attempt_id + seat_id`，关联 `reservation_id` | 每人最多一笔有效占用，成功开局后 N 笔分别绑定同一局号。失败尝试不能遗漏已成功或迟到的预留 |
 | 牌局 | `round_id` | 系统确认开局后唯一。建议跨业务域时连同 `game_code` 使用。房间、桌号、场次名和原型预览号均不能代替局号 |
 | 参局下注 | `round_id + seat_id`，关联唯一 `bet_id` | N 名不同玩家各一份，同局玩家亦唯一。平台有外部单号时原样留存。对手间比牌、奖励、费用和锁牌不新增下注 |
@@ -334,7 +334,7 @@ tags: [TZPoker, 十三水, 接入字段, 系统房, 竖屏 H5, 自动续局, 下
 
 | 局例与席位 | 状态 | bet_amount | gross_points | valid_bet_amount | fee_points | payout_amount |
 | --- | --- | ---: | ---: | ---: | ---: | ---: |
-| 10387 甲，三人刚开局 | confirmed | 52.00 | null | null | null | null |
+| 90387 甲，三人刚开局 | confirmed | 52.00 | null | null | null | null |
 | 10386 甲，四人 A | settled | 78.00 | +48.00 | 48.00 | 2.40 | 123.60 |
 | 10386 乙，四人 A | settled | 78.00 | −4.00 | 4.00 | 0.00 | 74.00 |
 | G 甲，有效投注封顶 | settled | 78.00 | +84.00 | 78.00 | 4.20 | 157.80 |
@@ -342,6 +342,8 @@ tags: [TZPoker, 十三水, 接入字段, 系统房, 竖屏 H5, 自动续局, 下
 | K 丁，全输 | settled | 78.00 | −78.00 | 78.00 | 0.00 | 0.00 |
 | 未比牌即作废，全额返还 | voided | 78.00 | null | 0.00 | null | 78.00 |
 | 未比牌即作废，单独冲正 | voided | 78.00 | null | 0.00 | null | null |
+
+上表的 fee_points 记录原始计费。未计费即作废时该字段为空，核销完成后后台注单列表显示费用净额 0.00。费后实记留空，账户净影响为 0.00。见 §8.5。
 
 ## 5 对局记录
 
@@ -354,7 +356,7 @@ tags: [TZPoker, 十三水, 接入字段, 系统房, 竖屏 H5, 自动续局, 下
 | `round_rule_version`、`round_fee_version`、`rule_snapshot` | 文本、文本、对象，开局必填 | 固定规则、p、M、19 项开关和水数、人数配置、`fee_rate_bps`、计费依据、舍入、精度、上下界、时长。允许唯一版本定位不可变快照 |
 | `player_count`、`pair_count` | 整数，开局人数必填，组合数派生 | N = 2 / 3 / 4 时应有 1 / 3 / 6 组。结算时须核实实际组合完整。中途作废保留已有证据，不补造分组 |
 | `dealt_count`、`undealt_count` | 整数，发牌后 | 已发 13 × N 张，未发 52 − 13 × N 张。未发牌不分给空席、不计入任何人手牌、不参与报到或比较。牌面不下发，服务端核实整副牌无缺漏或重复 |
-| `round_status` | 枚举，开局后必填 | 发牌检测、摆牌、揭牌比牌、结算中、复核中、作废处理中、已结算、已作废。个人提交中、离线、暂离、已锁牌不替代整局状态 |
+| `round_status` | 枚举，开局后必填 | 发牌检测、摆牌、揭牌比牌、结算中、复核中、恢复处理中、作废处理中、已结算、已作废。个人提交中、离线、暂离、已锁牌不替代整局状态 |
 | `started_at`、`play_opened_at`、`deadline_at` | 时间，按阶段 | 开局成功、全部参局者检测完成后统一开放、共同截止。截止为开放后 60 秒。检测未完成不得提前起表 |
 | `settled_at`、`voided_at` | 时间，终态互斥 | 已结算填前者，已作废填后者，进行中或待处理均为空。作废时间取全部撤回并核实完成时刻 |
 | `seat_id`、`player_id`、`joined_at` | 文本、文本、时间，按席 | 每局 N 名不同玩家。个人查询按已验证账号和参局关系授权，不能根据客户端传入的席位识别本人 |
@@ -409,7 +411,7 @@ tags: [TZPoker, 十三水, 接入字段, 系统房, 竖屏 H5, 自动续局, 下
 | --- | --- | --- | --- |
 | 未开局，无正式局记录 | 无 | 首次等候与首局计时、原桌续局、预留核对或撤销进度。正常续局不常显倒计时 | 倒计时按标识与名单版本核对，预留按开局尝试查，不计参局 |
 | `dealing`、`playing`、`revealing` | `confirmed` | 发牌检测、本人预览与编辑、锁牌进度、全员锁定后按原座公开比牌 | 开局时间，在局 |
-| `pending`、`review`、`voiding` | `processing` | 结算中、复核中、作废处理中。`review` 中按原因显示“费率复核中”或其他复核提示 | 按开局时间查待处理，不计有效局，不续局 |
+| `pending`、`review`、恢复处理中（编码待联调）、`voiding` | `processing` | 结算中、复核中、恢复处理中、作废处理中。`review` 中按原因显示“费率复核中”或其他复核提示 | 按开局时间查待处理，不计有效局，不续局 |
 | `settled` | `settled` | 原桌各席展示费后输赢，点本人头像查净水、费前积分、费用、实记和分组明细 | 按完成时间计有效局。当前桌正常结清后可另启续局流程 |
 | `voided` | `voided` | 作废原因、时间和不计分提示 | 按作废时间单列，不续局 |
 
@@ -564,6 +566,21 @@ tags: [TZPoker, 十三水, 接入字段, 系统房, 竖屏 H5, 自动续局, 下
 
 原型“查原单并结算”演示查证和恢复过程。正式客户端仅查处理进度。服务端和授权复核人员保留原单、复核结果、记账或冲正凭据。复核后不触发自动续局。
 
+### 6.4 复核任务、计时及审计
+
+对应 PRD §4.4.8、§4.6.7、§7.4、§7.6。以下是建议接入字段。使用原局、原席和原流水的唯一标识。查询与资金操作分开，后台刷新不推进账务。
+
+| 数据组 | 建议字段 | 必验条件 |
+| --- | --- | --- |
+| 任务与证据 | `review_id`、`round_id`、`round_version`、`review_status`、`exception_types[]`、`evidence_refs[]` | 同局一笔活动任务。区分发牌、比牌、计分、金额、抽水、资金和系统异常。原单、牌序、组、席位及平台费用关联可追溯 |
+| 配置快照 | `review_policy_version`、`timeout_seconds`、`retry_count`、`retry_interval_seconds`、`manual_after_seconds`、`alert_after_seconds` | 默认依次为 5、3、5、30、300，界面告警单位分钟。参数正整数，转人工不得早于最后一次查询，任务中不换版 |
+| 时钟与重查 | `first_request_at`、`attempt_no`、`next_query_at`、`manual_due_at`、`review_started_at`、`alerted_at` | 默认超时后第 10、15、20 秒查单（均相对首次请求），30 秒未明转人工。复核计时独立，首次满 300 秒未解决只告警一次 |
+| 账务分流 | `posting_status`、`ledger_id`、`fee_record_id`、`original_ledger_id`、`operation_id`、`recovery_path` | 未知只查，成功不重记，确认缺失才补原项。纠偏关联原单。恢复和作废路径互斥，补记与冲正各自幂等 |
+| 处理授权 | `operator_id`、`reason`、`void_reason`、`refund_mode`、`confirmed_round_id`、`confirmed_at` | 写操作校验身份、原局版本及说明。作废二次确认绑定原局、原因、返还方式、证据和版本。局号错误、冲突、仍有在途或可恢复时拒绝作废 |
+| 记录与回传 | `event_id`、`occurred_at`、`action`、`before`、`after`、`result`、`player_message_code` | 可追溯处理前后值、原凭据和结果。玩家仅返回允许的状态与原局号，不下发内部异常和流水。未终结的有效投注、派彩与最终实记为 null |
+
+联调提供跨版本在途任务、重复和迟到回执、冲正失败再查、并发锁定、预留释放、玩家重入及任务重启后的计时证据。已结算或已作废后禁止通过重放改变终态。
+
 ## 7 战绩与权限
 
 ### 7.1 同一局的展示字段
@@ -615,7 +632,7 @@ tags: [TZPoker, 十三水, 接入字段, 系统房, 竖屏 H5, 自动续局, 下
 | `bet_count` | 每个已确认开局的席位计 1 笔 | 按下注成立时间，局号与席位去重。每局按 N 计 2、3 或 4 笔，空席不计。另列作废状态，不得当有效投注金额 |
 | `bet_amount` | 按注单号汇总开局投注金额 | 按 `bet_confirmed_at` 记发生额。对账时另取同批已结算原单的投注金额，作废单独列示 |
 | `valid_bet_amount`、`payout_amount` | 按 §4.3 逐席计算后分别汇总 | 按 `settled_at` 归属。按注单号去重，排除处理中与作废单。返还或冲正单列 |
-| `active_rounds`、`pending_rounds` | 当前进行中局数、待处理局数 | 按开局时间筛选并注明查询时刻。待处理分结算、复核、撤回中。状态转终态后从当前队列移走 |
+| `active_rounds`、`pending_rounds` | 当前进行中局数、待处理局数 | 按开局时间筛选并注明查询时刻。待处理区分核对中、复核中、恢复处理中、作废处理中。状态转终态后从当前队列移走 |
 | `settled_rounds`、`settled_seats` | 已结算局号数，以及这些局的参局人次 | 按完成时间。每局 N 人次，零分席照计。同一人不同局分别计次。人数另按玩家去重 |
 | `voided_rounds` | 已作废局号数，按原因分组 | 按作废时间。未核实撤回不算作废。排除出有效局、参局人次、输赢、费用及下列玩法事件 |
 | `pair_count`、`ordinary_pairs`、`single_declared_pairs`、`double_declared_pairs` | K 组按双方普通、单家报到、双家报到互斥分类 | 下列指标均按已结算局的完成时间。组按局号与无序双方去重，2 / 3 / 4 人双向展示 2 / 6 / 12 行，仅计 1 / 3 / 6 组 |
@@ -654,15 +671,88 @@ tags: [TZPoker, 十三水, 接入字段, 系统房, 竖屏 H5, 自动续局, 下
 
 **核对费前与费后**　对手组水数乘底注用于说明该组费前得失，个人整局净水乘底注才是该席费前结果。投注记录的输赢取按原局计算的费后实记。单组金额、预留、费用和多桌合计均不可替代本人输赢。
 
+### 8.3 牌局查询与动态更新
+
+对应 PRD §4.6.6、§7.6。以下为建议接入字段，沿用已定义的金额单位、时间类型和原局标识。查询只读，独立于玩家投注记录接口。
+
+| 数据组 | 字段 | 接入要求 |
+| --- | --- | --- |
+| 请求 | `request_id`、`round_id`、`player_id`、`tier_id`、`room_id`、`player_count`、`round_status`、`time_basis`、`timezone`、`from_at`、`to_at` | 以提交条件生成请求标识。状态归属按未完成 / 结清 / 作废分别取 `started_at` / `settled_at` / `voided_at`。按开局统一用 `started_at`。运营时区含起不含止，原型 UTC+8 |
+| 分页 | `page_size`、`anchor`、`head_cursor`、`new_count`、`total`、`as_of` | 每页 10 局。开局时间、局号双降序。首行锚点保持后续页位置，首页游标统计新增。总数与汇总同一时点去重 |
+| 详情快照 | `round_id`、`round_version`、`server_now`、`round_status`、`deadline_at`、`locked_seat_ids`、`revealed_at` | 版本按局单调递增。阶段映射见 PRD §4.6.6。以服务端时间校准截止时刻，每秒显示剩余秒数。未统一揭牌只下发公开进度，不得把私牌放入隐藏字段 |
+| 变更事件 | `event_id`、`round_id`、`round_version`、`occurred_at` | 去重并校验所属请求和局号。丢弃旧版，缺版或断线恢复取全量。详情推送中断后每 3 秒轮询，已结算或已作废取消订阅。列表默认 5 秒，支持关闭、5、10、30、60 秒 |
+| 开局与当前值 | `round_rule_version`、`round_fee_version`、`fee_rate_bps`、`current_rule_version`、`current_fee_version` | 并列展示。新发布只改当前值，原单预留、计费和对账沿用开局快照 |
+| 逐席与凭据 | `bet_id`、`bet_amount`、`valid_bet_amount`、`payout_amount`、`gross_points`、`fee_points`、`posting_status`、`provisional_points`、`final_net_points` | 以原局原席注单核对。暂记不填最终实记。核对中有效投注和派彩为 null，已结算回填终值。作废按返还或独立冲正路径，零和 null 分别展示 |
+| 失败与冲突 | `request_id`、`error_code`、`retryable`、`round_version` | 失败保留原快照并标过期。复核提交携带所见版本，冲突后重取，不覆盖新账、不自动重提。切页、切局、离开或关闭详情应清理过期请求 |
+
+联调同时提供列表响应、详情快照、重复及乱序事件、断线恢复、跨日迁移和终态账本。校验读请求未写入任何流水。离线页面的定时模拟不能作为服务端事件、幂等或并发验收证据。
+
+### 8.4 开局异常记录接入
+
+入口为“牌局查询 → 开局异常记录”，对应 PRD §4.6.8。以下为建议查询映射，沿用 §4 的开局与预留标识。正式牌局、逐席注单与未成局的异常尝试分别查询。
+
+| 字段 | 约束与核验 |
+| --- | --- |
+| `start_attempt_id`、`attempted_at`、`room_id`、`tier_id`、`player_count`、`player_id` | 一次异常尝试一行，时间含起不含止。按玩家查回整次尝试，按尝试时间与编号双降序，页容量 10 |
+| `attempt_status`、`round_id`、`exception_reason` | 必须先确定本次未成局且存在异常。开局结果未明先核实。已成立返回原局，不得按异常释放；未成局无局号和注单 |
+| `resolution_status`、`unknown_seat_count` | `unknown` 回执未知、`release` 待释放、`closed` 已解除。按尝试号去重。标签待处理数为授权范围内前两类之和。列表分项按所选条件汇总 |
+| `seat_id`、`reservation_id`、`reserved_points`、`held_points`、`released_points`、`release_id` | 回执未知的原预留和占用为 null。已知占用只汇总已确认仍冻结部分。未占用为 0，无释放单。迟到成功沿用原凭据，不新建预留 |
+| `operation_id`、`operator_id`、`occurred_at`、`result` | 释放操作关联原尝试、席位、预留和释放凭据。服务端重新校验未成局及最新状态。重复请求返回原结果，部分成功仅重查缺项。核清前不得重复开局 |
+
+仅当每席无在途、实际占用与账户净影响均为零后置已解除。查询和刷新不写账。任何未成局尝试不得出现在正式牌局、玩家注单或有效结算统计中。
+
+### 8.5 后台注单列表与 CSV 接入
+
+对应 PRD §4.6.4、§4.6.9、§7.6.1。以下取数方式对齐合并版后台。接口新增字段名为建议映射，联调时与平台核对。注单号、预留号和释放号由数据源返回，不能根据展示编号推导真实凭据。
+
+**请求与返回**
+
+| 对象 | 字段与校验 |
+| --- | --- |
+| 文本与范围 | `bet_id`、`round_id`、`player_id` 为可选文本，去首尾空格，忽略英文字母大小写，按包含匹配。前两项可去掉开头一个 #。详情按完整唯一标识定位。场次、系统房、开局人数及状态精确匹配 |
+| 组合条件 | `tier_id`、`room_id`、`player_count`（2/3/4）、`round_status`、`bet_status`。牌局状态来自表单，注单状态来自标签。“全部”不限制该维度。玩家条件仅筛本人席位 |
+| 时间 | `time_basis` 在原型中取 `open`、`settled`、`voided`，分别使用 `bet_confirmed_at`、`settled_at`、`voided_at`。默认 open。后两项只查对应终态。按 `timezone` 解析 `from_at`、`to_at`，含起不含止。与牌局查询的“按状态归属”分开 |
+| 分页与时点 | `page` 从 1 开始，`page_size` 为 10/20/50。按选定时间降序、局号降序、席位顺序升序。同一 `as_of` 返回 `records[]`、`total`、`status_counts`、`summary`。去重和筛选先于分页 |
+| 标签与汇总 | `status_counts` 在表单条件下、应用标签前统计。应用标签后的 `total` 等于对应标签笔数。`summary` 对全量命中求原投注总额，另取已结算笔数、有效投注、派彩、费用合计和作废笔数、返还合计、单独冲正笔数。无已结算单时三个已结算金额合计为 null |
+| 状态和更新 | `round_version` 标识同局快照，按 `bet_id` 保留最新版本。拒绝过期响应，不按回执数量累加。牌局状态和注单状态映射见 §5.2。恢复处理中并入 processing。按原牌恢复发牌时原单恢复 confirmed，禁止另建 |
+| 查询失败 | 保留上次成功时点和已有结果。区分空集合、读取失败、无权访问。失败与空集合不导出。刷新与导出不修改流水 |
+
+**明细与详情映射**
+
+列表按顺序显示 11 列。前四列为“注单号 / 投注时间”“局号 / 场次”“玩家 / 席位”“注单状态”，对应的附加信息为投注时间、开局人数、底注和当前阶段或作废方式。后七列为投注金额、有效投注金额、派彩金额、费用、费后实记、结算 / 作废时间、操作。列表时间省略年份，单笔详情和 CSV 显示完整日期。
+
+| 字段组 | 来源与显示 |
+| --- | --- |
+| 标识 | `bet_id`、`round_id`、`player_id`、`seat_id`。每笔归属一个原局和一个玩家。原型显示 B10386-1、P1001、甲席。正式编号透传，不能用对手组编号替代 |
+| 开局快照 | `tier_name`、`room_id`、`player_count`、`point_per_water`、`start_mode`、`start_attempt_id`、`previous_round_id`。首次开局无上一局号。续局生成新注单并可查前局 |
+| 时间与状态 | `bet_confirmed_at = started_at`。牌局状态、注单状态单列。已结算仅填 `settled_at`，已作废仅填 `voided_at`，两者未终结时均为空 |
+| 计分与费率 | `net_water`、`gross_points`、`round_rule_version`、`round_fee_version`、`fee_rate_bps`、`fee_verification_status`。原型显示 500 基点为 5.00%。核实的 0% 有效。旧账凭据缺失时标待核，不补当前费率 |
+| 金额 | `bet_amount`、`valid_bet_amount`、`payout_amount`、`final_net_points` 按 §4.3。列表的费用净额建议映射为 `net_fee_points`，未结清为空、已结算取原实收、已作废取 0.00。原始 `fee_points` 在未计费即作废时可为空，撤回历史留在原流水 |
+| 资金 | `reservation_id`、`reserved_points`、`debited_points`、`held_points`、`released_points`、`release_id`、`round_effect_points`。已结算实扣为费后净输绝对值，释放为原预留减实扣。已作废实扣、冻结和净影响为零，预留全部解除，最终实记留空。合并版未终结时实扣为空、已释放为零、冻结等于原预留。正式接入读取凭据，未知保持为空 |
+| 作废 | `refund_mode`、`void_reason`、`original_ledger_id`。全额返还 P = T，单独冲正 P = null。不能把释放与退款再次入账。已选作废原因不代表撤回成功，最终状态以服务端核销为准 |
+
+**导出契约**　CSV 使用带 BOM 的 UTF-8，逗号分隔，双引号包围每个字段，内含双引号时重复转义。数据行数等于当前标签的 total。采用上次成功查询的已应用条件和顺序，导出全部页。下列 24 列从左至右排列。金额单位为分，不用千分位、保留两位小数，底注按原值。空值导出空单元格，零金额为 0.00。时间按原型 UTC+8 输出。
+
+| 列序 | 列名（按导出顺序） |
+| --- | --- |
+| 01–06 | 注单号、局号、玩家编号、席位、场次、人数 |
+| 07–12 | 底注、投注时间(UTC+8)、注单状态、牌局状态、结算时间(UTC+8)、作废时间(UTC+8) |
+| 13–18 | 投注金额、有效投注金额、派彩金额(含本金)、费前净分、费用净额、费后实记 |
+| 19–24 | 已释放、待释放、作废方式、作废原因、开局版本、开局来源 |
+
+待释放对应尚冻结的金额。文件中的已作废全额返还行保留派彩记录。复核页面派彩卡时只对已结算行求和，作废返还另算。其他详情字段如原预留凭据、释放凭据和上一局号不在当前 CSV 中。
+
 ## 9 联调样例
+
+本节用 #90386、#90387 演示四人局接三人局，用 #90401 演示四人费率复核。它们是独立接口样例。复验后台初始数据请使用样例表 §6.11 的局号和注单号。
 
 ### 9.1 用一个局号贯穿所有入口
 
-下例为正式联调时的**建议字段节选**，由一局四人基准 A 串联开局、记账与终态。体验厅每水 1 分、准入 10 分、费率 5.00%。仅列甲席和甲乙组，实际需核齐四席及六组。测试局号 10386 与原型只读示例独立，正式标识由平台生成。
+下例为正式联调时的**建议字段节选**，由一局四人基准 A 串联开局、记账与终态。体验厅每水 1 分、准入 10 分、费率 5.00%。仅列甲席和甲乙组，实际需核齐四席及六组。测试局号 90386 与原型只读示例独立，正式标识由平台生成。
 
 ```json
 {
-  "round_id": "10386",
+  "round_id": "90386",
   "tier_id": "TIER-01",
   "room_id": "ROOM-01",
   "table_id": "T-01",
@@ -689,7 +779,7 @@ tags: [TZPoker, 十三水, 接入字段, 系统房, 竖屏 H5, 自动续局, 下
   "undealt_count": 0,
   "fee_rate_bps": 500,
   "round_fee_version": "F-001",
-  "opening_fee_ref": "OPEN-10386",
+  "opening_fee_ref": "OPEN-90386",
   "fee_verification_status": "verified",
   "fee_verified_at": "2027-01-19T15:01:05.000+08:00",
   "fee_basis": "positive_round_net",
@@ -715,14 +805,14 @@ tags: [TZPoker, 十三水, 接入字段, 系统房, 竖屏 H5, 自动续局, 下
     "ready_fee_version": "F-001",
     "ready_roster_version": 4,
     "ready_at": "2027-01-19T14:59:55.000+08:00",
-    "bet_id": "B-10386-A",
+    "bet_id": "B-90386-A",
     "bet_amount": 78.00,
     "valid_bet_amount": 48.00,
     "payout_amount": 123.60,
     "bet_status": "settled",
     "bet_confirmed_at": "2027-01-19T15:00:00.000+08:00",
     "locked_at": "2027-01-19T15:00:45.000+08:00",
-    "reservation_id": "R-10386-A",
+    "reservation_id": "R-90386-A",
     "lock_method": "manual",
     "available_before": 1000.00,
     "available_after_hold": 922.00,
@@ -732,7 +822,7 @@ tags: [TZPoker, 十三水, 接入字段, 系统房, 竖屏 H5, 自动续局, 下
     "net_water": 48,
     "gross_points": 48.00,
     "fee_points": 2.40,
-    "fee_record_id": "F-10386-A",
+    "fee_record_id": "F-90386-A",
     "fee_status": "confirmed",
     "fee_posted_at": "2027-01-19T15:01:06.000+08:00",
     "fee_reversed_at": null,
@@ -845,11 +935,11 @@ A 的六组按甲乙、甲丙、甲丁、乙丙、乙丁、丙丁依次为 **+16
 
 | 服务端时间 | 事件 | 必查结果 |
 | --- | --- | --- |
-| 15:01:07.000 | 首局 10386 正常结清，在线四席原桌留座 | 甲乙丙丁可用分别为 1,045.60、996.00、978.00、978.00，原预留均已释放或实扣。创建流程 C-01，首次续局计时 CD-02 计划到 15:01:12，每席预计预留 78 |
+| 15:01:07.000 | 首局 90386 正常结清，在线四席原桌留座 | 甲乙丙丁可用分别为 1,045.60、996.00、978.00、978.00，原预留均已释放或实扣。创建流程 C-01，首次续局计时 CD-02 计划到 15:01:12，每席预计预留 78 |
 | 15:01:09.000 | 丁换桌，原桌确认退出 | 原计时失效。名单版本从 4 升至 5，甲乙丙清旧准备并完成自动重验。新计时 CD-03 到 15:01:14，每席预计预留改为 52。丁在另桌仅等待本人首次准备 |
 | 15:01:12.000 | CD-02 的旧任务到达 | 忽略。无预留，无下注，尚无新局号，甲乙丙仍可退出 |
 | 15:01:14.000 | CD-03 到点，甲乙丙锁定 | 仅创建 ATT-02，三席各独立预留 52，共 156。甲乙丙可用分别为 993.60、944.00、926.00。丁在原桌无新占用 |
-| 15:01:15.000 | 全部核实，创建 10387 | 新局关联前局 10386、流程 C-01、计时 CD-03。N = 3、K = 3。新下注 3 笔、发 39 张、余 13 张。不得叠加首次 3 秒或沿用原局牌序 |
+| 15:01:15.000 | 全部核实，创建 90387 | 新局关联前局 90386、流程 C-01、计时 CD-03。N = 3、K = 3。新下注 3 笔、发 39 张、余 13 张。不得叠加首次 3 秒或沿用原局牌序 |
 | 第二局结清 | 仅为复算，指定第二局独立测试牌序使结果同 §9.5 三人行 | 本局甲乙丙分别实记 +19、−4、−16，费用 1.00。至此四人可用分别为 1,064.60、992.00、962.00、978.00。此刻余额在后续任何新预留之前核对 |
 
 本例第二局的开局字段节选如下。前局使用的 `join_id` 只标识甲未离开原桌。
@@ -859,9 +949,9 @@ A 的六组按甲乙、甲丙、甲丁、乙丙、乙丁、丙丁依次为 **+16
   "table_id": "T-01",
   "tier_id": "TIER-01",
   "room_id": "ROOM-01",
-  "round_id": "10387",
+  "round_id": "90387",
   "round_status": "dealing",
-  "previous_round_id": "10386",
+  "previous_round_id": "90386",
   "start_mode": "continuation",
   "continuation_id": "C-01",
   "start_countdown_id": "CD-03",
@@ -885,7 +975,7 @@ A 的六组按甲乙、甲丙、甲丁、乙丙、乙丁、丙丁依次为 **+16
   "point_per_water": 1,
   "fee_rate_bps": 500,
   "round_fee_version": "F-001",
-  "opening_fee_ref": "OPEN-10387",
+  "opening_fee_ref": "OPEN-90387",
   "fee_basis": "positive_round_net",
   "points_scale": 2,
   "fee_rounding": "HALF_UP",
@@ -897,8 +987,8 @@ A 的六组按甲乙、甲丙、甲丁、乙丙、乙丁、丙丁依次为 **+16
     "ready_rule_version": "demo-multi-fee-1",
     "ready_fee_version": "F-001",
     "ready_at": "2027-01-19T15:01:09.000+08:00",
-    "reservation_id": "R-10387-A",
-    "bet_id": "B-10387-A",
+    "reservation_id": "R-90387-A",
+    "bet_id": "B-90387-A",
     "bet_status": "confirmed",
     "bet_amount": 52.00,
     "valid_bet_amount": null,
@@ -911,9 +1001,9 @@ A 的六组按甲乙、甲丙、甲丁、乙丙、乙丁、丙丁依次为 **+16
 }
 ```
 
-**两局注单核对。** 10386 已结算，投注 312.00、有效投注 96.00、派彩 309.60。上方 10387 报文为开局快照。该局按三人 A 结清后，甲的有效投注为 20.00，派彩为 71.00。全桌投注 156.00、有效投注 40.00、派彩 155.00。两局全部结清时对应合计为 468.00、136.00、464.60 分。
+**两局注单核对。** 90386 已结算，投注 312.00、有效投注 96.00、派彩 309.60。上方 90387 报文为开局快照。该局按三人 A 结清后，甲的有效投注为 20.00，派彩为 71.00。全桌投注 156.00、有效投注 40.00、派彩 155.00。两局全部结清时对应合计为 468.00、136.00、464.60 分。
 
-**仅统计 10386 和 10387 两局**　首次 1 局，自动续局 1 局，手动准备 4 人次，自动续局 3 人次。下注 7 笔。两局完成共 9 组，费前正净赢 68.00，费用 3.40，费后赢分 64.60，四人合计 3,996.60。只查 10386 发起的流程，计 1 个续局流程、2 次续局计时、1 次换桌退出、1 次成功续局。10387 结清后若再建流程，应归到新的来源局，不增加 10386 的续局次数。
+**仅统计 90386 和 90387 两局**　首次 1 局，自动续局 1 局，手动准备 4 人次，自动续局 3 人次。下注 7 笔。两局完成共 9 组，费前正净赢 68.00，费用 3.40，费后赢分 64.60，四人合计 3,996.60。只查 90386 发起的流程，计 1 个续局流程、2 次续局计时、1 次换桌退出、1 次成功续局。90387 结清后若再建流程，应归到新的来源局，不增加 90386 的续局次数。
 
 | 场景 | 预期结果 |
 | --- | --- |
@@ -993,32 +1083,32 @@ H 的四条路径需联查 `lock_method`、`declared_special_id`、`locked_rows`
 
 #### 原单复核前后
 
-另开四人 A 局 10401，底注 1，确认时 F-002 为 250 基点。之后场次配置变成 F-003、1000 基点。下例是授权核查时同一局甲席的两次快照。第一次未能核实原费率，第二次查到同局完整凭据。对外不返回内部原单号或复核凭据。
+另开四人 A 局 90401，底注 1，确认时 F-002 为 250 基点。之后场次配置变成 F-003、1000 基点。下例是授权核查时同一局甲席的两次快照。第一次未能核实原费率，第二次查到同局完整凭据。对外不返回内部原单号或复核凭据。
 
 ```json
 [
   {
-    "tier_id": "TIER-01", "round_id": "10401", "seat_id": "A",
-    "bet_id": "B-10401-A", "bet_amount": 78.00,
+    "tier_id": "TIER-01", "round_id": "90401", "seat_id": "A",
+    "bet_id": "B-90401-A", "bet_amount": 78.00,
     "started_at": "2027-01-19T16:11:00.000+08:00",
     "bet_confirmed_at": "2027-01-19T16:11:00.000+08:00",
     "round_status": "review", "bet_status": "processing",
     "valid_bet_amount": null, "payout_amount": null,
-    "review_id": "REV-10401", "fee_verification_status": "unverified",
+    "review_id": "REV-90401", "fee_verification_status": "unverified",
     "round_fee_version": null, "fee_rate_bps": null,
     "reserved_points": 78.00, "held_points": 78.00,
     "fee_points": null, "final_net_points": null,
     "settled_at": null, "continuation_id": null
   },
   {
-    "tier_id": "TIER-01", "round_id": "10401", "seat_id": "A",
-    "bet_id": "B-10401-A", "bet_amount": 78.00,
+    "tier_id": "TIER-01", "round_id": "90401", "seat_id": "A",
+    "bet_id": "B-90401-A", "bet_amount": 78.00,
     "started_at": "2027-01-19T16:11:00.000+08:00",
     "bet_confirmed_at": "2027-01-19T16:11:00.000+08:00",
     "round_status": "settled", "bet_status": "settled",
     "valid_bet_amount": 48.00, "payout_amount": 124.80, "credited_points": 46.80,
-    "review_id": "REV-10401", "fee_verification_status": "verified",
-    "opening_fee_ref": "OPEN-10401", "round_fee_version": "F-002", "fee_rate_bps": 250,
+    "review_id": "REV-90401", "fee_verification_status": "verified",
+    "opening_fee_ref": "OPEN-90401", "round_fee_version": "F-002", "fee_rate_bps": 250,
     "reserved_points": 78.00, "held_points": 0.00, "released_points": 78.00,
     "gross_points": 48.00, "fee_points": 1.20, "final_net_points": 46.80,
     "settled_at": "2027-01-19T16:12:08.000+08:00", "continuation_id": null
@@ -1026,9 +1116,9 @@ H 的四条路径需联查 `lock_method`、`declared_special_id`、`locked_rows`
 ]
 ```
 
-同一复核号只完成一次结清，甲实记 +46.80，另外三席 −4.00、−22.00、−22.00，四席之和 −1.20，加平台费 1.20 为 0。该局为首次开局，未引用上局流程。恢复结清后不得另外建立以 10401 为来源的续局流程。若仍查不到原单，保留第一行状态并按 §6.3 处理。
+同一复核号只完成一次结清，甲实记 +46.80，另外三席 −4.00、−22.00、−22.00，四席之和 −1.20，加平台费 1.20 为 0。该局为首次开局，未引用上局流程。恢复结清后不得另外建立以 90401 为来源的续局流程。若仍查不到原单，保留第一行状态并按 §6.3 处理。
 
-**查单判定**　10401 的开局时间与单号为本例模拟值。复核前后同一单，原投注 78.00 不变，未核实时两项终值均为 null，核实后有效投注 48.00、含本金派彩 124.80。派彩减原投注等于实记 +46.80，不能按改后的 10% 重算。
+**查单判定**　90401 的开局时间与单号为本例模拟值。复核前后同一单，原投注 78.00 不变，未核实时两项终值均为 null，核实后有效投注 48.00、含本金派彩 124.80。派彩减原投注等于实记 +46.80，不能按改后的 10% 重算。
 
 #### 续局差额与事件时序
 
@@ -1085,6 +1175,7 @@ H 的四条路径需联查 `lock_method`、`declared_special_id`、`locked_rows`
 | 同版计分 | `round_rule_version`、`point_per_water`、`fee_rate_bps`、`opening_fee_ref`、`fee_verification_status`、`fee_verified_at` | 待填 | 待填 | 待填 | 待核对 |
 | 方案、草稿与锁牌 | `deal_order`、`draft_version`、`submitted_rows`、`lock_request_id`、`lock_method` | 待填 | 待填 | 待填 | 待核对 |
 | 原座展示与揭示范围 | `locked_seat_ids`、`seat_id`、`reveal_step`、`reveal_seq`、`revealed_at`、`skip_reveal`（本地）、`reveal_seq`、`visible_rows`、`final_net_points` | 待填 | 待填 | 待填 | 待核对 |
+| 后台注单列表 · §8.5 | `bet_id`、`time_basis`、`bet_status`、`round_status`、`as_of`、`status_counts`、`summary`、`net_fee_points`、CSV 24 列 | 待填 | 待填 | BL-01 至 BL-12 | 待核对 |
 | 下注与占用 | `bet_id`、`bet_confirmed_at`、`bet_status`、`reservation_id`、`held_points` | 待填 | 待填 | 待填 | 待核对 |
 | 计费与归集 | `gross_points`、`fee_points`、`fee_record_id`、`fee_status` | 待填 | 待填 | 待填 | 待核对 |
 | 结清与撤回 | `expected_points`、`actual_points`、`final_net_points`、`original_ledger_id`、`review_id`、`review_action` | 待填 | 待填 | 待填 | 待核对 |

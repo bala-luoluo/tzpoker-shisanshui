@@ -1,8 +1,16 @@
 # TZPoker · 十三水
 
-**[打开项目首页](https://bala-luoluo.github.io/tzpoker-shisanshui/)　·　[玩家版](https://bala-luoluo.github.io/tzpoker-shisanshui/play/)　·　[测试演示版](https://bala-luoluo.github.io/tzpoker-shisanshui/lab/)　·　[下载最新版离线包](./downloads/tzpoker-v1.3.3.zip)**
+**[打开项目首页](https://bala-luoluo.github.io/tzpoker-shisanshui/)　·　[后台原型](https://bala-luoluo.github.io/tzpoker-shisanshui/admin/index.html)　·　[完整版 PRD](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html)　·　[玩家版](https://bala-luoluo.github.io/tzpoker-shisanshui/play/)　·　[测试演示版](https://bala-luoluo.github.io/tzpoker-shisanshui/lab/)　·　[下载最新版离线包](https://bala-luoluo.github.io/tzpoker-shisanshui/downloads/tzpoker-v1.3.3.zip)**
 
 竖屏 H5 交互原型 V1.3.3，使用模拟积分，可体验 2 至 4 人摆牌、比牌、结算与原桌续局。桌面宽屏左侧提供 47 种结果演示。测试演示版另有指定牌例、人数及异常模拟工具。
+
+## 运营后台原型
+
+[打开后台](https://bala-luoluo.github.io/tzpoker-shisanshui/admin/index.html) 使用浏览器本地模拟数据。进入“数据中心 → 牌局查询”查看牌局列表，切换“开局异常记录”核查未成局的预留与释放。注单列表和结算复核各有独立入口。
+
+在“注单列表”输入局号 10386，核对四席合计。再加玩家 P1001，点 B10386-1 查看个人投注、有效投注、含本金派彩和资金释放。初始数据共 1,178 局、3,919 笔注单，详见[校验记录](https://bala-luoluo.github.io/tzpoker-shisanshui/read/audit.html)。
+
+[注单查询规则](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#469-注单列表查询与业务规则) · [单笔详情](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#761-注单列表与单笔详情) · [字段及 CSV](https://bala-luoluo.github.io/tzpoker-shisanshui/read/fields.html#85-后台注单列表与-csv-接入) · [复算样例](https://bala-luoluo.github.io/tzpoker-shisanshui/read/examples.html#611-后台注单列表核对) · [专项验收](https://bala-luoluo.github.io/tzpoker-shisanshui/read/acceptance.html#57-后台注单列表专项)
 
 ## 随机洗牌与发牌
 
@@ -44,6 +52,7 @@ H5 V1.3.3 随机发牌与策略推荐版（玩家版 `aac82bf4cf19`、测试演�
 | 文档 | 网页 | 源文件 |
 | --- | --- | --- |
 | 完整版 PRD | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html) | [Markdown](./docs/TZPoker-十三水玩法产品需求文档-完整版.md) |
+| 后台注单列表校验记录 | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/audit.html) | [Markdown](./docs/TZPoker-十三水后台注单列表-校验记录.md) |
 | 自动摆牌逻辑 | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/auto.html) | [Markdown](./docs/TZPoker-十三水自动摆牌逻辑-H5-V1.3.3.md) |
 | 验收清单 | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/acceptance.html) | [Markdown](./docs/TZPoker-十三水验收清单.md) |
 | 提测范围核对表 | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/scope.html) | [Markdown](./docs/TZPoker-十三水提测范围核对表.md) |
@@ -72,6 +81,6 @@ H5 V1.3.3 随机发牌与策略推荐版（玩家版 `aac82bf4cf19`、测试演�
 
 ## 下载与归档
 
-- [V1.3.3 完整离线包](https://bala-luoluo.github.io/tzpoker-shisanshui/downloads/tzpoker-v1.3.3.zip) 包含九份现行 Markdown、两版 H5、配图、结算逻辑与配套表格。解压后从「00-阅读说明」开始。
+- [V1.3.3 完整离线包](https://bala-luoluo.github.io/tzpoker-shisanshui/downloads/tzpoker-v1.3.3.zip) 包含牌局查询合并版后台、注单校验记录、九份现行 Markdown、两版 H5、配图、结算逻辑与配套表格。解压后从「00-阅读说明」开始。
 - [全部原始交付文件与版本归档](https://github.com/bala-luoluo/tzpoker-shisanshui/releases/tag/v1.3.3) 包括 38 份原始交付文件和历史压缩包。[原始 SHA-256 清单](./downloads/SHA256SUMS.txt) 仅适用于首次归档。本次修订请使用上面的最新版离线包。
 - 在线版将 Markdown 内嵌图保存至 [配图目录](./docs/images)，保留原文与可复算牌例。网页阅读版可单独打开插图和流程图。
