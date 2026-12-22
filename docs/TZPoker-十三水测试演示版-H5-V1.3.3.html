@@ -3393,7 +3393,7 @@ function h5ChoiceView(){
  return `<section class="pickbox" aria-label="摆牌方案">
   <div class="pickarea">${pick.map((h,k)=>`<div class="pickline"><b>${rows[k]}</b><div class="pickcards">${h5Order(h).map(c=>card(c)).join('')}<span>${labelHand(h)}</span></div>${k?'':clock}</div>`).join('')}</div>
   <div class="picklist" role="group" aria-label="选择头、中、尾墩组合">${options.map((a,j)=>`<button class="popt" data-act="pickPlan:${j}" aria-pressed="${j===(g.option||0)}">${a.map(h=>`<span>${labelHand(h)}</span>`).join('')}${j===0?'<i>推荐</i>':''}${j===(g.option||0)?icon('Check',16):''}</button>`).join('')}</div>
-  <div class="pickhint">${special()?btn('special','可报'+Engine.S[g.pick].name,'Crown','plink'):'点选一列，预览三墩摆法'}</div>
+  <div class="pickhint">${special()?btn('special','可报'+Engine.S[g.pick].name,'Crown','plink'):''}</div>
   <div class="pacts">${btn('manualPlan','手动摆牌','','pone')+btn('lockPlan','确定','','ptwo')}</div>
  </section>`
 }
