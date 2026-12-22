@@ -10,6 +10,8 @@
 
 **如何体验**　两版从大厅进入后点“准备”，首局、换桌及原桌续局均重新随机发牌。测试演示版在准备阶段可从“演示工具”切换人数，开局后查看起发席、顺时针发牌顺序与留底张数。宽屏左侧保留结果演示。测试演示版的演示工具位于牌桌右侧，窄屏从顶部打开。
 
+**自动摆牌**　[完整说明](https://bala-luoluo.github.io/tzpoker-shisanshui/read/auto.html) · [PRD §4.2.6 选列与超时](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#426-自动摆牌与超时锁牌)。手动区点“自动摆牌”只回首列预览。超时先查最后同步稿，完整合法则沿用，否则按第一列代摆。
+
 **三种摆牌策略**　方案区只显示三墩牌型。默认选中第一列，黄框、勾选和黄字跟随当前列。点选后在上方查看完整牌面，点“确定”才提交。参见[摆牌界面与异常提示](./read/prd.html#791-选方案与手动操作)。选择“演示工具 → 演示牌局 → P → 开始摆牌”。综合收益型看平均净水，稳健防守型看损失和被打枪风险，进攻型看高正水、打枪和奖励。后两列依次从剩余方案取优。详见[推荐与代摆](./read/prd.html#424-推荐与代摆)。左侧结果演示只核对固定样例。
 
 **复验入口**　[随机局的座位与取牌示例](https://bala-luoluo.github.io/tzpoker-shisanshui/read/examples.html#331-用随机发牌版核对桌面) · [H5 与服务端字段对照](https://bala-luoluo.github.io/tzpoker-shisanshui/read/fields.html#512-h5-与正式服务的字段对照) · [操作与预期](https://bala-luoluo.github.io/tzpoker-shisanshui/read/acceptance.html#3101-随机发牌版复测步骤) · [验收证据与限制](https://bala-luoluo.github.io/tzpoker-shisanshui/read/release.html#37-随机洗牌与发牌结论)
@@ -42,6 +44,7 @@ H5 V1.3.3 随机发牌与策略推荐版（玩家版 `6633b791870a`、测试演�
 | 文档 | 网页 | 源文件 |
 | --- | --- | --- |
 | 完整版 PRD | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html) | [Markdown](./docs/TZPoker-十三水玩法产品需求文档-完整版.md) |
+| 自动摆牌逻辑 | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/auto.html) | [Markdown](./docs/TZPoker-十三水自动摆牌逻辑-H5-V1.3.3.md) |
 | 验收清单 | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/acceptance.html) | [Markdown](./docs/TZPoker-十三水验收清单.md) |
 | 提测范围核对表 | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/scope.html) | [Markdown](./docs/TZPoker-十三水提测范围核对表.md) |
 | 验收结论与上线建议 | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/release.html) | [Markdown](./docs/TZPoker-十三水验收结论与上线建议.md) |
@@ -52,7 +55,7 @@ H5 V1.3.3 随机发牌与策略推荐版（玩家版 `6633b791870a`、测试演�
 
 ## 历史评审资料
 
-以下四份文档及早期确认表保留评审时的设定。开发与验收请使用上方八份现行资料。旧版牌例的取数版本仅用于追溯。
+以下四份文档及早期确认表保留评审时的设定。开发与验收请使用上方九份现行资料。旧版牌例的取数版本仅用于追溯。
 
 | 文档 | 网页 | 源文件 |
 | --- | --- | --- |
@@ -69,6 +72,6 @@ H5 V1.3.3 随机发牌与策略推荐版（玩家版 `6633b791870a`、测试演�
 
 ## 下载与归档
 
-- [V1.3.3 完整离线包](https://bala-luoluo.github.io/tzpoker-shisanshui/downloads/tzpoker-v1.3.3.zip) 包含八份现行 Markdown、两版 H5、配图、结算逻辑与配套表格。解压后从「00-阅读说明」开始。
+- [V1.3.3 完整离线包](https://bala-luoluo.github.io/tzpoker-shisanshui/downloads/tzpoker-v1.3.3.zip) 包含九份现行 Markdown、两版 H5、配图、结算逻辑与配套表格。解压后从「00-阅读说明」开始。
 - [全部原始交付文件与版本归档](https://github.com/bala-luoluo/tzpoker-shisanshui/releases/tag/v1.3.3) 包括 38 份原始交付文件和历史压缩包。[原始 SHA-256 清单](./downloads/SHA256SUMS.txt) 仅适用于首次归档。本次修订请使用上面的最新版离线包。
 - 在线版将 Markdown 内嵌图保存至 [配图目录](./docs/images)，保留原文与可复算牌例。网页阅读版可单独打开插图和流程图。

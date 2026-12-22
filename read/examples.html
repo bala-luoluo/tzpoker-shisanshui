@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>结算验收样例与界面核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水结算验收样例与界面核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-投注记录示例">1 投注记录示例</a><a href="#2-四人结算示范">2 四人结算示范</a><a href="#3-界面展示与状态">3 界面展示与状态</a><a href="#4-场景速查">4 场景速查</a><a href="#5-逐局验收明细">5 逐局验收明细</a><a href="#6-异常与变体验收">6 异常与变体验收</a><a href="#7-批量核对与签收">7 批量核对与签收</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a class="current" href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　发牌与注单规则　2026-12-22　/　结算验收样例与界面核对表</div><h1 id="tzpoker-十三水结算验收样例与界面核对表">TZPoker 十三水结算验收样例与界面核对表</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>结算验收样例与界面核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水结算验收样例与界面核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-投注记录示例">1 投注记录示例</a><a href="#2-四人结算示范">2 四人结算示范</a><a href="#3-界面展示与状态">3 界面展示与状态</a><a href="#4-场景速查">4 场景速查</a><a href="#5-逐局验收明细">5 逐局验收明细</a><a href="#6-异常与变体验收">6 异常与变体验收</a><a href="#7-批量核对与签收">7 批量核对与签收</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a class="current" href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　自动摆牌、发牌与注单规则　2026-12-22　/　结算验收样例与界面核对表</div><h1 id="tzpoker-十三水结算验收样例与界面核对表">TZPoker 十三水结算验收样例与界面核对表</h1>
 <p><strong>V1.3.3 策略推荐版 · SSS1</strong>　普通牌默认预览第一列。方案区每列只显示头、中、尾墩牌型，黄框、勾选和黄字只跟随当前列。各列均无推荐角标、策略名和点数。算法依次选出综合收益型、稳健防守型和进攻型，后两列从剩余候选中选取。切列只预览。到点未锁定时，只检查最后一次同步成功的草稿。完整合法就沿用。若没有同步稿，或最后一稿不完整、倒水，按综合收益型代摆，不自动报到。</p>
 <blockquote>
 <p><strong>复测入口</strong>　测试演示版进桌后用“演示工具 → 演示牌局 → P → 开始摆牌”。工具位于宽屏牌桌右侧，窄屏从顶部打开。四人默认规则、底注 1、费率 5% 时三列甲实记依次 +34.20、+34.20、+12.35。宽屏左侧 P1–P3 是固定摆法，依次 +34.20、+12.35、+2.85。D、E 的固定账本用“基准回放”核对，实时代摆另开局测。</p>
@@ -5986,6 +5986,30 @@
 </tr>
 </tbody></table></div>
 <p>综合列把 8♥ 放在中墩，防守列将它留在头墩。两列在本例结算相同，验收还要核对实际锁牌。进攻列的 A♣ 在中墩组成 5 高顺，尾墩为红桃同花。模拟指标与固定对手实际结果分开核对。</p>
+<p><strong>撤牌是否同步的对照试验</strong>　按上表第二列手动摆齐，确认“已同步”后另测以下两局。均用头墩蓝色箭头撤回整墩，再点“自动摆牌”并选第三列，只预览到截止。可用测试演示版的“模拟超时”复现。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>操作差异</th>
+<th>截止时最后同步稿</th>
+<th>最终牌面与方式</th>
+<th align="right">甲实记</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正常撤牌，等撤回也同步成功</td>
+<td>头墩空，未摆齐</td>
+<td>第一列，头墩 3♠ Q♥ K♦，超时自动代摆</td>
+<td align="right">+34.20</td>
+</tr>
+<tr>
+<td>先点演示工具“暂缓草稿同步”再撤牌，保持暂缓</td>
+<td>完整第二列</td>
+<td>第二列，头墩 8♥ Q♥ K♦，超时沿用草稿</td>
+<td align="right">+34.20</td>
+</tr>
+</tbody></table></div>
+<p>两局都记录撤牌前后版本、最后接收稿、锁牌方式和头墩，不能只核对实记。完整操作见<a href="auto.html">自动摆牌逻辑</a>。</p>
 <p><strong>逐列核对</strong>　第一列 → 第二列 → 第三列 → 第二列。每次检查下方只有当前列出现黄框、勾选和黄字，上方牌面同步更新。选中第二列点“确定”后核实头墩为 8♥、Q♥、K♦，中墩为 3♠、4♠、5♠、6♥、7♠。第一列与第二列的实记同为 +34.20，仅凭金额无法判定提交的是哪列。</p>
 <p>另开一局，先选第二列，首次点“手动摆牌”，核对三墩全空、13 张待摆，无新增版本。由本人手动摆成第二列并同步，再回方案预览第三列。再点“手动摆牌”，恢复原稿及选中状态。单纯预览不写稿，点方案“确定”才直接锁定选中列。停留在第三列预览到点时，若最新同步稿为第二列合法摆法，沿用第二列，甲实记 +34.20。无同步稿或最新稿倒水时按首列规则代摆，甲实记 +34.20。</p>
 <p><strong>M、M2 手动摆牌专项</strong>　打开测试演示版，选择“演示工具 → 演示牌局”，分别选择 M、M2。进入摆牌后先点“手动摆牌”。以下按原发牌顺序列出 13 张，<code>T</code> 为 10。两手只用于核对交互，均不计入 17 局基准。</p>

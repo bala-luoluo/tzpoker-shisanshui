@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>接入字段核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水接入字段核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-大厅入口">1 大厅入口</a><a href="#2-系统房">2 系统房</a><a href="#3-配置与发布">3 配置与发布</a><a href="#4-下注与预留">4 下注与预留</a><a href="#5-对局记录">5 对局记录</a><a href="#6-结算与流水">6 结算与流水</a><a href="#7-战绩与权限">7 战绩与权限</a><a href="#8-统计字段">8 统计字段</a><a href="#9-联调样例">9 联调样例</a><a href="#10-确认清单">10 确认清单</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a class="current" href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　发牌与注单规则　2026-12-22　/　接入字段核对表</div><h1 id="tzpoker-十三水接入字段核对表">TZPoker 十三水接入字段核对表</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>接入字段核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水接入字段核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-大厅入口">1 大厅入口</a><a href="#2-系统房">2 系统房</a><a href="#3-配置与发布">3 配置与发布</a><a href="#4-下注与预留">4 下注与预留</a><a href="#5-对局记录">5 对局记录</a><a href="#6-结算与流水">6 结算与流水</a><a href="#7-战绩与权限">7 战绩与权限</a><a href="#8-统计字段">8 统计字段</a><a href="#9-联调样例">9 联调样例</a><a href="#10-确认清单">10 确认清单</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a class="current" href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　自动摆牌、发牌与注单规则　2026-12-22　/　接入字段核对表</div><h1 id="tzpoker-十三水接入字段核对表">TZPoker 十三水接入字段核对表</h1>
 <p><strong>V1.3.3 策略推荐版 · SSS1</strong>　普通牌默认预览第一列。方案区每列只显示头、中、尾墩牌型，黄框、勾选和黄字只跟随当前列。各列均无推荐角标、策略名和点数。算法依次选出综合收益型、稳健防守型和进攻型，后两列从剩余候选中选取。切列只预览。到点未锁定时，只检查最后一次同步成功的草稿。完整合法就沿用。若没有同步稿，或最后一稿不完整、倒水，按综合收益型代摆，不自动报到。</p>
 <blockquote>
 <p><strong>复测入口</strong>　测试演示版进桌后用“演示工具 → 演示牌局 → P → 开始摆牌”。工具位于宽屏牌桌右侧，窄屏从顶部打开。四人默认规则、底注 1、费率 5% 时三列甲实记依次 +34.20、+34.20、+12.35。宽屏左侧 P1–P3 是固定摆法，依次 +34.20、+12.35、+2.85。D、E 的固定账本用“基准回放”核对，实时代摆另开局测。</p>
@@ -1477,6 +1477,42 @@
 </tr>
 </tbody></table></div>
 <p><strong>四人 P 切列示例</strong>　初始预览第一列，点第二列后本地 <code>g.option</code> 从 0 变成 1。两列的 <code>row_types</code> 相同，8♥ 从中墩移到头墩，3♠ 从头墩移到中墩。切列不提交 <code>submitted_rows</code>，也不增加 <code>draft_version</code>。点“确定”时校验第二列仍可用，再提交实际三墩。若已失效，提示“方案不可用，请手动摆牌”，不产生锁牌请求。无有效候选时的其他提示见 PRD §7.9.1。</p>
+<p><strong>预览与截止的取值示例</strong>　四人 P 的本地选中索引均为 2，表示正在预览第三列。设已同步第二列手摆稿的版本为 v。下表使用建议枚举，正式服务以实际三墩为准。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>事件</th>
+<th>决策依据</th>
+<th>锁牌方式</th>
+<th>最终头墩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>仅切到第三列，未到截止</td>
+<td>本地预览，不生成锁牌请求</td>
+<td>空</td>
+<td>未锁定</td>
+</tr>
+<tr>
+<td>截止前第三列提交成功</td>
+<td>校验请求中的实际三墩、会话和版本</td>
+<td><code>manual</code></td>
+<td>7S KD AD</td>
+</tr>
+<tr>
+<td>撤回头墩的新稿尚未接收，到点</td>
+<td>已接收版本仍为 v，完整合法</td>
+<td><code>timeout_draft</code></td>
+<td>8H QH KD</td>
+</tr>
+<tr>
+<td>撤回头墩的新稿已接收，到点</td>
+<td>已接收版本为 v+1，头墩为空</td>
+<td><code>timeout_auto</code></td>
+<td>3S QH KD</td>
+</tr>
+</tbody></table></div>
+<p>方案算法的 100 局样本只用于评分。记录原始牌序、锁定人数、规则快照和策略版本即可复核第一列，不能用客户端停留列替代回算。复算步骤见<a href="auto.html">自动摆牌逻辑</a>。</p>
 <p><strong>核对推荐响应</strong>　上述策略字段为接入建议。H5 在本地按本人原始 13 张、人数、停用项和水数求解，未对接真实推荐接口。样本种子只由 SSS1、人数及排序后的本人牌码确定，牌力平局仍用原发牌序号。跨局、跨席、旧版本或人数、规则不匹配的响应一律丢弃。建议在内部记录各墩原序号、策略版本、人数、规则版本与三项评分分子，按 PRD §4.2.4 重算，禁止将整个牌堆、真实底牌或他人手牌送入推荐请求。</p>
 <p><strong>固定回放隔离</strong>　左侧结果演示不写原局记录。测试演示版 D、E 从预览页点“基准回放”后，原型以 <code>fixtureReplay</code> 标识指定牌面，显示“基准回放 · 超时自动代摆”。仅作本地基准统计。正式接入不接受客户端指定回放标志、锁牌来源或计算结果。</p>
 <p><strong>本地操作与写入边界</strong>　以下交互沿用上述字段。无需为拖动轨迹、排序或牌型按钮单独增加服务端记账事件。</p>

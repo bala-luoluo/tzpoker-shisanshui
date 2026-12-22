@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>验收清单 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水验收清单.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-验收范围与放行条件">1 验收范围与放行条件</a><a href="#2-需求界面与接口追溯">2 需求、界面与接口追溯</a><a href="#3-计分与续局复算基线">3 计分与续局复算基线</a><a href="#4-逐项验收用例">4 逐项验收用例</a><a href="#5-异常专项与证据管理">5 异常专项与证据管理</a><a href="#6-遗留事项与签收">6 遗留事项与签收</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a class="current" href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　发牌与注单规则　2026-12-22　/　验收清单</div><h1 id="tzpoker-十三水验收清单">TZPoker 十三水验收清单</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>验收清单 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水验收清单.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-验收范围与放行条件">1 验收范围与放行条件</a><a href="#2-需求界面与接口追溯">2 需求、界面与接口追溯</a><a href="#3-计分与续局复算基线">3 计分与续局复算基线</a><a href="#4-逐项验收用例">4 逐项验收用例</a><a href="#5-异常专项与证据管理">5 异常专项与证据管理</a><a href="#6-遗留事项与签收">6 遗留事项与签收</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a class="current" href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　自动摆牌、发牌与注单规则　2026-12-22　/　验收清单</div><h1 id="tzpoker-十三水验收清单">TZPoker 十三水验收清单</h1>
 <p><strong>V1.3.3 策略推荐版 · SSS1</strong>　普通牌默认预览第一列。方案区每列只显示头、中、尾墩牌型，黄框、勾选和黄字只跟随当前列。各列均无推荐角标、策略名和点数。算法依次选出综合收益型、稳健防守型和进攻型，后两列从剩余候选中选取。切列只预览。到点未锁定时，只检查最后一次同步成功的草稿。完整合法就沿用。若没有同步稿，或最后一稿不完整、倒水，按综合收益型代摆，不自动报到。</p>
 <blockquote>
 <p><strong>复测入口</strong>　测试演示版进桌后用“演示工具 → 演示牌局 → P → 开始摆牌”。工具位于宽屏牌桌右侧，窄屏从顶部打开。四人默认规则、底注 1、费率 5% 时三列甲实记依次 +34.20、+34.20、+12.35。宽屏左侧 P1–P3 是固定摆法，依次 +34.20、+12.35、+2.85。D、E 的固定账本用“基准回放”核对，实时代摆另开局测。</p>
@@ -786,6 +786,14 @@
 <tbody><tr>
 <td>P 分测两人、三人、四人，对照 PRD §7.9.1</td>
 <td>甲三列净水依次为 6/6/6、12/12/7、36/36/13。仅四人可以全垒打</td>
+</tr>
+<tr>
+<td>四人 P 复算候选并逐轮移除</td>
+<td>原始分配 72,072，非倒水 20,897，六项去重后 4,779，最终参与模拟 11。三列依次从 11、10、9 套中取优。第三列进攻分 11.72 低于已移除两列也符合规则</td>
+</tr>
+<tr>
+<td>同步第二列手摆稿后撤回头墩，分测已同步和暂缓同步。回方案预览第三列至截止</td>
+<td>撤回已同步取第一列，头墩含 3♠，记超时自动代摆。撤回未同步取第二列，头墩含 8♥，记超时沿用草稿。两局甲均 +34.20。保存版本和实际锁牌，见<a href="auto.html">自动摆牌逻辑</a></td>
 </tr>
 <tr>
 <td>复算四人 P，切换三列预览</td>

@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>验收结论与上线建议 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水验收结论与上线建议.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-正式验收状态">1 正式验收状态</a><a href="#2-问题复验">2 问题复验</a><a href="#3-算分与结算">3 算分与结算</a><a href="#4-重连与续局">4 重连与续局</a><a href="#5-后台记录">5 后台记录</a><a href="#6-回归安排">6 回归安排</a><a href="#7-上线决策与签收">7 上线决策与签收</a><a href="#8-资料索引">8 资料索引</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a class="current" href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　发牌与注单规则　2026-12-22　/　验收结论与上线建议</div><h1 id="tzpoker-十三水验收结论与上线建议">TZPoker 十三水验收结论与上线建议</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>验收结论与上线建议 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水验收结论与上线建议.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-正式验收状态">1 正式验收状态</a><a href="#2-问题复验">2 问题复验</a><a href="#3-算分与结算">3 算分与结算</a><a href="#4-重连与续局">4 重连与续局</a><a href="#5-后台记录">5 后台记录</a><a href="#6-回归安排">6 回归安排</a><a href="#7-上线决策与签收">7 上线决策与签收</a><a href="#8-资料索引">8 资料索引</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a class="current" href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　自动摆牌、发牌与注单规则　2026-12-22　/　验收结论与上线建议</div><h1 id="tzpoker-十三水验收结论与上线建议">TZPoker 十三水验收结论与上线建议</h1>
 <p><strong>V1.3.3 策略推荐版 · SSS1</strong>　普通牌默认预览第一列。方案区每列只显示头、中、尾墩牌型，黄框、勾选和黄字只跟随当前列。各列均无推荐角标、策略名和点数。算法依次选出综合收益型、稳健防守型和进攻型，后两列从剩余候选中选取。切列只预览。到点未锁定时，只检查最后一次同步成功的草稿。完整合法就沿用。若没有同步稿，或最后一稿不完整、倒水，按综合收益型代摆，不自动报到。</p>
 <blockquote>
 <p><strong>复测入口</strong>　测试演示版进桌后用“演示工具 → 演示牌局 → P → 开始摆牌”。工具位于宽屏牌桌右侧，窄屏从顶部打开。四人默认规则、底注 1、费率 5% 时三列甲实记依次 +34.20、+34.20、+12.35。宽屏左侧 P1–P3 是固定摆法，依次 +34.20、+12.35、+2.85。D、E 的固定账本用“基准回放”核对，实时代摆另开局测。</p>
@@ -618,6 +618,10 @@
 <td>在单独的 H5 测试副本中模拟一列、两列、无候选和提交时失效。列数、三种提示、手动稿保留及拒绝无效提交符合 PRD §7.9.1。正式接口的迟到响应、并发及跨端恢复仍待联调</td>
 </tr>
 <tr>
+<td>四人 P 选列与锁牌</td>
+<td>两版复算均为 20,897 种非倒水摆法，去重后 4,779 种，保留 11 种评分。测试演示版逐局预览第三列，主动确认锁第三列，无稿到点锁第一列，第二列已同步则沿用。随后分别验证撤回头墩的两条路径，撤回已同步锁第一列，暂缓同步锁第二列。五个分支符合<a href="auto.html">自动摆牌逻辑</a>，正式服务的收包时序和幂等仍待联调</td>
+</tr>
+<tr>
 <td>推荐排序</td>
 <td>每版检查 11 组输入，含 P 的 2、3、4 人，四人 A、E、H、U、K2、T4、A2 和三人 D。以同一牌力判定和完整结算引擎另算未被淘汰的 395 个候选，每个 100 局，共 39,500 次。分子、同分顺序和逐列取优均一致</td>
 </tr>
@@ -1044,5 +1048,5 @@
 <td>§1–7，接测状态、历史修复与新增复验、首测交接，含 §5.5 全部牌例对账</td>
 </tr>
 </tbody></table></div>
-<p><strong>资料适用顺序</strong>　界面与操作按 H5 V1.3.3 及本次完整版 PRD，计分和分批对账按《全部比牌结果与结算逻辑》、配套核对表与 PRD。现行 8 份资料按随机发牌与 SSS1 推荐策略核对，历史评审、旧截图及早期确认表仅供追溯。5.00% 为测试示例，实际按当局开局锁定的场次费率及版本结算。</p>
+<p><strong>资料适用顺序</strong>　界面与操作按 H5 V1.3.3 及本次完整版 PRD，计分和分批对账按《全部比牌结果与结算逻辑》、配套核对表与 PRD。现行 9 份资料按随机发牌与 SSS1 推荐策略核对，历史评审、旧截图及早期确认表仅供追溯。5.00% 为测试示例，实际按当局开局锁定的场次费率及版本结算。</p>
 <footer><a href="#top">返回顶部 ↑</a><a href="../index.html">资料首页</a><a href="https://github.com/bala-luoluo/tzpoker-shisanshui/blob/main/docs/TZPoker-十三水验收结论与上线建议.md">GitHub ↗</a></footer></article></main></body></html>
