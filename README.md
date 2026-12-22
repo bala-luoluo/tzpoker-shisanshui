@@ -10,6 +10,8 @@
 
 **如何体验**　两版从大厅进入后点“准备”，首局、换桌及原桌续局均重新随机发牌。测试演示版在准备阶段可从“演示工具”切换人数，开局后查看起发席、顺时针发牌顺序与留底张数。需要复现固定三列摆法时，在“演示牌局”中选择 P。
 
+**复验入口**　[随机局的座位与取牌示例](https://bala-luoluo.github.io/tzpoker-shisanshui/read/examples.html#331-用随机发牌版核对桌面) · [H5 与服务端字段对照](https://bala-luoluo.github.io/tzpoker-shisanshui/read/fields.html#512-h5-与正式服务的字段对照) · [操作与预期](https://bala-luoluo.github.io/tzpoker-shisanshui/read/acceptance.html#3101-随机发牌版复测步骤) · [验收证据与限制](https://bala-luoluo.github.io/tzpoker-shisanshui/read/release.html#37-随机洗牌与发牌结论)
+
 ## 注单与对账
 
 2026-12-22 更新。确认开局时每人一单，结清时回填有效投注和含本金派彩。[完整版 PRD §4.6.4](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#464-下注笔数与金额统计) 说明业务时点，[玩法规则与结算表 §8.7](https://bala-luoluo.github.io/tzpoker-shisanshui/read/rules.html#87-注单金额与派彩) 提供算例，[接入字段 §4.3](https://bala-luoluo.github.io/tzpoker-shisanshui/read/fields.html#43-注单金额与状态) 说明状态和字段。用[比牌结算核对表](./downloads/scoring.xlsx)的“注单核对”工作表复算 47 局、185 笔。正式包网回执待联调。
@@ -50,7 +52,7 @@ H5 V1.3.3 随机发牌版（玩家版 `059222fa277c`、测试演示版 `342caa0d
 
 [比牌结算核对表](./downloads/scoring.xlsx) · [早期玩法规则与计分确认表](./downloads/rules.xlsx) · [需求提交计划](./downloads/plan.xlsx) · [历史 Word 需求文档](./docs/TZPoker-十三水玩法需求文档.docx)
 
-本次以 V1.3.3 和最新注单规则为准。离线复验与正式验收分开登记，研发候选版本仍待验收。参考资料中的早期截图、版本及操作仅供追溯。
+本次以 H5 V1.3.3 随机发牌版和现行发牌、注单规则为准。离线复验与正式验收分开登记，研发候选版本仍待验收。参考资料中的早期截图、版本及操作仅供追溯。
 
 ## 下载与归档
 

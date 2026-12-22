@@ -1269,6 +1269,48 @@
 </tbody></table></div>
 <p><strong>复算与重试</strong>　把顺时针数组旋转至起发席排第一。第 t 席（从 1 计）在第 r 轮应取整副第 (r−1)×N+t 张。逐席比对 <code>deal_order</code>，核对 <code>dealt_count</code> 和 <code>undealt_count</code>。先写入完整结果再对各席发送本人视图。并发或写入超时先按 <code>round_id</code> 回查，不另抽牌。检测服务异常、起发席无效、串席或无法核实时转复核，保留原单及可核实的记录。</p>
 <p><strong>数据边界</strong>　整副牌序、发牌归属及留底仅限获授权的服务端处理和审计，保留访问记录。大厅、投注记录、包网注单、广播、普通日志、埋点及错误响应不附带这些数据。重连按认证账号与原席位恢复，客户端提交的玩家号、牌堆、起发席和测试牌例不得决定发牌。正式环境关闭固定输入，联调仅用隔离牌例，见<a href="examples.html#33-%E6%8C%89%E7%89%8C%E5%BA%8F%E5%A4%8D%E7%AE%97%E6%AF%8F%E5%B8%AD%E6%89%8B%E7%89%8C">结算验收样例与界面核对表 §3.3</a>。</p>
+<h4 id="512-h5-与正式服务的字段对照">5.1.2 H5 与正式服务的字段对照</h4>
+<p>以下仅用于开发与测试定位。H5 在同一浏览器内模拟全桌，按标签页会话恢复。原型属性名不直接作为对外接口字段。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>正式含义</th>
+<th>随机局 H5 来源</th>
+<th>核验要求</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>round_id</code>、<code>table_id</code>、<code>seat_id</code></td>
+<td><code>g.id</code>、<code>g.table</code>、<code>g.me</code></td>
+<td>同局重连不换人、不换桌。H5 席位索引从 0 起，依次对应甲乙丙丁。正式身份从已验证的参局关系取得</td>
+</tr>
+<tr>
+<td><code>deal_id</code>、<code>shuffle_version</code></td>
+<td><code>g.distribution.round</code> 关联局号，<code>version</code> 为 <code>FY-13-v1</code></td>
+<td>H5 未生成独立发牌凭据。正式服务还需核对唯一生效记录与访问权限</td>
+</tr>
+<tr>
+<td><code>clockwise_seat_ids</code>、<code>first_deal_seat_id</code></td>
+<td><code>clockwise</code>、<code>first</code>、<code>order</code></td>
+<td>这些属性均在 <code>g.distribution</code> 下。<code>order</code> 是从起发席开始的轮发顺序，不能用桌面元素顺序替代</td>
+</tr>
+<tr>
+<td><code>shuffled_deck</code>、<code>deal_order</code></td>
+<td><code>g.distribution.deck</code>、<code>g.distribution.deals[i]</code>、本人 <code>g.deal</code></td>
+<td>逐轮核实本人原序。<code>g.cards</code> 是当前牌墩，<code>g.original</code> 用于核对牌的集合，两者都不能代替原发次序</td>
+</tr>
+<tr>
+<td><code>dealt_count</code>、<code>undealt_count</code></td>
+<td><code>g.distribution.dealt</code>、<code>g.distribution.remaining</code></td>
+<td>合计 52。测试演示版仅展示起发席、顺序和轮次、数量，不显示留底牌面</td>
+</tr>
+<tr>
+<td><code>started_at</code>、<code>deal_committed_at</code>、<code>play_opened_at</code>、<code>deadline_at</code></td>
+<td><code>g.start</code>、<code>g.distribution.committed</code>、摆牌期 <code>g.end − 60000</code>、<code>g.end</code></td>
+<td>H5 本地时间按毫秒计，开放前不从 0 推算时间。正式接口以服务端为准，不能采用浏览器时钟、飞牌结束事件或本地储存作为凭据</td>
+</tr>
+</tbody></table></div>
+<p><strong>缺失值和异常</strong>　准备阶段、固定牌例及结果演示无需随机分配记录。H5 历史列表副本不保存 <code>distribution</code>，不能从战绩倒推出整副牌。当前随机局开局后分配无法核实则暂停，不能当作固定牌例跳过校验。正式服务按原局查证，未知时金额终值留空。已作废与已结算按 §4.3 区分，不能仅按金额识别。禁止把原型会话数据上传到普通日志、工单或包网注单。</p>
 <h3 id="52-牌局与个人状态对照">5.2 牌局与个人状态对照</h3>
 <p>下表为建议枚举。个人已经锁牌而其他人仍在摆牌时，整局保持 <code>playing</code>。待处理队列按局号只记当前状态一次。</p>
 <div class="scroll"><table>
