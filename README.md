@@ -6,7 +6,9 @@
 
 ## 随机洗牌与发牌
 
-每局从实际参局者中随机选起发席，顺时针跳过空位，每轮每人一张，共 13 轮。[完整版 PRD §4.1.6](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#416-随机洗牌与手牌分配) 说明正式服务端要求。[分牌样例](https://bala-luoluo.github.io/tzpoker-shisanshui/read/examples.html#33-按牌序复算每席手牌) 可逐张复算三人局，[接入字段](https://bala-luoluo.github.io/tzpoker-shisanshui/read/fields.html#511-发牌记录与可见范围) 和 [验收清单](https://bala-luoluo.github.io/tzpoker-shisanshui/read/acceptance.html#310-洗牌与发牌专项验收) 用于联调。H5 仍为本地模拟，正式发牌服务待验。
+每局从实际参局者中随机选起发席，顺时针跳过空位，每轮每人一张，共 13 轮。[完整版 PRD §4.1.6](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#416-随机洗牌与手牌分配) 说明正式服务端要求。[分牌样例](https://bala-luoluo.github.io/tzpoker-shisanshui/read/examples.html#33-按牌序复算每席手牌) 可逐张复算三人局，[接入字段](https://bala-luoluo.github.io/tzpoker-shisanshui/read/fields.html#511-发牌记录与可见范围) 和 [验收清单](https://bala-luoluo.github.io/tzpoker-shisanshui/read/acceptance.html#310-洗牌与发牌专项验收) 用于联调。两版 H5 均使用浏览器 Web Crypto 模拟洗牌和独立抽取起发席。正式服务端的随机性、私牌隔离及审计仍待验收。
+
+**如何体验**　两版从大厅进入后点“准备”，首局、换桌及原桌续局均重新随机发牌。测试演示版在准备阶段可从“演示工具”切换人数，开局后查看起发席、顺时针发牌顺序与留底张数。需要复现固定三列摆法时，在“演示牌局”中选择 P。
 
 ## 注单与对账
 
@@ -14,7 +16,7 @@
 
 ## 本次校验
 
-H5 V1.3.3 注单详情版（玩家版 `b67037756ca1`、测试演示版 `076dfed29860`，均为 SHA-256 前 12 位）。按底注 1、T6 底注 2、开局费率 5.00% 复核 47 局、274 组、185 笔。投注 14,656.00 分，有效投注 3,636.00 分，含本金派彩 14,564.95 分，投注减派彩等于费用 91.05 分。17 局是其中的子集。侧栏 T6 底注 1 仅作演示，不计入此批。
+H5 V1.3.3 随机发牌版（玩家版 `059222fa277c`、测试演示版 `342caa0df90c`，均为 SHA-256 前 12 位）。按底注 1、T6 底注 2、开局费率 5.00% 复核 47 局、274 组、185 笔。投注 14,656.00 分，有效投注 3,636.00 分，含本金派彩 14,564.95 分，投注减派彩等于费用 91.05 分。17 局是其中的子集。侧栏 T6 底注 1 仅作演示，不计入此批。
 
 从“更多 → 投注记录”点开单局，查看本人投注金额、有效投注金额、派彩金额。体验厅样例分别为 78.00、48.00、123.60 分，费后输赢为 +45.60 分。可直接查看[详情显示规则](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#453-投注记录详情与本人注单)和[47 局逐席预期](https://bala-luoluo.github.io/tzpoker-shisanshui/read/examples.html#73-逐席注单预期)。
 

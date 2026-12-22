@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<title>TZPoker · 十三水 · 竖屏 H5 · 桌内比牌与结算 · V1.3.3</title>
+<title>TZPoker · 十三水 · 竖屏 H5 · 桌内比牌与结算 · V1.3.3 随机发牌版</title>
 <style>:root{color-scheme:dark;--ink:#092e26;--gold:#ffda8b;--mint:#9befc6;--sub:#b5d3cb;--text:#f5faf7;--panel:#0d2927;--line:#ffffff25;--neg:#ffb0a4;--lane:clamp(50px,min(7vw,8.05vh),84px);--hand:clamp(63px,min(6.58vw,10.9vh),108px);font:15px/1.5 -apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif;color:var(--text);background:#061b19;font-variant-numeric:tabular-nums}
 *{box-sizing:border-box}
 body,h1,h2,h3,h4,p{margin:0}
@@ -1481,7 +1481,7 @@ const hints=[
 '按示例摆法确认，观察打枪与尾墩铁支奖励。仅四人局可触发全垒打。',
 '同样的牌，尾墩铁支仍会赢牌，但 J05 已停用。','观察丙对丁头墩平局，中尾均胜。','观察丙对丁三墩同点，双方均不加水。','甲倒水后模拟超时，或直接使用推荐摆牌。','丁的代摆会改变其他组合是否全垒打。',
 '甲仅以尾墩铁支加水，未全垒打。','甲只获尾墩铁支奖励，同时全垒打。','甲获冲三、中墩葫芦、尾墩铁支奖励。','三墩奖金叠加，甲全垒打。','观察中墩铁支与尾墩铁支奖励的差别。','冲三与两墩同花顺同时获奖。',
-'确认至尊青龙报到，或放弃后尝试普通摆牌。','四家分别报到，检查同水不同编号。','检查高水报到者能否收取自身全额水数。','丁放弃报到，按普通牌结算。','丙放弃报到与丁逐墩比较。','每次重新洗牌，模拟玩家按同一规则报到或摆牌。'];
+'确认至尊青龙报到，或放弃后尝试普通摆牌。','四家分别报到，检查同水不同编号。','检查高水报到者能否收取自身全额水数。','丁放弃报到，按普通牌结算。','丙放弃报到与丁逐墩比较。','确认开局后随机洗牌，随机选定起发席，顺时针每人每轮 1 张，共 13 轮。'];
 const cp=x=>JSON.parse(JSON.stringify(x)), ids=[0,1,2,3], now=()=>Date.now(), sign=n=>n>0?'+'+n:String(n).replace('-','−'),tone=n=>n>0?'pos':n<0?'neg':'';
 const icon=(n,size=18)=>`<svg class="ico" aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICONS[n]}</svg>`;
 const btn=(a,t,ic='',cl='soft',disabled=false,title='')=>`<button type="button" class="${cl}" data-act="${a}" ${disabled?'disabled':''} ${title?'title="'+title+'" aria-label="'+title+'"':''}>${ic?icon(ic):''}${t?'<span>'+t+'</span>':''}</button>`;
@@ -1518,7 +1518,8 @@ function restore(){
     }
   }else if(!validFee(g))feeStamp(g);
   g.values??={};g.version??=g.saved;g.session??=1;
-  if(inRound()&&!g.original)g.original=g.cards.map((h,i)=>cardKey(i===g.me?g.deal:h));
+  if(inRound()&&g.randomDeal&&g.phase!=='voiding'){try{verifyDistribution(g)}catch{stopDeal()}}
+  if(inRound()&&!g.randomDeal&&!g.original)g.original=g.cards.map((h,i)=>cardKey(i===g.me?g.deal:h));
   if(g.phase==='play')g.rivalAt??=[41000,30500,17000].slice(0,g.cards.length-1).map(s=>g.end-s);
   return true
  }catch{return false}
@@ -1579,28 +1580,126 @@ function sceneList(){
   const j=k+a;
   return `<button data-act="scene:${j}" class="${j===g.n?'on':''}"><b>${codes[j]}</b><span>${x}</span><small>我 · ${seats[sceneSeat[j]]}</small></button>`
  }).join('')+'</div>';
- return '<p>选择后进入演示预览。按“示例摆法”核对结算表，或自行摆牌。切换会重置当前未结算的演示。</p><h4>结算表与随机发牌</h4>'+group(0,18)+'<h4>特殊牌报到 · 13 种</h4><p>每手使用结算表的 13 张牌，对手均按普通牌结算。</p>'+group(18,31)+'<h4>特殊牌回退、改分与同水比较</h4><p>T1 至 T4 沿用 S04 手牌，依次停用三同花顺、一条龙、三顺子、三同花。变更只对所选演示生效。</p>'+group(31,40)+'<h4>补充示例</h4><p>U 可报三同花。V、W 固定为四人局，选择后点击“示例摆法”再确认。</p>'+group(40,labels.length)
+ return '<p>随机发牌从准备阶段开始。固定牌例进入演示预览。按“示例摆法”核对结算表，或自行摆牌。切换会重置当前未结算的演示。</p><h4>结算表与随机发牌</h4>'+group(0,18)+'<h4>特殊牌报到 · 13 种</h4><p>每手使用结算表的 13 张牌，对手均按普通牌结算。</p>'+group(18,31)+'<h4>特殊牌回退、改分与同水比较</h4><p>T1 至 T4 沿用 S04 手牌，依次停用三同花顺、一条龙、三顺子、三同花。变更只对所选演示生效。</p>'+group(31,40)+'<h4>补充示例</h4><p>U 可报三同花。V、W 固定为四人局，选择后点击“示例摆法”再确认。</p>'+group(40,labels.length)
 }
 
 function getCase(n,count=4){
   if(tests[n])return customCase(n);
   if(n<17)return cp(SETS[n]);
-  const deck=[...'23456789TJQKA'].flatMap(r=>[...'SHDC'].map(s=>r+s));
-  for(let j=51;j>0;j--){let k=Math.floor(Math.random()*(j+1));[deck[j],deck[k]]=[deck[k],deck[j]]}
-  const deals=ids.slice(0,count).map(t=>deck.slice(13*t,13*t+13));
-  return {cards:deals.map(h=>Engine.best(h)),sel:deals.map(h=>Engine.pick(h)),ordered:deals[0],deals};
+  throw Error('未指定演示牌例');
 }
+// 仅模拟正式服务端。真实生产环境必须由服务端持有随机源、整副牌序和其他席位的手牌。
+const RANDOM_CASE=17, DEAL_MS=1550;
+const freshDeck=()=>[...'23456789TJQKA'].flatMap(r=>[...'SHDC'].map(s=>r+s));
+function uniformIndex(size){
+  if(!Number.isInteger(size)||size<2||size>52)throw Error('抽取范围异常');
+  const word=new Uint32Array(1),limit=Math.floor(4294967296/size)*size;
+  for(let t=0;t<128;t++){
+    globalThis.crypto.getRandomValues(word);
+    if(word[0]<limit)return word[0]%size;
+  }
+  throw Error('随机源不可用');
+}
+// 物理席序从南往西、北、东。先锁定参局席，屏幕朝向只由展示层调整。
+function seatRing(count){
+  if(count===4)return [0,2,1,3];
+  if(count===3)return [0,1,2];
+  if(count===2)return [0,1];
+  throw Error('人数异常');
+}
+function rotateSeats(ring,first){
+  const start=ring.indexOf(first);
+  if(start<0)throw Error('无效起发席');
+  return ring.slice(start).concat(ring.slice(0,start));
+}
+function distribute(deck,clockwise,first){
+  const order=rotateSeats(clockwise,first);
+  if(![2,3,4].includes(order.length)||new Set(order).size!==order.length||
+    !order.every(i=>ids.includes(i))||deck.length!==52||new Set(deck).size!==52||
+    !deck.every(c=>/^[2-9TJQKA][SHDC]$/.test(c)))throw Error('发牌数据异常');
+  const hands=ids.map(()=>[]);
+  let pos=0;
+  for(let r=0;r<13;r++)for(const i of order)hands[i].push(deck[pos++]);
+  return {hands,order,undealt:deck.slice(pos)};
+}
+function drawForRound(q){
+  const clockwise=seatRing(q.cards.length),deck=freshDeck();
+  for(let i=51;i>0;i--){
+    const j=uniformIndex(i+1);
+    [deck[i],deck[j]]=[deck[j],deck[i]];
+  }
+  const first=clockwise[uniformIndex(clockwise.length)];
+  const {hands,order,undealt}=distribute(deck,clockwise,first);
+  const deals=hands.slice(0,clockwise.length);
+  const sel=deals.map(h=>Engine.pick(h.slice(),q.off,q.values));
+  const cards=deals.map((h,i)=>(i!==q.me&&sel[i]&&Engine.proof(h.slice(),sel[i]))||Engine.best(h.slice()));
+  const deal=deals[q.me].slice(),target=cards[q.me],pick=sel[q.me];
+  sel[q.me]=null;cards[q.me]=split13(deal);
+  const distribution={version:'FY-13-v1',round:q.id,table:q.table,me:q.me,clockwise,first,order,deck,deals,
+    dealt:13*order.length,remaining:undealt.length,committed:now()};
+  return {distribution,deal,target,pick,sel,cards};
+}
+function verifyDistribution(q){
+  if(!q.randomDeal)return;
+  const d=q.distribution,n=q.cards.length,ring=seatRing(n);
+  const same=(a,b)=>Array.isArray(a)&&a.length===b.length&&b.every((v,i)=>a[i]===v);
+  if(!d||d.version!=='FY-13-v1'||d.round!==q.id||d.table!==q.table||d.me!==q.me||
+    !same(d.clockwise,ring)||!same(d.order,rotateSeats(ring,d.first))||
+    d.dealt!==13*n||d.remaining!==52-13*n||d.deck.length!==52||new Set(d.deck).size!==52||
+    !freshDeck().every(c=>d.deck.includes(c))||d.deals.length!==n||!same(q.deal,d.deals[q.me]))throw Error('发牌记录不符');
+  for(const [offset,i] of d.order.entries()){
+    const h=d.deals[i];
+    if(h.length!==13||!h.every((c,r)=>c===d.deck[r*n+offset])||
+       cardKey(h)!==cardKey(q.cards[i])||cardKey(h)!==q.original[i])throw Error('手牌归属不符');
+  }
+}
+function stopDeal(){
+  g.phase='review';g.dealIssue=true;g.issue='发牌记录待复核';g.at=0;delete g.next;
+  modal='';hist=null;
+}
+// 每张牌背从桌心按全局序号依次飞往座位。重绘时沿用原时刻，动画不推动状态机。
+function animateDeal(t){
+  if(g.phase!=='deal'||!g.distribution||!Element.prototype.animate||window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)return;
+  const d=g.distribution,box=t.getBoundingClientRect(),elapsed=now()-(g.at-DEAL_MS);
+  const spots=[];
+  t.querySelectorAll('.tseat[data-seat]:not([data-seat=""])').forEach(seat=>{
+    const offset=d.order.indexOf(Number(seat.dataset.seat));
+    seat.querySelectorAll('.tbk').forEach((card,r)=>{
+      const seq=r*d.order.length+offset,rect=card.getBoundingClientRect();
+      const x=box.left+box.width*.5-rect.left-rect.width*.5;
+      const y=box.top+box.height*.465-rect.top-rect.height*.5;
+      spots[seq]={card,x,y};
+    });
+  });
+  spots.forEach(({card,x,y},seq)=>{
+    const delay=seq*1250/(d.dealt-1)-elapsed;
+    if(delay<=-215)return;
+    card.animate([
+      {opacity:0,transform:'translate('+x+'px,'+y+'px) rotate(-24deg) scale(.73)'},
+      {opacity:1,offset:.18},
+      {opacity:1,transform:'translate(0,0) rotate(0deg) scale(1)'}
+    ],{duration:215,delay,easing:'cubic-bezier(.22,.6,.35,1)',fill:'backwards'});
+  });
+}
+function dealSummary(){
+ if(!labMode||!g.randomDeal||!g.distribution||g.dealIssue)return '';
+ const d=g.distribution;
+ return '<p class="smallprint">起发 · '+seats[d.first]+'　顺时针 '+d.order.map(i=>seats[i]).join(' → ')+'<br>13 轮 · 每人 13 张 · 共发 '+d.dealt+' 张 · 留底 '+d.remaining+' 张</p>';
+}
+
 function setup(n=0,phase='preview',seat=sceneSeat[n],continuing=null){
   const me=seat;
   if(tests[n]?.replay||![2,3,4].includes(room.count)||room.count<=me)room.count=4;
-  const game=getCase(n,room.count);
+  const random=n===RANDOM_CASE;
+  if(random&&phase==='preview')phase='ready';
+  const game=random?{cards:ids.slice(0,room.count).map(empty),sel:Array(room.count).fill(null)}:getCase(n,room.count);
   game.cards=game.cards.slice(0,room.count);
   game.sel=game.sel.slice(0,room.count);
   const off=continuing?.off||(n===1?['J05']:(tests[n]?.off||[])),values=continuing?.values||tests[n]?.values||{};
-  if(continuing)game.sel=game.deals.map(h=>Engine.pick(h,off,values));
+
   let deal=game.deals?.[me]||(me===0&&game.ordered)||([4,5].includes(n)?SETS[0]:game).cards[me].flat();
-  let pick=Engine.pick(deal,off,values);
-  g={phase,n,me,off,values,table:room.table,tier:room.tier,deal,pick,lanes:empty(),synced:empty(),saved:0,selected:[],sorted:false,
+  let pick=random?null:Engine.pick(deal,off,values);
+  g={phase,n,me,off,values,randomDeal:random,table:room.table,tier:room.tier,deal,pick,lanes:empty(),synced:empty(),saved:0,selected:[],sorted:false,
     target:cp(game.cards[me]),cards:game.cards,sel:game.sel,gaveUp:false,away:phase==="hall",offline:false,
     id:nextId,hname:htier()[0],hmin:htier()[2],p:room.p,rev:room.rev,how:'',accept:false,at:0,end:0,lockAt:0,settled:false};
   feeStamp(g);g.sel[me]=null;g.cards[me]=split13(deal);
@@ -1622,11 +1721,26 @@ function begin(instant=false,at=now(),sameTable=false){
   if(!['preview','checking'].includes(g.phase)||!admit(sameTable))return false;
   feeStamp(g);
   if(!validFee(g)){g.phase='ready';g.at=0;render();notice('场次费率待核实，请稍后重新准备');return false}
-  g.id=nextId++;g.start=at;g.betAmount=reserve(g)*100;rememberOpeningFee(g);g.away=false;g.offline=false;g.phase='deal';g.at=at+1550;
-  g.original=g.cards.map(cardKey);g.selected=[];modal='';hist=null;
-  if(instant)openPlay();else render();return true;
+  g.id=nextId++;g.start=at;g.betAmount=reserve(g)*100;rememberOpeningFee(g);g.away=false;g.offline=false;g.phase='deal';g.at=at+DEAL_MS;
+  g.selected=[];modal='';hist=null;
+  if(g.randomDeal){
+    // 将开局与发牌状态分开。中断后只回查本局，禁止再次抽牌。
+    save();
+    try{
+      const committed={...g,...drawForRound(g)};
+      committed.original=committed.cards.map(cardKey);
+      verifyDistribution(committed);
+      committed.at=committed.distribution.committed+DEAL_MS;
+      g=committed;
+      save();
+    }catch{
+      stopDeal();render();return true;
+    }
+  }else g.original=g.cards.map(cardKey);
+  if(instant&&!g.randomDeal)openPlay();else render();return true;
 }
 function openPlay(at=now()){
+  if(g.randomDeal){try{verifyDistribution(g)}catch{stopDeal();render();return}}
   g.option=0;g.manual=!!g.pick;g.fromEdit=false;g.phase='play';g.end=at+60000;g.at=0;g.selected=[];g.lanes=empty();g.synced=empty();
   g.rivalAt=[19000,29500,43000].slice(0,g.cards.length-1).map(ms=>at+ms);
   g.session=1;g.saved=0;g.version=0;g.hold=false;
@@ -1652,6 +1766,7 @@ function sync(b){
  render()
 }
 function resumeRound(){
+ if(g.randomDeal&&inRound()&&g.phase!=='voiding'){try{verifyDistribution(g)}catch{stopDeal()}}
  g.away=false;g.offline=false;g.selected=[];hist=null;modal='';
  if(g.phase==='play'&&now()<g.end){
   g.manual=g.saved>0||!!g.pick||!!g.manual;g.handView=null;g.fromEdit=false;g.option=0;g.session=(g.session||1)+1;g.lanes=cp(g.synced);g.version=g.saved;g.hold=false;
@@ -2178,6 +2293,7 @@ const tabletopFX=(()=>{
 })();
 
 function startReveal(at=now()){
+  if(g.randomDeal){try{verifyDistribution(g)}catch{stopDeal();render();return}}
   if(typeof Image!=='undefined')tabletopFX.prepare();
   g.phase='show';g.step=g.sel.some(Boolean)?-1:0;g.at=at+1280;
   render()
@@ -2194,6 +2310,7 @@ function pending(at=now()){
 const sum=a=>a.reduce((x,y)=>x+y,0);
 const cardKey=h=>h.flat().sort().join('-');
 function validateRound(q,data){
+ verifyDistribution(q);
  const {W,L}=getLimits(q);
  if(!Number.isSafeInteger(q.p)||q.p<=0||q.original?.length!==q.cards.length||q.cards.some((c,i)=>cardKey(c)!==q.original[i]))throw Error('锁牌与原发牌不一致');
  if(data.pairs.length!==groups(q)||data.total.length!==q.cards.length||sum(data.total)!==0)throw Error('总数不符');
@@ -2379,6 +2496,8 @@ function finish(voided=false,at=now()){
   if(old){g={...cp(old),away:g.away,offline:g.offline};room.delay=false;render();return}
   let data=null;
   if(!voided){
+    if(g.dealIssue)return;
+    try{verifyDistribution(g)}catch{stopDeal();render();return}
     if(!verifyOpeningFee(g)){
       holdForFee();render();notice('未能核实原局费率，暂不结算');return
     }
@@ -2396,7 +2515,8 @@ function finish(voided=false,at=now()){
   g.before=balances.slice();
   if(data)balances=balances.map((b,i)=>b+(data.ledger[i]?.net??0));
   g.after=balances.slice();g.paidAt=now();
-  log=[cp(g),...log].slice(0,80);
+  const record=cp(g);delete record.distribution;
+  log=[record,...log].slice(0,80);
   // 续局只属于当前在桌会话，回看战绩和示例均不携带它。
   if(auto)g.next={id:g.id,table:g.table,at:0};
   room.delay=false;
@@ -2621,7 +2741,8 @@ function hallBook(p=1,off=[],minimum=10,values={},cfg=inRound()?g:feeTierConfig(
   const fmt=n=>Number(n).toLocaleString('zh-CN');
   return `<article class="hbk">
     <h3>一、基础规则</h3>
-    <p>1、2 至 4 人开局，使用一副去掉大小王的 52 张牌。每人 13 张，余牌不发。未满 2 人等待。</p>
+    <p>1、2 至 4 人开局。每局用一副去掉大小王的 52 张牌重新洗牌，从参局玩家中随机选一人起发。顺时针跳过空位，每轮每人 1 张，共 13 轮。</p>
+    <p>两人、三人、四人局分别留底 26、13、0 张。留底不补发、不参比。排序、断线重连不改变手牌。余额、历史输赢和抽水率不影响分牌。</p>
     <p>2、请在 60 秒内把牌摆成三墩。头墩 3 张，中墩 5 张，尾墩 5 张。</p>
     <p>3、<strong>头墩 ≤ 中墩 ≤ 尾墩</strong>。前墩强于后墩叫倒水，调整后才能确认。相等允许提交。</p>
     <p>4、手动摆牌从空墩开始。选好牌后点黄色边框放入，也可拖动两张牌互换。点“自动摆牌”返回方案页，选一列后点“确定”锁牌。</p>
@@ -2892,7 +3013,7 @@ function haction(k,i){
    if(hp.full[i]){hp.restoreTier=i;openModal('hfull');return true}
    const count=[4,3,2].find(n=>g.me<n&&balances[g.me]>=100*Math.max(tiers[i][2],26*(n-1)*hp.rates[i]))||4;
    room={tier:i,count,table:++hp.tableNo,p:hp.rates[i],rev:hp.revs[i],low:false,closed:false,delay:false};
-   setup(g.me===0?codes.indexOf('P'):17,'ready',g.me);return true
+   setup(RANDOM_CASE,'ready',g.me);return true
  }
  if(k==='hline'){
    if(i===1&&hp.route!==1&&!hp.retryLine){hp.retryLine=true;notice('模拟连接失败，仍用网络 '+(hp.route+1)+'。再点网络 2 重试');return true}
@@ -3139,7 +3260,7 @@ function h5Seat(pos,i){
    !rev?`<span class="tstate" ${!self&&!before&&p!=='deal'?'data-r="'+j+'"':''}>${text}</span>`:'';
  const identity=`<span class="identity ${done&&knownFee(g)&&bill(g,i).net>0?'paid-win':''}">${av(i)}<span><b>${self?'我 · '+seats[i]:'玩家'+seats[i]}</b>${tag}</span></span>`;
  let deck='';
- if(!before&&!(done&&g.scooped)){
+ if(!before&&!g.dealIssue&&!(done&&g.scooped)){
   const separated=rev||(self&&locked)||(!self&&text==='已完成');
   deck=`<span class="tpack ${separated?'':'stack'}">${g.cards[i].map((h,k)=>{
     const up=rev&&(!sh||spec||k<=g.step);
@@ -3235,6 +3356,7 @@ function h5Foot(){
   return `<div class="tcenter">费率待核实</div><div class="ttrans">${feeWarning(g)}${btn('lobby','返回大厅','','tplain')+btn('history','查看战绩','','tplain')}</div>`
  }
  if(p==='done')return tableOutcome();
+ if(g.dealIssue&&p==='review')return '<div class="tcenter">发牌待复核</div><div class="ttrans"><p role="status">无法核实原牌，已暂停本局。模拟作废后将释放预留。</p>'+btn('exit','返回大厅','','tplain')+btn('cancelDeal','作废此局','','tplain')+'</div>';
  if(p==='review'&&g.feeUnverified){
   return `<div class="tcenter">费率复核中</div><div class="ttrans"><p role="status">开局费率待核实，预留暂不释放</p>${btn('exit','返回大厅','','tplain')+(labMode?btn('resolve','查原单并结算','','tplain'):btn('refresh','刷新状态','','tplain'))}</div>`
  }
@@ -3257,10 +3379,13 @@ function h5Paint(){
  t.dataset.phase=g.phase;t.dataset.before=h5IsBefore();t.dataset.skipMotion=!!g.skipMotion;
  t.querySelector('.ttools').innerHTML=h5Header();
  const a=room.missing&&(h5IsBefore()||g.scooped)?[]:h5Other();
- const places=a.length===3?[a[0],a[1],a[2]]:a.length===2?[null,...a]:[a[0],null,null];
+ const clockwise=g.randomDeal&&a.length?rotateSeats(seatRing(a.length+1),g.me).slice(1):null;
+ const places=clockwise?(a.length===3?[clockwise[1],clockwise[0],clockwise[2]]:a.length===2?[null,...clockwise]:[clockwise[0],null,null]):
+    a.length===3?[a[0],a[1],a[2]]:a.length===2?[null,...a]:[a[0],null,null];
  [...places,g.me].forEach((i,k)=>{const el=t.querySelectorAll('.tseat')[k];el.dataset.seat=i??'';el.innerHTML=h5Seat(k,i)});
  t.querySelector('.tcontent').innerHTML=h5Foot();
  t.dataset.coin=!!(g.phase==='done'&&g.fx&&g.data&&g.data.ledger.some(b=>b.net>0));
+ animateDeal(t);
  tabletopFX.mount(t)
 }
 
@@ -3462,7 +3587,7 @@ function action(a){
    }
    modal='';notice('未开局桌更新为每水 '+room.p+' 分');break;
  case 'agree':g.diff=null;g.reconfirm=true;notice('已确认新规则，请重新准备');break;
- case 'ready':if(g.phase!=='ready'||!admit())return;g.reconfirm=false;delete g.lastFee;g.at=now()+3000;g.phase='checking';break;
+ case 'ready':if(g.phase!=='ready'||!admit())return;if(g.settled)setup(RANDOM_CASE,'ready',g.me);g.reconfirm=false;delete g.lastFee;g.at=now()+3000;g.phase='checking';break;
  case 'cancelReady':g.at=0;g.phase='ready';notice('已取消准备，未发牌');break;
  case 'closeRoom':room.closed=!room.closed;hp.shut[room.tier]=room.closed;modal='';if(room.closed)delete g.next;
    if(room.closed&&!inRound()&&!isFinal()){g.phase='ready';g.away=true;g.at=0}
@@ -3477,8 +3602,8 @@ function action(a){
    if(room.count===i&&!room.missing){closeModal();return}
    const reset=g.me>=i||!!tests[g.n]?.replay;
    room.count=i;room.missing=false;
-   setup(reset?0:g.n,'ready',reset?0:g.me);
-   if(reset)notice('为适应新人数，已切换为甲的标准局');
+   setup(reset&&!g.randomDeal?0:g.n,'ready',reset?0:g.me);
+   if(reset)notice(g.randomDeal?'已切换为甲，准备后随机发牌':'为适应新人数，已切换为甲的标准局');
    return
   }break;
  case 'nextCount':
@@ -3564,6 +3689,7 @@ function action(a){
      delete g.feeLookupPaused;
    }
    finish();return;
+ case 'cancelDeal':if(g.phase==='review'&&g.dealIssue){g.phase='voiding';g.at=now()+1450;modal=''}break;
  case 'voidYes':modal='';if(g.phase==='review'){g.phase='voiding';g.at=now()+1450}break;
  case 'refresh':tick();notice('当前状态 · '+phaseLabel(g.phase));return;
  }
@@ -3684,7 +3810,7 @@ function mountRail(){
 }
 
 mountRail();
-setInterval(()=>{if($('hclock'))$('hclock').textContent=hallTime(now())},10000);if(!restore()){loadMixerSettings();setup(0,'hall')}else{loadMixerSettings();hp.full??=tiers.map(()=>false);if(!labMode&&g.phase==='preview')setup(codes.indexOf('P'),'ready',0);tick();if(!g.away&&!g.offline&&g.phase==='play')resumeRound();else render()}
+setInterval(()=>{if($('hclock'))$('hclock').textContent=hallTime(now())},10000);if(!restore()){loadMixerSettings();setup(RANDOM_CASE,'hall')}else{loadMixerSettings();hp.full??=tiers.map(()=>false);if((!labMode&&g.phase==='preview')||(!('randomDeal' in g)&&['checking','ready'].includes(g.phase)&&(g.n===17||!labMode||codes[g.n]==='P')))setup(RANDOM_CASE,'ready',g.me);tick();if(!g.away&&!g.offline&&g.phase==='play')resumeRound();else render()}
 setInterval(tick,175);
 document.addEventListener('visibilitychange',()=>{
  if(g.phase==='done'&&g.next){g.next.at=0;render()}
