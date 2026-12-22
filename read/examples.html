@@ -1,14 +1,14 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>结算验收样例与界面核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水结算验收样例与界面核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-投注记录示例">1 投注记录示例</a><a href="#2-四人结算示范">2 四人结算示范</a><a href="#3-界面展示与状态">3 界面展示与状态</a><a href="#4-场景速查">4 场景速查</a><a href="#5-逐局验收明细">5 逐局验收明细</a><a href="#6-异常与变体验收">6 异常与变体验收</a><a href="#7-批量核对与签收">7 批量核对与签收</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a class="current" href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　发牌与注单规则　2026-12-22　/　结算验收样例与界面核对表</div><h1 id="tzpoker-十三水结算验收样例与界面核对表">TZPoker 十三水结算验收样例与界面核对表</h1>
-<p><strong>V1.3.3 策略推荐版</strong>　普通摆牌按综合收益型、稳健防守型、进攻型依次选取，后两列从剩余方案中选择。首列供无有效同步稿时自动代摆。预览不写稿。测试演示版在宽度 ≥ 1,024 CSS 像素的牌桌右侧展示“演示工具”，左侧仍为“结果演示”。窄屏从牌桌顶部打开工具。玩家版无演示工具。</p>
+<p><strong>V1.3.3 策略推荐版 · SSS1</strong>　普通摆牌依次选出综合收益型、稳健防守型和进攻型。后两列从剩余方案中选，候选不足时按实展示。选列只预览。到点未锁定，最新同步稿完整合法就沿用，否则取综合收益型，不自动报到。</p>
 <blockquote>
-<p><strong>区分实算与回放</strong>　测试演示版从“演示工具 → 演示牌局 → P → 开始摆牌”核对新策略。四人默认规则、底注 1、费率 5% 下三列甲实记依次为 +34.20、+34.20、+12.35。左侧 P1–P3 是原 47 个固定牌例中的三种基准摆法，金额保持 +34.20、+12.35、+2.85。17 局基准中的 D、E 使用“基准回放”，实时代摆另开局验证。</p>
+<p><strong>复测入口</strong>　测试演示版进桌后用“演示工具 → 演示牌局 → P → 开始摆牌”。工具位于宽屏牌桌右侧，窄屏从顶部打开。四人默认规则、底注 1、费率 5% 时三列甲实记依次 +34.20、+34.20、+12.35。宽屏左侧 P1–P3 是固定摆法，依次 +34.20、+12.35、+2.85。D、E 的固定账本用“基准回放”核对，实时代摆另开局测。</p>
 </blockquote>
 <p><strong>第 8 项 · 竖屏 H5 V1.3.3 · 2026-12-22 核对 · 建议提交日 2027 年 1 月 14 日</strong></p>
 <p><a href="../play/index.html">打开玩家版</a> · <a href="prd.html">完整版 PRD</a> · <a href="rules.html">结算表</a> · <a href="fields.html">接入字段</a> · <a href="acceptance.html">登记验收结果</a></p>
 <p><strong>选择核对方式</strong>　玩家版用于检查玩家操作。固定牌例、人数变化和异常分支在<a href="../lab/index.html">测试演示版</a>内复现，进桌后查看“演示工具”。两版大厅和牌桌的“更多”均只含投注记录、游戏规则、音效设置。</p>
 <p>两版原型在宽度不小于 1,024 逻辑像素时，左侧空白区可选“结果演示”。回放不写玩家记录。验证真实建单与历史时需在测试环境正常开局。正式玩家端不保留演示入口。</p>
 <p><strong>先看 A 局。</strong> 四人、底注 1、开局费率 5.00%。甲赢 48 水，费前 +48.00 分，收取 2.40 分，原座和投注记录均显示 <strong>+45.60</strong>。乙虽然赢了两家，全局仍净输 4 分，不收费用。换为两人或三人局须重新判定倍数、预留和计费。</p>
-<p><strong>核对范围</strong>　本次核对 H5 V1.3.3 随机发牌版，玩家版和测试演示版的 SHA-256 前 12 位分别为 <code>0d343b04afd5</code>、<code>d9d4824fbdd0</code>。下文旧版测试记录保留各自的证据范围。17 个四人基准局共 68 席、102 个无序对手组、204 条双向明细。固定样例已与本地原型结果核对。实际系统支持 2、3、4 人开局。正式多端同步、平台记账、权限和运营报表仍待联调。除另注外，均以底注 1、场次费率 5.00% 测试。金额单位为分，水数单列。</p>
+<p><strong>核对范围</strong>　本次核对 H5 V1.3.3 随机发牌与策略推荐版，玩家版和测试演示版的 SHA-256 前 12 位分别为 <code>0d343b04afd5</code>、<code>d9d4824fbdd0</code>。下文旧版测试记录保留各自的证据范围。17 个四人基准局共 68 席、102 个无序对手组、204 条双向明细。固定样例已与本地原型结果核对。实际系统支持 2、3、4 人开局。正式多端同步、平台记账、权限和运营报表仍待联调。除另注外，均以底注 1、场次费率 5.00% 测试。金额单位为分，水数单列。</p>
 <p><strong>核对入口</strong>　<a href="prd.html#453-%E6%8A%95%E6%B3%A8%E8%AE%B0%E5%BD%95%E8%AF%A6%E6%83%85%E4%B8%8E%E6%9C%AC%E4%BA%BA%E6%B3%A8%E5%8D%95">完整版 PRD §4.5.3</a> · <a href="fields.html#71-%E5%90%8C%E4%B8%80%E5%B1%80%E7%9A%84%E5%B1%95%E7%A4%BA%E5%AD%97%E6%AE%B5">展示字段 §7.1</a> · <a href="scoring.html#64-%E6%B3%A8%E5%8D%95%E9%87%91%E9%A2%9D%E4%B8%8E%E5%AF%B9%E8%B4%A6">比牌与注单金额 §6.4</a></p>
 <p><strong>注单验收相关资料</strong>　<a href="acceptance.html#39-%E6%B3%A8%E5%8D%95%E4%B8%8E%E6%8A%95%E6%B3%A8%E8%AF%A6%E6%83%85%E5%A4%8D%E9%AA%8C">第 10 项 · 验收分支</a> · <a href="scope.html#45-%E9%A6%96%E6%97%A5%E6%B3%A8%E5%8D%95%E6%A0%B8%E5%AF%B9">第 11 项 · 首日提测</a> · <a href="release.html#36-%E6%B3%A8%E5%8D%95%E5%A4%8D%E9%AA%8C%E7%BB%93%E8%AE%BA">第 12 项 · 复验结论</a></p>
 <div class="scroll"><table>
@@ -1923,7 +1923,7 @@
 <p><a href="#4-%E5%9C%BA%E6%99%AF%E9%80%9F%E6%9F%A5">返回场景速查</a></p>
 <h3 id="d-甲超时代摆">D 甲超时代摆</h3>
 <p><strong>原型本人为甲</strong>　基准回放。全桌 2 组打枪，无全垒打。</p>
-<p>从 A 调换甲的中、尾两墩，或只将 8D 退回手牌。到点后系统代摆。甲对乙输头、中两墩，基础 −1，加尾墩奖励 +4 仍净赢 3。</p>
+<p>固定 D 复现早期甲倒水后代摆的指定牌面。按下表甲对乙输头、中两墩，基础 −1，加尾墩奖励 +4 得 3 水。若改走“开始摆牌 → 倒水 → 模拟超时”，当前甲整局 +25 水，不能用下面的固定账本验收。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -5534,12 +5534,100 @@
 <td>+45、−3、−21、−21。甲每组基础 +1，中、尾奖励 +9 和 +5，共 +15</td>
 </tr>
 <tr>
-<td>H 保留报到资格至到点，最后草稿为上述合法牌面，或完全未摆</td>
-<td>前者沿用，后者代摆</td>
-<td>两者均为 +45、−3、−21、−21。不得自动报到或计入报到人数</td>
+<td>H 已同步上一行指定手摆稿，到点未锁</td>
+<td>超时沿用草稿</td>
+<td>+45、−3、−21、−21。甲无打枪，全桌 2 枪</td>
+</tr>
+<tr>
+<td>H 无有效稿到点，或二次确认锁定首列</td>
+<td>超时自动代摆或手动普通</td>
+<td>+78、−14、−32、−32。甲全垒打，全桌 5 枪，甲不计报到</td>
+</tr>
+<tr>
+<td>H 确认 S01</td>
+<td>确认报到</td>
+<td>+78、−14、−32、−32。甲不逐墩，全桌 2 枪，无全垒打</td>
 </tr>
 </tbody></table></div>
 <p><strong>当前代摆与固定回放</strong>　四人 A 原牌、底注 1、费率 5%。甲选综合收益型或在 D 点“开始摆牌”后让空稿或倒水稿超时，锁定 <code>3C 6C 6H / 9S 9H QS QD 2S / JS JH JD JC 8D</code>。甲乙、甲丙、甲丁、乙丙、乙丁、丙丁依次为 +5、+10、+10、+6、+6、0 水，4 组打枪，无全垒打。四席净水 +25 / +7 / −16 / −16，费用 1.25 / 0.35 / 0 / 0，实记 +23.75 / +6.65 / −16.00 / −16.00。甲投注 78.00、有效投注 25.00、派彩 101.75。E 实时代摆仍为 +25 / −5 / −22 / +2。D 的 +13 与 E 的固定明细用“基准回放”核对。</p>
+<p><strong>K2 复现条件</strong>　甲乙报到，丙丁普通。固定基准要求丙、丁都以本花色按 234 / 56789 / TJQKA 摆牌。丙在测试演示版收起报到，点“演示工具 → 示例摆法”再确认普通牌，丙丁打平，四席 +52 / +52 / −52 / −52。另开一局，丁保持原摆法，丙改用综合收益型 <code>2D KD AD / 3D 4D 5D 6D 7D / 8D 9D TD JD QD</code>。丙对丁头胜、中尾负，−1 − 9 − 5 = −15 水，整桌 +52 / +52 / −67 / −37。两种结果均无全垒打。</p>
+<p><strong>特殊牌与普通牌的金额对照</strong>　四人、底注 1、开局费率 5%，每席投注 78.00 分。按实际锁牌方式和牌面匹配行。有效投注为费前净额绝对值与投注金额的较小值，派彩含本金。表中补测分支不重复计入固定 47 局。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>场景与核对席位</th>
+<th align="right">净水</th>
+<th align="right">费用</th>
+<th align="right">费后实记</th>
+<th align="right">有效投注</th>
+<th align="right">派彩</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>H 甲确认 S01，或按普通首列锁牌</td>
+<td align="right">+78</td>
+<td align="right">3.90</td>
+<td align="right">+74.10</td>
+<td align="right">78.00</td>
+<td align="right">152.10</td>
+</tr>
+<tr>
+<td>H 甲手摆黑桃 234 / 56789 / TJQKA，确认或超时沿用该稿</td>
+<td align="right">+45</td>
+<td align="right">2.25</td>
+<td align="right">+42.75</td>
+<td align="right">45.00</td>
+<td align="right">120.75</td>
+</tr>
+<tr>
+<td>U 甲确认 S13</td>
+<td align="right">+9</td>
+<td align="right">0.45</td>
+<td align="right">+8.55</td>
+<td align="right">9.00</td>
+<td align="right">86.55</td>
+</tr>
+<tr>
+<td>U 甲普通综合列或进攻列</td>
+<td align="right">+8</td>
+<td align="right">0.40</td>
+<td align="right">+7.60</td>
+<td align="right">8.00</td>
+<td align="right">85.60</td>
+</tr>
+<tr>
+<td>U 甲普通防守列</td>
+<td align="right">+1</td>
+<td align="right">0.05</td>
+<td align="right">+0.95</td>
+<td align="right">1.00</td>
+<td align="right">78.95</td>
+</tr>
+<tr>
+<td>U 甲按原三同花分组手动锁普通牌</td>
+<td align="right">+6</td>
+<td align="right">0.30</td>
+<td align="right">+5.70</td>
+<td align="right">6.00</td>
+<td align="right">83.70</td>
+</tr>
+<tr>
+<td>K2 丙与丁均按指定摆法</td>
+<td align="right">−52</td>
+<td align="right">0.00</td>
+<td align="right">−52.00</td>
+<td align="right">52.00</td>
+<td align="right">26.00</td>
+</tr>
+<tr>
+<td>K2 丙改取综合列，丁摆法不变</td>
+<td align="right">−67</td>
+<td align="right">0.00</td>
+<td align="right">−67.00</td>
+<td align="right">67.00</td>
+<td align="right">11.00</td>
+</tr>
+</tbody></table></div>
 <h3 id="62-水分和预留分开核对">6.2 水、分和预留分开核对</h3>
 <p>以准入 M、每水分值 p 计算实际门槛。每席预留 = 该人数费前最大扣水 L × p，最低所需可用积分 = max(M，预留)。默认单组最大奖励为 16 水、最高报到为 26 水。两人、三人和四人每席扣水上界分别 26、52、78 水，赢水上界分别 26、52、84 水。调整开关或水数时按 PRD §4.6.1 重算。仅调整费率不改变预留。</p>
 <div class="scroll"><table>
@@ -5825,6 +5913,9 @@
 <ul>
 <li><strong>A</strong>　两人、三人不触发全垒打。甲打枪每家 6 水再加 J05 的 4 水。四人对三家分别 12 + 4。三局合计 9 笔参局下注、10 组、9 组打枪、1 人次全垒打，平台费用 3.90 分。与 17 局基准分开。</li>
 <li><strong>U</strong>　S13 三同花，甲向每位普通对手收 3 水。点“手动摆牌”只收起提示，重开可确认报到。普通提交需二次确认放弃，取消后仍可报到。到点未报按普通牌处理。</li>
+</ul>
+<p><strong>U 的普通摆法</strong>　四人 U 确认三同花报到，甲 +9 水。收起报到后改走普通牌，按实际三墩判定。无有效同步稿超时取综合收益型，甲 +8 水。手动照报到图分组是另一种普通摆法，甲 +6 水。稳健防守型是 +1 水。进攻型也是 +8 水，但头墩的 8♦ 与综合列的 9♣ 互换，不能仅凭金额认定提交列。</p>
+<ul>
 <li><strong>V</strong>　甲丙尾墩都是 8 高顺，平墩不打枪。甲对乙、丙、丁分别 +1、+2、−1。甲与丁各付费用 0.10 和 0.15 分。</li>
 <li><strong>W</strong>　甲对每家头 −1、中 +2、尾 +5，净 +6。J02 和 J05 各算一次，无额外动画倍数。V、W 的完整四席牌面见 PRD §9.8。</li>
 <li><strong>P1、P2、P3</strong>　上表为固定回放，按左侧“普通”中的基准摆法一至三验证。</li>
