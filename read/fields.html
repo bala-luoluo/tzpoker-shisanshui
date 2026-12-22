@@ -1,6 +1,7 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>接入字段核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水接入字段核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-大厅入口">1 大厅入口</a><a href="#2-系统房">2 系统房</a><a href="#3-配置与发布">3 配置与发布</a><a href="#4-下注与预留">4 下注与预留</a><a href="#5-对局记录">5 对局记录</a><a href="#6-结算与流水">6 结算与流水</a><a href="#7-战绩与权限">7 战绩与权限</a><a href="#8-统计字段">8 统计字段</a><a href="#9-联调样例">9 联调样例</a><a href="#10-确认清单">10 确认清单</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a class="current" href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">参考资料　/　接入字段核对表</div><div class="tip">本文保留原稿及相应历史版本。当前交互见 <a href="prd.html">完整版 PRD</a> 和 <a href="../play/index.html">V1.3.3 玩家版</a>。</div><h1 id="tzpoker-十三水接入字段核对表">TZPoker 十三水接入字段核对表</h1>
-<p><strong>第 9 项 · 对照 <a href="../docs/TZPoker-十三水核心交互原型-H5版-V1.3.1.html">H5 核心交互原型 V1.3.1</a> 和<a href="prd.html">完整版 PRD</a></strong>　核对日 2026-12-21。HTML 文件 SHA-256 前 12 位 <code>af35ad78d38d</code>。建议 2027 年 1 月 19 日完成字段核对，供 1 月 20 日大厅与后台接入使用。</p>
-<p><strong>签收状态</strong>　五档正式参数和 13 类字段映射待补，7 项业务输入待确认，2 项待联调。下表列出本次同步涉及的接口和验收项。原型使用本地模拟数据，正式平台回执、权限和签收均待验证。</p>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>接入字段核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水接入字段核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-大厅入口">1 大厅入口</a><a href="#2-系统房">2 系统房</a><a href="#3-配置与发布">3 配置与发布</a><a href="#4-下注与预留">4 下注与预留</a><a href="#5-对局记录">5 对局记录</a><a href="#6-结算与流水">6 结算与流水</a><a href="#7-战绩与权限">7 战绩与权限</a><a href="#8-统计字段">8 统计字段</a><a href="#9-联调样例">9 联调样例</a><a href="#10-确认清单">10 确认清单</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a class="current" href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">注单规则更新　2026-12-22　/　接入字段核对表</div><h1 id="tzpoker-十三水接入字段核对表">TZPoker 十三水接入字段核对表</h1>
+<p><strong>注单修订（2026-12-22）</strong>　按 H5 V1.3.3 完整版 PRD §4.6.4 确定生成时点与金额。见 <a href="#43-%E6%B3%A8%E5%8D%95%E9%87%91%E9%A2%9D%E4%B8%8E%E7%8A%B6%E6%80%81">§4.3 注单金额与状态</a> 和 §9 报文。原界面示例保留历史版本标识，正式场次、平台字段映射及回执待核。</p>
+<p><strong>第 9 项　原界面对照 <a href="../docs/TZPoker-十三水核心交互原型-H5版-V1.3.1.html">H5 核心交互原型 V1.3.1</a> 和<a href="prd.html">完整版 PRD</a></strong>　原界面核对日 2026-12-21。HTML 文件 SHA-256 前 12 位 <code>af35ad78d38d</code>。建议 2027 年 1 月 19 日完成字段核对，供 1 月 20 日大厅与后台接入使用。</p>
+<p><strong>签收状态</strong>　五档正式参数和 13 类字段映射待补，6 项业务输入待确认，3 项待联调。下表列出本次同步涉及的接口和验收项。原型使用本地模拟数据，正式平台回执、权限和签收均待验证。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -39,7 +40,6 @@
 <p><strong>现行规则</strong>　首次入座须点准备。<strong>正常结算后，在线留在原桌就自动开始下一局，无需再点准备。</strong> 换桌、离桌均停止原桌续局，新到者须先准备。每桌至少两人，所有在座者通过同版校验后开始计时。首次建议 3 秒，续局建议留 5 秒供换桌或离桌，两段不叠加。到点固定名单，按新局人数逐席核对并独立预留。</p>
 <p><strong>比牌与积分</strong>　2、3、4 人分别比较 1、3、6 组。两人和三人可以打枪，全垒打仅限四人全为普通牌且一人打枪其余三家。每人汇总所有对手的得失后，按开局快照的场次抽水率对个人费前正净赢计费一次，净输或持平不收。战绩和账户实记均看费后结果。</p>
 <p><strong>场次抽水</strong>　后台分场次发布，默认 5.00%，范围 0.00% 至 100.00%。费率版本独立于玩法版本。除特别标注外，文中算例按 500 基点复算。实际查询以各局快照为准。详见 §3.4 和 §9.9。</p>
-<p><strong>待对接</strong>　正式场次参数、平台编码、账户精度与字段映射仍需核对。下注按每人每局成立一次拟定，平台的投注额、有效投注额、派彩口径尚待确认。</p>
 <p><strong>优先核对</strong>　<a href="#23-%E7%95%99%E6%A1%8C%E8%87%AA%E5%8A%A8%E7%BB%AD%E5%B1%80%E4%B8%8E%E9%80%80%E5%87%BA">留桌续局及换桌</a> · <a href="#96-%E5%8E%9F%E6%A1%8C%E8%BF%9E%E7%BB%AD%E4%B8%A4%E5%B1%80%E4%B8%8E%E9%80%80%E5%87%BA%E9%AA%8C%E6%94%B6">前后两局的记录与退出验收</a> · <a href="#97-%E8%A1%A5%E5%85%85%E7%89%8C%E9%9D%A2%E4%B8%8E%E7%AD%89%E5%BE%85%E7%95%8C%E9%9D%A2">补充牌面</a> · <a href="#101-%E6%AD%A3%E5%BC%8F%E5%8F%82%E6%95%B0%E5%9B%9E%E5%A1%AB">待确认参数</a></p>
 <div class="scroll"><table>
 <thead>
@@ -867,7 +867,7 @@
 </tr>
 <tr>
 <td>参局下注</td>
-<td><code>round_id + seat_id</code>，可关联 <code>bet_id</code></td>
+<td><code>round_id + seat_id</code>，关联唯一 <code>bet_id</code></td>
 <td>N 名不同玩家各一份，同局玩家亦唯一。平台有外部单号时原样留存。对手间比牌、奖励、费用和锁牌不新增下注</td>
 </tr>
 <tr>
@@ -945,9 +945,9 @@
 </tr>
 <tr>
 <td><code>bet_id</code>、<code>bet_confirmed_at</code>、<code>bet_status</code></td>
-<td>建议凭据、时间、状态，确认开局后</td>
+<td>唯一注单号、时间、状态，确认开局时必填</td>
 <td>游戏 → 平台、记录</td>
-<td>确认时刻等于开局时刻。建议状态为已成立、处理中、已结算、已作废。与局状态同步，不能由客户端自行生成</td>
+<td>服务端发牌前建单。确认时间等于 <code>started_at</code>，状态与原局一致，见 §4.3</td>
 </tr>
 <tr>
 <td><code>cancel_reason</code>、<code>cancelled_at</code></td>
@@ -958,32 +958,175 @@
 </tbody></table></div>
 <p><strong>核对时点</strong>　选房、准备、留桌及两类倒计时均不成立下注。倒计时到点锁定名单，复核后发起 N 笔预留。预留只减少可用分。全部占用成功，并确认房间开放、玩法版本、费率版本和名单未变、所有玩家同版手动准备或续局自动校验仍有效，才确认开局和下注。任一席失败整批撤回。确认开局后，离桌或断线仍按原局完成锁牌和结算，不能由玩家单方撤注。</p>
 <p><strong>跨局核对</strong>　新局每席以结算后的最新可用分独立核验，不能抵用上一局尚未释放的预留或未核实的赢分。新局另建尝试、预留、局号、下注、费用及结算凭据，重新洗发牌并重置候选列、预览选中项、草稿、锁牌、报到、揭牌进度、本局跳过动画标记及摆牌时钟。前局终态不随新局失败、撤销或离桌而回滚。旧计时、退出或开局回执迟到时按原桌、原入座凭据、名单版本、计时与尝试号查原记录，不覆盖新局。</p>
-<h3 id="43-平台金额字段待映射">4.3 平台金额字段待映射</h3>
+<h3 id="43-注单金额与状态">4.3 注单金额与状态</h3>
+<p><strong>开局写入。</strong> 通过 §4.2 的全部校验后，服务端在确认开局的同一事务内、发牌前写入 <code>round_id</code> 与 N 笔注单。每席一个 <code>bet_id</code>，每局按席位和玩家分别做唯一性校验。<code>bet_confirmed_at = started_at</code>，使用同一带时区的时间值。未成局只留尝试和预留凭据。续局重新核定名单并生成新局号、新注单。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>候选字段</th>
-<th>本稿可提供的事实</th>
-<th>对接时需要确认</th>
+<th>字段</th>
+<th>写入时点与类型</th>
+<th>来源和校验</th>
 </tr>
 </thead>
 <tbody><tr>
-<td><code>bet_amount</code> 投注额</td>
-<td>底注、准入、预留分别有明确含义。玩法没有每名玩家另选下注额的操作</td>
-<td>是否为必传金额，取值依据、币种或积分单位、精度、发生时点</td>
+<td><code>bet_amount</code> 投注金额</td>
+<td>开局必填，非负定点数</td>
+<td><code>max_loss_water × point_per_water</code>，等于原单 <code>reserved_points</code>。保留开局值，不读随释放变化的 <code>held_points</code></td>
 </tr>
 <tr>
-<td><code>valid_bet_amount</code> 有效投注额</td>
-<td>能确定有效参局人次、净输、费前净赢、费用与费后净赢。上述事实均不能直接推定有效投注额</td>
-<td>按局或按人计算，平局、报到、超时、撤回、跨日分别如何处理</td>
+<td><code>gross_points</code> 费前净分</td>
+<td>逐席汇总，有符号</td>
+<td><code>net_water × point_per_water</code>，先加总本人对全部对手的净水</td>
 </tr>
 <tr>
-<td><code>payout_amount</code> 派彩额</td>
-<td>分别提供费前净赢、费用、费后入账及释放的预留余款</td>
-<td>是否包含本金、取费前还是费后、零分和作废如何上报、费用与冲正是否另传</td>
+<td><code>valid_bet_amount</code> 有效投注金额</td>
+<td>已结算或已作废必填，非负定点数</td>
+<td>已结算取 <code>min(bet_amount, abs(gross_points))</code>。输赢双方均计，封顶后再汇总。已作废取 0</td>
+</tr>
+<tr>
+<td><code>fee_points</code> 抽水</td>
+<td>正常结清，非负定点数</td>
+<td><code>ROUND_HALF_UP(max(gross_points, 0) × fee_rate_bps / 10000, 2)</code>，取开局版本。作废核销原费用</td>
+</tr>
+<tr>
+<td><code>final_net_points</code> 费后实记</td>
+<td>正常结清，有符号</td>
+<td>核实 <code>gross_points − fee_points</code> 与账户净影响相等。已作废保持空值</td>
+</tr>
+<tr>
+<td><code>payout_amount</code> 派彩金额</td>
+<td>已结算必填，非负定点数，含本金</td>
+<td><code>bet_amount + final_net_points</code>。与 <code>released_points + credited_points</code> 一致。可大于投注额，不能将其再次入账</td>
 </tr>
 </tbody></table></div>
-<p>现有资料没有约定以上三个金额的计算方式。未确认时将映射标成“待确认”，不得擅填底注、预留、绝对输赢、奖励或 0。若平台要求必传，先对齐 Q8 再签收该项。玩家输赢始终取已核实的费后净得失。</p>
+<p>金额用十进制定点数，单位为分，精确到 0.01 分。平台按最小单位传输时统一乘 100，回读时除以 100。例 A 的 123.60 分对应 12360。平台字段名、状态码、传输单位与空值表示在 §10.3 回填。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th><code>bet_status</code> 逻辑值</th>
+<th>业务时点</th>
+<th align="right">投注金额</th>
+<th align="right">有效投注金额</th>
+<th align="right">派彩金额</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>confirmed</code> 已成立</td>
+<td>确认开局至比牌结束</td>
+<td align="right">原值</td>
+<td align="right">null</td>
+<td align="right">null</td>
+</tr>
+<tr>
+<td><code>processing</code> 处理中</td>
+<td>结算、复核或作废核对中</td>
+<td align="right">原值</td>
+<td align="right">null</td>
+<td align="right">null</td>
+</tr>
+<tr>
+<td><code>settled</code> 已结算</td>
+<td>全桌记账核实，写 <code>settled_at</code></td>
+<td align="right">原值</td>
+<td align="right">按费前计算</td>
+<td align="right">含本金</td>
+</tr>
+<tr>
+<td><code>voided</code> 已作废</td>
+<td>全部撤销核实，写 <code>voided_at</code></td>
+<td align="right">原值</td>
+<td align="right">0.00</td>
+<td align="right">返还模式为原值，冲正模式为 null</td>
+</tr>
+</tbody></table></div>
+<p><strong>重试与查单。</strong> 先按尝试号查开局结果，已成局只返回原单。锁牌、报到、托管、断线、重连、打枪及额外奖励均不另建单。按注单号与结算凭据核验重复通知，终态重复回执仅返回原结果。冲正引用原流水和复核号。金额或状态冲突转复核，禁止重复记账、将已结清记录退回处理中或把缺值填成 0。</p>
+<p><strong>作废与跨日。</strong> 作废完成后保留原投注金额，有效投注为 0，费用净额归零。全额返还模式在作废记录中记派彩等于原投注金额。单独冲正模式关联原流水，普通派彩字段留空，单列撤销凭据。两种方式均不得再派一次本金。作废局不参与正常结算汇总。开局笔数和投注发生额按开局时间查，结算对账按结清时间取同批原单，作废按作废时间单列。跨日不得用当天开单额减去另一批结清单的派彩。</p>
+<p><strong>抽样对账。</strong> 只取同批已结算单，校验每席 <code>payout_amount − bet_amount = final_net_points</code>，全桌投注合计减派彩合计等于费用合计。核对 <code>0 ≤ valid_bet_amount ≤ bet_amount</code>。任一席超出扣水上限、派彩小于零或全桌不平，禁止按正常终态上报。以下为开局费率 5% 的字段节选。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>局例与席位</th>
+<th>状态</th>
+<th align="right">bet_amount</th>
+<th align="right">gross_points</th>
+<th align="right">valid_bet_amount</th>
+<th align="right">fee_points</th>
+<th align="right">payout_amount</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>10387 甲，三人刚开局</td>
+<td>confirmed</td>
+<td align="right">52.00</td>
+<td align="right">null</td>
+<td align="right">null</td>
+<td align="right">null</td>
+<td align="right">null</td>
+</tr>
+<tr>
+<td>10386 甲，四人 A</td>
+<td>settled</td>
+<td align="right">78.00</td>
+<td align="right">+48.00</td>
+<td align="right">48.00</td>
+<td align="right">2.40</td>
+<td align="right">123.60</td>
+</tr>
+<tr>
+<td>10386 乙，四人 A</td>
+<td>settled</td>
+<td align="right">78.00</td>
+<td align="right">−4.00</td>
+<td align="right">4.00</td>
+<td align="right">0.00</td>
+<td align="right">74.00</td>
+</tr>
+<tr>
+<td>G 甲，有效投注封顶</td>
+<td>settled</td>
+<td align="right">78.00</td>
+<td align="right">+84.00</td>
+<td align="right">78.00</td>
+<td align="right">4.20</td>
+<td align="right">157.80</td>
+</tr>
+<tr>
+<td>I 甲，正常平局</td>
+<td>settled</td>
+<td align="right">78.00</td>
+<td align="right">0.00</td>
+<td align="right">0.00</td>
+<td align="right">0.00</td>
+<td align="right">78.00</td>
+</tr>
+<tr>
+<td>K 丁，全输</td>
+<td>settled</td>
+<td align="right">78.00</td>
+<td align="right">−78.00</td>
+<td align="right">78.00</td>
+<td align="right">0.00</td>
+<td align="right">0.00</td>
+</tr>
+<tr>
+<td>未比牌即作废，全额返还</td>
+<td>voided</td>
+<td align="right">78.00</td>
+<td align="right">null</td>
+<td align="right">0.00</td>
+<td align="right">null</td>
+<td align="right">78.00</td>
+</tr>
+<tr>
+<td>未比牌即作废，单独冲正</td>
+<td>voided</td>
+<td align="right">78.00</td>
+<td align="right">null</td>
+<td align="right">0.00</td>
+<td align="right">null</td>
+<td align="right">null</td>
+</tr>
+</tbody></table></div>
 <h2 id="5-对局记录">5 对局记录</h2>
 <h3 id="51-局席位和时间">5.1 局、席位和时间</h3>
 <div class="scroll"><table>
@@ -1615,8 +1758,18 @@
 </tr>
 <tr>
 <td><code>bet_count</code></td>
-<td>建议每个已确认开局的席位计 1 笔</td>
+<td>每个已确认开局的席位计 1 笔</td>
 <td>按下注成立时间，局号与席位去重。每局按 N 计 2、3 或 4 笔，空席不计。另列作废状态，不得当有效投注金额</td>
+</tr>
+<tr>
+<td><code>bet_amount</code></td>
+<td>按注单号汇总开局投注金额</td>
+<td>按 <code>bet_confirmed_at</code> 记发生额。对账时另取同批已结算原单的投注金额，作废单独列示</td>
+</tr>
+<tr>
+<td><code>valid_bet_amount</code>、<code>payout_amount</code></td>
+<td>按 §4.3 逐席计算后分别汇总</td>
+<td>按 <code>settled_at</code> 归属。按注单号去重，排除处理中与作废单。返还或冲正单列</td>
 </tr>
 <tr>
 <td><code>active_rounds</code>、<code>pending_rounds</code></td>
@@ -1785,6 +1938,7 @@
   &quot;round_status&quot;: &quot;settled&quot;,
   &quot;point_per_water&quot;: 1,
   &quot;min_entry_points&quot;: 10,
+  &quot;max_loss_water&quot;: 78,
   &quot;reserve_required_points&quot;: 78,
   &quot;entry_required_points&quot;: 78,
   &quot;seat&quot;: {
@@ -1796,6 +1950,9 @@
     &quot;ready_roster_version&quot;: 4,
     &quot;ready_at&quot;: &quot;2027-01-19T14:59:55.000+08:00&quot;,
     &quot;bet_id&quot;: &quot;B-10386-A&quot;,
+    &quot;bet_amount&quot;: 78.00,
+    &quot;valid_bet_amount&quot;: 48.00,
+    &quot;payout_amount&quot;: 123.60,
     &quot;bet_status&quot;: &quot;settled&quot;,
     &quot;bet_confirmed_at&quot;: &quot;2027-01-19T15:00:00.000+08:00&quot;,
     &quot;locked_at&quot;: &quot;2027-01-19T15:00:45.000+08:00&quot;,
@@ -1879,7 +2036,7 @@
 </tr>
 </tbody></table></div>
 <h3 id="92-另开-a-局底注改为-2">9.2 另开 A 局，底注改为 2</h3>
-<p>仍为四人，与上例用不同局号。设每席开局前可用 1,000 分，M 为 100，无其他变动。开局后各有 844 分可用。每席一份下注记录，四笔预留共 624 分。</p>
+<p>仍为四人，与上例用不同局号。设每席开局前可用 1,000 分，M 为 100，无其他变动。开局后各有 844 分可用。每席一份下注记录，四笔预留共 624 分。每席投注 156.00 分。甲至丁的有效投注分别为 96、8、44、44 分，派彩分别为 247.20、148.00、112.00、112.00 分。全桌有效投注 192.00，派彩 619.20，费用 4.80 分。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -2109,7 +2266,7 @@
 </tr>
 <tr>
 <td>四人开局 3 局，完成、作废、待处理各 1。另一次开局失败</td>
-<td>建议发生量 12 笔，有效人次 4，作废和待处理分别单列，仅已结算局计有效费用。有效投注额仍待平台定义</td>
+<td>发生量 12 笔，有效人次 4。底注 1 的默认 A 局结清计有效投注 96.00，派彩 309.60。作废有效投注 0，待处理两项终值为空。开局失败无单</td>
 <td>AC-78</td>
 </tr>
 </tbody></table></div>
@@ -2218,6 +2375,7 @@
   &quot;min_entry_points&quot;: 10,
   &quot;entry_required_points&quot;: 52,
   &quot;pair_count&quot;: 3,
+  &quot;max_loss_water&quot;: 52,
   &quot;reserve_required_points&quot;: 52,
   &quot;point_per_water&quot;: 1,
   &quot;fee_rate_bps&quot;: 500,
@@ -2236,6 +2394,10 @@
     &quot;ready_at&quot;: &quot;2027-01-19T15:01:09.000+08:00&quot;,
     &quot;reservation_id&quot;: &quot;R-10387-A&quot;,
     &quot;bet_id&quot;: &quot;B-10387-A&quot;,
+    &quot;bet_status&quot;: &quot;confirmed&quot;,
+    &quot;bet_amount&quot;: 52.00,
+    &quot;valid_bet_amount&quot;: null,
+    &quot;payout_amount&quot;: null,
     &quot;bet_confirmed_at&quot;: &quot;2027-01-19T15:01:15.000+08:00&quot;,
     &quot;available_before&quot;: 1045.60,
     &quot;reserved_points&quot;: 52.00,
@@ -2243,6 +2405,7 @@
   }
 }
 </code></pre>
+<p><strong>两局注单核对。</strong> 10386 已结算，投注 312.00、有效投注 96.00、派彩 309.60。上方 10387 报文为开局快照。该局按三人 A 结清后，甲的有效投注为 20.00，派彩为 71.00。全桌投注 156.00、有效投注 40.00、派彩 155.00。两局全部结清时对应合计为 468.00、136.00、464.60 分。</p>
 <p><strong>仅统计 10386 和 10387 两局</strong>　首次 1 局，自动续局 1 局，手动准备 4 人次，自动续局 3 人次。下注 7 笔。两局完成共 9 组，费前正净赢 68.00，费用 3.40，费后赢分 64.60，四人合计 3,996.60。只查 10386 发起的流程，计 1 个续局流程、2 次续局计时、1 次换桌退出、1 次成功续局。10387 结清后若再建流程，应归到新的来源局，不增加 10386 的续局次数。</p>
 <div class="scroll"><table>
 <thead>
@@ -2556,9 +2719,9 @@
 <tr>
 <td>Q8</td>
 <td>产品、平台积分、数据</td>
-<td>下注成立时点及凭据，是否必传投注额、有效投注额、派彩。确认费用凭据、到账口径和费用冲正。核验 A、I、K、作废及开局失败五类结果</td>
-<td>待填正式定义和报文</td>
-<td>待确认</td>
+<td>生成时点及三项金额按 §4.3。核对 A、G、I、K、作废、开局失败，检查跨日去重、金额单位、冲正和回执</td>
+<td>待填平台映射和联调报文</td>
+<td>待联调</td>
 </tr>
 <tr>
 <td>Q9</td>
@@ -2712,7 +2875,7 @@
 </tr>
 <tr>
 <td>下注与占用</td>
-<td><code>bet_id</code>、<code>reservation_id</code>、<code>held_points</code></td>
+<td><code>bet_id</code>、<code>bet_confirmed_at</code>、<code>bet_status</code>、<code>reservation_id</code>、<code>held_points</code></td>
 <td>待填</td>
 <td>待填</td>
 <td>待填</td>
@@ -2746,7 +2909,7 @@
 <td>投注金额类</td>
 <td><code>bet_amount</code>、<code>valid_bet_amount</code>、<code>payout_amount</code></td>
 <td>待填</td>
-<td>先确认是否适用</td>
+<td>按 §4.3 核对分与最小单位、null 与零、返还与冲正</td>
 <td>待填</td>
 <td>待核对</td>
 </tr>

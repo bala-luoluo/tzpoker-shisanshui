@@ -1,6 +1,7 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>玩法规则与结算表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水玩法规则与结算表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-锁牌条件">1 锁牌条件</a><a href="#2-普通牌型与同牌判定">2 普通牌型与同牌判定</a><a href="#3-逐墩计分与翻倍">3 逐墩计分与翻倍</a><a href="#4-特殊牌与报到">4 特殊牌与报到</a><a href="#5-普通局与异常摆牌">5 普通局与异常摆牌</a><a href="#6-奖励叠加与上界">6 奖励叠加与上界</a><a href="#7-报到牌局结算">7 报到牌局结算</a><a href="#8-积分预留与结算核对">8 积分预留与结算核对</a><a href="#9-验收速查表">9 验收速查表</a><a href="#10-四人基准账本">10 四人基准账本</a><a href="#11-补充牌局">11 补充牌局</a><a href="#12-界面与回归核对">12 界面与回归核对</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a class="current" href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">参考资料　/　玩法规则与结算表</div><div class="tip">本文保留原稿及相应历史版本。当前交互见 <a href="prd.html">完整版 PRD</a> 和 <a href="../play/index.html">V1.3.3 玩家版</a>。</div><h1 id="tzpoker-十三水玩法规则与结算表">TZPoker 十三水玩法规则与结算表</h1>
-<p><strong>第 5 项 · 计分与账务核对稿 · 对应 H5 V1.3.1 · 2026-12-21</strong></p>
-<p>本表用于复算 2、3、4 人系统房。以<a href="../docs/TZPoker-十三水核心交互原型-H5版-V1.3.1.html">H5 核心交互原型 V1.3.1</a>和<a href="prd.html">完整版 PRD</a> §4、§7.9、§9 为依据。原型文件 SHA-256 前 12 位为 af35ad78d38d。以下为模拟数据与验收预期，正式房参数、账户流水和业务签收待核。</p>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>玩法规则与结算表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水玩法规则与结算表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-锁牌条件">1 锁牌条件</a><a href="#2-普通牌型与同牌判定">2 普通牌型与同牌判定</a><a href="#3-逐墩计分与翻倍">3 逐墩计分与翻倍</a><a href="#4-特殊牌与报到">4 特殊牌与报到</a><a href="#5-普通局与异常摆牌">5 普通局与异常摆牌</a><a href="#6-奖励叠加与上界">6 奖励叠加与上界</a><a href="#7-报到牌局结算">7 报到牌局结算</a><a href="#8-积分预留与结算核对">8 积分预留与结算核对</a><a href="#9-验收速查表">9 验收速查表</a><a href="#10-四人基准账本">10 四人基准账本</a><a href="#11-补充牌局">11 补充牌局</a><a href="#12-界面与回归核对">12 界面与回归核对</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a class="current" href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">注单规则更新　2026-12-22　/　玩法规则与结算表</div><h1 id="tzpoker-十三水玩法规则与结算表">TZPoker 十三水玩法规则与结算表</h1>
+<p><strong>第 5 项　H5 V1.3.3 注单与账务核对稿　2026-12-22</strong></p>
+<p>本表用于复算 2、3、4 人系统房。界面示例以<a href="../docs/TZPoker-十三水核心交互原型-H5版-V1.3.1.html">H5 核心交互原型 V1.3.1</a>和<a href="prd.html">完整版 PRD</a> §4、§7.9、§9 为依据。原型文件 SHA-256 前 12 位为 af35ad78d38d。以下为模拟数据与验收预期，正式房参数、账户流水和业务签收待核。</p>
+<p><strong>2026-12-22 注单修订</strong>　注单按 H5 V1.3.3 完整版 PRD §4.6.4 执行。原界面示例仍保留历史版本标识。</p>
 <p><strong>先看一局</strong>　四人 A 局，底注 1，费率 5.00%。甲对三位对手各赢 16 水，合计 +48 水。费前 +48.00 分，费用 2.40 分，费后实记 <strong>+45.60 分</strong>。甲的 78 分预留全部释放。乙虽赢丙、丁各 6 水，但输给甲 16 水，整局净输 4 水，免收费用。</p>
 <p><strong>结算顺序</strong>　逐席预留 → 确认开局并登记参局下注 → 锁牌或确认报到 → 逐组判断胜负 → 核实打枪和全垒打 → 叠加赢墩奖励 → 按席汇总净水 → 乘底注 → 仅对每席整局正净赢计费一次 → 核对实记、平台费用与预留释放 → 正常结清后原桌续局。</p>
 <div class="scroll"><table>
@@ -33,6 +34,10 @@
 <tr>
 <td>积分不足、漏算、重算或作废如何处理</td>
 <td><a href="#8-%E7%A7%AF%E5%88%86%E9%A2%84%E7%95%99%E4%B8%8E%E7%BB%93%E7%AE%97%E6%A0%B8%E5%AF%B9">8　积分预留与结算核对</a></td>
+</tr>
+<tr>
+<td>何时生成注单、如何核对三项金额</td>
+<td><a href="#87-%E6%B3%A8%E5%8D%95%E9%87%91%E9%A2%9D%E4%B8%8E%E6%B4%BE%E5%BD%A9">8.7 注单金额与派彩</a></td>
 </tr>
 <tr>
 <td>各场景的预期结果及对应 PRD 编号</td>
@@ -1755,7 +1760,283 @@
 <li>原单不存在、跨场、跨局或版本与费率冲突时，显示“费率复核中”。暂停记账、释放和续局，禁止用当前费率或 5.00% 代替。核实后只完成原局一次，复核后不自动续局。无法恢复按 §8.3 处理。</li>
 <li>已结清旧局缺凭据时，简表显示“费率待核”。详情保留可核验的原实记。无实记凭据时不估算、不填零、不追收。原局记录不被当前费率重写。</li>
 </ol>
-<p><strong>业务确认范围</strong>　正式场次、p、M、费率及版本、可配置上限和平台限额待运营与平台确认。平台投注额、有效投注额和含本金派彩定义待确认，未定义保持缺省，禁止以预留、实扣、底注、输赢或 0 占位。</p>
+<p><strong>对接范围</strong>　正式场次、p、M、费率及版本、可配置上限和平台限额待运营与平台核对。注单计算规则按下节执行。</p>
+<h3 id="87-注单金额与派彩">8.7 注单金额与派彩</h3>
+<p><strong>生成时间。</strong> 同桌 2 至 4 人的准备或续局资格有效、倒计时结束、全员预留成功，服务端最后复核房间、名单和配置后，<strong>在确认开局的同一事务中、发牌前</strong>生成局号和每名参局者各一笔注单。以服务端开局时间为准。两人、三人、四人分别生成 2、3、4 笔，空位不计。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>时点</th>
+<th>注单处理</th>
+<th>金额处理</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>选场至预留核对</td>
+<td>只记录开局尝试与占用。取消或任一席失败则整批撤回</td>
+<td>无注单，不产生金额流水</td>
+</tr>
+<tr>
+<td>正式开局</td>
+<td>同局同席、同局同玩家均唯一，写入注单号和生成时间</td>
+<td>固定投注金额、规则、人数、底注与场次费率</td>
+</tr>
+<tr>
+<td>发牌至结清前</td>
+<td>摆牌、锁牌、特殊牌、打枪、全垒打、断线重连、超时托管都沿用原单</td>
+<td>有效投注金额、派彩金额留空，待结算、复核及作废处理中同样留空</td>
+</tr>
+<tr>
+<td>已结算</td>
+<td>全桌账务核实后一次更新原单，重复回执返回原结果</td>
+<td>写入有效投注金额和含本金派彩金额。个人输赢显示费后实记</td>
+</tr>
+<tr>
+<td>已作废</td>
+<td>保留原单、原投注金额和作废凭据，撤回扣分、赢分、费用并解除占用</td>
+<td>有效投注金额为 0。全额返还或单独冲正，二者互斥，账户净影响为 0</td>
+</tr>
+<tr>
+<td>原桌续局</td>
+<td>重新核定名单、额度和费率，下一次确认开局时才生成新单</td>
+<td>上局的金额、回执和操作均不能复用到新局</td>
+</tr>
+</tbody></table></div>
+<p><strong>金额以分计，精确到 0.01 分。</strong> 取开局快照中每席最大可输水数 L、底注 p 和费率 r。先合并本人对所有对手的带符号净水，最后按人汇总金额。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>计算方法</th>
+<th>记账说明</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>投注金额 T · <code>bet_amount</code></td>
+<td><code>T = L × p</code></td>
+<td>数值等于该席开局预留额，结清释放后仍保留原值。准入门槛不参与计算</td>
+</tr>
+<tr>
+<td>费前净分 X</td>
+<td><code>X = 整局净水 × p</code></td>
+<td>输为负，赢为正。按整局抵消后取值</td>
+</tr>
+<tr>
+<td>有效投注金额 V · <code>valid_bet_amount</code></td>
+<td><code>V = min(T, abs(X))</code></td>
+<td>输赢双方逐席计算，平局为 0。先抵消再取绝对值，逐席封顶后相加</td>
+</tr>
+<tr>
+<td>抽水金额 F</td>
+<td><code>F = ROUND_HALF_UP(max(X, 0) × r, 2)</code></td>
+<td>用开局费率，按人每局四舍五入一次。5% 对应 r = 0.05</td>
+</tr>
+<tr>
+<td>费后实记 D</td>
+<td><code>D = X − F</code></td>
+<td>正常结清时核实到账。输家不收费用，已扣费用不再另扣</td>
+</tr>
+<tr>
+<td>派彩金额 P · <code>payout_amount</code></td>
+<td><code>P = T + D</code></td>
+<td>含本金，等于预留释放额加另记赢分。输家取未输掉的余额，平局返还全部，赢分不受 T 限制</td>
+</tr>
+</tbody></table></div>
+<p><strong>报表与余额分开核算。</strong> 开局只预留一次。已结算时，账户实扣为 max(−D, 0)，释放额为 T 减实扣，赢分入账为 max(D, 0)。禁止按 T 再扣或按 P 再入账。同一批已结算注单应满足每席 P − T = D、全桌 ΣT − ΣP = ΣF。若净输超过 T、派彩为负、金额缺失或全桌不平，整局转复核，不截断输赢。</p>
+<p><strong>各场次每席投注金额（分）。</strong> 以下按 §8.1 的默认 J/S 配置和演示底注试算。仅调整费率不改变投注金额和有效投注金额。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>场次</th>
+<th align="right">每水分值</th>
+<th align="right">2 人局</th>
+<th align="right">3 人局</th>
+<th align="right">4 人局</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>体验厅</td>
+<td align="right">1</td>
+<td align="right">26</td>
+<td align="right">52</td>
+<td align="right">78</td>
+</tr>
+<tr>
+<td>娱乐厅</td>
+<td align="right">5</td>
+<td align="right">130</td>
+<td align="right">260</td>
+<td align="right">390</td>
+</tr>
+<tr>
+<td>旗舰厅</td>
+<td align="right">20</td>
+<td align="right">520</td>
+<td align="right">1,040</td>
+<td align="right">1,560</td>
+</tr>
+<tr>
+<td>富豪厅</td>
+<td align="right">50</td>
+<td align="right">1,300</td>
+<td align="right">2,600</td>
+<td align="right">3,900</td>
+</tr>
+<tr>
+<td>至尊厅</td>
+<td align="right">100</td>
+<td align="right">2,600</td>
+<td align="right">5,200</td>
+<td align="right">7,800</td>
+</tr>
+</tbody></table></div>
+<p><strong>四人 A 局，体验厅，底注 1，开局费率 5%。</strong> 每席开局预留 78 分。甲对三人各赢 16 水。乙输给甲 16 水、向丙丁各赢 6 水，因此乙的有效投注是 4 分。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>席位</th>
+<th align="right">投注金额</th>
+<th align="right">费前净分</th>
+<th align="right">有效投注金额</th>
+<th align="right">抽水</th>
+<th align="right">费后实记</th>
+<th align="right">含本金派彩金额</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>甲</td>
+<td align="right">78.00</td>
+<td align="right">+48.00</td>
+<td align="right">48.00</td>
+<td align="right">2.40</td>
+<td align="right">+45.60</td>
+<td align="right">123.60</td>
+</tr>
+<tr>
+<td>乙</td>
+<td align="right">78.00</td>
+<td align="right">−4.00</td>
+<td align="right">4.00</td>
+<td align="right">0.00</td>
+<td align="right">−4.00</td>
+<td align="right">74.00</td>
+</tr>
+<tr>
+<td>丙</td>
+<td align="right">78.00</td>
+<td align="right">−22.00</td>
+<td align="right">22.00</td>
+<td align="right">0.00</td>
+<td align="right">−22.00</td>
+<td align="right">56.00</td>
+</tr>
+<tr>
+<td>丁</td>
+<td align="right">78.00</td>
+<td align="right">−22.00</td>
+<td align="right">22.00</td>
+<td align="right">0.00</td>
+<td align="right">−22.00</td>
+<td align="right">56.00</td>
+</tr>
+<tr>
+<td><strong>全桌</strong></td>
+<td align="right"><strong>312.00</strong></td>
+<td align="right"><strong>0.00</strong></td>
+<td align="right"><strong>96.00</strong></td>
+<td align="right"><strong>2.40</strong></td>
+<td align="right"><strong>−2.40</strong></td>
+<td align="right"><strong>309.60</strong></td>
+</tr>
+</tbody></table></div>
+<p>甲原有 1,000.00 分，预留后可用 922.00 分，结清时释放 78.00 分并增加 45.60 分，可用为 1,045.60 分。报表派彩 123.60 分已包含这两项。全桌 312.00 − 309.60 = 2.40 分，与抽水合计一致。</p>
+<p><strong>边界复算。</strong> 除特别标注外，底注 1，费率 5%，金额单位为分。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>核对场景</th>
+<th align="right">投注金额</th>
+<th align="right">费前净分</th>
+<th align="right">有效投注金额</th>
+<th align="right">抽水</th>
+<th align="right">派彩金额</th>
+<th>验收要点</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>两人 A 甲</td>
+<td align="right">26.00</td>
+<td align="right">+10.00</td>
+<td align="right">10.00</td>
+<td align="right">0.50</td>
+<td align="right">35.50</td>
+<td>1 组，2 笔注单</td>
+</tr>
+<tr>
+<td>三人 A 甲</td>
+<td align="right">52.00</td>
+<td align="right">+20.00</td>
+<td align="right">20.00</td>
+<td align="right">1.00</td>
+<td align="right">71.00</td>
+<td>3 组，3 笔注单</td>
+</tr>
+<tr>
+<td>四人 G 甲</td>
+<td align="right">78.00</td>
+<td align="right">+84.00</td>
+<td align="right">78.00</td>
+<td align="right">4.20</td>
+<td align="right">157.80</td>
+<td>只封顶有效投注，实记 +79.80</td>
+</tr>
+<tr>
+<td>四人 I 各席</td>
+<td align="right">78.00</td>
+<td align="right">0.00</td>
+<td align="right">0.00</td>
+<td align="right">0.00</td>
+<td align="right">78.00</td>
+<td>正常平局，计有效人次</td>
+</tr>
+<tr>
+<td>四人 K 丁</td>
+<td align="right">78.00</td>
+<td align="right">−78.00</td>
+<td align="right">78.00</td>
+<td align="right">0.00</td>
+<td align="right">0.00</td>
+<td>全输，派彩为真实零值</td>
+</tr>
+<tr>
+<td>四人 A 甲，费率 0%</td>
+<td align="right">78.00</td>
+<td align="right">+48.00</td>
+<td align="right">48.00</td>
+<td align="right">0.00</td>
+<td align="right">126.00</td>
+<td>验证零费率</td>
+</tr>
+<tr>
+<td>四人 A 甲，费率 100%</td>
+<td align="right">78.00</td>
+<td align="right">+48.00</td>
+<td align="right">48.00</td>
+<td align="right">48.00</td>
+<td align="right">78.00</td>
+<td>费后为零仍按费前计有效投注</td>
+</tr>
+<tr>
+<td>四人 T6 甲，底注 2</td>
+<td align="right">180.00</td>
+<td align="right">+180.00</td>
+<td align="right">180.00</td>
+<td align="right">9.00</td>
+<td align="right">351.00</td>
+<td>青龙改 30 水，按新 L = 90 计算</td>
+</tr>
+</tbody></table></div>
+<p><strong>作废与跨日。</strong> 作废完成后保留原投注金额，有效投注为 0，费用净额归零。全额返还模式在作废记录中记派彩等于原投注金额。单独冲正模式关联原流水，普通派彩字段留空，单列撤销凭据。两种方式均不得再派一次本金。作废局不参与正常结算汇总。开局笔数和投注发生额按开局时间查，结算对账按结清时间取同批原单，作废按作废时间单列。跨日不得用当天开单额减去另一批结清单的派彩。</p>
 <h2 id="9-验收速查表">9 验收速查表</h2>
 <p><strong>普通牌与奖励明细</strong>　<a href="examples.html#a-%E6%A0%87%E5%87%86%E5%B1%80">A</a> · <a href="examples.html#a2-%E5%81%9C%E7%94%A8%E5%B0%BE%E5%A2%A9%E9%93%81%E6%94%AF%E5%A5%96%E5%8A%B1">A2</a> · <a href="examples.html#b-%E4%B8%80%E5%A2%A9%E5%B9%B3%E5%B1%80">B</a> · <a href="examples.html#c-%E4%B8%89%E5%A2%A9%E5%85%A8%E5%B9%B3">C</a> · <a href="examples.html#d-%E7%94%B2%E8%B6%85%E6%97%B6%E4%BB%A3%E6%91%86">D</a> · <a href="examples.html#e-%E4%B8%81%E8%B6%85%E6%97%B6%E4%BB%A3%E6%91%86">E</a> · <a href="examples.html#f1-%E4%BB%85%E7%94%B2%E6%8D%A2%E7%89%8C">F1</a> · <a href="examples.html#f2-%E7%94%B2%E4%B8%81%E5%9D%87%E6%8D%A2">F2</a> · <a href="examples.html#f3-%E4%B8%89%E5%A2%A9%E5%8A%A0%E6%B0%B4">F3</a> · <a href="examples.html#f4-%E4%BB%85%E4%B8%81%E6%8D%A2%E7%89%8C">F4</a> · <a href="examples.html#f5-%E4%B8%AD%E5%A2%A9%E9%93%81%E6%94%AF">F5</a> · <a href="examples.html#g-%E6%99%AE%E9%80%9A%E7%89%8C%E4%B8%8A%E7%95%8C">G</a></p>
 <p><strong>含报到的明细</strong>　<a href="examples.html#h-%E8%87%B3%E5%B0%8A%E9%9D%92%E9%BE%99">H</a> · <a href="examples.html#i-%E5%90%8C%E6%B0%B4%E6%8A%A5%E5%88%B0">I</a> · <a href="examples.html#j-%E6%8A%A5%E5%88%B0%E6%B0%B4%E6%95%B0%E4%B8%8D%E5%90%8C">J</a> · <a href="examples.html#k-%E4%B8%89%E5%AE%B6%E6%8A%A5%E5%88%B0">K</a> · <a href="examples.html#k2-%E4%B8%A4%E5%AE%B6%E6%8A%A5%E5%88%B0">K2</a></p>
@@ -2200,7 +2481,7 @@
 </tr>
 </tbody></table></div>
 <h3 id="102-逐席记账明细">10.2 逐席记账明细</h3>
-<p>除净水外，单位均为分。各局独立，每席从可用 1,000.00 分开始，假设无其他变动。以下实记为正确结清后的预期。最后一列取结清后、下一局预留前的余额。</p>
+<p>除净水外，单位均为分。各局独立，每席从可用 1,000.00 分开始，假设无其他变动。以下实记为正确结清后的预期。“可用”取结清后、下一局预留前的余额。末三列按 §8.7 逐席计算。</p>
 <p><strong>A 至 E</strong></p>
 <div class="scroll"><table>
 <thead>
@@ -2215,6 +2496,9 @@
 <th>实扣</th>
 <th>释放</th>
 <th>可用</th>
+<th align="right">投注金额</th>
+<th align="right">有效投注金额</th>
+<th align="right">派彩金额</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -2228,6 +2512,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1045.60</td>
+<td align="right">78.00</td>
+<td align="right">48.00</td>
+<td align="right">123.60</td>
 </tr>
 <tr>
 <td>A</td>
@@ -2240,6 +2527,9 @@
 <td>4.00</td>
 <td>74.00</td>
 <td>996.00</td>
+<td align="right">78.00</td>
+<td align="right">4.00</td>
+<td align="right">74.00</td>
 </tr>
 <tr>
 <td>A</td>
@@ -2252,6 +2542,9 @@
 <td>22.00</td>
 <td>56.00</td>
 <td>978.00</td>
+<td align="right">78.00</td>
+<td align="right">22.00</td>
+<td align="right">56.00</td>
 </tr>
 <tr>
 <td>A</td>
@@ -2264,6 +2557,9 @@
 <td>22.00</td>
 <td>56.00</td>
 <td>978.00</td>
+<td align="right">78.00</td>
+<td align="right">22.00</td>
+<td align="right">56.00</td>
 </tr>
 <tr>
 <td>A2</td>
@@ -2276,6 +2572,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1034.20</td>
+<td align="right">78.00</td>
+<td align="right">36.00</td>
+<td align="right">112.20</td>
 </tr>
 <tr>
 <td>A2</td>
@@ -2288,6 +2587,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1000.00</td>
+<td align="right">78.00</td>
+<td align="right">0.00</td>
+<td align="right">78.00</td>
 </tr>
 <tr>
 <td>A2</td>
@@ -2300,6 +2602,9 @@
 <td>18.00</td>
 <td>60.00</td>
 <td>982.00</td>
+<td align="right">78.00</td>
+<td align="right">18.00</td>
+<td align="right">60.00</td>
 </tr>
 <tr>
 <td>A2</td>
@@ -2312,6 +2617,9 @@
 <td>18.00</td>
 <td>60.00</td>
 <td>982.00</td>
+<td align="right">78.00</td>
+<td align="right">18.00</td>
+<td align="right">60.00</td>
 </tr>
 <tr>
 <td>B</td>
@@ -2324,6 +2632,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1045.60</td>
+<td align="right">78.00</td>
+<td align="right">48.00</td>
+<td align="right">123.60</td>
 </tr>
 <tr>
 <td>B</td>
@@ -2336,6 +2647,9 @@
 <td>4.00</td>
 <td>74.00</td>
 <td>996.00</td>
+<td align="right">78.00</td>
+<td align="right">4.00</td>
+<td align="right">74.00</td>
 </tr>
 <tr>
 <td>B</td>
@@ -2348,6 +2662,9 @@
 <td>20.00</td>
 <td>58.00</td>
 <td>980.00</td>
+<td align="right">78.00</td>
+<td align="right">20.00</td>
+<td align="right">58.00</td>
 </tr>
 <tr>
 <td>B</td>
@@ -2360,6 +2677,9 @@
 <td>24.00</td>
 <td>54.00</td>
 <td>976.00</td>
+<td align="right">78.00</td>
+<td align="right">24.00</td>
+<td align="right">54.00</td>
 </tr>
 <tr>
 <td>C</td>
@@ -2372,6 +2692,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1045.60</td>
+<td align="right">78.00</td>
+<td align="right">48.00</td>
+<td align="right">123.60</td>
 </tr>
 <tr>
 <td>C</td>
@@ -2384,6 +2707,9 @@
 <td>4.00</td>
 <td>74.00</td>
 <td>996.00</td>
+<td align="right">78.00</td>
+<td align="right">4.00</td>
+<td align="right">74.00</td>
 </tr>
 <tr>
 <td>C</td>
@@ -2396,6 +2722,9 @@
 <td>22.00</td>
 <td>56.00</td>
 <td>978.00</td>
+<td align="right">78.00</td>
+<td align="right">22.00</td>
+<td align="right">56.00</td>
 </tr>
 <tr>
 <td>C</td>
@@ -2408,6 +2737,9 @@
 <td>22.00</td>
 <td>56.00</td>
 <td>978.00</td>
+<td align="right">78.00</td>
+<td align="right">22.00</td>
+<td align="right">56.00</td>
 </tr>
 <tr>
 <td>D</td>
@@ -2420,6 +2752,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1012.35</td>
+<td align="right">78.00</td>
+<td align="right">13.00</td>
+<td align="right">90.35</td>
 </tr>
 <tr>
 <td>D</td>
@@ -2432,6 +2767,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1008.55</td>
+<td align="right">78.00</td>
+<td align="right">9.00</td>
+<td align="right">86.55</td>
 </tr>
 <tr>
 <td>D</td>
@@ -2444,6 +2782,9 @@
 <td>11.00</td>
 <td>67.00</td>
 <td>989.00</td>
+<td align="right">78.00</td>
+<td align="right">11.00</td>
+<td align="right">67.00</td>
 </tr>
 <tr>
 <td>D</td>
@@ -2456,6 +2797,9 @@
 <td>11.00</td>
 <td>67.00</td>
 <td>989.00</td>
+<td align="right">78.00</td>
+<td align="right">11.00</td>
+<td align="right">67.00</td>
 </tr>
 <tr>
 <td>E</td>
@@ -2468,6 +2812,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1023.75</td>
+<td align="right">78.00</td>
+<td align="right">25.00</td>
+<td align="right">101.75</td>
 </tr>
 <tr>
 <td>E</td>
@@ -2480,6 +2827,9 @@
 <td>5.00</td>
 <td>73.00</td>
 <td>995.00</td>
+<td align="right">78.00</td>
+<td align="right">5.00</td>
+<td align="right">73.00</td>
 </tr>
 <tr>
 <td>E</td>
@@ -2492,6 +2842,9 @@
 <td>22.00</td>
 <td>56.00</td>
 <td>978.00</td>
+<td align="right">78.00</td>
+<td align="right">22.00</td>
+<td align="right">56.00</td>
 </tr>
 <tr>
 <td>E</td>
@@ -2504,6 +2857,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1001.90</td>
+<td align="right">78.00</td>
+<td align="right">2.00</td>
+<td align="right">79.90</td>
 </tr>
 </tbody></table></div>
 <p><strong>F1 至 G</strong></p>
@@ -2520,6 +2876,9 @@
 <th>实扣</th>
 <th>释放</th>
 <th>可用</th>
+<th align="right">投注金额</th>
+<th align="right">有效投注金额</th>
+<th align="right">派彩金额</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -2533,6 +2892,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1016.15</td>
+<td align="right">78.00</td>
+<td align="right">17.00</td>
+<td align="right">94.15</td>
 </tr>
 <tr>
 <td>F1</td>
@@ -2545,6 +2907,9 @@
 <td>17.00</td>
 <td>61.00</td>
 <td>983.00</td>
+<td align="right">78.00</td>
+<td align="right">17.00</td>
+<td align="right">61.00</td>
 </tr>
 <tr>
 <td>F1</td>
@@ -2557,6 +2922,9 @@
 <td>13.00</td>
 <td>65.00</td>
 <td>987.00</td>
+<td align="right">78.00</td>
+<td align="right">13.00</td>
+<td align="right">65.00</td>
 </tr>
 <tr>
 <td>F1</td>
@@ -2569,6 +2937,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1012.35</td>
+<td align="right">78.00</td>
+<td align="right">13.00</td>
+<td align="right">90.35</td>
 </tr>
 <tr>
 <td>F2</td>
@@ -2581,6 +2952,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1045.60</td>
+<td align="right">78.00</td>
+<td align="right">48.00</td>
+<td align="right">123.60</td>
 </tr>
 <tr>
 <td>F2</td>
@@ -2593,6 +2967,9 @@
 <td>24.00</td>
 <td>54.00</td>
 <td>976.00</td>
+<td align="right">78.00</td>
+<td align="right">24.00</td>
+<td align="right">54.00</td>
 </tr>
 <tr>
 <td>F2</td>
@@ -2605,6 +2982,9 @@
 <td>20.00</td>
 <td>58.00</td>
 <td>980.00</td>
+<td align="right">78.00</td>
+<td align="right">20.00</td>
+<td align="right">58.00</td>
 </tr>
 <tr>
 <td>F2</td>
@@ -2617,6 +2997,9 @@
 <td>4.00</td>
 <td>74.00</td>
 <td>996.00</td>
+<td align="right">78.00</td>
+<td align="right">4.00</td>
+<td align="right">74.00</td>
 </tr>
 <tr>
 <td>F3</td>
@@ -2629,6 +3012,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1024.70</td>
+<td align="right">78.00</td>
+<td align="right">26.00</td>
+<td align="right">102.70</td>
 </tr>
 <tr>
 <td>F3</td>
@@ -2641,6 +3027,9 @@
 <td>20.00</td>
 <td>58.00</td>
 <td>980.00</td>
+<td align="right">78.00</td>
+<td align="right">20.00</td>
+<td align="right">58.00</td>
 </tr>
 <tr>
 <td>F3</td>
@@ -2653,6 +3042,9 @@
 <td>16.00</td>
 <td>62.00</td>
 <td>984.00</td>
+<td align="right">78.00</td>
+<td align="right">16.00</td>
+<td align="right">62.00</td>
 </tr>
 <tr>
 <td>F3</td>
@@ -2665,6 +3057,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1009.50</td>
+<td align="right">78.00</td>
+<td align="right">10.00</td>
+<td align="right">87.50</td>
 </tr>
 <tr>
 <td>F4</td>
@@ -2677,6 +3072,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1054.15</td>
+<td align="right">78.00</td>
+<td align="right">57.00</td>
+<td align="right">132.15</td>
 </tr>
 <tr>
 <td>F4</td>
@@ -2689,6 +3087,9 @@
 <td>27.00</td>
 <td>51.00</td>
 <td>973.00</td>
+<td align="right">78.00</td>
+<td align="right">27.00</td>
+<td align="right">51.00</td>
 </tr>
 <tr>
 <td>F4</td>
@@ -2701,6 +3102,9 @@
 <td>23.00</td>
 <td>55.00</td>
 <td>977.00</td>
+<td align="right">78.00</td>
+<td align="right">23.00</td>
+<td align="right">55.00</td>
 </tr>
 <tr>
 <td>F4</td>
@@ -2713,6 +3117,9 @@
 <td>7.00</td>
 <td>71.00</td>
 <td>993.00</td>
+<td align="right">78.00</td>
+<td align="right">7.00</td>
+<td align="right">71.00</td>
 </tr>
 <tr>
 <td>F5</td>
@@ -2725,6 +3132,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1041.80</td>
+<td align="right">78.00</td>
+<td align="right">44.00</td>
+<td align="right">119.80</td>
 </tr>
 <tr>
 <td>F5</td>
@@ -2737,6 +3147,9 @@
 <td>22.00</td>
 <td>56.00</td>
 <td>978.00</td>
+<td align="right">78.00</td>
+<td align="right">22.00</td>
+<td align="right">56.00</td>
 </tr>
 <tr>
 <td>F5</td>
@@ -2749,6 +3162,9 @@
 <td>24.00</td>
 <td>54.00</td>
 <td>976.00</td>
+<td align="right">78.00</td>
+<td align="right">24.00</td>
+<td align="right">54.00</td>
 </tr>
 <tr>
 <td>F5</td>
@@ -2761,6 +3177,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1001.90</td>
+<td align="right">78.00</td>
+<td align="right">2.00</td>
+<td align="right">79.90</td>
 </tr>
 <tr>
 <td>G</td>
@@ -2773,6 +3192,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1079.80</td>
+<td align="right">78.00</td>
+<td align="right">78.00</td>
+<td align="right">157.80</td>
 </tr>
 <tr>
 <td>G</td>
@@ -2785,6 +3207,9 @@
 <td>28.00</td>
 <td>50.00</td>
 <td>972.00</td>
+<td align="right">78.00</td>
+<td align="right">28.00</td>
+<td align="right">50.00</td>
 </tr>
 <tr>
 <td>G</td>
@@ -2797,6 +3222,9 @@
 <td>30.00</td>
 <td>48.00</td>
 <td>970.00</td>
+<td align="right">78.00</td>
+<td align="right">30.00</td>
+<td align="right">48.00</td>
 </tr>
 <tr>
 <td>G</td>
@@ -2809,6 +3237,9 @@
 <td>26.00</td>
 <td>52.00</td>
 <td>974.00</td>
+<td align="right">78.00</td>
+<td align="right">26.00</td>
+<td align="right">52.00</td>
 </tr>
 </tbody></table></div>
 <p><strong>H 至 K2</strong></p>
@@ -2825,6 +3256,9 @@
 <th>实扣</th>
 <th>释放</th>
 <th>可用</th>
+<th align="right">投注金额</th>
+<th align="right">有效投注金额</th>
+<th align="right">派彩金额</th>
 </tr>
 </thead>
 <tbody><tr>
@@ -2838,6 +3272,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1074.10</td>
+<td align="right">78.00</td>
+<td align="right">78.00</td>
+<td align="right">152.10</td>
 </tr>
 <tr>
 <td>H</td>
@@ -2850,6 +3287,9 @@
 <td>14.00</td>
 <td>64.00</td>
 <td>986.00</td>
+<td align="right">78.00</td>
+<td align="right">14.00</td>
+<td align="right">64.00</td>
 </tr>
 <tr>
 <td>H</td>
@@ -2862,6 +3302,9 @@
 <td>32.00</td>
 <td>46.00</td>
 <td>968.00</td>
+<td align="right">78.00</td>
+<td align="right">32.00</td>
+<td align="right">46.00</td>
 </tr>
 <tr>
 <td>H</td>
@@ -2874,6 +3317,9 @@
 <td>32.00</td>
 <td>46.00</td>
 <td>968.00</td>
+<td align="right">78.00</td>
+<td align="right">32.00</td>
+<td align="right">46.00</td>
 </tr>
 <tr>
 <td>I</td>
@@ -2886,6 +3332,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1000.00</td>
+<td align="right">78.00</td>
+<td align="right">0.00</td>
+<td align="right">78.00</td>
 </tr>
 <tr>
 <td>I</td>
@@ -2898,6 +3347,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1000.00</td>
+<td align="right">78.00</td>
+<td align="right">0.00</td>
+<td align="right">78.00</td>
 </tr>
 <tr>
 <td>I</td>
@@ -2910,6 +3362,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1000.00</td>
+<td align="right">78.00</td>
+<td align="right">0.00</td>
+<td align="right">78.00</td>
 </tr>
 <tr>
 <td>I</td>
@@ -2922,6 +3377,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1000.00</td>
+<td align="right">78.00</td>
+<td align="right">0.00</td>
+<td align="right">78.00</td>
 </tr>
 <tr>
 <td>J</td>
@@ -2934,6 +3392,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1074.10</td>
+<td align="right">78.00</td>
+<td align="right">78.00</td>
+<td align="right">152.10</td>
 </tr>
 <tr>
 <td>J</td>
@@ -2946,6 +3407,9 @@
 <td>26.00</td>
 <td>52.00</td>
 <td>974.00</td>
+<td align="right">78.00</td>
+<td align="right">26.00</td>
+<td align="right">52.00</td>
 </tr>
 <tr>
 <td>J</td>
@@ -2958,6 +3422,9 @@
 <td>26.00</td>
 <td>52.00</td>
 <td>974.00</td>
+<td align="right">78.00</td>
+<td align="right">26.00</td>
+<td align="right">52.00</td>
 </tr>
 <tr>
 <td>J</td>
@@ -2970,6 +3437,9 @@
 <td>26.00</td>
 <td>52.00</td>
 <td>974.00</td>
+<td align="right">78.00</td>
+<td align="right">26.00</td>
+<td align="right">52.00</td>
 </tr>
 <tr>
 <td>K</td>
@@ -2982,6 +3452,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1024.70</td>
+<td align="right">78.00</td>
+<td align="right">26.00</td>
+<td align="right">102.70</td>
 </tr>
 <tr>
 <td>K</td>
@@ -2994,6 +3467,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1024.70</td>
+<td align="right">78.00</td>
+<td align="right">26.00</td>
+<td align="right">102.70</td>
 </tr>
 <tr>
 <td>K</td>
@@ -3006,6 +3482,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1024.70</td>
+<td align="right">78.00</td>
+<td align="right">26.00</td>
+<td align="right">102.70</td>
 </tr>
 <tr>
 <td>K</td>
@@ -3018,6 +3497,9 @@
 <td>78.00</td>
 <td>0.00</td>
 <td>922.00</td>
+<td align="right">78.00</td>
+<td align="right">78.00</td>
+<td align="right">0.00</td>
 </tr>
 <tr>
 <td>K2</td>
@@ -3030,6 +3512,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1049.40</td>
+<td align="right">78.00</td>
+<td align="right">52.00</td>
+<td align="right">127.40</td>
 </tr>
 <tr>
 <td>K2</td>
@@ -3042,6 +3527,9 @@
 <td>0.00</td>
 <td>78.00</td>
 <td>1049.40</td>
+<td align="right">78.00</td>
+<td align="right">52.00</td>
+<td align="right">127.40</td>
 </tr>
 <tr>
 <td>K2</td>
@@ -3054,6 +3542,9 @@
 <td>52.00</td>
 <td>26.00</td>
 <td>948.00</td>
+<td align="right">78.00</td>
+<td align="right">52.00</td>
+<td align="right">26.00</td>
 </tr>
 <tr>
 <td>K2</td>
@@ -3066,6 +3557,9 @@
 <td>52.00</td>
 <td>26.00</td>
 <td>948.00</td>
+<td align="right">78.00</td>
+<td align="right">52.00</td>
+<td align="right">26.00</td>
 </tr>
 </tbody></table></div>
 <h3 id="103-整批核验">10.3 整批核验</h3>
@@ -3095,6 +3589,10 @@
 <tr>
 <td>预留与释放</td>
 <td>总预留 68 × 78 = 5,304.00 分，实扣 868.00 分，释放 4,436.00 分，残余占用 0.00 分</td>
+</tr>
+<tr>
+<td>注单金额</td>
+<td>总投注 5,304.00 分，有效投注 1,730.00 分，含本金派彩 5,260.60 分，差额 43.40 分。逐席费前绝对值合计 1,736.00 分，G 局甲的 84 分按 78 分封顶，减去 6 分。</td>
 </tr>
 </tbody></table></div>
 <p>排除大厅只读示例、重复回执、原桌自动生成的后继局、改费或改底注的变体以及 §11 的独立测试。已作废按作废时刻单列。有效局按结清时刻统计，开局与下注按开局时刻统计，跨日按运营时区分桶。</p>
