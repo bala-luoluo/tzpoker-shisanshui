@@ -1,8 +1,4 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>接入字段核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水接入字段核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-大厅入口">1 大厅入口</a><a href="#2-系统房">2 系统房</a><a href="#3-配置与发布">3 配置与发布</a><a href="#4-下注与预留">4 下注与预留</a><a href="#5-对局记录">5 对局记录</a><a href="#6-结算与流水">6 结算与流水</a><a href="#7-战绩与权限">7 战绩与权限</a><a href="#8-统计字段">8 统计字段</a><a href="#9-联调样例">9 联调样例</a><a href="#10-确认清单">10 确认清单</a><h3>全部资料</h3><a href="../admin/index.html">打开后台原型 ↗</a><a href="consistency.html">文档复核与勘误</a><a href="cases.html">后台 24 个验收场景校验记录</a><a href="statscheck.html">运营统计校验记录</a><a href="audit.html">后台注单列表校验记录</a><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a class="current" href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　运营统计与 24 个后台验收场景　2026-12-22　/　接入字段核对表</div><h1 id="tzpoker-十三水接入字段核对表">TZPoker 十三水接入字段核对表</h1>
-<p><strong>V1.3.3 策略推荐版 · SSS1</strong>　普通牌默认预览第一列。每列按头、中、尾显示牌型。红色“推荐”角标固定在第一列右上角，黄框、勾选和黄字跟随当前选中列。方案列不显示策略名或点数，普通方案下方不显示选列提示。算法依次选出综合收益型、稳健防守型和进攻型，后两列从剩余候选中选取。切列只预览。到点未锁定时，只检查最后一次同步成功的草稿。完整合法就沿用。若没有同步稿，或最后一稿不完整、倒水，按综合收益型代摆，不自动报到。</p>
-<blockquote>
-<p><strong>复测入口</strong>　测试演示版进桌后用“演示工具 → 演示牌局 → P → 开始摆牌”。工具位于宽屏牌桌右侧，窄屏从顶部打开。四人默认规则、底注 1、费率 5% 时三列甲实记依次 +34.20、+34.20、+12.35。宽屏左侧 P1–P3 是固定摆法，依次 +34.20、+12.35、+2.85。D、E 的固定账本用“基准回放”核对，实时代摆另开局测。</p>
-</blockquote>
 <p><strong>注单修订（2026-12-22）</strong>　按 H5 V1.3.3 完整版 PRD §4.6.4 确定生成时点与金额。见 <a href="#43-%E6%B3%A8%E5%8D%95%E9%87%91%E9%A2%9D%E4%B8%8E%E7%8A%B6%E6%80%81">§4.3 注单金额与状态</a> 和 §9 报文。正式场次、平台字段映射及回执待核。</p>
 <p><strong>第 9 项　界面对照 <a href="../play/index.html">H5 核心交互原型 V1.3.3</a> 和<a href="prd.html">完整版 PRD</a></strong>　核对日 2026-12-22。H5 V1.3.3 随机发牌与策略推荐版（玩家版 <code>aac82bf4cf19</code>、测试演示版 <code>9cd79c35d656</code>，均为 SHA-256 前 12 位）。建议 2027 年 1 月 19 日完成字段核对，供 1 月 20 日大厅与后台接入使用。</p>
 <p><a href="prd.html#453-%E6%8A%95%E6%B3%A8%E8%AE%B0%E5%BD%95%E8%AF%A6%E6%83%85%E4%B8%8E%E6%9C%AC%E4%BA%BA%E6%B3%A8%E5%8D%95">投注详情 §4.5.3</a> · <a href="examples.html#73-%E9%80%90%E5%B8%AD%E6%B3%A8%E5%8D%95%E9%A2%84%E6%9C%9F">逐席金额 §7.3</a> · <a href="acceptance.html#39-%E6%B3%A8%E5%8D%95%E4%B8%8E%E6%8A%95%E6%B3%A8%E8%AF%A6%E6%83%85%E5%A4%8D%E9%AA%8C">验收分支 §3.9</a></p>
@@ -604,142 +600,26 @@
 </tr>
 </tbody></table></div>
 <h3 id="32-六项赢墩奖励与十三项报到">3.2 六项赢墩奖励与十三项报到</h3>
+<p>按开局版本核对下面两组配置。每个编号只出现一次，停用项保留编号和开关，不按展示顺序重编。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
-<th>编号</th>
-<th>墩位</th>
-<th>赢家牌型</th>
-<th align="right">默认额外水</th>
+<th>配置组</th>
+<th>核对来源</th>
+<th>重点检查</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>J01</td>
-<td>头墩</td>
-<td>冲三</td>
-<td align="right">+2</td>
+<td>J01–J06 赢墩奖励</td>
+<td><a href="prd.html#441-%E6%99%AE%E9%80%9A%E7%89%8C%E7%9A%84%E9%A2%9D%E5%A4%96%E5%8A%A0%E6%B0%B4">PRD §4.4.1</a></td>
+<td>对齐墩位、赢家牌型、额外水和开关。关闭只影响奖励，不影响牌力和倍数</td>
 </tr>
 <tr>
-<td>J02</td>
-<td>中墩</td>
-<td>葫芦</td>
-<td align="right">+1</td>
-</tr>
-<tr>
-<td>J03</td>
-<td>中墩</td>
-<td>铁支</td>
-<td align="right">+7</td>
-</tr>
-<tr>
-<td>J04</td>
-<td>中墩</td>
-<td>同花顺</td>
-<td align="right">+9</td>
-</tr>
-<tr>
-<td>J05</td>
-<td>尾墩</td>
-<td>铁支</td>
-<td align="right">+4</td>
-</tr>
-<tr>
-<td>J06</td>
-<td>尾墩</td>
-<td>同花顺</td>
-<td align="right">+5</td>
+<td>S01–S13 特殊牌</td>
+<td><a href="prd.html#43-p3-%E7%89%B9%E6%AE%8A%E7%89%8C%E6%8A%A5%E5%88%B0">PRD §4.3</a></td>
+<td>对齐编号、开关、每人水数及识别条件。本人同水取较小编号，双方同水打平。用实际锁定项核账</td>
 </tr>
 </tbody></table></div>
-<p>同一墩仅奖励赢家一次，不同墩可叠加。输家等额扣水，自身牌型不抵扣。关闭 J 项只取消加水，不影响牌力、打枪或全垒打。</p>
-<div class="scroll"><table>
-<thead>
-<tr>
-<th>编号</th>
-<th>牌型</th>
-<th>识别依据</th>
-<th align="right">默认水 / 普通对手</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>S01</td>
-<td>至尊青龙</td>
-<td>同一花色集齐 2 至 A 全部 13 个点数。</td>
-<td align="right">26</td>
-</tr>
-<tr>
-<td>S02</td>
-<td>一条龙（杂色）</td>
-<td>集齐 2 至 A 全部 13 个点数，花色不全相同。</td>
-<td align="right">13</td>
-</tr>
-<tr>
-<td>S03</td>
-<td>十二皇族</td>
-<td>J、Q、K、A 合计至少 12 张，允许全部 13 张。</td>
-<td align="right">12</td>
-</tr>
-<tr>
-<td>S04</td>
-<td>三同花顺</td>
-<td>可分成三组，须在同一分法中每组都同花且连续。</td>
-<td align="right">18</td>
-</tr>
-<tr>
-<td>S05</td>
-<td>三分天下</td>
-<td>3 组四条加 1 张单牌。</td>
-<td align="right">16</td>
-</tr>
-<tr>
-<td>S06</td>
-<td>全大</td>
-<td>所有牌均在 8 至 A 之间，含 8。</td>
-<td align="right">10</td>
-</tr>
-<tr>
-<td>S07</td>
-<td>全小</td>
-<td>所有牌均在 2 至 8 之间，含 8。</td>
-<td align="right">10</td>
-</tr>
-<tr>
-<td>S08</td>
-<td>凑一色</td>
-<td>全红或全黑，可混合同色的两种花色。</td>
-<td align="right">10</td>
-</tr>
-<tr>
-<td>S09</td>
-<td>四套三条</td>
-<td>4 组三条加 1 张单牌。</td>
-<td align="right">6</td>
-</tr>
-<tr>
-<td>S10</td>
-<td>五对三条</td>
-<td>5 个点数各成一对，另 1 个点数成三条。</td>
-<td align="right">5</td>
-</tr>
-<tr>
-<td>S11</td>
-<td>六对半</td>
-<td>6 个点数各成一对，加 1 张单牌。</td>
-<td align="right">3</td>
-</tr>
-<tr>
-<td>S12</td>
-<td>三顺子</td>
-<td>可分成三组各自连续的牌，花色不限，允许同花顺。</td>
-<td align="right">3</td>
-</tr>
-<tr>
-<td>S13</td>
-<td>三同花</td>
-<td>可分成三组同花，组间花色不限，允许同花顺。</td>
-<td align="right">3</td>
-</tr>
-</tbody></table></div>
-<p>先剔除停用项，再按当局水数从大到小、同水按编号从小到大取本人唯一可报项。需本人在截止前确认。两名玩家都报到时只比水数，高者取自身全额，同水平局。三组类按同一手牌可行的 3、5、5 分法检测，S04 必须在同一分法内同时满足连续和同花。三张连续按 A23 最小、QKA 最大，五张按 A2345 最小、TJQKA 最大，均不跨 K 和 2。特殊分组免验倒水。计数类不能拆四条。</p>
 <h3 id="33-发布时的派生字段">3.3 发布时的派生字段</h3>
 <div class="scroll"><table>
 <thead>
@@ -1046,7 +926,7 @@
 </tr>
 </tbody></table></div>
 <p><strong>重试与查单。</strong> 先按尝试号查开局结果，已成局只返回原单。锁牌、报到、托管、断线、重连、打枪及额外奖励均不另建单。按注单号与结算凭据核验重复通知，终态重复回执仅返回原结果。冲正引用原流水和复核号。金额或状态冲突转复核，禁止重复记账、将已结清记录退回处理中或把缺值填成 0。</p>
-<p><strong>作废与跨日。</strong> 作废完成后保留原投注金额，有效投注为 0，费用净额归零。全额返还模式在作废记录中记派彩等于原投注金额。单独冲正模式关联原流水，普通派彩字段留空，单列撤销凭据。两种方式均不得再派一次本金。作废局不参与正常结算汇总。开局笔数和投注发生额按开局时间查，结算对账按结清时间取同批原单，作废按作废时间单列。跨日不得用当天开单额减去另一批结清单的派彩。</p>
+<p>跨日对接分别核对开局、结清和作废时间。作废凭据、派彩及单独冲正的互斥关系按<a href="prd.html#464-%E4%B8%8B%E6%B3%A8%E7%AC%94%E6%95%B0%E4%B8%8E%E9%87%91%E9%A2%9D%E7%BB%9F%E8%AE%A1">PRD §4.6.4 的注单时点、金额公式与作废处理</a>检查。</p>
 <p><strong>抽样对账。</strong> 只取同批已结算单，校验每席 <code>payout_amount − bet_amount = final_net_points</code>，全桌投注合计减派彩合计等于费用合计。核对 <code>0 ≤ valid_bet_amount ≤ bet_amount</code>。任一席超出扣水上限、派彩小于零或全桌不平，禁止按正常终态上报。以下为开局费率 5% 的字段节选。</p>
 <div class="scroll"><table>
 <thead>
@@ -3219,83 +3099,7 @@
 </tr>
 </tbody></table></div>
 <p>U 见<a href="prd.html#78-%E7%89%8C%E6%A1%8C%E8%A1%A5%E5%85%85%E7%95%8C%E9%9D%A2">完整版 PRD 的牌桌补图</a>。V、W 见<a href="prd.html#98-%E8%A1%A5%E5%85%85%E6%88%AA%E5%9B%BE%E7%9A%84%E7%89%8C%E5%B1%80%E5%A4%8D%E7%AE%97">牌面与逐组复算</a>。三例不计入 17 局固定批次。</p>
-<p><strong>特殊牌与普通牌的金额对照</strong>　四人、底注 1、开局费率 5%，每席投注 78.00 分。按实际锁牌方式和牌面匹配行。有效投注为费前净额绝对值与投注金额的较小值，派彩含本金。表中补测分支不重复计入固定 47 局。</p>
-<div class="scroll"><table>
-<thead>
-<tr>
-<th>场景与核对席位</th>
-<th align="right">净水</th>
-<th align="right">费用</th>
-<th align="right">费后实记</th>
-<th align="right">有效投注</th>
-<th align="right">派彩</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>H 甲确认 S01，或按普通首列锁牌</td>
-<td align="right">+78</td>
-<td align="right">3.90</td>
-<td align="right">+74.10</td>
-<td align="right">78.00</td>
-<td align="right">152.10</td>
-</tr>
-<tr>
-<td>H 甲手摆黑桃 234 / 56789 / TJQKA，确认或超时沿用该稿</td>
-<td align="right">+45</td>
-<td align="right">2.25</td>
-<td align="right">+42.75</td>
-<td align="right">45.00</td>
-<td align="right">120.75</td>
-</tr>
-<tr>
-<td>U 甲确认 S13</td>
-<td align="right">+9</td>
-<td align="right">0.45</td>
-<td align="right">+8.55</td>
-<td align="right">9.00</td>
-<td align="right">86.55</td>
-</tr>
-<tr>
-<td>U 甲普通综合列或进攻列</td>
-<td align="right">+8</td>
-<td align="right">0.40</td>
-<td align="right">+7.60</td>
-<td align="right">8.00</td>
-<td align="right">85.60</td>
-</tr>
-<tr>
-<td>U 甲普通防守列</td>
-<td align="right">+1</td>
-<td align="right">0.05</td>
-<td align="right">+0.95</td>
-<td align="right">1.00</td>
-<td align="right">78.95</td>
-</tr>
-<tr>
-<td>U 甲按原三同花分组手动锁普通牌</td>
-<td align="right">+6</td>
-<td align="right">0.30</td>
-<td align="right">+5.70</td>
-<td align="right">6.00</td>
-<td align="right">83.70</td>
-</tr>
-<tr>
-<td>K2 丙与丁均按指定摆法</td>
-<td align="right">−52</td>
-<td align="right">0.00</td>
-<td align="right">−52.00</td>
-<td align="right">52.00</td>
-<td align="right">26.00</td>
-</tr>
-<tr>
-<td>K2 丙改取综合列，丁摆法不变</td>
-<td align="right">−67</td>
-<td align="right">0.00</td>
-<td align="right">−67.00</td>
-<td align="right">67.00</td>
-<td align="right">11.00</td>
-</tr>
-</tbody></table></div>
+<p>从<a href="examples.html#61-%E5%90%8C%E4%B8%80%E5%89%AF%E7%89%8C%E7%9A%84%E4%B8%8D%E5%90%8C%E6%8F%90%E4%BA%A4%E8%B7%AF%E5%BE%84">样例表 §6.1 的特殊牌与普通牌金额对照</a>取逐席预期。分别对照有效投注、费用、实记和含本金派彩，避免同额时错认锁牌方式。</p>
 <p>H 的四条路径需联查 <code>lock_method</code>、<code>declared_special_id</code>、<code>locked_rows</code>、逐组奖励及倍数。确认 S01 时按 <code>declared</code>，涉及甲的三组不逐墩。普通牌确认、超时沿用、无有效稿代摆分别为 <code>manual</code>、<code>timeout_draft</code>、<code>timeout_auto</code>，报到编号均为空。超时不能伪造主动放弃事件。</p>
 <h3 id="98-竖屏-h5-联调">9.8 竖屏 H5 联调</h3>
 <p>使用<a href="prd.html#79-%E7%AB%96%E5%B1%8F-h5-%E7%89%8C%E6%A1%8C">完整版 PRD 的竖屏 H5 牌例</a>和 <a href="../play/index.html">H5 原型 V1.3.3</a>。联调时为每次实际开局分配不同局号。以下为预期结果，不计入 §9.4 的固定批次。</p>
