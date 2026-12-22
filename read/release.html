@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>验收结论与上线建议 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水验收结论与上线建议.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-正式验收状态">1 正式验收状态</a><a href="#2-问题复验">2 问题复验</a><a href="#3-算分与结算">3 算分与结算</a><a href="#4-重连与续局">4 重连与续局</a><a href="#5-后台记录">5 后台记录</a><a href="#6-回归安排">6 回归安排</a><a href="#7-上线决策与签收">7 上线决策与签收</a><a href="#8-资料索引">8 资料索引</a><h3>全部资料</h3><a href="../admin/index.html">打开后台原型 ↗</a><a href="consistency.html">文档复核与勘误</a><a href="cases.html">后台 24 个验收场景校验记录</a><a href="statscheck.html">运营统计校验记录</a><a href="audit.html">后台注单列表校验记录</a><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a class="current" href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　运营统计与 24 个后台验收场景　2026-12-22　/　验收结论与上线建议</div><h1 id="tzpoker-十三水验收结论与上线建议">TZPoker 十三水验收结论与上线建议</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>验收结论与上线建议 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水验收结论与上线建议.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-正式验收状态">1 正式验收状态</a><a href="#2-问题复验">2 问题复验</a><a href="#3-算分与结算">3 算分与结算</a><a href="#4-重连与续局">4 重连与续局</a><a href="#5-后台记录">5 后台记录</a><a href="#6-回归安排">6 回归安排</a><a href="#7-上线决策与签收">7 上线决策与签收</a><a href="#8-资料索引">8 资料索引</a><h3>全部资料</h3><a href="../admin/index.html">打开后台原型 ↗</a><a href="pending.html">待确认与联调清单</a><a href="consistency.html">文档复核与勘误</a><a href="cases.html">后台 24 个验收场景校验记录</a><a href="statscheck.html">运营统计校验记录</a><a href="audit.html">后台注单列表校验记录</a><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a class="current" href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　原桌优先与连续未操作规则　2026-12-22　/　验收结论与上线建议</div><h1 id="tzpoker-十三水验收结论与上线建议">TZPoker 十三水验收结论与上线建议</h1>
 <p><strong>第 12 项 · 业务验收评审稿</strong>　｜　资料核对日 2026-12-22　｜　核对版本 H5 V1.3.3
 <strong>适用范围</strong>　竖屏 H5 系统房，2、3、4 人随机起发与顺时针轮发，桌内比牌与结算，留桌自动续局，后台分场次设置抽水率。</p>
 <blockquote>
@@ -48,7 +48,7 @@
 <li><strong>早期复验记录</strong>　玩家版 <code>9c747523f5f7</code>、测试版 <code>d595adaab577</code> 是此前两份文件的历史摘要。此前 23 组逻辑检查与专项、牌例有交叉，仅供追溯。现行文件及本次复测结果见下文和 §3.8。</li>
 </ul>
 <p><strong>历史证据边界</strong>　此前在 6 种视口检查了触摸拖放、取消、跨区换牌、M 与 M2 快捷选牌及菜单。§2.2 单列此前的弹窗记录。该批记录仅供回归对照。此次新测范围见 §2–5，真机兼容、多人服务端与平台流水仍待验证。</p>
-<p>本次核对 H5 V1.3.3 随机发牌与策略推荐版，玩家版和测试演示版的 SHA-256 前 12 位分别为 <code>aac82bf4cf19</code>、<code>9cd79c35d656</code>。下文旧版测试记录保留各自的证据范围。</p>
+<p>本次核对 H5 V1.3.3 原桌优先与未操作提醒版，玩家版和测试演示版的 SHA-256 前 12 位分别为 <code>a4da4795b43e</code>、<code>c92368968160</code>。下文旧版测试记录保留各自的证据范围。</p>
 <h2 id="2-问题复验">2 问题复验</h2>
 <p><a href="scope.html">提测范围核对表</a> §2 的三项历史问题均已在原型修复。本轮在 V1.3.3 重跑以下三项。候选版仍须复验，若出现差异，关联研发问题号、修复版本与复测记录。</p>
 <div class="scroll"><table>
@@ -576,6 +576,8 @@
 </tbody></table></div>
 <p>正式签收仍需核验服务端对同一策略版本的重算结果、私牌隔离、锁牌时序和真实平台回执。若用预览覆盖已同步稿、用真实对手牌选列、误将超时记为报到，或将固定回放当成当前推荐验证，应退回修正。</p>
 <h2 id="4-重连与续局">4 重连与续局</h2>
+<p><strong>本轮离线复验</strong>　首次开局 3 秒，原桌自动续局 5 秒，摆牌 60 秒。首局和续局倒计时不叠加，发牌检测后再开始摆牌计时。两版 H5 通过模拟时钟核对连续五局、第 3 局提醒、第 5 局结清后请离、无第六笔下注、已同步摆牌清零、未同步编辑不清零及离桌重置。测试版核对候补、续局计时中禁止新增、减员重计。已修复刷新重启计时，复验 5 秒已过 3 秒时刷新保留剩余 2 秒。</p>
+<p><strong>仍需联调</strong>　H5 使用本地席位和模拟积分。正式队列公平性、真实并发、服务端计数去重、多人变动及逐笔资金回执须在候选版本取证。</p>
 <p><strong>原型复测结果</strong>　四人 A、底注 1，先同步指定摆法，再做一次未同步的撤牌。模拟断线期间关房，分别在摆牌中、待结算、结清后恢复。摆牌时恢复最后同步稿和原截止，旧会话修改被拒。跨过截止的分支沿用已同步合法稿。三次独立测试均回到原局，甲实记 +45.60，重复恢复和结清后每局只保留一条记录，关房后没有续局。</p>
 <p>此前版本在未关房条件下，2、3、4 人各连续完成三局。当前版本的随机发牌的复验范围见 §3.7。每种人数的三局均保持原桌、局号互异。每局重复触发本地结清 10 次，未观察到重复入账或续局计时重启。</p>
 <div class="scroll"><table>
@@ -735,7 +737,7 @@
 </tr>
 <tr>
 <td>运营、客服、数据</td>
-<td>统计时区、历史保留期、可见范围和复核授权。录屏中的连续未操作提醒及请离沿用第 11 项范围，当前不启用</td>
+<td>统计时区、历史保留期、可见范围和复核授权。连续未操作 3 局提醒、5 局结清后请离已确认，核验系统请离和主动退出分流</td>
 </tr>
 </tbody></table></div>
 <h3 id="53-p6-牌局查询与动态更新上线条件">5.3 P6 牌局查询与动态更新上线条件</h3>
@@ -856,6 +858,7 @@
 <li><input disabled="" type="checkbox"> AC-112、113、116 的结果可逐组、逐席重算。附录 A 的 47 局包含 17 局基准，T6 按底注 2 留证。跨场次费率及配置不会改写历史局。</li>
 <li><input disabled="" type="checkbox"> 注单建单时间及数量正确，三项金额逐笔一致。详情、战绩、平台原单和报表可相互追溯。无重复建单或扣付、提前写终值、缺证据补零、错用新费率、越权或返还与冲正并行。适用项未通过或缺原单证据时暂缓上线。</li>
 <li><input disabled="" type="checkbox"> AC-114、115 的打枪与全垒打次数、方向、倍数和结清时刻均正确。原桌飘分、头像查账、5 秒续局、换桌、离桌及异常提示按 §2.4 通过。</li>
+<li><input disabled="" type="checkbox"> 原桌优先补位、续局计时内禁入、有效操作清零、3 局提醒和 5 局结清后请离已逐席核对。无误踢、错误占座或请离后自动下注。</li>
 <li><input disabled="" type="checkbox"> 算分、重连和后台三项证据可按局相互核实。无未解决的错账、重复下注或续局、残留占用、提前泄牌、越权和核心流程阻断。</li>
 </ul>
 <p><strong>上线后处置建议</strong>　首批按场次抽查开局、结清、续局和费用凭据。发现错账、重复下注、提前泄牌或越权时，暂停受影响场次的新开局和自动续局，保留原局恢复与查账。对在途操作先查原单，按原配置复核、补记或冲正。恢复配置时发布新版本，复验通过后再开放。</p>

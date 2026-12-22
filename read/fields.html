@@ -1,6 +1,6 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>接入字段核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水接入字段核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-大厅入口">1 大厅入口</a><a href="#2-系统房">2 系统房</a><a href="#3-配置与发布">3 配置与发布</a><a href="#4-下注与预留">4 下注与预留</a><a href="#5-对局记录">5 对局记录</a><a href="#6-结算与流水">6 结算与流水</a><a href="#7-战绩与权限">7 战绩与权限</a><a href="#8-统计字段">8 统计字段</a><a href="#9-联调样例">9 联调样例</a><a href="#10-确认清单">10 确认清单</a><h3>全部资料</h3><a href="../admin/index.html">打开后台原型 ↗</a><a href="consistency.html">文档复核与勘误</a><a href="cases.html">后台 24 个验收场景校验记录</a><a href="statscheck.html">运营统计校验记录</a><a href="audit.html">后台注单列表校验记录</a><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a class="current" href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　运营统计与 24 个后台验收场景　2026-12-22　/　接入字段核对表</div><h1 id="tzpoker-十三水接入字段核对表">TZPoker 十三水接入字段核对表</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>接入字段核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水接入字段核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-大厅入口">1 大厅入口</a><a href="#2-系统房">2 系统房</a><a href="#3-配置与发布">3 配置与发布</a><a href="#4-下注与预留">4 下注与预留</a><a href="#5-对局记录">5 对局记录</a><a href="#6-结算与流水">6 结算与流水</a><a href="#7-战绩与权限">7 战绩与权限</a><a href="#8-统计字段">8 统计字段</a><a href="#9-联调样例">9 联调样例</a><a href="#10-确认清单">10 确认清单</a><h3>全部资料</h3><a href="../admin/index.html">打开后台原型 ↗</a><a href="pending.html">待确认与联调清单</a><a href="consistency.html">文档复核与勘误</a><a href="cases.html">后台 24 个验收场景校验记录</a><a href="statscheck.html">运营统计校验记录</a><a href="audit.html">后台注单列表校验记录</a><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a class="current" href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　原桌优先与连续未操作规则　2026-12-22　/　接入字段核对表</div><h1 id="tzpoker-十三水接入字段核对表">TZPoker 十三水接入字段核对表</h1>
 <p><strong>注单修订（2026-12-22）</strong>　按 H5 V1.3.3 完整版 PRD §4.6.4 确定生成时点与金额。见 <a href="#43-%E6%B3%A8%E5%8D%95%E9%87%91%E9%A2%9D%E4%B8%8E%E7%8A%B6%E6%80%81">§4.3 注单金额与状态</a> 和 §9 报文。正式场次、平台字段映射及回执待核。</p>
-<p><strong>第 9 项　界面对照 <a href="../play/index.html">H5 核心交互原型 V1.3.3</a> 和<a href="prd.html">完整版 PRD</a></strong>　核对日 2026-12-22。H5 V1.3.3 随机发牌与策略推荐版（玩家版 <code>aac82bf4cf19</code>、测试演示版 <code>9cd79c35d656</code>，均为 SHA-256 前 12 位）。建议 2027 年 1 月 19 日完成字段核对，供 1 月 20 日大厅与后台接入使用。</p>
+<p><strong>第 9 项　界面对照 <a href="../play/index.html">H5 核心交互原型 V1.3.3</a> 和<a href="prd.html">完整版 PRD</a></strong>　核对日 2026-12-22。H5 V1.3.3 原桌优先与未操作提醒版（玩家版 <code>a4da4795b43e</code>、测试演示版 <code>c92368968160</code>，均为 SHA-256 前 12 位）。建议 2027 年 1 月 19 日完成字段核对，供 1 月 20 日大厅与后台接入使用。</p>
 <p><a href="prd.html#453-%E6%8A%95%E6%B3%A8%E8%AE%B0%E5%BD%95%E8%AF%A6%E6%83%85%E4%B8%8E%E6%9C%AC%E4%BA%BA%E6%B3%A8%E5%8D%95">投注详情 §4.5.3</a> · <a href="examples.html#73-%E9%80%90%E5%B8%AD%E6%B3%A8%E5%8D%95%E9%A2%84%E6%9C%9F">逐席金额 §7.3</a> · <a href="acceptance.html#39-%E6%B3%A8%E5%8D%95%E4%B8%8E%E6%8A%95%E6%B3%A8%E8%AF%A6%E6%83%85%E5%A4%8D%E9%AA%8C">验收分支 §3.9</a></p>
 <p><strong>签收状态</strong>　五档正式参数和 19 项业务字段映射待补，另有 1 项本地场景隔离待验，6 项业务输入待确认，3 项待联调。下表列出本次同步涉及的接口和验收项。原型使用本地模拟数据，正式平台回执、权限和签收均待验证。</p>
 <div class="scroll"><table>
@@ -38,7 +38,7 @@
 </tr>
 </tbody></table></div>
 <p><strong>竖屏 H5</strong>　发牌后可切换至多三套普通摆法，预览不保存草稿。锁牌、公开比牌和结算都在同一张桌、同一组座位上更新。玩家主动点击后才展开明细。接口检查见 <a href="#54-%E6%91%86%E7%89%8C%E6%96%B9%E6%A1%88%E4%B8%8E%E8%8D%89%E7%A8%BF">方案与锁牌</a>、<a href="#55-%E5%8E%9F%E5%BA%A7%E6%8F%AD%E7%89%8C%E4%B8%8E%E7%BB%93%E7%AE%97">原座揭牌与结算</a> 和 <a href="#98-%E7%AB%96%E5%B1%8F-h5-%E8%81%94%E8%B0%83">H5 联调</a>。</p>
-<p><strong>现行规则</strong>　首次入座须点准备。<strong>正常结算后，在线留在原桌就自动开始下一局，无需再点准备。</strong> 换桌、离桌均停止原桌续局，新到者须先准备。每桌至少两人，所有在座者通过同版校验后开始计时。首次建议 3 秒，续局建议留 5 秒供换桌或离桌，两段不叠加。到点固定名单，按新局人数逐席核对并独立预留。</p>
+<p><strong>现行规则</strong>　首次入座须点准备。<strong>正常结算后，在线留在原桌就自动开始下一局，无需再点准备。</strong> 换桌、离桌均停止原桌续局，新到者须先准备。每桌至少两人，所有在座者通过同版校验后开始计时。首次 3 秒，续局留 5 秒供换桌或离桌，两段不叠加。到点固定名单，按新局人数逐席核对并独立预留。</p>
 <p><strong>比牌与积分</strong>　2、3、4 人分别比较 1、3、6 组。两人和三人可以打枪，全垒打仅限四人全为普通牌且一人打枪其余三家。每人汇总所有对手的得失后，按开局快照的场次抽水率对个人费前正净赢计费一次，净输或持平不收。战绩和账户实记均看费后结果。</p>
 <p><strong>场次抽水</strong>　后台分场次发布，默认 5.00%，范围 0.00% 至 100.00%。费率版本独立于玩法版本。除特别标注外，文中算例按 500 基点复算。实际查询以各局快照为准。详见 §3.4 和 §9.9。</p>
 <p><strong>优先核对</strong>　<a href="#23-%E7%95%99%E6%A1%8C%E8%87%AA%E5%8A%A8%E7%BB%AD%E5%B1%80%E4%B8%8E%E9%80%80%E5%87%BA">留桌续局及换桌</a> · <a href="#96-%E5%8E%9F%E6%A1%8C%E8%BF%9E%E7%BB%AD%E4%B8%A4%E5%B1%80%E4%B8%8E%E9%80%80%E5%87%BA%E9%AA%8C%E6%94%B6">前后两局的记录与退出验收</a> · <a href="#97-%E8%A1%A5%E5%85%85%E7%89%8C%E9%9D%A2%E4%B8%8E%E7%AD%89%E5%BE%85%E7%95%8C%E9%9D%A2">补充牌面</a> · <a href="#101-%E6%AD%A3%E5%BC%8F%E5%8F%82%E6%95%B0%E5%9B%9E%E5%A1%AB">待确认参数</a></p>
@@ -234,7 +234,7 @@
 <td><code>room_status</code>、<code>has_vacancy</code>、<code>can_join</code></td>
 <td>枚举、布尔、布尔，必填</td>
 <td>配置及实时座位 → 大厅</td>
-<td>区分开放、物理空位和当前可加入。名单锁定后即使有空位也不能中途补人。关房后已开局者仍可恢复</td>
+<td>区分开放、物理空位和当前可加入。续局计时开始或首局名单锁定后即使有空位也不能中途补人。关房后已开局者仍可恢复</td>
 </tr>
 <tr>
 <td><code>table_id</code>、<code>seat_id</code>、<code>join_id</code></td>
@@ -264,7 +264,7 @@
 <td><code>start_countdown_id</code>、<code>start_countdown_at</code>、<code>start_countdown_ends_at</code></td>
 <td>文本、时间，计时期间必填</td>
 <td>房间服务 → 客户端</td>
-<td>服务端绑定桌、开局方式、名单、玩法版本与费率版本。首次建议 3 秒，续局建议 5 秒，只选一段。重启时换标识、重算截止，旧任务失效。与 60 秒摆牌时钟分开</td>
+<td>服务端绑定桌、开局方式、名单、玩法版本与费率版本。首次 3 秒，续局 5 秒，只选一段。重启时换标识、重算截止，旧任务失效。与 60 秒摆牌时钟分开</td>
 </tr>
 <tr>
 <td><code>eligible</code>、<code>block_reason</code></td>
@@ -339,7 +339,7 @@
 <tr>
 <td>2 至 4 人全部就绪且条件满足</td>
 <td>开始一次服务端计时</td>
-<td>首次准备显示预计人数和预留。自动续局以服务端截止时刻执行，正常结清不展示常规倒计时。全员首次准备建议 3 秒，含原桌自动续局者建议 5 秒。计时期间不提前预留或生成正式局号</td>
+<td>首次准备显示预计人数和预留。自动续局以服务端截止时刻执行，正常结清不展示常规倒计时。全员首次准备后计时 3 秒，含原桌自动续局者时计时 5 秒。计时期间不提前预留或生成正式局号</td>
 </tr>
 <tr>
 <td>锁定前取消手动准备</td>
@@ -347,7 +347,7 @@
 <td>取消有效，立即停表。本人再次准备且全桌达标后从完整时长开始</td>
 </tr>
 <tr>
-<td>锁定前加入、离座、换人</td>
+<td>首局锁定前加入、续局计时前补位或锁定前离座</td>
 <td>更新名单版本</td>
 <td>撤销旧计时，清全桌准备并重算门槛、预留及差额。原桌留桌者自动复核，其余在座者重新手动准备。人数相同但换人也照此处理</td>
 </tr>
@@ -496,6 +496,42 @@
 <td>读取当前场次、玩法版本、预计名单和实时可用分。差额为正时取消旧计时，保留席位，禁止自动剔除或降人数开局。其他席只见“有其他玩家积分不足，暂停续局”</td>
 </tr>
 </tbody></table></div>
+<p><strong>续局候补与连续未操作字段</strong>　以下是现有名单、留桌退出与草稿锁牌三项映射的补充。字段名供接入核对，真实接口待签收。</p>
+<p>原桌留座者优先。续局计时前，同场次候补按排队顺序先于新匹配者补空位，须本人手动准备。至少 2 人且全员符合条件即开始计时，不等满桌。扩桌若会导致原玩家积分不足，放弃该次扩桌。续局计时中不再加人，实际减员后重验并重新计满 5 秒。按玩家本次入座统计正常结清的连续未操作局数。服务端接受有效摆牌变更、主动确认普通牌或确认报到，任一项即可清零。只查看或切换方案、系统代摆本身均不算操作。连续 3 局提醒，连续 5 局先结清再请离，离桌或换桌重置。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>建议字段</th>
+<th>单位及生效边界</th>
+<th>联调校验</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>join_id</code>、<code>queue_seq</code>、<code>candidate_source</code></td>
+<td>沿用原入座标识、同场服务端顺序号、来源（留桌 / 候补 / 新匹配）</td>
+<td>重连沿用原标识，离桌换桌重建。候补无席位占用，不记录自动准备。续局计时中 can_join 为否</td>
+</tr>
+<tr>
+<td><code>fill_result</code>、<code>roster_version</code></td>
+<td>计时前记录补位结果和相应名单版本</td>
+<td>区分已加入、未准备、时窗关闭、扩桌后不足。拒绝申请不得重启原局计时，不泄露他人差额</td>
+</tr>
+<tr>
+<td><code>has_valid_action</code>、<code>last_action_at</code></td>
+<td>本人当局有效操作标记与最后接受时间，未发生时为 false 和空</td>
+<td>成功改变牌面或确认普通牌、报到才置真。重复提交幂等，重连沿用。手动改牌后超时代摆仍有操作</td>
+</tr>
+<tr>
+<td><code>idle_streak</code>、<code>idle_event</code>、<code>idle_round_id</code></td>
+<td>入座会话内按正常结清局去重，记录计数、提醒或请离及来源局</td>
+<td>3 提醒、5 请离。清桌之前记录 5 的事件，离桌后重置。计数仅本人及授权查证可见</td>
+</tr>
+<tr>
+<td><code>exit_reason</code>、<code>exit_result</code></td>
+<td>系统请离标记 idle_limit，与自愿离桌、换桌区分</td>
+<td>同一席位和来源局只执行一次，保留本局注单和实记，不给本人续注。桌上其余玩家仍可正常续局</td>
+</tr>
+</tbody></table></div>
 <p><strong>原桌结算与计时</strong></p>
 <ul>
 <li>正常结清后展示各席费后实记，无底部结算板、常规续局倒计时、下局预留区或三按钮排。自动续局满足条件后开始 5 秒退出窗口。点本人头像可在明细换桌，原型约 2.8 秒收牌后桌面也可换桌。顶部“大厅”可退出。收牌不重新计时。</li>
@@ -525,13 +561,13 @@
 </tr>
 <tr>
 <td><code>start_countdown_seconds</code></td>
-<td>建议 3 秒</td>
+<td>3 秒</td>
 <td>首次全员明确准备后使用。计时中名单、准备或规则失效立即停表</td>
 </tr>
 <tr>
 <td><code>auto_continue_enabled</code>、<code>continue_countdown_seconds</code></td>
-<td>本版开启，建议 5 秒</td>
-<td>原桌自动续局单独使用退出窗口。两种开局时长均须为正整数，随规则版本发布，正式秒数待确认。任何一局只使用一种开局倒计时，与摆牌时长无关</td>
+<td>本版开启，5 秒</td>
+<td>原桌自动续局单独使用退出窗口。两种开局时长均须为正整数，随规则版本发布，本版时长已确认。任何一局只使用一种开局倒计时，与摆牌时长无关</td>
 </tr>
 <tr>
 <td><code>player_count</code>、<code>pair_count</code></td>
@@ -1849,7 +1885,7 @@
 <tr>
 <td><code>switch_table_count</code>、<code>leave_table_count</code></td>
 <td>已受理并完成原桌退出的换桌、离桌人次</td>
-<td>按 <code>exited_at</code> 和实际退出的原 <code>join_id</code> 去重，区分退出原因。换桌只记一种，另按 <code>target_join_id</code> 判断换桌匹配成功。重复点击、被拒或超时未明不重复统计</td>
+<td>按 <code>exited_at</code> 和实际退出的原 <code>join_id</code> 去重，区分退出原因。系统请离按 idle_limit 单列，排除主动离桌及换桌计数。换桌只记一种，另按 <code>target_join_id</code> 判断换桌匹配成功。重复点击、被拒或超时未明不重复统计</td>
 </tr>
 <tr>
 <td><code>bet_count</code></td>
@@ -3036,11 +3072,11 @@
 <td>剩一人无开局计时。新到者未准备时继续等候，新到者准备后原席自动、本人手动，按两人重新给足 5 秒</td>
 </tr>
 <tr>
-<td>计时中新到一人、同人数换人或有人取消准备</td>
-<td>旧计时作废。名单变化清旧准备、重算全桌预留，校验留桌者，新人手动准备。仅取消准备时本人未重新准备不得开局</td>
+<td>续局计时中新到一人、有人退出或取消准备</td>
+<td>新申请只候补或转其他桌，不改本轮计时或名单。实际减员废止计时并重验，重新满足条件再给足 5 秒。仅取消准备时保留其他有效准备</td>
 </tr>
 <tr>
-<td>上局输分后不足或临时改为更多人</td>
+<td>原三席上局输分后不足</td>
 <td>例如 p = 1、M = 10，三人续局需每席 52。任一席可用 51.99 时差 0.01，不能启动。不得沿用上局余额或静默缩为两人</td>
 </tr>
 <tr>
@@ -3314,7 +3350,7 @@
 <tr>
 <td>Q3</td>
 <td>游戏、客户端</td>
-<td>首次 3 秒与续局 5 秒建议值、自动准备来源、退出与名单锁定先后、摆牌统一截止、编辑版本、重连恢复、四种实际锁牌方式、方案选择和草稿分离、跳过动画与同桌授权时序</td>
+<td>首次 3 秒、续局 5 秒、摆牌 60 秒的实际时序及未操作计数、自动准备来源、退出与名单锁定先后、摆牌统一截止、编辑版本、重连恢复、四种实际锁牌方式、方案选择和草稿分离、跳过动画与同桌授权时序</td>
 <td>待填接口与边界记录</td>
 <td>待联调</td>
 </tr>
@@ -3328,7 +3364,7 @@
 <tr>
 <td>Q5</td>
 <td>大厅、运营</td>
-<td>玩法入口、五档正式编码与开放状态、至尊厅参数、匹配次序与人数变动重验、离线保座时限与换桌失败提示</td>
+<td>玩法入口、五档正式编码与开放状态、至尊厅参数、场次匹配次序与人数变动重验（同桌原席优先已定）、离线保座时限与换桌失败提示</td>
 <td>待填正式配置</td>
 <td>待确认</td>
 </tr>
@@ -3457,7 +3493,7 @@
 </tr>
 <tr>
 <td>名单与倒计时</td>
-<td><code>roster_version</code>、<code>start_countdown_id</code>、<code>start_countdown_ends_at</code>、<code>locked_seat_ids</code></td>
+<td><code>roster_version</code>、<code>start_countdown_id</code>、<code>start_countdown_ends_at</code>、<code>locked_seat_ids</code>、<code>candidate_source</code>、<code>queue_seq</code>、<code>fill_result</code></td>
 <td>待填</td>
 <td>待填</td>
 <td>待填</td>
@@ -3473,7 +3509,7 @@
 </tr>
 <tr>
 <td>留桌与退出</td>
-<td><code>start_mode</code>、<code>previous_round_id</code>、<code>continuation_id</code>、<code>ready_source</code>、<code>exit_request_id</code>、<code>exit_result</code>、<code>entry_required_points</code>、<code>available_points</code>、<code>shortfall_points</code>、<code>block_reason</code></td>
+<td><code>start_mode</code>、<code>previous_round_id</code>、<code>continuation_id</code>、<code>ready_source</code>、<code>exit_request_id</code>、<code>exit_result</code>、<code>entry_required_points</code>、<code>available_points</code>、<code>shortfall_points</code>、<code>block_reason</code>、<code>join_id</code>、<code>idle_streak</code>、<code>idle_event</code>、<code>idle_round_id</code>、<code>exit_reason</code></td>
 <td>待填</td>
 <td>待填</td>
 <td>待填</td>
@@ -3497,7 +3533,7 @@
 </tr>
 <tr>
 <td>方案、草稿与锁牌</td>
-<td><code>deal_order</code>、<code>draft_version</code>、<code>submitted_rows</code>、<code>lock_request_id</code>、<code>lock_method</code></td>
+<td><code>deal_order</code>、<code>draft_version</code>、<code>submitted_rows</code>、<code>lock_request_id</code>、<code>lock_method</code>、<code>has_valid_action</code>、<code>last_action_at</code></td>
 <td>待填</td>
 <td>待填</td>
 <td>待填</td>

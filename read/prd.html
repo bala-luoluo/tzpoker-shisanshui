@@ -1,46 +1,8 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>完整版 PRD · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"><style>
-
-.go-toc{color:#ffde9c}
-aside{flex-basis:265px;padding:22px 15px 38px 0;scrollbar-width:thin}
-.outline summary{display:flex;align-items:center;cursor:pointer;list-style:none;border-radius:6px}
-.outline summary::-webkit-details-marker{display:none}
-.outline summary:after{content:"";margin:0 11px 0 auto;width:6px;height:6px;flex:none;border:solid #7087a4;border-width:0 1.5px 1.5px 0;transform:rotate(-45deg)}
-.outline details[open]>summary:after{transform:rotate(45deg)}
-.outline summary:hover,.mod[open]>summary{background:#edf4ff;color:#104684}
-.outline summary:focus-visible{outline:2px solid #4583c3}
-.outline .active{color:#0d519e;background:#e8f2ff;font-weight:650}
-.branch>div,.features{border-left:1px solid var(--line);padding-left:7px;margin:2px 0 4px 13px}
-.branch>div a,.points a{font-size:13px;line-height:1.55}
-.mod summary{font-size:14px;font-weight:550;min-height:36px;padding:4px 0 4px 6px;gap:8px}
-.mod summary span{background:#eaf1fb;color:#26558e;padding:2px 5px;border-radius:4px;font:600 12px/1.4 system-ui}
-.mod[open] summary span{background:#235699;color:white}
-.routes{display:flex;gap:6px;margin:6px 0 3px 4px;flex-wrap:wrap}
-.routes a{display:inline-block;font-size:12px;color:#1c579f;padding:4px 5px;background:#f3f7fc;border-radius:4px}
-.points{margin:2px 0 8px 4px}
-.inpage>a,.inpage .points a{display:block;padding:4px 0;width:fit-content}
-.inpage .features{max-width:650px;margin:4px 0 10px 6px;padding-left:12px}
-.inpage summary{font-size:16px;min-height:44px;padding-left:10px}
-.inpage .mod{border-bottom:1px solid #e8edf5}
-.inpage .points,.inpage .routes{margin-left:10px}
-.inpage .points a,.inpage .routes a{font-size:14px;padding:6px 8px}
-.inpage .routes{margin-top:10px}
-@media(max-width:550px){nav{gap:11px}nav a:nth-child(3){display:inline}nav a:nth-child(4){display:none}.inpage .features{padding-left:6px;margin-left:2px}}
-@media(max-width:370px){nav a:nth-child(2){display:none}}
-@media(max-width:335px){nav a:nth-child(3){display:none}}
-@media print{.inpage details>*{display:block}}
-
-.inpage .branch summary a{padding:6px 0}
-.inpage .branch>div a{font-size:15px;display:block;width:fit-content;padding:5px 0}
-.inpage .branch>div{padding-left:14px}
-.inpage{max-width:675px}
-.inpage .branch summary{padding-left:0}
-.inpage .branch summary:after{margin-right:20px}
-
-</style></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a class="go-toc" href="#目录">目录</a><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水玩法产品需求文档-完整版.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><div class="outline"><a href="#目录">目录</a><a href="#1-修订追踪表">§1 修订追踪表</a><a href="#2-背景与目标">§2 背景与目标</a><a href="#3-功能清单">§3 功能清单</a><div class="features"><details class="mod"><summary><span>P1</span>大厅与系统房</summary><div class="routes"><a href="#41-p1-大厅与系统房">功能规格</a><a href="#51-p1-大厅与系统房">流程图</a><a href="#71-p1-游戏大厅选房与准备">页面交互</a></div><div class="points"><a href="#411-进退桌与再入场">4.1.1 进退桌与再入场</a><a href="#412-大厅场次与快速开始">4.1.2 大厅场次与快速开始</a><a href="#413-大厅工具与平台入口">4.1.3 大厅工具与平台入口</a><a href="#414-游戏下注与开局确认">4.1.4 游戏下注与开局确认</a><a href="#415-原桌自动续局">4.1.5 原桌自动续局</a><a href="#416-随机洗牌与手牌分配">4.1.6 随机洗牌与手牌分配</a><a href="#781-人数空位与等待">7.8.1 人数、空位与等待</a><a href="#784-留桌自动续局">7.8.4 留桌自动续局</a></div></details><details class="mod"><summary><span>P2</span>牌桌与摆牌</summary><div class="routes"><a href="#42-p2-牌桌与摆牌">功能规格</a><a href="#52-p2-牌桌与摆牌">流程图</a><a href="#72-p2-牌桌与摆牌">页面交互</a></div><div class="points"><a href="#操作与反馈">操作与反馈</a><a href="#421-普通牌型与同型比较">4.2.1 普通牌型与同型比较</a><a href="#422-跨墩校验与倒水">4.2.2 跨墩校验与倒水</a><a href="#423-草稿截止与重连">4.2.3 草稿、截止与重连</a><a href="#424-推荐与代摆">4.2.4 推荐与代摆</a><a href="#425-断线与恢复">4.2.5 断线与恢复</a><a href="#426-自动摆牌与超时锁牌">4.2.6 自动摆牌与超时锁牌</a><a href="#63-本人从编辑到锁牌">6.3 本人从编辑到锁牌</a><a href="#782-推荐方案三同花与手动摆牌">7.8.2 推荐方案、三同花与手动摆牌</a><a href="#791-选方案与手动操作">7.9.1 选方案与手动操作</a></div></details><details class="mod"><summary><span>P3</span>特殊牌报到</summary><div class="routes"><a href="#43-p3-特殊牌报到">功能规格</a><a href="#53-p3-特殊牌报到">流程图</a><a href="#73-p3-特殊牌确认窗">页面交互</a></div><div class="points"><a href="#431-识别和优先级">4.3.1 识别和优先级</a><a href="#432-报到窗口与选择">4.3.2 报到窗口与选择</a><a href="#782-推荐方案三同花与手动摆牌">7.8.2 推荐方案、三同花与手动摆牌</a><a href="#951-特殊牌正例与边界">9.5.1 特殊牌正例与边界</a></div></details><details class="mod"><summary><span>P4</span>比牌与结算</summary><div class="routes"><a href="#44-p4-比牌与结算">功能规格</a><a href="#54-p4-比牌与结算">流程图</a><a href="#74-p4-比牌明细与结算">页面交互</a></div><div class="points"><a href="#441-普通牌的额外加水">4.4.1 普通牌的额外加水</a><a href="#442-打枪全垒打与换算">4.4.2 打枪、全垒打与换算</a><a href="#443-四人牌局复算">4.4.3 四人牌局复算</a><a href="#444-结算核对">4.4.4 结算核对</a><a href="#445-待结算复核与作废">4.4.5 待结算、复核与作废</a><a href="#446-揭牌明细与返回">4.4.6 揭牌、明细与返回</a><a href="#447-结算与积分入账">4.4.7 结算与积分入账</a><a href="#448-结算复核触发条件与业务流程">4.4.8 结算复核触发条件与业务流程</a><a href="#64-下注和结算状态">6.4 下注和结算状态</a><a href="#792-锁牌比牌和桌内结清">7.9.2 锁牌、比牌和桌内结清</a><a href="#797-打枪全垒打与费后飘分">7.9.7 打枪、全垒打与费后飘分</a><a href="#99-全部比牌结果与结算核对">9.9 全部比牌结果与结算核对</a></div></details><details class="mod"><summary><span>P5</span>个人战绩</summary><div class="routes"><a href="#45-p5-个人战绩">功能规格</a><a href="#55-p5-个人战绩">流程图</a><a href="#75-p5-战绩列表与详情">页面交互</a></div><div class="points"><a href="#451-大厅记录与个人战绩">4.5.1 大厅记录与个人战绩</a><a href="#452-下注与结算在三个入口的显示">4.5.2 下注与结算在三个入口的显示</a><a href="#453-投注记录详情与本人注单">4.5.3 投注记录详情与本人注单</a><a href="#464-下注笔数与金额统计">4.6.4 下注笔数与金额统计</a><a href="#64-下注和结算状态">6.4 下注和结算状态</a></div></details><details class="mod"><summary><span>P6</span>后台配置与统计</summary><div class="routes"><a href="#46-p6-后台配置与统计">功能规格</a><a href="#56-p6-后台配置与统计">流程图</a><a href="#76-p6-配置和查局页面">页面交互</a></div><div class="points"><a href="#461-房间配置与积分预留">4.6.1 房间配置与积分预留</a><a href="#462-查局对账与统计">4.6.2 查局、对账与统计</a><a href="#463-统计指标与核算">4.6.3 统计指标与核算</a><a href="#464-下注笔数与金额统计">4.6.4 下注笔数与金额统计</a><a href="#465-分场次抽水设置">4.6.5 分场次抽水设置</a><a href="#466-牌局查询与动态数据更新规则">4.6.6 牌局查询与动态数据更新规则</a><a href="#467-结算复核后台控制规则">4.6.7 结算复核后台控制规则</a><a href="#468-牌局列表与开局异常记录">4.6.8 牌局列表与开局异常记录</a><a href="#469-注单列表查询与业务规则">4.6.9 注单列表查询与业务规则</a><a href="#4610-运营统计口径与动态数据更新规则">4.6.10 运营统计口径与动态数据更新规则</a><a href="#4611-后台验收场景与模拟数据规则">4.6.11 后台验收场景与模拟数据规则</a><a href="#761-注单列表与单笔详情">7.6.1 注单列表与单笔详情</a><a href="#762-运营统计页面">7.6.2 运营统计页面</a><a href="#763-验收场景交互说明">7.6.3 验收场景交互说明</a><a href="#794-运营端费率变更演示">7.9.4 运营端费率变更演示</a><a href="#a7-后台权限与业务记录">A7 后台权限与业务记录</a></div></details></div><details class="branch"><summary><a href="#4-功能细节规格">§4 功能细节规格</a></summary><div><details class="branch"><summary><a href="#41-p1-大厅与系统房">4.1 P1 大厅与系统房</a></summary><div><a href="#411-进退桌与再入场">4.1.1 进退桌与再入场</a><a href="#412-大厅场次与快速开始">4.1.2 大厅场次与快速开始</a><a href="#413-大厅工具与平台入口">4.1.3 大厅工具与平台入口</a><a href="#414-游戏下注与开局确认">4.1.4 游戏下注与开局确认</a><a href="#415-原桌自动续局">4.1.5 原桌自动续局</a><a href="#416-随机洗牌与手牌分配">4.1.6 随机洗牌与手牌分配</a></div></details><details class="branch"><summary><a href="#42-p2-牌桌与摆牌">4.2 P2 牌桌与摆牌</a></summary><div><a href="#操作与反馈">操作与反馈</a><a href="#421-普通牌型与同型比较">4.2.1 普通牌型与同型比较</a><a href="#422-跨墩校验与倒水">4.2.2 跨墩校验与倒水</a><a href="#423-草稿截止与重连">4.2.3 草稿、截止与重连</a><a href="#424-推荐与代摆">4.2.4 推荐与代摆</a><a href="#425-断线与恢复">4.2.5 断线与恢复</a><a href="#426-自动摆牌与超时锁牌">4.2.6 自动摆牌与超时锁牌</a></div></details><details class="branch"><summary><a href="#43-p3-特殊牌报到">4.3 P3 特殊牌报到</a></summary><div><a href="#431-识别和优先级">4.3.1 识别和优先级</a><a href="#432-报到窗口与选择">4.3.2 报到窗口与选择</a></div></details><details class="branch"><summary><a href="#44-p4-比牌与结算">4.4 P4 比牌与结算</a></summary><div><a href="#441-普通牌的额外加水">4.4.1 普通牌的额外加水</a><a href="#442-打枪全垒打与换算">4.4.2 打枪、全垒打与换算</a><a href="#443-四人牌局复算">4.4.3 四人牌局复算</a><a href="#444-结算核对">4.4.4 结算核对</a><a href="#445-待结算复核与作废">4.4.5 待结算、复核与作废</a><a href="#446-揭牌明细与返回">4.4.6 揭牌、明细与返回</a><a href="#447-结算与积分入账">4.4.7 结算与积分入账</a><a href="#448-结算复核触发条件与业务流程">4.4.8 结算复核触发条件与业务流程</a></div></details><details class="branch"><summary><a href="#45-p5-个人战绩">4.5 P5 个人战绩</a></summary><div><a href="#451-大厅记录与个人战绩">4.5.1 大厅记录与个人战绩</a><a href="#452-下注与结算在三个入口的显示">4.5.2 下注与结算在三个入口的显示</a><a href="#453-投注记录详情与本人注单">4.5.3 投注记录详情与本人注单</a></div></details><details class="branch"><summary><a href="#46-p6-后台配置与统计">4.6 P6 后台配置与统计</a></summary><div><a href="#461-房间配置与积分预留">4.6.1 房间配置与积分预留</a><a href="#462-查局对账与统计">4.6.2 查局、对账与统计</a><a href="#463-统计指标与核算">4.6.3 统计指标与核算</a><a href="#464-下注笔数与金额统计">4.6.4 下注笔数与金额统计</a><a href="#465-分场次抽水设置">4.6.5 分场次抽水设置</a><a href="#466-牌局查询与动态数据更新规则">4.6.6 牌局查询与动态数据更新规则</a><a href="#467-结算复核后台控制规则">4.6.7 结算复核后台控制规则</a><a href="#468-牌局列表与开局异常记录">4.6.8 牌局列表与开局异常记录</a><a href="#469-注单列表查询与业务规则">4.6.9 注单列表查询与业务规则</a><a href="#4610-运营统计口径与动态数据更新规则">4.6.10 运营统计口径与动态数据更新规则</a><details class="branch"><summary><a href="#4611-后台验收场景与模拟数据规则">4.6.11 后台验收场景与模拟数据规则</a></summary><div><a href="#46111-功能定位">4.6.11.1 功能定位</a><a href="#46112-运营统计4-项">4.6.11.2 运营统计（4 项）</a><a href="#46113-资金与对账7-项">4.6.11.3 资金与对账（7 项）</a><a href="#46114-开局与规则8-项">4.6.11.4 开局与规则（8 项）</a><a href="#46115-报表与查局5-项">4.6.11.5 报表与查局（5 项）</a><a href="#46116-模拟数据初始化与重置">4.6.11.6 模拟数据初始化与重置</a><a href="#46117-环境隔离及权限控制">4.6.11.7 环境隔离及权限控制</a></div></details></div></details></div></details><details class="branch"><summary><a href="#5-功能流程图">§5 功能流程图</a></summary><div><a href="#51-p1-大厅与系统房">5.1 P1 大厅与系统房</a><a href="#52-p2-牌桌与摆牌">5.2 P2 牌桌与摆牌</a><a href="#53-p3-特殊牌报到">5.3 P3 特殊牌报到</a><a href="#54-p4-比牌与结算">5.4 P4 比牌与结算</a><a href="#55-p5-个人战绩">5.5 P5 个人战绩</a><a href="#56-p6-后台配置与统计">5.6 P6 后台配置与统计</a></div></details><details class="branch"><summary><a href="#6-功能结构与牌局状态">§6 功能结构与牌局状态</a></summary><div><a href="#61-页面与职责">6.1 页面与职责</a><a href="#62-牌局状态与续局">6.2 牌局状态与续局</a><a href="#63-本人从编辑到锁牌">6.3 本人从编辑到锁牌</a><a href="#64-下注和结算状态">6.4 下注和结算状态</a></div></details><details class="branch"><summary><a href="#7-页面设计与交互">§7 页面设计与交互</a></summary><div><a href="#71-p1-游戏大厅选房与准备">7.1 P1 游戏大厅、选房与准备</a><a href="#72-p2-牌桌与摆牌">7.2 P2 牌桌与摆牌</a><a href="#73-p3-特殊牌确认窗">7.3 P3 特殊牌确认窗</a><a href="#74-p4-比牌明细与结算">7.4 P4 比牌明细与结算</a><a href="#75-p5-战绩列表与详情">7.5 P5 战绩列表与详情</a><details class="branch"><summary><a href="#76-p6-配置和查局页面">7.6 P6 配置和查局页面</a></summary><div><a href="#761-注单列表与单笔详情">7.6.1 注单列表与单笔详情</a><a href="#762-运营统计页面">7.6.2 运营统计页面</a><a href="#763-验收场景交互说明">7.6.3 验收场景交互说明</a></div></details><a href="#77-原型操作范围">7.7 原型操作范围</a><details class="branch"><summary><a href="#78-牌桌补充界面">7.8 牌桌补充界面</a></summary><div><a href="#781-人数空位与等待">7.8.1 人数、空位与等待</a><a href="#782-推荐方案三同花与手动摆牌">7.8.2 推荐方案、三同花与手动摆牌</a><a href="#783-揭牌与两张结算图">7.8.3 揭牌与两张结算图</a><a href="#784-留桌自动续局">7.8.4 留桌自动续局</a><a href="#785-牌桌参考图">7.8.5 牌桌参考图</a></div></details><details class="branch"><summary><a href="#79-竖屏-h5-牌桌">7.9 竖屏 H5 牌桌</a></summary><div><a href="#791-选方案与手动操作">7.9.1 选方案与手动操作</a><a href="#792-锁牌比牌和桌内结清">7.9.2 锁牌、比牌和桌内结清</a><a href="#793-实图走查">7.9.3 实图走查</a><a href="#794-运营端费率变更演示">7.9.4 运营端费率变更演示</a><a href="#795-录屏对照">7.9.5 录屏对照</a><a href="#796-v133-异常与恢复">7.9.6 V1.3.3 异常与恢复</a><a href="#797-打枪全垒打与费后飘分">7.9.7 打枪、全垒打与费后飘分</a></div></details></div></details><a href="#8-异常与边界处理">§8 异常与边界处理</a><details class="branch"><summary><a href="#9-验收清单">§9 验收清单</a></summary><div><a href="#91-功能验收">9.1 功能验收</a><a href="#92-非功能性验收">9.2 非功能性验收</a><details class="branch"><summary><a href="#93-异常验收">9.3 异常验收</a></summary><div><a href="#断线恢复验收矩阵">断线恢复验收矩阵</a></div></details><details class="branch"><summary><a href="#94-计分与边界专项验收">9.4 计分与边界专项验收</a></summary><div><a href="#补充交互及运营验收">补充交互及运营验收</a><a href="#下注结清与投注记录专项验收">下注、结清与投注记录专项验收</a><a href="#多人数费用和原桌续局专项验收">多人数、费用和原桌续局专项验收</a><a href="#竖屏-h5-专项验收">竖屏 H5 专项验收</a><a href="#后台抽水设置专项验收">后台抽水设置专项验收</a><a href="#摆牌与比牌结算联合验收">摆牌与比牌结算联合验收</a></div></details><details class="branch"><summary><a href="#95-可复算牌例">9.5 可复算牌例</a></summary><div><a href="#951-特殊牌正例与边界">9.5.1 特殊牌正例与边界</a><a href="#952-普通牌分类与同牌力代摆">9.5.2 普通牌分类与同牌力代摆</a><a href="#953-f-系列的四种奖励结果及中墩铁支">9.5.3 F 系列的四种奖励结果及中墩铁支</a><a href="#954-报到与普通牌混合">9.5.4 报到与普通牌混合</a><a href="#955-默认分值的高额牌局">9.5.5 默认分值的高额牌局</a><a href="#956-b-与-c-的平墩对照">9.5.6 B 与 C 的平墩对照</a><a href="#957-d-与-e-的代摆及截止边界">9.5.7 D 与 E 的代摆及截止边界</a><a href="#958-i-与-j-的全员报到">9.5.8 I 与 J 的全员报到</a></div></details><a href="#96-整局回归对照表">9.6 整局回归对照表</a><a href="#97-各局费用与实记核对">9.7 各局费用与实记核对</a><a href="#98-补充截图的牌局复算">9.8 补充截图的牌局复算</a><details class="branch"><summary><a href="#99-全部比牌结果与结算核对">9.9 全部比牌结果与结算核对</a></summary><div><a href="#991-人数与报到结构">9.9.1 人数与报到结构</a><a href="#992-普通对普通">9.9.2 普通对普通</a><a href="#993-涉及报到的组">9.9.3 涉及报到的组</a><a href="#994-逐局与逐席核对">9.9.4 逐局与逐席核对</a></div></details></div></details><details class="branch"><summary><a href="#附录-交付与评审依据">附录 交付与评审依据</a></summary><div><a href="#a1-需求分工建议">A1 需求分工（建议）</a><a href="#a2-使用角色">A2 使用角色</a><a href="#a3-数据交接与恢复">A3 数据交接与恢复</a><a href="#a4-非功能要求">A4 非功能要求</a><a href="#a5-规则确认表对照">A5 规则确认表对照</a><a href="#a6-玩家规则摘要">A6 玩家规则摘要</a><a href="#a7-后台权限与业务记录">A7 后台权限与业务记录</a><a href="#a8-审查项对应表">A8 审查项对应表</a><a href="#a9-业务评审与开房条件">A9 业务评审与开房条件</a><a href="#a10-名词">A10 名词</a><a href="#a11-资料定位与使用范围">A11 资料定位与使用范围</a><a href="#a12-补充截图与本稿规则差异">A12 补充截图与本稿规则差异</a></div></details></div><h3>全部资料</h3><a href="../admin/index.html">打开后台原型 ↗</a><a href="consistency.html">文档复核与勘误</a><a href="cases.html">后台 24 个验收场景校验记录</a><a href="statscheck.html">运营统计校验记录</a><a href="audit.html">后台注单列表校验记录</a><a class="current" href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　运营统计与 24 个后台验收场景　2026-12-22　/　完整版 PRD</div><h1 id="tzpoker-十三水玩法产品需求文档完整版">TZPoker 十三水玩法产品需求文档（完整版）</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>完整版 PRD · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水玩法产品需求文档-完整版.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#目录">目录</a><a href="#1-修订追踪表">§1 修订追踪表</a><a href="#2-背景与目标">§2 背景与目标</a><a href="#3-功能清单">§3 功能清单</a><a href="#4-功能细节规格">§4 功能细节规格</a><a href="#5-功能流程图">§5 功能流程图</a><a href="#6-功能结构与牌局状态">§6 功能结构与牌局状态</a><a href="#7-页面设计与交互">§7 页面设计与交互</a><a href="#8-异常与边界处理">§8 异常与边界处理</a><a href="#9-验收清单">§9 验收清单</a><a href="#附录-交付与评审依据">附录 交付与评审依据</a><h3>全部资料</h3><a href="../admin/index.html">打开后台原型 ↗</a><a href="pending.html">待确认与联调清单</a><a href="consistency.html">文档复核与勘误</a><a href="cases.html">后台 24 个验收场景校验记录</a><a href="statscheck.html">运营统计校验记录</a><a href="audit.html">后台注单列表校验记录</a><a class="current" href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　原桌优先与连续未操作规则　2026-12-22　/　完整版 PRD</div><h1 id="tzpoker-十三水玩法产品需求文档完整版">TZPoker 十三水玩法产品需求文档（完整版）</h1>
 <p><a href="#%E7%9B%AE%E5%BD%95">按功能查阅 P1–P6</a> · <a href="#426-%E8%87%AA%E5%8A%A8%E6%91%86%E7%89%8C%E4%B8%8E%E8%B6%85%E6%97%B6%E9%94%81%E7%89%8C">自动摆牌</a> · <a href="#424-%E6%8E%A8%E8%8D%90%E4%B8%8E%E4%BB%A3%E6%91%86">推荐与代摆</a> · <a href="#9-%E9%AA%8C%E6%94%B6%E6%B8%85%E5%8D%95">验收清单</a></p>
 <p><strong>运营后台</strong>　<a href="#4610-%E8%BF%90%E8%90%A5%E7%BB%9F%E8%AE%A1%E5%8F%A3%E5%BE%84%E4%B8%8E%E5%8A%A8%E6%80%81%E6%95%B0%E6%8D%AE%E6%9B%B4%E6%96%B0%E8%A7%84%E5%88%99">运营统计与动态更新</a> · <a href="#4611-%E5%90%8E%E5%8F%B0%E9%AA%8C%E6%94%B6%E5%9C%BA%E6%99%AF%E4%B8%8E%E6%A8%A1%E6%8B%9F%E6%95%B0%E6%8D%AE%E8%A7%84%E5%88%99">24 个验收场景</a> · <a href="#763-%E9%AA%8C%E6%94%B6%E5%9C%BA%E6%99%AF%E4%BA%A4%E4%BA%92%E8%AF%B4%E6%98%8E">场景操作与重置</a></p>
 <p><strong>核对入口</strong>　<a href="#464-%E4%B8%8B%E6%B3%A8%E7%AC%94%E6%95%B0%E4%B8%8E%E9%87%91%E9%A2%9D%E7%BB%9F%E8%AE%A1">生成注单与三项金额</a> · <a href="#453-%E6%8A%95%E6%B3%A8%E8%AE%B0%E5%BD%95%E8%AF%A6%E6%83%85%E4%B8%8E%E6%9C%AC%E4%BA%BA%E6%B3%A8%E5%8D%95">投注详情</a> · <a href="auto.html#2-%E7%B3%BB%E7%BB%9F%E6%80%8E%E6%A0%B7%E7%94%9F%E6%88%90%E4%B8%89%E5%88%97">SSS1 推荐算法</a> · <a href="#791-%E9%80%89%E6%96%B9%E6%A1%88%E4%B8%8E%E6%89%8B%E5%8A%A8%E6%93%8D%E4%BD%9C">三列牌面与实算</a></p>
-<p><strong>复测版本</strong>　以下为原型文件 SHA-256 前 12 位。玩家版 <code>aac82bf4cf19</code>、测试演示版 <code>9cd79c35d656</code>、后台验收场景版 <code>c56a3f1b5ac5</code>。查账可从<a href="fields.html#71-%E5%90%8C%E4%B8%80%E5%B1%80%E7%9A%84%E5%B1%95%E7%A4%BA%E5%AD%97%E6%AE%B5">同局展示字段</a>进入<a href="examples.html#73-%E9%80%90%E5%B8%AD%E6%B3%A8%E5%8D%95%E9%A2%84%E6%9C%9F">逐席注单预期</a>核对。</p>
+<p><strong>复测版本</strong>　以下为原型文件 SHA-256 前 12 位。玩家版 <code>a4da4795b43e</code>、测试演示版 <code>c92368968160</code>、后台验收场景版 <code>c56a3f1b5ac5</code>。查账可从<a href="fields.html#71-%E5%90%8C%E4%B8%80%E5%B1%80%E7%9A%84%E5%B1%95%E7%A4%BA%E5%AD%97%E6%AE%B5">同局展示字段</a>进入<a href="examples.html#73-%E9%80%90%E5%B8%AD%E6%B3%A8%E5%8D%95%E9%A2%84%E6%9C%9F">逐席注单预期</a>核对。</p>
 <p><strong>竖屏 H5 · 2 至 4 人系统房 · 评审稿 · 对应原型 V1.3.3 · 后台按场次设置抽水率，默认 5.00%</strong></p>
 <p>2 人即可开局，最多 4 人。每人拿 13 张牌，在共同的 60 秒内摆好三墩，或确认系统提示的特殊牌。所有参局者锁牌后统一揭牌。每两名玩家只比较一次，按本人当局净结果结清。</p>
 <p><strong>摆牌</strong>　普通牌默认预览首列，点列预览，点“确定”才提交。首次进入手动区从空墩开始。点“自动摆牌”或顶部“方案”回到首列预览，再点“手动摆牌”恢复原稿。切换期间共用同一截止时刻。有特殊牌时由本人决定是否报到。见 <a href="#72-p2-%E7%89%8C%E6%A1%8C%E4%B8%8E%E6%91%86%E7%89%8C">§7.2</a> 和 <a href="#791-%E9%80%89%E6%96%B9%E6%A1%88%E4%B8%8E%E6%89%8B%E5%8A%A8%E6%93%8D%E4%BD%9C">§7.9.1</a>。</p>
@@ -91,7 +53,7 @@ aside{flex-basis:265px;padding:22px 15px 38px 0;scrollbar-width:thin}
 <td>四家普通且一人打枪其余三家</td>
 </tr>
 </tbody></table></div>
-<p><strong>首局准备，留桌自动续局</strong>　首次在座者同版准备后建议倒计时 3 秒。正常结清后留在原桌即自动续局，留出 5 秒换桌或离开，不需要再次点准备。两三人局沿用打枪规则，全垒打保留原四人条件。首次倒计时长度及平台字段映射属于本稿建议，评审重点见 A9。</p>
+<p><strong>首局准备，留桌自动续局</strong>　首次在座者同版准备后倒计时 3 秒。正常结清后，符合条件的留桌玩家自动续局，留出 5 秒换桌或离开，不需要再次点准备。两三人局沿用打枪规则，全垒打保留原四人条件。三项时长已经确认，平台字段映射仍需联调，评审重点见 A9。</p>
 <p><strong>快速走查</strong>　<a href="#451-%E5%A4%A7%E5%8E%85%E8%AE%B0%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E6%88%98%E7%BB%A9">投注记录</a> · <a href="#796-v133-%E5%BC%82%E5%B8%B8%E4%B8%8E%E6%81%A2%E5%A4%8D">异常与恢复</a> · <a href="#465-%E5%88%86%E5%9C%BA%E6%AC%A1%E6%8A%BD%E6%B0%B4%E8%AE%BE%E7%BD%AE">后台抽水设置</a> · <a href="#794-%E8%BF%90%E8%90%A5%E7%AB%AF%E8%B4%B9%E7%8E%87%E5%8F%98%E6%9B%B4%E6%BC%94%E7%A4%BA">调费演示</a> · <a href="#79-%E7%AB%96%E5%B1%8F-h5-%E7%89%8C%E6%A1%8C">竖屏 H5 牌桌</a> · <a href="#424-%E6%8E%A8%E8%8D%90%E4%B8%8E%E4%BB%A3%E6%91%86">方案选择</a> · <a href="#%E6%91%86%E7%89%8C%E4%B8%8E%E6%AF%94%E7%89%8C%E7%BB%93%E7%AE%97%E8%81%94%E5%90%88%E9%AA%8C%E6%94%B6">联合验收</a> · <a href="#99-%E5%85%A8%E9%83%A8%E6%AF%94%E7%89%8C%E7%BB%93%E6%9E%9C%E4%B8%8E%E7%BB%93%E7%AE%97%E6%A0%B8%E5%AF%B9">比牌矩阵</a> · <a href="#415-%E5%8E%9F%E6%A1%8C%E8%87%AA%E5%8A%A8%E7%BB%AD%E5%B1%80">原桌自动续局</a> · <a href="#412-%E5%A4%A7%E5%8E%85%E5%9C%BA%E6%AC%A1%E4%B8%8E%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">底注与人数对照</a> · <a href="#78-%E7%89%8C%E6%A1%8C%E8%A1%A5%E5%85%85%E7%95%8C%E9%9D%A2">牌桌补图</a> · <a href="#98-%E8%A1%A5%E5%85%85%E6%88%AA%E5%9B%BE%E7%9A%84%E7%89%8C%E5%B1%80%E5%A4%8D%E7%AE%97">两张结算截图复算</a></p>
 <div class="scroll"><table>
 <thead>
@@ -130,7 +92,93 @@ aside{flex-basis:265px;padding:22px 15px 38px 0;scrollbar-width:thin}
 </tr>
 </tbody></table></div>
 <h2 id="目录">目录</h2>
-<div class="outline inpage"><a href="#1-修订追踪表">§1 修订追踪表</a><a href="#2-背景与目标">§2 背景与目标</a><a href="#3-功能清单">§3 功能清单</a><div class="features"><details class="mod"><summary><span>P1</span>大厅与系统房</summary><div class="routes"><a href="#41-p1-大厅与系统房">功能规格</a><a href="#51-p1-大厅与系统房">流程图</a><a href="#71-p1-游戏大厅选房与准备">页面交互</a></div><div class="points"><a href="#411-进退桌与再入场">4.1.1 进退桌与再入场</a><a href="#412-大厅场次与快速开始">4.1.2 大厅场次与快速开始</a><a href="#413-大厅工具与平台入口">4.1.3 大厅工具与平台入口</a><a href="#414-游戏下注与开局确认">4.1.4 游戏下注与开局确认</a><a href="#415-原桌自动续局">4.1.5 原桌自动续局</a><a href="#416-随机洗牌与手牌分配">4.1.6 随机洗牌与手牌分配</a><a href="#781-人数空位与等待">7.8.1 人数、空位与等待</a><a href="#784-留桌自动续局">7.8.4 留桌自动续局</a></div></details><details class="mod"><summary><span>P2</span>牌桌与摆牌</summary><div class="routes"><a href="#42-p2-牌桌与摆牌">功能规格</a><a href="#52-p2-牌桌与摆牌">流程图</a><a href="#72-p2-牌桌与摆牌">页面交互</a></div><div class="points"><a href="#操作与反馈">操作与反馈</a><a href="#421-普通牌型与同型比较">4.2.1 普通牌型与同型比较</a><a href="#422-跨墩校验与倒水">4.2.2 跨墩校验与倒水</a><a href="#423-草稿截止与重连">4.2.3 草稿、截止与重连</a><a href="#424-推荐与代摆">4.2.4 推荐与代摆</a><a href="#425-断线与恢复">4.2.5 断线与恢复</a><a href="#426-自动摆牌与超时锁牌">4.2.6 自动摆牌与超时锁牌</a><a href="#63-本人从编辑到锁牌">6.3 本人从编辑到锁牌</a><a href="#782-推荐方案三同花与手动摆牌">7.8.2 推荐方案、三同花与手动摆牌</a><a href="#791-选方案与手动操作">7.9.1 选方案与手动操作</a></div></details><details class="mod"><summary><span>P3</span>特殊牌报到</summary><div class="routes"><a href="#43-p3-特殊牌报到">功能规格</a><a href="#53-p3-特殊牌报到">流程图</a><a href="#73-p3-特殊牌确认窗">页面交互</a></div><div class="points"><a href="#431-识别和优先级">4.3.1 识别和优先级</a><a href="#432-报到窗口与选择">4.3.2 报到窗口与选择</a><a href="#782-推荐方案三同花与手动摆牌">7.8.2 推荐方案、三同花与手动摆牌</a><a href="#951-特殊牌正例与边界">9.5.1 特殊牌正例与边界</a></div></details><details class="mod"><summary><span>P4</span>比牌与结算</summary><div class="routes"><a href="#44-p4-比牌与结算">功能规格</a><a href="#54-p4-比牌与结算">流程图</a><a href="#74-p4-比牌明细与结算">页面交互</a></div><div class="points"><a href="#441-普通牌的额外加水">4.4.1 普通牌的额外加水</a><a href="#442-打枪全垒打与换算">4.4.2 打枪、全垒打与换算</a><a href="#443-四人牌局复算">4.4.3 四人牌局复算</a><a href="#444-结算核对">4.4.4 结算核对</a><a href="#445-待结算复核与作废">4.4.5 待结算、复核与作废</a><a href="#446-揭牌明细与返回">4.4.6 揭牌、明细与返回</a><a href="#447-结算与积分入账">4.4.7 结算与积分入账</a><a href="#448-结算复核触发条件与业务流程">4.4.8 结算复核触发条件与业务流程</a><a href="#64-下注和结算状态">6.4 下注和结算状态</a><a href="#792-锁牌比牌和桌内结清">7.9.2 锁牌、比牌和桌内结清</a><a href="#797-打枪全垒打与费后飘分">7.9.7 打枪、全垒打与费后飘分</a><a href="#99-全部比牌结果与结算核对">9.9 全部比牌结果与结算核对</a></div></details><details class="mod"><summary><span>P5</span>个人战绩</summary><div class="routes"><a href="#45-p5-个人战绩">功能规格</a><a href="#55-p5-个人战绩">流程图</a><a href="#75-p5-战绩列表与详情">页面交互</a></div><div class="points"><a href="#451-大厅记录与个人战绩">4.5.1 大厅记录与个人战绩</a><a href="#452-下注与结算在三个入口的显示">4.5.2 下注与结算在三个入口的显示</a><a href="#453-投注记录详情与本人注单">4.5.3 投注记录详情与本人注单</a><a href="#464-下注笔数与金额统计">4.6.4 下注笔数与金额统计</a><a href="#64-下注和结算状态">6.4 下注和结算状态</a></div></details><details class="mod"><summary><span>P6</span>后台配置与统计</summary><div class="routes"><a href="#46-p6-后台配置与统计">功能规格</a><a href="#56-p6-后台配置与统计">流程图</a><a href="#76-p6-配置和查局页面">页面交互</a></div><div class="points"><a href="#461-房间配置与积分预留">4.6.1 房间配置与积分预留</a><a href="#462-查局对账与统计">4.6.2 查局、对账与统计</a><a href="#463-统计指标与核算">4.6.3 统计指标与核算</a><a href="#464-下注笔数与金额统计">4.6.4 下注笔数与金额统计</a><a href="#465-分场次抽水设置">4.6.5 分场次抽水设置</a><a href="#466-牌局查询与动态数据更新规则">4.6.6 牌局查询与动态数据更新规则</a><a href="#467-结算复核后台控制规则">4.6.7 结算复核后台控制规则</a><a href="#468-牌局列表与开局异常记录">4.6.8 牌局列表与开局异常记录</a><a href="#469-注单列表查询与业务规则">4.6.9 注单列表查询与业务规则</a><a href="#4610-运营统计口径与动态数据更新规则">4.6.10 运营统计口径与动态数据更新规则</a><a href="#4611-后台验收场景与模拟数据规则">4.6.11 后台验收场景与模拟数据规则</a><a href="#761-注单列表与单笔详情">7.6.1 注单列表与单笔详情</a><a href="#762-运营统计页面">7.6.2 运营统计页面</a><a href="#763-验收场景交互说明">7.6.3 验收场景交互说明</a><a href="#794-运营端费率变更演示">7.9.4 运营端费率变更演示</a><a href="#a7-后台权限与业务记录">A7 后台权限与业务记录</a></div></details></div><details class="branch"><summary><a href="#4-功能细节规格">§4 功能细节规格</a></summary><div><details class="branch"><summary><a href="#41-p1-大厅与系统房">4.1 P1 大厅与系统房</a></summary><div><a href="#411-进退桌与再入场">4.1.1 进退桌与再入场</a><a href="#412-大厅场次与快速开始">4.1.2 大厅场次与快速开始</a><a href="#413-大厅工具与平台入口">4.1.3 大厅工具与平台入口</a><a href="#414-游戏下注与开局确认">4.1.4 游戏下注与开局确认</a><a href="#415-原桌自动续局">4.1.5 原桌自动续局</a><a href="#416-随机洗牌与手牌分配">4.1.6 随机洗牌与手牌分配</a></div></details><details class="branch"><summary><a href="#42-p2-牌桌与摆牌">4.2 P2 牌桌与摆牌</a></summary><div><a href="#操作与反馈">操作与反馈</a><a href="#421-普通牌型与同型比较">4.2.1 普通牌型与同型比较</a><a href="#422-跨墩校验与倒水">4.2.2 跨墩校验与倒水</a><a href="#423-草稿截止与重连">4.2.3 草稿、截止与重连</a><a href="#424-推荐与代摆">4.2.4 推荐与代摆</a><a href="#425-断线与恢复">4.2.5 断线与恢复</a><a href="#426-自动摆牌与超时锁牌">4.2.6 自动摆牌与超时锁牌</a></div></details><details class="branch"><summary><a href="#43-p3-特殊牌报到">4.3 P3 特殊牌报到</a></summary><div><a href="#431-识别和优先级">4.3.1 识别和优先级</a><a href="#432-报到窗口与选择">4.3.2 报到窗口与选择</a></div></details><details class="branch"><summary><a href="#44-p4-比牌与结算">4.4 P4 比牌与结算</a></summary><div><a href="#441-普通牌的额外加水">4.4.1 普通牌的额外加水</a><a href="#442-打枪全垒打与换算">4.4.2 打枪、全垒打与换算</a><a href="#443-四人牌局复算">4.4.3 四人牌局复算</a><a href="#444-结算核对">4.4.4 结算核对</a><a href="#445-待结算复核与作废">4.4.5 待结算、复核与作废</a><a href="#446-揭牌明细与返回">4.4.6 揭牌、明细与返回</a><a href="#447-结算与积分入账">4.4.7 结算与积分入账</a><a href="#448-结算复核触发条件与业务流程">4.4.8 结算复核触发条件与业务流程</a></div></details><details class="branch"><summary><a href="#45-p5-个人战绩">4.5 P5 个人战绩</a></summary><div><a href="#451-大厅记录与个人战绩">4.5.1 大厅记录与个人战绩</a><a href="#452-下注与结算在三个入口的显示">4.5.2 下注与结算在三个入口的显示</a><a href="#453-投注记录详情与本人注单">4.5.3 投注记录详情与本人注单</a></div></details><details class="branch"><summary><a href="#46-p6-后台配置与统计">4.6 P6 后台配置与统计</a></summary><div><a href="#461-房间配置与积分预留">4.6.1 房间配置与积分预留</a><a href="#462-查局对账与统计">4.6.2 查局、对账与统计</a><a href="#463-统计指标与核算">4.6.3 统计指标与核算</a><a href="#464-下注笔数与金额统计">4.6.4 下注笔数与金额统计</a><a href="#465-分场次抽水设置">4.6.5 分场次抽水设置</a><a href="#466-牌局查询与动态数据更新规则">4.6.6 牌局查询与动态数据更新规则</a><a href="#467-结算复核后台控制规则">4.6.7 结算复核后台控制规则</a><a href="#468-牌局列表与开局异常记录">4.6.8 牌局列表与开局异常记录</a><a href="#469-注单列表查询与业务规则">4.6.9 注单列表查询与业务规则</a><a href="#4610-运营统计口径与动态数据更新规则">4.6.10 运营统计口径与动态数据更新规则</a><details class="branch"><summary><a href="#4611-后台验收场景与模拟数据规则">4.6.11 后台验收场景与模拟数据规则</a></summary><div><a href="#46111-功能定位">4.6.11.1 功能定位</a><a href="#46112-运营统计4-项">4.6.11.2 运营统计（4 项）</a><a href="#46113-资金与对账7-项">4.6.11.3 资金与对账（7 项）</a><a href="#46114-开局与规则8-项">4.6.11.4 开局与规则（8 项）</a><a href="#46115-报表与查局5-项">4.6.11.5 报表与查局（5 项）</a><a href="#46116-模拟数据初始化与重置">4.6.11.6 模拟数据初始化与重置</a><a href="#46117-环境隔离及权限控制">4.6.11.7 环境隔离及权限控制</a></div></details></div></details></div></details><details class="branch"><summary><a href="#5-功能流程图">§5 功能流程图</a></summary><div><a href="#51-p1-大厅与系统房">5.1 P1 大厅与系统房</a><a href="#52-p2-牌桌与摆牌">5.2 P2 牌桌与摆牌</a><a href="#53-p3-特殊牌报到">5.3 P3 特殊牌报到</a><a href="#54-p4-比牌与结算">5.4 P4 比牌与结算</a><a href="#55-p5-个人战绩">5.5 P5 个人战绩</a><a href="#56-p6-后台配置与统计">5.6 P6 后台配置与统计</a></div></details><details class="branch"><summary><a href="#6-功能结构与牌局状态">§6 功能结构与牌局状态</a></summary><div><a href="#61-页面与职责">6.1 页面与职责</a><a href="#62-牌局状态与续局">6.2 牌局状态与续局</a><a href="#63-本人从编辑到锁牌">6.3 本人从编辑到锁牌</a><a href="#64-下注和结算状态">6.4 下注和结算状态</a></div></details><details class="branch"><summary><a href="#7-页面设计与交互">§7 页面设计与交互</a></summary><div><a href="#71-p1-游戏大厅选房与准备">7.1 P1 游戏大厅、选房与准备</a><a href="#72-p2-牌桌与摆牌">7.2 P2 牌桌与摆牌</a><a href="#73-p3-特殊牌确认窗">7.3 P3 特殊牌确认窗</a><a href="#74-p4-比牌明细与结算">7.4 P4 比牌明细与结算</a><a href="#75-p5-战绩列表与详情">7.5 P5 战绩列表与详情</a><details class="branch"><summary><a href="#76-p6-配置和查局页面">7.6 P6 配置和查局页面</a></summary><div><a href="#761-注单列表与单笔详情">7.6.1 注单列表与单笔详情</a><a href="#762-运营统计页面">7.6.2 运营统计页面</a><a href="#763-验收场景交互说明">7.6.3 验收场景交互说明</a></div></details><a href="#77-原型操作范围">7.7 原型操作范围</a><details class="branch"><summary><a href="#78-牌桌补充界面">7.8 牌桌补充界面</a></summary><div><a href="#781-人数空位与等待">7.8.1 人数、空位与等待</a><a href="#782-推荐方案三同花与手动摆牌">7.8.2 推荐方案、三同花与手动摆牌</a><a href="#783-揭牌与两张结算图">7.8.3 揭牌与两张结算图</a><a href="#784-留桌自动续局">7.8.4 留桌自动续局</a><a href="#785-牌桌参考图">7.8.5 牌桌参考图</a></div></details><details class="branch"><summary><a href="#79-竖屏-h5-牌桌">7.9 竖屏 H5 牌桌</a></summary><div><a href="#791-选方案与手动操作">7.9.1 选方案与手动操作</a><a href="#792-锁牌比牌和桌内结清">7.9.2 锁牌、比牌和桌内结清</a><a href="#793-实图走查">7.9.3 实图走查</a><a href="#794-运营端费率变更演示">7.9.4 运营端费率变更演示</a><a href="#795-录屏对照">7.9.5 录屏对照</a><a href="#796-v133-异常与恢复">7.9.6 V1.3.3 异常与恢复</a><a href="#797-打枪全垒打与费后飘分">7.9.7 打枪、全垒打与费后飘分</a></div></details></div></details><a href="#8-异常与边界处理">§8 异常与边界处理</a><details class="branch"><summary><a href="#9-验收清单">§9 验收清单</a></summary><div><a href="#91-功能验收">9.1 功能验收</a><a href="#92-非功能性验收">9.2 非功能性验收</a><details class="branch"><summary><a href="#93-异常验收">9.3 异常验收</a></summary><div><a href="#断线恢复验收矩阵">断线恢复验收矩阵</a></div></details><details class="branch"><summary><a href="#94-计分与边界专项验收">9.4 计分与边界专项验收</a></summary><div><a href="#补充交互及运营验收">补充交互及运营验收</a><a href="#下注结清与投注记录专项验收">下注、结清与投注记录专项验收</a><a href="#多人数费用和原桌续局专项验收">多人数、费用和原桌续局专项验收</a><a href="#竖屏-h5-专项验收">竖屏 H5 专项验收</a><a href="#后台抽水设置专项验收">后台抽水设置专项验收</a><a href="#摆牌与比牌结算联合验收">摆牌与比牌结算联合验收</a></div></details><details class="branch"><summary><a href="#95-可复算牌例">9.5 可复算牌例</a></summary><div><a href="#951-特殊牌正例与边界">9.5.1 特殊牌正例与边界</a><a href="#952-普通牌分类与同牌力代摆">9.5.2 普通牌分类与同牌力代摆</a><a href="#953-f-系列的四种奖励结果及中墩铁支">9.5.3 F 系列的四种奖励结果及中墩铁支</a><a href="#954-报到与普通牌混合">9.5.4 报到与普通牌混合</a><a href="#955-默认分值的高额牌局">9.5.5 默认分值的高额牌局</a><a href="#956-b-与-c-的平墩对照">9.5.6 B 与 C 的平墩对照</a><a href="#957-d-与-e-的代摆及截止边界">9.5.7 D 与 E 的代摆及截止边界</a><a href="#958-i-与-j-的全员报到">9.5.8 I 与 J 的全员报到</a></div></details><a href="#96-整局回归对照表">9.6 整局回归对照表</a><a href="#97-各局费用与实记核对">9.7 各局费用与实记核对</a><a href="#98-补充截图的牌局复算">9.8 补充截图的牌局复算</a><details class="branch"><summary><a href="#99-全部比牌结果与结算核对">9.9 全部比牌结果与结算核对</a></summary><div><a href="#991-人数与报到结构">9.9.1 人数与报到结构</a><a href="#992-普通对普通">9.9.2 普通对普通</a><a href="#993-涉及报到的组">9.9.3 涉及报到的组</a><a href="#994-逐局与逐席核对">9.9.4 逐局与逐席核对</a></div></details></div></details><details class="branch"><summary><a href="#附录-交付与评审依据">附录 交付与评审依据</a></summary><div><a href="#a1-需求分工建议">A1 需求分工（建议）</a><a href="#a2-使用角色">A2 使用角色</a><a href="#a3-数据交接与恢复">A3 数据交接与恢复</a><a href="#a4-非功能要求">A4 非功能要求</a><a href="#a5-规则确认表对照">A5 规则确认表对照</a><a href="#a6-玩家规则摘要">A6 玩家规则摘要</a><a href="#a7-后台权限与业务记录">A7 后台权限与业务记录</a><a href="#a8-审查项对应表">A8 审查项对应表</a><a href="#a9-业务评审与开房条件">A9 业务评审与开房条件</a><a href="#a10-名词">A10 名词</a><a href="#a11-资料定位与使用范围">A11 资料定位与使用范围</a><a href="#a12-补充截图与本稿规则差异">A12 补充截图与本稿规则差异</a></div></details></div>
+<ul>
+<li><a href="#1-%E4%BF%AE%E8%AE%A2%E8%BF%BD%E8%B8%AA%E8%A1%A8">§1 修订追踪表</a></li>
+<li><a href="#2-%E8%83%8C%E6%99%AF%E4%B8%8E%E7%9B%AE%E6%A0%87">§2 背景与目标</a></li>
+<li><a href="#3-%E5%8A%9F%E8%83%BD%E6%B8%85%E5%8D%95">§3 功能清单</a><ul>
+<li><a href="#41-p1-%E5%A4%A7%E5%8E%85%E4%B8%8E%E7%B3%BB%E7%BB%9F%E6%88%BF">P1 大厅与系统房</a> · <a href="#51-p1-%E5%A4%A7%E5%8E%85%E4%B8%8E%E7%B3%BB%E7%BB%9F%E6%88%BF">流程图</a> · <a href="#71-p1-%E6%B8%B8%E6%88%8F%E5%A4%A7%E5%8E%85%E9%80%89%E6%88%BF%E4%B8%8E%E5%87%86%E5%A4%87">页面交互</a><ul>
+<li><a href="#411-%E8%BF%9B%E9%80%80%E6%A1%8C%E4%B8%8E%E5%86%8D%E5%85%A5%E5%9C%BA">4.1.1 进退桌与再入场</a></li>
+<li><a href="#412-%E5%A4%A7%E5%8E%85%E5%9C%BA%E6%AC%A1%E4%B8%8E%E5%BF%AB%E9%80%9F%E5%BC%80%E5%A7%8B">4.1.2 大厅场次与快速开始</a></li>
+<li><a href="#413-%E5%A4%A7%E5%8E%85%E5%B7%A5%E5%85%B7%E4%B8%8E%E5%B9%B3%E5%8F%B0%E5%85%A5%E5%8F%A3">4.1.3 大厅工具与平台入口</a></li>
+<li><a href="#414-%E6%B8%B8%E6%88%8F%E4%B8%8B%E6%B3%A8%E4%B8%8E%E5%BC%80%E5%B1%80%E7%A1%AE%E8%AE%A4">4.1.4 游戏下注与开局确认</a></li>
+<li><a href="#415-%E5%8E%9F%E6%A1%8C%E8%87%AA%E5%8A%A8%E7%BB%AD%E5%B1%80">4.1.5 原桌自动续局</a> · <a href="#%E5%8E%9F%E6%A1%8C%E4%BC%98%E5%85%88%E4%B8%8E%E5%80%99%E8%A1%A5%E9%A1%BA%E5%BA%8F">补位顺序</a> · <a href="#%E8%BF%9E%E7%BB%AD%E6%9C%AA%E6%93%8D%E4%BD%9C%E6%8F%90%E9%86%92%E4%B8%8E%E8%AF%B7%E7%A6%BB">连续未操作</a></li>
+<li><a href="#416-%E9%9A%8F%E6%9C%BA%E6%B4%97%E7%89%8C%E4%B8%8E%E6%89%8B%E7%89%8C%E5%88%86%E9%85%8D">4.1.6 随机洗牌与手牌分配</a></li>
+<li><a href="#781-%E4%BA%BA%E6%95%B0%E7%A9%BA%E4%BD%8D%E4%B8%8E%E7%AD%89%E5%BE%85">7.8.1 人数、空位与等待</a></li>
+<li><a href="#784-%E7%95%99%E6%A1%8C%E8%87%AA%E5%8A%A8%E7%BB%AD%E5%B1%80">7.8.4 留桌自动续局</a></li>
+</ul>
+</li>
+<li><a href="#42-p2-%E7%89%8C%E6%A1%8C%E4%B8%8E%E6%91%86%E7%89%8C">P2 牌桌与摆牌</a> · <a href="#52-p2-%E7%89%8C%E6%A1%8C%E4%B8%8E%E6%91%86%E7%89%8C">流程图</a> · <a href="#72-p2-%E7%89%8C%E6%A1%8C%E4%B8%8E%E6%91%86%E7%89%8C">页面交互</a><ul>
+<li><a href="#%E6%93%8D%E4%BD%9C%E4%B8%8E%E5%8F%8D%E9%A6%88">操作与反馈</a></li>
+<li><a href="#421-%E6%99%AE%E9%80%9A%E7%89%8C%E5%9E%8B%E4%B8%8E%E5%90%8C%E5%9E%8B%E6%AF%94%E8%BE%83">4.2.1 普通牌型与同型比较</a></li>
+<li><a href="#422-%E8%B7%A8%E5%A2%A9%E6%A0%A1%E9%AA%8C%E4%B8%8E%E5%80%92%E6%B0%B4">4.2.2 跨墩校验与倒水</a></li>
+<li><a href="#423-%E8%8D%89%E7%A8%BF%E6%88%AA%E6%AD%A2%E4%B8%8E%E9%87%8D%E8%BF%9E">4.2.3 草稿、截止与重连</a></li>
+<li><a href="#424-%E6%8E%A8%E8%8D%90%E4%B8%8E%E4%BB%A3%E6%91%86">4.2.4 推荐与代摆</a></li>
+<li><a href="#425-%E6%96%AD%E7%BA%BF%E4%B8%8E%E6%81%A2%E5%A4%8D">4.2.5 断线与恢复</a></li>
+<li><a href="#426-%E8%87%AA%E5%8A%A8%E6%91%86%E7%89%8C%E4%B8%8E%E8%B6%85%E6%97%B6%E9%94%81%E7%89%8C">4.2.6 自动摆牌与超时锁牌</a></li>
+<li><a href="#63-%E6%9C%AC%E4%BA%BA%E4%BB%8E%E7%BC%96%E8%BE%91%E5%88%B0%E9%94%81%E7%89%8C">6.3 本人从编辑到锁牌</a></li>
+<li><a href="#782-%E6%8E%A8%E8%8D%90%E6%96%B9%E6%A1%88%E4%B8%89%E5%90%8C%E8%8A%B1%E4%B8%8E%E6%89%8B%E5%8A%A8%E6%91%86%E7%89%8C">7.8.2 推荐方案、三同花与手动摆牌</a></li>
+<li><a href="#791-%E9%80%89%E6%96%B9%E6%A1%88%E4%B8%8E%E6%89%8B%E5%8A%A8%E6%93%8D%E4%BD%9C">7.9.1 选方案与手动操作</a></li>
+</ul>
+</li>
+<li><a href="#43-p3-%E7%89%B9%E6%AE%8A%E7%89%8C%E6%8A%A5%E5%88%B0">P3 特殊牌报到</a> · <a href="#53-p3-%E7%89%B9%E6%AE%8A%E7%89%8C%E6%8A%A5%E5%88%B0">流程图</a> · <a href="#73-p3-%E7%89%B9%E6%AE%8A%E7%89%8C%E7%A1%AE%E8%AE%A4%E7%AA%97">页面交互</a><ul>
+<li><a href="#431-%E8%AF%86%E5%88%AB%E5%92%8C%E4%BC%98%E5%85%88%E7%BA%A7">4.3.1 识别和优先级</a></li>
+<li><a href="#432-%E6%8A%A5%E5%88%B0%E7%AA%97%E5%8F%A3%E4%B8%8E%E9%80%89%E6%8B%A9">4.3.2 报到窗口与选择</a></li>
+<li><a href="#782-%E6%8E%A8%E8%8D%90%E6%96%B9%E6%A1%88%E4%B8%89%E5%90%8C%E8%8A%B1%E4%B8%8E%E6%89%8B%E5%8A%A8%E6%91%86%E7%89%8C">7.8.2 推荐方案、三同花与手动摆牌</a></li>
+<li><a href="#951-%E7%89%B9%E6%AE%8A%E7%89%8C%E6%AD%A3%E4%BE%8B%E4%B8%8E%E8%BE%B9%E7%95%8C">9.5.1 特殊牌正例与边界</a></li>
+</ul>
+</li>
+<li><a href="#44-p4-%E6%AF%94%E7%89%8C%E4%B8%8E%E7%BB%93%E7%AE%97">P4 比牌与结算</a> · <a href="#54-p4-%E6%AF%94%E7%89%8C%E4%B8%8E%E7%BB%93%E7%AE%97">流程图</a> · <a href="#74-p4-%E6%AF%94%E7%89%8C%E6%98%8E%E7%BB%86%E4%B8%8E%E7%BB%93%E7%AE%97">页面交互</a><ul>
+<li><a href="#441-%E6%99%AE%E9%80%9A%E7%89%8C%E7%9A%84%E9%A2%9D%E5%A4%96%E5%8A%A0%E6%B0%B4">4.4.1 普通牌的额外加水</a></li>
+<li><a href="#442-%E6%89%93%E6%9E%AA%E5%85%A8%E5%9E%92%E6%89%93%E4%B8%8E%E6%8D%A2%E7%AE%97">4.4.2 打枪、全垒打与换算</a></li>
+<li><a href="#443-%E5%9B%9B%E4%BA%BA%E7%89%8C%E5%B1%80%E5%A4%8D%E7%AE%97">4.4.3 四人牌局复算</a></li>
+<li><a href="#444-%E7%BB%93%E7%AE%97%E6%A0%B8%E5%AF%B9">4.4.4 结算核对</a></li>
+<li><a href="#445-%E5%BE%85%E7%BB%93%E7%AE%97%E5%A4%8D%E6%A0%B8%E4%B8%8E%E4%BD%9C%E5%BA%9F">4.4.5 待结算、复核与作废</a></li>
+<li><a href="#446-%E6%8F%AD%E7%89%8C%E6%98%8E%E7%BB%86%E4%B8%8E%E8%BF%94%E5%9B%9E">4.4.6 揭牌、明细与返回</a></li>
+<li><a href="#447-%E7%BB%93%E7%AE%97%E4%B8%8E%E7%A7%AF%E5%88%86%E5%85%A5%E8%B4%A6">4.4.7 结算与积分入账</a></li>
+<li><a href="#448-%E7%BB%93%E7%AE%97%E5%A4%8D%E6%A0%B8%E8%A7%A6%E5%8F%91%E6%9D%A1%E4%BB%B6%E4%B8%8E%E4%B8%9A%E5%8A%A1%E6%B5%81%E7%A8%8B">4.4.8 结算复核触发条件与业务流程</a></li>
+<li><a href="#64-%E4%B8%8B%E6%B3%A8%E5%92%8C%E7%BB%93%E7%AE%97%E7%8A%B6%E6%80%81">6.4 下注和结算状态</a></li>
+<li><a href="#792-%E9%94%81%E7%89%8C%E6%AF%94%E7%89%8C%E5%92%8C%E6%A1%8C%E5%86%85%E7%BB%93%E6%B8%85">7.9.2 锁牌、比牌和桌内结清</a></li>
+<li><a href="#797-%E6%89%93%E6%9E%AA%E5%85%A8%E5%9E%92%E6%89%93%E4%B8%8E%E8%B4%B9%E5%90%8E%E9%A3%98%E5%88%86">7.9.7 打枪、全垒打与费后飘分</a></li>
+<li><a href="#99-%E5%85%A8%E9%83%A8%E6%AF%94%E7%89%8C%E7%BB%93%E6%9E%9C%E4%B8%8E%E7%BB%93%E7%AE%97%E6%A0%B8%E5%AF%B9">9.9 全部比牌结果与结算核对</a></li>
+</ul>
+</li>
+<li><a href="#45-p5-%E4%B8%AA%E4%BA%BA%E6%88%98%E7%BB%A9">P5 个人战绩</a> · <a href="#55-p5-%E4%B8%AA%E4%BA%BA%E6%88%98%E7%BB%A9">流程图</a> · <a href="#75-p5-%E6%88%98%E7%BB%A9%E5%88%97%E8%A1%A8%E4%B8%8E%E8%AF%A6%E6%83%85">页面交互</a><ul>
+<li><a href="#451-%E5%A4%A7%E5%8E%85%E8%AE%B0%E5%BD%95%E4%B8%8E%E4%B8%AA%E4%BA%BA%E6%88%98%E7%BB%A9">4.5.1 大厅记录与个人战绩</a></li>
+<li><a href="#452-%E4%B8%8B%E6%B3%A8%E4%B8%8E%E7%BB%93%E7%AE%97%E5%9C%A8%E4%B8%89%E4%B8%AA%E5%85%A5%E5%8F%A3%E7%9A%84%E6%98%BE%E7%A4%BA">4.5.2 下注与结算在三个入口的显示</a></li>
+<li><a href="#453-%E6%8A%95%E6%B3%A8%E8%AE%B0%E5%BD%95%E8%AF%A6%E6%83%85%E4%B8%8E%E6%9C%AC%E4%BA%BA%E6%B3%A8%E5%8D%95">4.5.3 投注记录详情与本人注单</a></li>
+<li><a href="#464-%E4%B8%8B%E6%B3%A8%E7%AC%94%E6%95%B0%E4%B8%8E%E9%87%91%E9%A2%9D%E7%BB%9F%E8%AE%A1">4.6.4 下注笔数与金额统计</a></li>
+<li><a href="#64-%E4%B8%8B%E6%B3%A8%E5%92%8C%E7%BB%93%E7%AE%97%E7%8A%B6%E6%80%81">6.4 下注和结算状态</a></li>
+</ul>
+</li>
+<li><a href="#46-p6-%E5%90%8E%E5%8F%B0%E9%85%8D%E7%BD%AE%E4%B8%8E%E7%BB%9F%E8%AE%A1">P6 后台配置与统计</a> · <a href="#56-p6-%E5%90%8E%E5%8F%B0%E9%85%8D%E7%BD%AE%E4%B8%8E%E7%BB%9F%E8%AE%A1">流程图</a> · <a href="#76-p6-%E9%85%8D%E7%BD%AE%E5%92%8C%E6%9F%A5%E5%B1%80%E9%A1%B5%E9%9D%A2">页面交互</a><ul>
+<li><a href="#461-%E6%88%BF%E9%97%B4%E9%85%8D%E7%BD%AE%E4%B8%8E%E7%A7%AF%E5%88%86%E9%A2%84%E7%95%99">4.6.1 房间配置与积分预留</a></li>
+<li><a href="#462-%E6%9F%A5%E5%B1%80%E5%AF%B9%E8%B4%A6%E4%B8%8E%E7%BB%9F%E8%AE%A1">4.6.2 查局、对账与统计</a></li>
+<li><a href="#463-%E7%BB%9F%E8%AE%A1%E6%8C%87%E6%A0%87%E4%B8%8E%E6%A0%B8%E7%AE%97">4.6.3 统计指标与核算</a></li>
+<li><a href="#464-%E4%B8%8B%E6%B3%A8%E7%AC%94%E6%95%B0%E4%B8%8E%E9%87%91%E9%A2%9D%E7%BB%9F%E8%AE%A1">4.6.4 下注笔数与金额统计</a></li>
+<li><a href="#465-%E5%88%86%E5%9C%BA%E6%AC%A1%E6%8A%BD%E6%B0%B4%E8%AE%BE%E7%BD%AE">4.6.5 分场次抽水设置</a></li>
+<li><a href="#466-%E7%89%8C%E5%B1%80%E6%9F%A5%E8%AF%A2%E4%B8%8E%E5%8A%A8%E6%80%81%E6%95%B0%E6%8D%AE%E6%9B%B4%E6%96%B0%E8%A7%84%E5%88%99">4.6.6 牌局查询与动态数据更新规则</a></li>
+<li><a href="#467-%E7%BB%93%E7%AE%97%E5%A4%8D%E6%A0%B8%E5%90%8E%E5%8F%B0%E6%8E%A7%E5%88%B6%E8%A7%84%E5%88%99">4.6.7 结算复核后台控制规则</a></li>
+<li><a href="#468-%E7%89%8C%E5%B1%80%E5%88%97%E8%A1%A8%E4%B8%8E%E5%BC%80%E5%B1%80%E5%BC%82%E5%B8%B8%E8%AE%B0%E5%BD%95">4.6.8 牌局列表与开局异常记录</a></li>
+<li><a href="#469-%E6%B3%A8%E5%8D%95%E5%88%97%E8%A1%A8%E6%9F%A5%E8%AF%A2%E4%B8%8E%E4%B8%9A%E5%8A%A1%E8%A7%84%E5%88%99">4.6.9 注单列表查询与业务规则</a></li>
+<li><a href="#4610-%E8%BF%90%E8%90%A5%E7%BB%9F%E8%AE%A1%E5%8F%A3%E5%BE%84%E4%B8%8E%E5%8A%A8%E6%80%81%E6%95%B0%E6%8D%AE%E6%9B%B4%E6%96%B0%E8%A7%84%E5%88%99">4.6.10 运营统计口径与动态数据更新规则</a></li>
+<li><a href="#4611-%E5%90%8E%E5%8F%B0%E9%AA%8C%E6%94%B6%E5%9C%BA%E6%99%AF%E4%B8%8E%E6%A8%A1%E6%8B%9F%E6%95%B0%E6%8D%AE%E8%A7%84%E5%88%99">4.6.11 后台验收场景与模拟数据规则</a></li>
+<li><a href="#761-%E6%B3%A8%E5%8D%95%E5%88%97%E8%A1%A8%E4%B8%8E%E5%8D%95%E7%AC%94%E8%AF%A6%E6%83%85">7.6.1 注单列表与单笔详情</a></li>
+<li><a href="#762-%E8%BF%90%E8%90%A5%E7%BB%9F%E8%AE%A1%E9%A1%B5%E9%9D%A2">7.6.2 运营统计页面</a></li>
+<li><a href="#763-%E9%AA%8C%E6%94%B6%E5%9C%BA%E6%99%AF%E4%BA%A4%E4%BA%92%E8%AF%B4%E6%98%8E">7.6.3 验收场景交互说明</a></li>
+<li><a href="#794-%E8%BF%90%E8%90%A5%E7%AB%AF%E8%B4%B9%E7%8E%87%E5%8F%98%E6%9B%B4%E6%BC%94%E7%A4%BA">7.9.4 运营端费率变更演示</a></li>
+<li><a href="#a7-%E5%90%8E%E5%8F%B0%E6%9D%83%E9%99%90%E4%B8%8E%E4%B8%9A%E5%8A%A1%E8%AE%B0%E5%BD%95">A7 后台权限与业务记录</a></li>
+</ul>
+</li>
+</ul>
+</li>
+<li><a href="#4-%E5%8A%9F%E8%83%BD%E7%BB%86%E8%8A%82%E8%A7%84%E6%A0%BC">§4 功能细节规格</a></li>
+<li><a href="#5-%E5%8A%9F%E8%83%BD%E6%B5%81%E7%A8%8B%E5%9B%BE">§5 功能流程图</a></li>
+<li><a href="#6-%E5%8A%9F%E8%83%BD%E7%BB%93%E6%9E%84%E4%B8%8E%E7%89%8C%E5%B1%80%E7%8A%B6%E6%80%81">§6 功能结构与牌局状态</a></li>
+<li><a href="#7-%E9%A1%B5%E9%9D%A2%E8%AE%BE%E8%AE%A1%E4%B8%8E%E4%BA%A4%E4%BA%92">§7 页面设计与交互</a></li>
+<li><a href="#8-%E5%BC%82%E5%B8%B8%E4%B8%8E%E8%BE%B9%E7%95%8C%E5%A4%84%E7%90%86">§8 异常与边界处理</a></li>
+<li><a href="#9-%E9%AA%8C%E6%94%B6%E6%B8%85%E5%8D%95">§9 验收清单</a></li>
+<li><a href="#%E9%99%84%E5%BD%95-%E4%BA%A4%E4%BB%98%E4%B8%8E%E8%AF%84%E5%AE%A1%E4%BE%9D%E6%8D%AE">附录 交付与评审依据</a></li>
+</ul>
 <h2 id="1-修订追踪表">§1 修订追踪表</h2>
 <div class="scroll"><table>
 <thead>
@@ -433,7 +481,7 @@ aside{flex-basis:265px;padding:22px 15px 38px 0;scrollbar-width:thin}
 <tr>
 <td>首局至少 2 人且在座者全部准备</td>
 <td>显示“游戏即将开始”和剩余秒数，空位不要求准备</td>
-<td>首次开桌建议倒计时 3 秒。续局单独计时，按 §4.1.5 执行。结束前若有新玩家入座或原玩家离座，取消倒计时、清空准备，按新人数展示预留。仅取消准备时保留他人准备，重达条件再从头倒计时。</td>
+<td>首次开桌倒计时 3 秒。续局单独计时，按 §4.1.5 执行。首局计时结束前若有新玩家入座或原玩家离座，取消倒计时、清空准备，按新人数展示预留。仅取消准备时保留他人准备，重达条件再从头倒计时。</td>
 </tr>
 <tr>
 <td>倒计时结束</td>
@@ -682,12 +730,12 @@ aside{flex-basis:265px;padding:22px 15px 38px 0;scrollbar-width:thin}
 </tr>
 <tr>
 <td>候桌</td>
-<td>至少 2 人且全员符合条件才计时。上局仍在线、未离桌且规则未变者默认参加。新入座者须自行准备</td>
+<td>续局计时前按原桌优先补空位，至少 2 人且全员符合条件才计时。上局仍在线、未离桌且规则未变者默认参加。新入座者须自行准备</td>
 <td>仅 1 人时提示“正在等待其他玩家”，不创建新局或占用积分。有人未准备时显示人数和状态</td>
 </tr>
 <tr>
 <td>续局计时</td>
-<td>整桌共用 5 秒，与首局 3 秒不叠加。跳过动画、查看对账、刷新、重新打开明细均不重启计时</td>
+<td>整桌共用 5 秒，计时中不再加人，与首局 3 秒不叠加。跳过动画、查看对账、刷新、重新打开明细均不重启计时</td>
 <td>收牌后在原桌等待，操作区仅显示“换桌”。查看明细不停表。到点收起旧明细，按服务端进度更新原桌，不重新加载页面</td>
 </tr>
 <tr>
@@ -720,6 +768,73 @@ aside{flex-basis:265px;padding:22px 15px 38px 0;scrollbar-width:thin}
 <li><strong>跨局隔离</strong>　上局正常结清只生成一轮续局安排。经人工纠正补记的历史局不自动开桌。以原桌、上局号与当前轮次核对计时和回调。过期消息不得把已换桌者带回。上局重发或上局页面重新加载不能创建第二个后继局。新局开局后断线仍按新局倒计时处理。</li>
 <li><strong>余额复核示例</strong>　四人底注 1、门槛 10。若乙局前有 80 分，本局净输 4 分，结清后仅有 76 分，再开四人局差 2 分。同桌变为 3 人后需 52 分，重新核对通过才可续局。不得沿用先前的 78 分预留。</li>
 </ul>
+<h5 id="原桌优先与候补顺序">原桌优先与候补顺序</h5>
+<p>首次开局 3 秒，原桌自动续局 5 秒，摆牌 60 秒。首局和续局倒计时不叠加，发牌检测后再开始摆牌计时。首次开局仍允许在锁定前入座。若首局计时中有人加入，取消旧计时，清准备并按新人数重算，重新准备后计满 3 秒。</p>
+<ol>
+<li>正常结清，逐席核实本局记账和释放。先处理已受理的退出、换桌、应请离席位，再保留原桌在线席位。同版自动准备，已确认掉线者不沿用准备。原名单本身不足额时保留座位、暂停并提示本人差额。</li>
+<li>先取同场次候补，再取新匹配玩家。每组按服务端排队先后，同一时刻按受理序号。新玩家须手动确认本次条件。候补期间不占席、不预留、不下注，未准备者不得阻塞已有的合格留桌者。</li>
+<li>每补一席先试算拟定名单。逐席要求可用积分 ≥ max(场次准入，拟定人数预留)。新增者不足则跳过，若会使已合格原玩家不足则停止扩桌，保留可开局人数，不清空原玩家准备。不得为扩桌剔除原玩家。</li>
+<li>满足条件立即计时。5 秒内即使有空位也不接受新人插入或换人，申请者可候补下局或匹配其他桌。以服务端受理顺序裁决到点及退出。减员后废止原计时，按剩余名单重新核验，至少两人且全员就绪后重新计满 5 秒。已锁名单不再增员，已开局不补人。</li>
+</ol>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>结清后留桌人数</th>
+<th>下一步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>4 人</td>
+<td>保留四个原席，达标后原桌续局</td>
+</tr>
+<tr>
+<td>3 人 / 2 人</td>
+<td>计时前最多补 1 人 / 2 人，未补满也照常续局</td>
+</tr>
+<tr>
+<td>1 人</td>
+<td>保留原席，无倒计时或新占用。新人入座并手动准备，双方核验通过后计 5 秒</td>
+</tr>
+<tr>
+<td>0 人</td>
+<td>结束本次续局，释放牌桌。后续按首局重新准备，计 3 秒</td>
+</tr>
+</tbody></table></div>
+<h5 id="连续未操作提醒与请离">连续未操作提醒与请离</h5>
+<p>按玩家本次入座统计正常结清的连续未操作局数。服务端接受有效摆牌变更、主动确认普通牌或确认报到，任一项即可清零。只查看或切换方案、系统代摆本身均不算操作。连续 3 局提醒，连续 5 局先结清再请离，离桌或换桌重置。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>事件</th>
+<th>判定和界面</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>有效操作</td>
+<td>截止前系统接受本人实际改变墩内牌面的摆放、移除或拖换即可。合法编辑可为部分草稿，最终锁牌仍按完整性和倒水规则校验。成功确认所选方案也算主动确认</td>
+</tr>
+<tr>
+<td>无有效操作</td>
+<td>只看规则、选牌未落墩、排序、切列、切换模式、查看战绩、取消报到、未同步编辑、迟到或被拒请求均不计。超时沿用或代摆须查本局是否已有有效操作，不能单凭锁牌方式判定</td>
+</tr>
+<tr>
+<td>结清计数</td>
+<td>服务端按入座会话和局号仅更新一次。有有效操作归零，否则加一。重连、刷新、重复回执不能新计一局或抹去已有操作。未开局、处理中、人工复核补记、作废及独立演示不累计。离桌后该局照常结算，不把计数带到新席</td>
+</tr>
+<tr>
+<td>第 1、2、4 局</td>
+<td>不打断结算，按通常条件续局。第 4 局仍允许通过有效操作清零</td>
+</tr>
+<tr>
+<td>第 3 局</td>
+<td>结清时向本人展示“已连续 3 局未操作 · 连续 5 局将请离牌桌”。提示不阻断查账和续局，不要求点击，重复结清不重复发提醒</td>
+</tr>
+<tr>
+<td>第 5 局</td>
+<td>先核实实记、费用与预留释放。立即从下一局候选中移除本人并释放座位，其他席位重验。本人看到本局结果和请离提示，返回大厅可查原单。禁止生成本人的后继局下注或预留，重新入座需手动准备。系统请离按原入座凭据和来源局号去重，单列原因，不计为主动离桌或换桌</td>
+</tr>
+</tbody></table></div>
+<p><strong>H5 走查</strong>　玩家版可在同桌连续五局等待超时。测试演示版在未操作的摆牌阶段打开“演示工具 → 续局与未操作”，可预置前 2 或 4 局并触发本局超时。快捷演示不伪造前序注单。在三人局先点“新匹配 1 人”，再点两次“下局候补 1 人”。数字代表模拟到达次序，候选已模拟手动准备。全员足额时，先到的同场候补 2 取得最后一席，新匹配 1、同场候补 3 不入本局。跨端排队、并发和真实席位释放须服务端联调。</p>
 <h4 id="416-随机洗牌与手牌分配">4.1.6 随机洗牌与手牌分配</h4>
 <p><strong>每个人拿到哪 13 张牌，由本局洗好的牌序、锁定的顺时针座次和随机起发席共同决定。</strong> 服务端一次确定全桌分配。点击速度、客户端发牌动画和网络到达先后都不影响归属。</p>
 <div class="scroll"><table>
@@ -3289,7 +3404,7 @@ aside{flex-basis:265px;padding:22px 15px 38px 0;scrollbar-width:thin}
 </thead>
 <tbody><tr>
 <td>首次到桌或换到新桌</td>
-<td>本人核对规则后点“准备”。首次开桌建议倒计时 3 秒。换桌仅进入新桌等待区，不自动代替本人准备。</td>
+<td>本人核对规则后点“准备”。首次开桌倒计时 3 秒。换桌仅进入新桌等待区，不自动代替本人准备。</td>
 </tr>
 <tr>
 <td>上局正常结清</td>
@@ -3300,8 +3415,8 @@ aside{flex-basis:265px;padding:22px 15px 38px 0;scrollbar-width:thin}
 <td>暂停续局，向本人显示精确至 0.01 分的差额。保留换桌、离桌，不静默减员。补足或名单变化后重验，合格后重新给足 5 秒。</td>
 </tr>
 <tr>
-<td>只剩一人或新玩家尚未准备</td>
-<td>显示等待状态，无新预留、无新局号。新玩家本人明确准备，同版留桌者自动核验。</td>
+<td>只剩一人或已入座新人尚未准备</td>
+<td>显示等待状态，无新预留、无新局号。新玩家本人明确准备，同版留桌者自动核验。未入座候补不阻塞续局，计时后禁止补入。</td>
 </tr>
 <tr>
 <td>名单改变</td>
@@ -3401,7 +3516,7 @@ aside{flex-basis:265px;padding:22px 15px 38px 0;scrollbar-width:thin}
 <p><a class="image" target="_blank" rel="noopener" href="../docs/images/prd-prototype-hsound.jpg"><img loading="lazy" src="../docs/images/prd-prototype-hsound.jpg"  alt="图 8　设置弹窗，音乐、音效各有音量滑杆和独立开关"></a></p>
 <p><strong>图 8　音效设置。</strong> 从大厅或牌桌“更多”进入“设置”。新版首次进入默认关闭背景音乐，音乐开关为 OFF，滑杆禁用并保留 50% 的预设音量。音效默认 ON，音量 80%。升级时保留原有音量和音效偏好，旧版的音乐开启状态不自动沿用。只有玩家主动打开音乐才可播放，之后独立记住选择。拖动滑杆即时调节，松开音效滑杆时播放提示音。调至 0% 时对应通道无声，开关状态不变。切到后台暂停声音，回到页面按设置恢复。关闭弹窗保持原大厅位置或返回原桌，局内计时继续。本地储存可用时记住选择，受限时至少保留当前页面内的选择。</p>
 <p><a class="image" target="_blank" rel="noopener" href="../docs/images/prd-prototype-room.jpg"><img loading="lazy" src="../docs/images/prd-prototype-room.jpg"  alt="图 9　体验厅准备前核对规则、每水分值、可用积分与预留"></a></p>
-<p><strong>图 9　首次入座。</strong> 系统按名单列出在座人数及准备进度。玩家核对后可点“准备”或“换桌”。体验厅每水 1 分，门槛 10 分，2、3、4 人局每人分别需预留 26、52、78 分。只有一人时提示“正在等待其他玩家”，不发牌、不预留。首次开桌时，至少两人且在座全员确认同一版规则后提示“游戏即将开始”，建议倒计时 3 秒。到点后固定本次名单并核对预留，开局确认前可取消。</p>
+<p><strong>图 9　首次入座。</strong> 系统按名单列出在座人数及准备进度。玩家核对后可点“准备”或“换桌”。体验厅每水 1 分，门槛 10 分，2、3、4 人局每人分别需预留 26、52、78 分。只有一人时提示“正在等待其他玩家”，不发牌、不预留。首次开桌时，至少两人且在座全员确认同一版规则后提示“游戏即将开始”，倒计时 3 秒。到点后固定本次名单并核对预留，开局确认前可取消。</p>
 <p><strong>准备区的下注说明（建议文案）</strong>　首次使用已有“准备”按钮，不额外增加下注步骤。以下以四人体验厅默认参数为例。文案中的人数与分值随当前名单、房间版本更新。</p>
 <div class="scroll"><table>
 <thead>
@@ -3902,6 +4017,7 @@ aside{flex-basis:265px;padding:22px 15px 38px 0;scrollbar-width:thin}
 </tbody></table></div>
 <p>在测试演示版“演示工具 → 演示牌局”中选 V 或 W，按示例摆法确认，完整牌面与六组复算见 §9.8。播报条不代表当前局的结算结果。若采用“赢得 16”的费前表达，须说明费用，到账按 15.20 分核对。余额从 185.36 变为 200.56 的差值与此相符，不能仅凭相邻截图认定属于同一局。</p>
 <h4 id="784-留桌自动续局">7.8.4 留桌自动续局</h4>
+<p><strong>提醒及请离</strong>　按 §4.1.5 处理。第 3 局在桌面中央短提示，不新增底部操作区。第 5 局显示费后结果、请离原因并返回大厅。上局查账维持原席位，收牌后再按下一局候选名单展示。</p>
 <blockquote>
 <p>首图为正常结清后收牌的等待状态。个人明细可在收牌前打开。符合条件时，结清满 5 秒自动发新牌。</p>
 </blockquote>
@@ -3919,7 +4035,7 @@ aside{flex-basis:265px;padding:22px 15px 38px 0;scrollbar-width:thin}
 </tr>
 </tbody></table></div>
 <p>原桌结清后约 2.8 秒内保留各席牌面，点本人头像可查明细、对账及换桌。收牌后进入原桌等待，底部仅显示“换桌”。顶部“大厅”“战绩”保留。查看明细不会推迟满 5 秒后的新局核验。原桌只剩一人则等待，不产生新预留。独立历史、大厅示例和侧栏“结果演示”均不启动续局。离线 HTML 切至后台时暂停续局演示，回到前台重新留出 5 秒。正式房按服务端时间恢复，不按本地页面可见性改写截止。</p>
-<p><strong>四人转三人走查</strong>　在测试演示版四人局结清后的 5 秒内，点“演示工具 → 模拟下局人数变动”，设为 3 人。上局仍按四人结算，点本人头像进入“对账”查六组。下局按三人核验，每人预计预留 52 分。按新名单和下一局预留记录取证，无需桌底常驻展示。同版留桌者自动核验。模拟加入的对手视作已准备，正式新玩家须本人准备。</p>
+<p><strong>四人转三人走查</strong>　在测试演示版四人局结清后的 5 秒内，点“演示工具 → 模拟下局人数变动”，设为 3 人。上局仍按四人结算，点本人头像进入“对账”查六组。下局按三人核验，每人预计预留 52 分。按新名单和下一局预留记录取证，无需桌底常驻展示。同版留桌者自动核验。演示仅允许倒计时内减员。增员须在计时前模拟已手动准备的候补，正式新人须本人准备。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -4368,7 +4484,7 @@ aside{flex-basis:265px;padding:22px 15px 38px 0;scrollbar-width:thin}
 </tr>
 <tr>
 <td>卡片无起局人数、最低积分和抽水比例。音乐初始静音，设置见图 8。</td>
-<td>人数随在座名单更新。核对实际门槛、预留和费率后点“准备”，正常结清留桌自动继续。</td>
+<td>人数随在座名单更新。核对实际门槛、预留和费率后点“准备”，正常结清符合条件的留桌者自动继续。</td>
 </tr>
 </tbody></table></div>
 <div class="scroll"><table>
@@ -4523,7 +4639,7 @@ aside{flex-basis:265px;padding:22px 15px 38px 0;scrollbar-width:thin}
 </tr>
 <tr>
 <td>02:22–02:38</td>
-<td>两人对坐比牌，随后只剩一人时等待，其他玩家入座后再准备。录屏另有连续 3 局未操作提示、连续 5 局将被请离的文字。是否启用、怎样认定未操作及何时重置仍待确认，当前版本未启用自动请离。</td>
+<td>两人对坐比牌，随后只剩一人时等待，其他玩家入座后再准备。录屏另有连续 3 局未操作提示、连续 5 局将被请离的文字。本版已启用，按 §4.1.5 的有效操作和入座会话计数，先结清再请离。</td>
 </tr>
 </tbody></table></div>
 <h4 id="796-v133-异常与恢复">7.9.6 V1.3.3 异常与恢复</h4>
@@ -5467,14 +5583,14 @@ aside{flex-basis:265px;padding:22px 15px 38px 0;scrollbar-width:thin}
 </tr>
 <tr>
 <td>AC-89</td>
-<td>正常结清后不点任何按钮，分别在 2、3、4 人原桌留桌</td>
-<td>前约 2.8 秒保留牌面，接着收牌并单独显示“换桌”。结清满 5 秒后自动核对并开新局，无第二次 3 秒等待。另建局号并重新预留、计时。按本局锁定名单独立洗牌并随机选起发席，允许自然重复。</td>
+<td>正常结清后分别在 2、3、4 人原桌留桌，另测连续未操作</td>
+<td>另按连续 3 局提醒、5 局结清后请离及有效操作清零核验。符合续局资格时，前约 2.8 秒保留牌面，接着收牌并单独显示“换桌”。结清满 5 秒后自动核对并开新局，无第二次 3 秒等待。另建局号并重新预留、计时。按本局锁定名单独立洗牌并随机选起发席，允许自然重复。</td>
 <td>待测</td>
 </tr>
 <tr>
 <td>AC-90</td>
 <td>4 人中 1 人倒计时内换桌，另测 2 人中 1 人回大厅</td>
-<td>前者换至新桌待准备，原桌三人按新额度重新计时。后者原桌只剩 1 人，等待时不冻结任何新积分</td>
+<td>先原席后候补，5 秒内拒绝新增，减员重新计时。前者换至新桌待准备，原桌三人按新额度重新计时。后者原桌只剩 1 人，等待时不冻结任何新积分</td>
 <td>待测</td>
 </tr>
 <tr>
@@ -7302,8 +7418,8 @@ aside{flex-basis:265px;padding:22px 15px 38px 0;scrollbar-width:thin}
 </tr>
 <tr>
 <td>Q9 开局与续局</td>
-<td>2 至 4 人开局，正常结清后留桌自动继续。同版留桌者不用再点准备。首次建议 3 秒，续局 5 秒含亮牌和收牌。</td>
-<td>核准倒计时长度、入座优先顺序、离线席位保留时长。用 AC-89 至 AC-94 验证不同人数及切桌。</td>
+<td>2 至 4 人开局，正常结清后符合条件的留桌者自动继续。同版合格留桌者自动准备，候补在计时前手动准备。首次 3 秒，续局 5 秒含亮牌和收牌。</td>
+<td>计时和原桌优先已确认，仍需核准离线席位保留时长。用 AC-89 至 AC-94 验证不同人数及切桌。</td>
 </tr>
 <tr>
 <td>Q10 场次抽水</td>
@@ -7442,28 +7558,8 @@ aside{flex-basis:265px;padding:22px 15px 38px 0;scrollbar-width:thin}
 </tr>
 <tr>
 <td>新图出现 39、40、37 秒</td>
-<td>作为剩余时长示例。60 秒摆牌、首次开局建议 3 秒和原桌续局 5 秒分开计时</td>
+<td>作为剩余时长示例。60 秒摆牌、首次开局 3 秒和原桌续局 5 秒分开计时</td>
 </tr>
 </tbody></table></div>
 <p><strong>使用说明</strong>　正文内嵌原型截图、参考图片和可编辑的 Mermaid 图表源码。对应阅读器若拦截内嵌图片或不支持图表，文字与表格仍可独立使用。相对链接用于打开同目录配套文件。离线演示不代表生产账户、弱网、权限和多端已验收。</p>
-<footer><a href="#top">返回顶部 ↑</a><a href="../index.html">资料首页</a><a href="https://github.com/bala-luoluo/tzpoker-shisanshui/blob/main/docs/TZPoker-十三水玩法产品需求文档-完整版.md">GitHub ↗</a></footer></article></main><script>
-function showSection(){
-  const outline=document.querySelector('aside .outline');
-  if(!outline.offsetWidth)return;
-  const hash=location.hash;
-  const items=[...outline.querySelectorAll('a')];
-  items.forEach(a=>a.classList.remove('active'));
-  const hits=items.filter(a=>hash && a.hash===hash);
-  const target=hits.find(a=>a.offsetWidth)||hits[0];
-  if(!target)return;
-  for(let el=target.parentElement;el!==outline;el=el.parentElement){
-    if(el.tagName==='DETAILS')el.open=true;
-  }
-  target.classList.add('active');
-  const panel=outline.closest('aside'),pos=target.getBoundingClientRect(),bounds=panel.getBoundingClientRect();
-  if(pos.top<bounds.top||pos.bottom>bounds.bottom)panel.scrollTop+=pos.top-bounds.top-100;
-}
-window.addEventListener('hashchange',showSection);
-showSection();
-
-</script></body></html>
+<footer><a href="#top">返回顶部 ↑</a><a href="../index.html">资料首页</a><a href="https://github.com/bala-luoluo/tzpoker-shisanshui/blob/main/docs/TZPoker-十三水玩法产品需求文档-完整版.md">GitHub ↗</a></footer></article></main></body></html>

@@ -4,6 +4,8 @@
 
 竖屏 H5 交互原型 V1.3.3，使用模拟积分，可体验 2 至 4 人摆牌、比牌、结算与原桌续局。桌面宽屏左侧提供 47 种结果演示。测试演示版另有指定牌例、人数及异常模拟工具。
 
+**本次更新**　首次准备 3 秒、续局 5 秒、摆牌 60 秒。原桌优先，计时前按序补位。有效操作清零，连续 3 局未操作提醒，第 5 局结清后请离。
+
 ## 按任务查资料
 
 | 任务 | 从哪里开始 |
@@ -22,6 +24,7 @@
 
 | 文档 | 网页 | 源文件 |
 | --- | --- | --- |
+| 待确认与联调清单 | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/pending.html) | [Markdown](./docs/TZPoker-十三水待确认与联调清单.md) |
 | 完整版 PRD | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html) | [Markdown](./docs/TZPoker-十三水玩法产品需求文档-完整版.md) |
 | 全套文档复核与勘误 | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/consistency.html) | [Markdown](./docs/TZPoker-十三水后台与全套文档一致性复核.md) |
 | 后台 24 个验收场景校验记录 | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/cases.html) | [Markdown](./docs/TZPoker-十三水后台24个验收场景-校验记录.md) |
