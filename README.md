@@ -4,7 +4,9 @@
 
 竖屏 H5 交互原型 V1.3.3，使用模拟积分，可体验 2 至 4 人摆牌、比牌、结算与原桌续局。桌面宽屏左侧提供 47 种结果演示。测试演示版另有指定牌例、人数及异常模拟工具。
 
-**本次更新**　Q1 已确认。首版各场次的 2、3、4 人局统一开启 6 项赢墩奖励和 13 项特殊报到。[查看优先级与回退](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#431-识别和优先级) · [查看赢墩奖励](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#441-普通牌的额外加水)。
+**本次更新**　Q2 已确认。体验厅、娱乐厅、旗舰厅、富豪厅、至尊厅的底注依次为 1、5、20、50、100 分，准入依次为 26、130、520、1,300、2,600 分。[查看积分与限额表](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#461-房间配置与积分预留) · [查看联调清单](https://bala-luoluo.github.io/tzpoker-shisanshui/read/pending.html)。
+
+**玩法与奖励**　Q1 已确认。首版各场次的 2、3、4 人局统一开启 6 项赢墩奖励和 13 项特殊报到。[查看优先级与回退](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#431-识别和优先级) · [查看赢墩奖励](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#441-普通牌的额外加水)。
 
 **开局与续局**　首次准备 3 秒、续局 5 秒、摆牌 60 秒。原桌优先，计时前按序补位。有效操作清零，连续 3 局未操作提醒，第 5 局结清后请离。
 

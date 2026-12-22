@@ -1,8 +1,8 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>接入字段核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水接入字段核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-大厅入口">1 大厅入口</a><a href="#2-系统房">2 系统房</a><a href="#3-配置与发布">3 配置与发布</a><a href="#4-下注与预留">4 下注与预留</a><a href="#5-对局记录">5 对局记录</a><a href="#6-结算与流水">6 结算与流水</a><a href="#7-战绩与权限">7 战绩与权限</a><a href="#8-统计字段">8 统计字段</a><a href="#9-联调样例">9 联调样例</a><a href="#10-确认清单">10 确认清单</a><h3>全部资料</h3><a href="../admin/index.html">打开后台原型 ↗</a><a href="pending.html">待确认与联调清单</a><a href="consistency.html">文档复核与勘误</a><a href="cases.html">后台 24 个验收场景校验记录</a><a href="statscheck.html">运营统计校验记录</a><a href="audit.html">后台注单列表校验记录</a><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a class="current" href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　Q1 玩法规则与奖励确认　2026-12-22　/　接入字段核对表</div><h1 id="tzpoker-十三水接入字段核对表">TZPoker 十三水接入字段核对表</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>接入字段核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水接入字段核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-大厅入口">1 大厅入口</a><a href="#2-系统房">2 系统房</a><a href="#3-配置与发布">3 配置与发布</a><a href="#4-下注与预留">4 下注与预留</a><a href="#5-对局记录">5 对局记录</a><a href="#6-结算与流水">6 结算与流水</a><a href="#7-战绩与权限">7 战绩与权限</a><a href="#8-统计字段">8 统计字段</a><a href="#9-联调样例">9 联调样例</a><a href="#10-确认清单">10 确认清单</a><h3>全部资料</h3><a href="../admin/index.html">打开后台原型 ↗</a><a href="pending.html">待确认与联调清单</a><a href="consistency.html">文档复核与勘误</a><a href="cases.html">后台 24 个验收场景校验记录</a><a href="statscheck.html">运营统计校验记录</a><a href="audit.html">后台注单列表校验记录</a><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a class="current" href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　Q2 积分与限额确认　2026-12-22　/　接入字段核对表</div><h1 id="tzpoker-十三水接入字段核对表">TZPoker 十三水接入字段核对表</h1>
 <p><strong>注单修订（2026-12-22）</strong>　按 H5 V1.3.3 完整版 PRD §4.6.4 确定生成时点与金额。见 <a href="#43-%E6%B3%A8%E5%8D%95%E9%87%91%E9%A2%9D%E4%B8%8E%E7%8A%B6%E6%80%81">§4.3 注单金额与状态</a> 和 §9 报文。正式场次、平台字段映射及回执待核。</p>
-<p><strong>第 9 项　界面对照 <a href="../play/index.html">H5 核心交互原型 V1.3.3</a> 和<a href="prd.html">完整版 PRD</a></strong>　核对日 2026-12-22。H5 V1.3.3 Q1 规则确认版（玩家版 <code>57de34e2d872</code>、测试演示版 <code>670eac36630c</code>，均为 SHA-256 前 12 位）。建议 2027 年 1 月 19 日完成字段核对，供 1 月 20 日大厅与后台接入使用。</p>
+<p><strong>第 9 项　界面对照 <a href="../play/index.html">H5 核心交互原型 V1.3.3</a> 和<a href="prd.html">完整版 PRD</a></strong>　核对日 2026-12-22。H5 V1.3.3 Q2 积分与限额确认版（玩家版 <code>29f80e202c75</code>、测试演示版 <code>c8c917ad6c7f</code>，均为 SHA-256 前 12 位）。建议 2027 年 1 月 19 日完成字段核对，供 1 月 20 日大厅与后台接入使用。</p>
 <p><a href="prd.html#453-%E6%8A%95%E6%B3%A8%E8%AE%B0%E5%BD%95%E8%AF%A6%E6%83%85%E4%B8%8E%E6%9C%AC%E4%BA%BA%E6%B3%A8%E5%8D%95">投注详情 §4.5.3</a> · <a href="examples.html#73-%E9%80%90%E5%B8%AD%E6%B3%A8%E5%8D%95%E9%A2%84%E6%9C%9F">逐席金额 §7.3</a> · <a href="acceptance.html#39-%E6%B3%A8%E5%8D%95%E4%B8%8E%E6%8A%95%E6%B3%A8%E8%AF%A6%E6%83%85%E5%A4%8D%E9%AA%8C">验收分支 §3.9</a></p>
-<p><strong>签收状态</strong>　五档正式参数和 19 项业务字段映射待补，另有 1 项本地场景隔离待验，Q1 已确认，5 项业务输入待确认，3 项待联调。下表列出本次同步涉及的接口和验收项。原型使用本地模拟数据，正式平台回执、权限和签收均待验证。</p>
+<p><strong>签收状态</strong>　五档发布凭据和 19 项业务字段映射待补，另有 1 项本地场景隔离待验，Q1、Q2 已确认，4 项业务输入待确认，3 项待联调。下表列出本次同步涉及的接口和验收项。原型使用本地模拟数据，正式平台回执、权限和签收均待验证。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -288,7 +288,7 @@
 <td><code>point_per_water</code>、<code>min_entry_points</code></td>
 <td>正整数、非负整数，必填</td>
 <td>已发布配置 → 全端</td>
-<td>底注 p，单位分/水。准入门槛 M，单位分，允许明确填 0。两项无正式兜底值</td>
+<td>底注 p，单位分/水。准入门槛 M，单位分，允许明确填 0。按 §2.2 下发，不用客户端常量兜底</td>
 </tr>
 <tr>
 <td><code>tier_id</code>、<code>fee_version</code>、<code>fee_rate_bps</code>、<code>ready_fee_version</code></td>
@@ -379,7 +379,8 @@
 </tbody></table></div>
 <p><strong>预留复核</strong>　核对资格时须识别本次已占用积分，避免把预留后的可用余额再与原门槛比较。若四人局 p = 2、M = 100，原可用 156.00 分，预留后余 0.00 分，且其他条件未变，应能按原资格开局。原可用 155.99 分时仍差 0.01 分，不得向上取整。</p>
 <h3 id="22-五档场次试算">2.2 五档场次试算</h3>
-<p>下表为选场后准备区和规则页的试算数据，均为演示参数。大厅正常卡片仅取前三列。每档分别按 2、3、4 人算每席预留和最低准入。默认预留为 26 × (N − 1) × p。费用从正向净赢中扣取，不另加到准入或预留。</p>
+<p><strong>Q2 签收范围</strong>　首版准入 M = 26 × 底注 p。2、3、4 人每席预留及最大输分分别为 26p、52p、78p，费前最大赢分分别为 26p、52p、84p。实际最低可用积分取 M 与预留的较大值。金额精度 0.01 分，正净赢按开局费率每人每局四舍五入一次。作废默认全额返还，单独冲正按平台约定互斥使用。</p>
+<p>下表为选场后准备区和规则页的试算数据，底注和门槛采用 Q2 已确认的首版值。大厅正常卡片仅取前三列。每档分别按 2、3、4 人算每席预留和最低准入。默认预留为 26 × (N − 1) × p。费用从正向净赢中扣取，不另加到准入或预留。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -395,7 +396,7 @@
 <tbody><tr>
 <td>体验厅</td>
 <td align="right">1</td>
-<td align="right">10</td>
+<td align="right">26</td>
 <td align="right">26 / 26</td>
 <td align="right">52 / 52</td>
 <td align="right">78 / 78</td>
@@ -404,7 +405,7 @@
 <tr>
 <td>娱乐厅</td>
 <td align="right">5</td>
-<td align="right">100</td>
+<td align="right">130</td>
 <td align="right">130 / 130</td>
 <td align="right">260 / 260</td>
 <td align="right">390 / 390</td>
@@ -413,7 +414,7 @@
 <tr>
 <td>旗舰厅</td>
 <td align="right">20</td>
-<td align="right">400</td>
+<td align="right">520</td>
 <td align="right">520 / 520</td>
 <td align="right">1,040 / 1,040</td>
 <td align="right">1,560 / 1,560</td>
@@ -422,7 +423,7 @@
 <tr>
 <td>富豪厅</td>
 <td align="right">50</td>
-<td align="right">1,000</td>
+<td align="right">1,300</td>
 <td align="right">1,300 / 1,300</td>
 <td align="right">2,600 / 2,600</td>
 <td align="right">3,900 / 3,900</td>
@@ -431,15 +432,15 @@
 <tr>
 <td>至尊厅</td>
 <td align="right">100</td>
-<td align="right">2,000</td>
+<td align="right">2,600</td>
 <td align="right">2,600 / 2,600</td>
 <td align="right">5,200 / 5,200</td>
 <td align="right">7,800 / 7,800</td>
 <td>2 人差 1,600、3 人差 4,200、4 人差 6,800</td>
 </tr>
 </tbody></table></div>
-<p>前四档沿用参考画面，至尊厅用示例值。不得将原型默认积分 1,000 当作玩家账户余额。若同一场次挂多个房间且参数不同，建议按实际可选房间分别展示价格和门槛，禁止把不同房间的最低值拼成一个可加入选项。</p>
-<p><strong>人数变化例。</strong> 旗舰厅 p = 20、M = 400。两人各有 1,000 分，原预留试算 520 分。第三人成功入座后每席预留变为 1,040 分。原准备和倒计时失效，原两人各差 40 分。未补足前不能开局，不能按两人的旧预留继续。</p>
+<p>五档底注和准入均已确认。不得将原型默认积分 1,000 当作玩家账户余额。若同一场次挂多个房间且参数不同，建议按实际可选房间分别展示价格和门槛，禁止把不同房间的最低值拼成一个可加入选项。</p>
+<p><strong>首次准备的人数变化例。</strong> 旗舰厅 p = 20、M = 520。两人各有 1,000 分，原预留试算 520 分。第三人成功入座后每席预留变为 1,040 分。原准备和倒计时失效，原两人各差 40 分。未补足前不能开局，不能按两人的旧预留继续。</p>
 <h3 id="23-留桌自动续局与退出">2.3 留桌自动续局与退出</h3>
 <p><strong>触发条件</strong>　只处理本桌当前一局首次正常结算完成的服务端事件。全桌实记、费用和预留均已核清，房间开放、规则同版，玩家仍在原桌原席且在线，未发出已受理的换桌或离桌请求。零分正常结算同样生效。打开战绩、示例或历史结算详情不产生这一事件。未结清、复核、作废及关房均不启动续局。异常转复核后，不因历史补记或人工结清自动拉回玩家。</p>
 <div class="scroll"><table>
@@ -540,7 +541,7 @@
 <li>以服务端确认开局为分界。名单锁定只禁止补人。锁定前退出，移除该席并撤销计时。锁定后、开局确认前受理退出，整批停止该次尝试，核清并撤销本次预留后才允许换桌。已确认开局则恢复该局，不得删人或撤注。时间相同按服务端处理顺序留痕。请求结果未知先查原桌，不发起第二次匹配。</li>
 <li>锁定前确认掉线时撤销计时，离线者不自动续局。若平台保座则等待其在线并重新核验，逾期释放按名单变化处理。确认开局前断线导致资格失效则整批撤回。确认开局后断线仍按原局及超时规则处理。</li>
 <li>新桌满座仅阻止新入座和换桌后的匹配。原桌四人在线留座、版本和积分均符合时仍可续局。上局座位按上局名单展示，下局预计人数和预留单独核算，换人只影响下一局。</li>
-<li><strong>H5-03 续局积分不足。</strong> 底注 1、准入 10、四人每席预留 78，若本人可用 77.99，提示“可用积分不足，还差 0.01 分，暂停续局”。保留换桌和返回大厅。等待时当前有效 <code>start_countdown_id</code> 与截止时间为空，历史已取消计时可追溯。资格不足时不新建开局尝试、预留、下注或局号。若预留核对已开始，则按 §4.2 撤销并查清原尝试。</li>
+<li><strong>H5-03 续局积分不足。</strong> 底注 1、准入 26、四人每席预留 78，若本人可用 77.99，提示“可用积分不足，还差 0.01 分，暂停续局”。保留换桌和返回大厅。等待时当前有效 <code>start_countdown_id</code> 与截止时间为空，历史已取消计时可追溯。资格不足时不新建开局尝试、预留、下注或局号。若预留核对已开始，则按 §4.2 撤销并查清原尝试。</li>
 <li><strong>恢复条件。</strong> 补足至 78，或一名对手确实离桌后改为三人且每席达到 52，均须重新核验全桌。通过后保留同一 <code>continuation_id</code>，生成新的 <code>start_countdown_id</code>，重新给足 5 秒，不沿用剩余秒数。若同时更新玩法，按新版重新确认。旧计时回调不得再开一局。</li>
 <li><strong>原型和服务端时钟。</strong> 离线 H5 隐藏页面会暂停续局演示，返回时重新留出 5 秒。正式接入按服务端资格和已生效截止时间恢复，不能仅因页面切到后台延长计时。确认离线按上面的离线分支处理。</li>
 </ul>
@@ -607,7 +608,7 @@
 <tr>
 <td><code>point_per_water</code>、<code>min_entry_points</code></td>
 <td>正整数、非负整数</td>
-<td>运营按房录入，空值拒绝。正式值、允许范围及平台限额待确认</td>
+<td>运营按房录入，空值拒绝。首版按 §2.2，技术范围及平台限额待联调</td>
 </tr>
 <tr>
 <td><code>items[].code</code>、<code>items[].enabled</code>、<code>items[].water</code></td>
@@ -2543,7 +2544,7 @@
 <h2 id="9-联调样例">9 联调样例</h2>
 <p>本节用 #90386、#90387 演示四人局接三人局，用 #90401 演示四人费率复核。它们是独立接口样例。复验后台初始数据请使用样例表 §6.11 的局号和注单号。</p>
 <h3 id="91-用一个局号贯穿所有入口">9.1 用一个局号贯穿所有入口</h3>
-<p>下例为正式联调时的<strong>建议字段节选</strong>，由一局四人基准 A 串联开局、记账与终态。体验厅每水 1 分、准入 10 分、费率 5.00%。仅列甲席和甲乙组，实际需核齐四席及六组。测试局号 90386 与原型只读示例独立，正式标识由平台生成。</p>
+<p>下例为正式联调时的<strong>建议字段节选</strong>，由一局四人基准 A 串联开局、记账与终态。体验厅每水 1 分、准入 26 分、费率 5.00%。仅列甲席和甲乙组，实际需核齐四席及六组。测试局号 90386 与原型只读示例独立，正式标识由平台生成。</p>
 <pre><code class="language-json">{
   &quot;round_id&quot;: &quot;90386&quot;,
   &quot;tier_id&quot;: &quot;TIER-01&quot;,
@@ -2586,7 +2587,7 @@
   &quot;table_fee_points&quot;: 2.40,
   &quot;round_status&quot;: &quot;settled&quot;,
   &quot;point_per_water&quot;: 1,
-  &quot;min_entry_points&quot;: 10,
+  &quot;min_entry_points&quot;: 26,
   &quot;max_loss_water&quot;: 78,
   &quot;reserve_required_points&quot;: 78,
   &quot;entry_required_points&quot;: 78,
@@ -2921,7 +2922,7 @@
 </tr>
 </tbody></table></div>
 <h3 id="95-两人三人与四人对照">9.5 两人、三人与四人对照</h3>
-<p>另用三个不同测试局号，沿用四人基准 A 的对应席位手牌和摆法。底注 1、准入 10，普通奖励全开。各席按真实对手重新判定打枪和全垒打。少于四人时，甲对乙每组基础 3 水经打枪变 6 水，再加尾墩铁支 4 水，共 10 水。三人时甲对丙同为 10 水，乙对丙打枪 6 水。四人时甲对另外三家均全胜，才按每组 12 + 4 = 16 水计算。</p>
+<p>另用三个不同测试局号，沿用四人基准 A 的对应席位手牌和摆法。底注 1、准入 26，普通奖励全开。各席按真实对手重新判定打枪和全垒打。少于四人时，甲对乙每组基础 3 水经打枪变 6 水，再加尾墩铁支 4 水，共 10 水。三人时甲对丙同为 10 水，乙对丙打枪 6 水。四人时甲对另外三家均全胜，才按每组 12 + 4 = 16 水计算。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -3023,7 +3024,7 @@
   &quot;player_count&quot;: 3,
   &quot;dealt_count&quot;: 39,
   &quot;undealt_count&quot;: 13,
-  &quot;min_entry_points&quot;: 10,
+  &quot;min_entry_points&quot;: 26,
   &quot;entry_required_points&quot;: 52,
   &quot;pair_count&quot;: 3,
   &quot;max_loss_water&quot;: 52,
@@ -3079,7 +3080,7 @@
 </tr>
 <tr>
 <td>原三席上局输分后不足</td>
-<td>例如 p = 1、M = 10，三人续局需每席 52。任一席可用 51.99 时差 0.01，不能启动。不得沿用上局余额或静默缩为两人</td>
+<td>例如 p = 1、M = 26，三人续局需每席 52。任一席可用 51.99 时差 0.01，不能启动。不得沿用上局余额或静默缩为两人</td>
 </tr>
 <tr>
 <td>规则生效、关房、前局待结、复核或作废</td>
@@ -3292,7 +3293,7 @@
 <p>同一复核号只完成一次结清，甲实记 +46.80，另外三席 −4.00、−22.00、−22.00，四席之和 −1.20，加平台费 1.20 为 0。该局为首次开局，未引用上局流程。恢复结清后不得另外建立以 90401 为来源的续局流程。若仍查不到原单，保留第一行状态并按 §6.3 处理。</p>
 <p><strong>查单判定</strong>　90401 的开局时间与单号为本例模拟值。复核前后同一单，原投注 78.00 不变，未核实时两项终值均为 null，核实后有效投注 48.00、含本金派彩 124.80。派彩减原投注等于实记 +46.80，不能按改后的 10% 重算。</p>
 <h4 id="续局差额与事件时序">续局差额与事件时序</h4>
-<p>另设首局 10402 正常结清，四人底注 1，准入 10。本人可用 77.99。等待时应同时检查计时字段和账号占用，不能仅核对提示语。以下是同一流程的两个互斥恢复分支，时间为 UTC+8。</p>
+<p>另设首局 10402 正常结清，四人底注 1，准入 26。本人可用 77.99。等待时应同时检查计时字段和账号占用，不能仅核对提示语。以下是同一流程的两个互斥恢复分支，时间为 UTC+8。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -3345,9 +3346,9 @@
 <tr>
 <td>Q2</td>
 <td>运营、平台积分</td>
-<td>各房 p、M 和各项上限，资产编码、0.01 分精度、四舍五入、分人数预留、本人差额精度和暂停恢复、暂记、释放、查询、撤回及唯一凭据</td>
-<td>待填限额和凭据样例</td>
-<td>待确认</td>
+<td>首版五档 p、M 与按人数全额预留、上下界、0.01 分精度、结清、作废和暂停恢复规则</td>
+<td>§2.2、§4、§10.2。正式资产、限额及回执转联调</td>
+<td>已确认</td>
 </tr>
 <tr>
 <td>Q3</td>
@@ -3366,7 +3367,7 @@
 <tr>
 <td>Q5</td>
 <td>大厅、运营</td>
-<td>玩法入口、五档正式编码与开放状态、至尊厅参数、场次匹配次序与人数变动重验（同桌原席优先已定）、离线保座时限与换桌失败提示</td>
+<td>玩法入口、五档正式编码与开放状态、至尊厅开放状态、场次匹配次序与人数变动重验（同桌原席优先已定）、离线保座时限与换桌失败提示</td>
 <td>待填正式配置</td>
 <td>待确认</td>
 </tr>
@@ -3400,7 +3401,8 @@
 </tr>
 </tbody></table></div>
 <h3 id="102-五档房间正式值回填">10.2 五档房间正式值回填</h3>
-<p>演示试算见 §2.2。下表由对应负责人填写，未提供的数字保留待填状态，不能以 0 或演示值替代。若正式场次名称或数量调整，以发布清单为准。</p>
+<p><strong>平台待验</strong>　全五档所需平台能力至少覆盖每席预留 7,800 分、费前赢分 8,400 分、全桌预留 31,200 分。按 0% 费率，费后赢分及含本金派彩上限分别为 8,400、16,200 分。按 5% 试算分别为 7,980、15,780 分。正式平台需回填资产编码、计量单位、配置范围、单席与单桌处理限额、含本金派彩字段容量及脱敏回执。缺少必要上限或任一人数超限时，拦截该场发布并提示超限项。不得通过截断应收应付来满足平台上限。 同一动作重送沿用 operation_id，查 ledger_id，撤回关联 original_ledger_id。</p>
+<p>Q2 已确定底注、准入及每席限额。每格按 2 / 3 / 4 人排列，单位为分。正式编码、开放顺序、版本与核对人及费率另行回填。</p>
 <div class="scroll"><table>
 <thead>
 <tr>
@@ -3408,7 +3410,7 @@
 <th>正式场次 / 房间编码</th>
 <th align="right">底注 p</th>
 <th align="right">准入 M</th>
-<th>按 2/3/4 人填预留与费前上限</th>
+<th>单人预留 / 费前赢分上限</th>
 <th>开放状态与顺序</th>
 <th>生效版本 / 核对人</th>
 <th>抽水率 / 费率版本</th>
@@ -3417,9 +3419,9 @@
 <tbody><tr>
 <td>体验厅</td>
 <td>待填</td>
-<td align="right">待填</td>
-<td align="right">待填</td>
-<td>待填</td>
+<td align="right">1</td>
+<td align="right">26</td>
+<td>预留 26 / 52 / 78<br>赢分 26 / 52 / 84</td>
 <td>待确认</td>
 <td>待填</td>
 <td>待填</td>
@@ -3427,9 +3429,9 @@
 <tr>
 <td>娱乐厅</td>
 <td>待填</td>
-<td align="right">待填</td>
-<td align="right">待填</td>
-<td>待填</td>
+<td align="right">5</td>
+<td align="right">130</td>
+<td>预留 130 / 260 / 390<br>赢分 130 / 260 / 420</td>
 <td>待确认</td>
 <td>待填</td>
 <td>待填</td>
@@ -3437,9 +3439,9 @@
 <tr>
 <td>旗舰厅</td>
 <td>待填</td>
-<td align="right">待填</td>
-<td align="right">待填</td>
-<td>待填</td>
+<td align="right">20</td>
+<td align="right">520</td>
+<td>预留 520 / 1,040 / 1,560<br>赢分 520 / 1,040 / 1,680</td>
 <td>待确认</td>
 <td>待填</td>
 <td>待填</td>
@@ -3447,9 +3449,9 @@
 <tr>
 <td>富豪厅</td>
 <td>待填</td>
-<td align="right">待填</td>
-<td align="right">待填</td>
-<td>待填</td>
+<td align="right">50</td>
+<td align="right">1,300</td>
+<td>预留 1,300 / 2,600 / 3,900<br>赢分 1,300 / 2,600 / 4,200</td>
 <td>待确认</td>
 <td>待填</td>
 <td>待填</td>
@@ -3457,9 +3459,9 @@
 <tr>
 <td>至尊厅</td>
 <td>待填</td>
-<td align="right">待填</td>
-<td align="right">待填</td>
-<td>待填</td>
+<td align="right">100</td>
+<td align="right">2,600</td>
+<td>预留 2,600 / 5,200 / 7,800<br>赢分 2,600 / 5,200 / 8,400</td>
 <td>待确认</td>
 <td>待填</td>
 <td>待填</td>

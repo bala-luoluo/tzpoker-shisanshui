@@ -1622,6 +1622,9 @@ function restore(){
  try{
   const v=JSON.parse(sessionStorage.getItem(saveKey));if(!v?.g)return false;
   ({g,log,balances,room,nextId,hp}=v);g.selected=[];
+  if(['ready','checking','preview'].includes(g.phase)&&g.hmin!==htier()[2]){
+    g.hmin=htier()[2];g.phase='ready';g.at=0;g.accept=false;
+  }
   feeSetup();
   for(const old of log)verifyOpeningFee(old);
   if(inRound()||isFinal()){
@@ -1832,7 +1835,7 @@ function admit(sameTable=false){
 }
 function begin(instant=false,at=now(),sameTable=false){
   if(!['preview','checking'].includes(g.phase)||!admit(sameTable))return false;
-  feeStamp(g);
+  g.hmin=htier()[2];feeStamp(g);
   if(!validFee(g)){g.phase='ready';g.at=0;render();notice('场次费率待核实，请稍后重新准备');return false}
   g.id=nextId++;g.start=at;g.betAmount=reserve(g)*100;rememberOpeningFee(g);g.away=false;g.offline=false;g.phase='deal';g.at=at+DEAL_MS;
   g.selected=[];modal='';hist=null;
@@ -2836,7 +2839,14 @@ function rewardExample(off,values){
  return `<p>关闭奖励只取消对应加水，牌力和打枪资格不变。奖励不翻倍。</p><p>头墩冲三、中墩葫芦、尾墩铁支全胜，额外得 ${extra} 水。打枪共赢 ${6+extra} 水，全垒打对每家赢 ${12+extra} 水。</p><p>若头、中各赢 1 水，尾墩输给铁支，合计 2 − ${1+j('J05')} = ${1-j('J05')} 水。</p>`;
 }
 const reportHelp='<p>下表按可报顺序排列，已关闭的牌型列在最后。一手只可报一项。先排除关闭项，再从实际命中项中取水数最高者，同水取编号最小者。没有可报项时按普通牌摆牌。</p><p>至尊青龙与杂色一条龙互斥。关闭至尊青龙后，同花色的 2 至 A 仍可按其他命中项报到。三同花顺必须用同一分组同时满足三顺子和三同花。</p>';
-function hallBook(p=1,off=[],minimum=10,values={},cfg=inRound()?g:feeTierConfig()){
+function pointRules(p,minimum,off,values,counts){
+ const fmt=n=>n.toLocaleString('zh-CN');
+ return counts.map(n=>{
+  const {L,W}=Engine.limits(off,values,n),t=L*p;
+  return `<p class="hbk-calc point-limits"><strong>${n} 人局</strong>　最低需要 ${fmt(Math.max(minimum,t))} 分<br>预留 / 最多输 ${fmt(t)} 分 · 费前最多赢 ${fmt(W*p)} 分</p>`
+ }).join('')
+}
+function hallBook(p=1,off=[],minimum=26,values={},cfg=inRound()?g:feeTierConfig()){
   const sampleFee=knownFee(cfg)?feeDue(500*p,cfg.feeRateBps):null;
   const pip={
     H:'M0 9C-3 5-10 1-10-4C-10-10-3-12 0-6C3-12 10-10 10-4C10 1 3 5 0 9Z',
@@ -2961,15 +2971,16 @@ function hallBook(p=1,off=[],minimum=10,values={},cfg=inRound()?g:feeTierConfig(
     <p>首次全员准备后倒计时 3 秒，摆牌限时 60 秒。正常结清后原桌优先，计时前按顺序补入已准备的玩家，不等满桌，不因补位让原玩家积分不足。仅剩 1 人时等待，原桌无人时重新开桌。续局 5 秒内不加人，减员后重验并重新计时。仅计正常结清的牌局。有效摆牌变更已同步、主动确认或报到可清零。仅查看、切换预览和系统代摆不算操作。连续 3 局提醒，第 5 局结清后请离。离桌或换桌重置。查看原桌明细不会暂停倒计时。可在发牌前换桌或返回大厅。人数、规则及积分须再次满足开局要求。</p>
     <h3>六、费用规则</h3>
     <p>按个人当局净赢计算费用，四舍五入至 0.01 积分。${feeLabel(cfg)}。按开局费率结算，0% 不收费。净输、持平、作废均不收费。全桌费前合计为 0，实际入账合计加平台费用为 0。</p>
-    <h3>七、防止以小博大机制</h3>
+    <h3>七、积分预留与输赢限额</h3>
     <p>开局前按本房单人最大可能扣分预留积分。可用积分必须同时满足入场门槛和预留要求。</p>
-    <p class="hbk-calc">入场门槛 ${fmt(minimum)} 分。每人预留及开局要求如下。${[2,3,4].map(n=>{const r=Engine.limits(off,values,n).L*p;return `<br>${n} 人　预留 ${fmt(r)} 分 · 最低 <b>${fmt(Math.max(minimum,r))} 分</b>`}).join('')}</p>
-    <p>预留不等于扣分。结算时按实际输赢记分，释放未使用的预留。净赢扣除费用后入账。</p>
+    <p>本场准入 ${fmt(minimum)} 分，选场和准备不扣分。开局按实际人数核验，门槛和预留取较高值。</p>
+    ${pointRules(p,minimum,off,values,[2,3,4])}
+    <p>全员预留成功才开局。净输只扣实际输分，余量释放。打平或净赢全额释放，净赢另记费后积分，赢分可以高于预留。作废退回全部预留，不收费。续局积分不足时暂停，补足并通过核验后重新倒计时 5 秒。</p>
     <p class="hbk-small">如有疑问，请在战绩中查找局号，核对当局规则和各组明细。结算中请等待最终结果。</p>
   </article>`;
 }
 
-const tiers=[['体验厅',1,10],['娱乐厅',5,100],['旗舰厅',20,400],['富豪厅',50,1000],['至尊厅',100,2000]];
+const tiers=[['体验厅',1,26],['娱乐厅',5,130],['旗舰厅',20,520],['富豪厅',50,1300],['至尊厅',100,2600]];
 const hfmt=n=>n.toLocaleString('en-US'),htier=()=>tiers[room.tier||0],hmin=()=>Math.max(htier()[2],getLimits(g).L*room.p);
 let hp={tableNo:0,route:4,sound:true,level:80,music:false,musicLevel:50,full:tiers.map(()=>false),rates:tiers.map(r=>r[1]),revs:tiers.map(()=>1),shut:tiers.map(()=>false)},hOffset=0,hLast='',haCtx;
 const hallTime=(ts,full=false)=>{let t=new Date(ts+8*3600000).toISOString();return full?t.slice(5,10)+' '+t.slice(11,16):t.slice(11,16)};
@@ -3185,7 +3196,7 @@ function haction(k,i){
  if(k==='hallroom'||k==='hquick'){
    if(inRound()){resumeRound();return true}
    if(k==='hquick'){
-     const eligible=(r,j)=>!hp.shut[j]&&balances[g.me]>=100*Math.max(r[2],26*hp.rates[j]);
+     const eligible=(r,j)=>!hp.shut[j]&&balances[g.me]>=100*Math.max(r[2],Engine.limits([],{},2).L*hp.rates[j]);
      i=tiers.findIndex((r,j)=>eligible(r,j)&&!hp.full[j]);
      if(i<0){
       if(hp.shut.every(Boolean)){hp.restoreTier=0;openModal('hclosed');return true}
@@ -3196,7 +3207,7 @@ function haction(k,i){
    }
    if(hp.shut[i]){hp.restoreTier=i;openModal('hclosed');return true}
    if(hp.full[i]){hp.restoreTier=i;openModal('hfull');return true}
-   const count=[4,3,2].find(n=>g.me<n&&balances[g.me]>=100*Math.max(tiers[i][2],26*(n-1)*hp.rates[i]))||4;
+   const count=[4,3,2].find(n=>g.me<n&&balances[g.me]>=100*Math.max(tiers[i][2],Engine.limits([],{},n).L*hp.rates[i]))||Math.max(2,g.me+1);
    room={tier:i,count,table:++hp.tableNo,p:hp.rates[i],rev:hp.revs[i],low:false,closed:false,delay:false};
    setup(RANDOM_CASE,'ready',g.me);return true
  }
@@ -3309,6 +3320,7 @@ function choice(t,p,ok,a,back='close'){
 function rules(q=g,fromRecord=false){
  let s='';
  if(tab===0)s=`<p>2–4 人 · 每人 13 张 · 60 秒，余牌不发</p><p>${q.hname} · 本房每水 ${q.p} 分，${q.cards.length} 人每人预留 ${reserve(q)} 分。牌局版本 ${q.rev}，${feeLabel(q)}。按本人单局净赢计算费用，四舍五入至 0.01 分。</p>
+ <h4>积分与限额</h4>${pointRules(q.p,q.hmin??0,q.off,q.values,[q.cards.length])}<p>开局只预留一次。结清时扣除实际输分并释放余量。打平、净赢或作废全额释放，净赢另计费后积分。派彩含本金，不重复入账。续局积分不足时暂停，重新满足条件后计满 5 秒。</p>
  <h4>如何摆牌</h4><p>先点选一列预览，按“确定”锁定。首次点“手动摆牌”时三墩为空，可按大小或花色整理手牌。点牌型可快速选牌，再点亮黄框的墩放入。拖动两张牌即可交换，点蓝色箭头撤回整墩。点“自动摆牌”回到方案页，默认预览推荐列。再次点“手动摆牌”可继续编辑原草稿。头墩 3 张，中墩、尾墩各 5 张。头墩 ≤ 中墩 ≤ 尾墩，相等合法。点击已放的牌可撤回。</p><p>倒水不能提交。依次提供综合收益型、稳健防守型、进攻型，后两列从剩余方案中选取。仅按模拟结果排序。切换模式不锁牌，倒计时照常进行。超时会锁定最近一次已同步的草稿。若该版不合法或未摆齐，则按综合收益型代摆。断线和打开规则都不暂停计时。</p>
  <h4>原桌续局</h4><p>首次全员准备后倒计时 3 秒，摆牌限时 60 秒。正常结清后原桌优先，计时前按顺序补入已准备的玩家，不等满桌，不因补位让原玩家积分不足。仅剩 1 人时等待，原桌无人时重新开桌。续局 5 秒内不加人，减员后重验并重新计时。查看明细时计时继续。换桌或返回大厅可取消。每局重新核验人数、规则和积分，再预留并重新洗牌。少于 2 人时等待。离线演示页面切到后台时暂停续局，返回后重新计时。</p><h4>连续未操作</h4><p>仅计正常结清的牌局。有效摆牌变更已同步、主动确认或报到可清零。仅查看、切换预览和系统代摆不算操作。连续 3 局提醒，第 5 局结清后请离。离桌或换桌重置。</p>
  <h4>如何计分</h4><p>与每名在局对手分别比较，每墩胜得 1 水、负扣 1 水、平为 0。三胜打枪，基础从 3 变 6 水。两人和三人局不会触发全垒打。四人局全员未报到且一人打枪另外三家即全垒打，每家基础变 12 水。只翻基础水，另加赢墩奖励。</p><p>各组净水合计乘以每水分值，得到费前积分。只对正数计费一次，净输、持平和作废不收费。积分精确到 0.01 分。</p>`;
