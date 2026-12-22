@@ -6,6 +6,10 @@
 
 ## 运营后台原型
 
+进入[验收场景版后台](https://bala-luoluo.github.io/tzpoker-shisanshui/admin/index.html)，点击右上角“验收场景”。按 SC-01 至 SC-24、局号或关键词搜索，点标题预览初始数据、操作和预期结果。演示使用独立数据，可以重置或退出。
+
+[运营统计与动态更新](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#4610-运营统计口径与动态数据更新规则) · [24 个场景与模拟数据规则](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#4611-后台验收场景与模拟数据规则) · [交互说明](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#763-验收场景交互说明) · [场景复测记录](https://bala-luoluo.github.io/tzpoker-shisanshui/read/cases.html)
+
 [打开后台](https://bala-luoluo.github.io/tzpoker-shisanshui/admin/index.html) 使用浏览器本地模拟数据。进入“数据中心 → 牌局查询”查看牌局列表，切换“开局异常记录”核查未成局的预留与释放。注单列表和结算复核各有独立入口。
 
 在“注单列表”输入局号 10386，核对四席合计。再加玩家 P1001，点 B10386-1 查看个人投注、有效投注、含本金派彩和资金释放。初始数据共 1,178 局、3,919 笔注单，详见[校验记录](https://bala-luoluo.github.io/tzpoker-shisanshui/read/audit.html)。
@@ -52,6 +56,8 @@ H5 V1.3.3 随机发牌与策略推荐版（玩家版 `aac82bf4cf19`、测试演�
 | 文档 | 网页 | 源文件 |
 | --- | --- | --- |
 | 完整版 PRD | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html) | [Markdown](./docs/TZPoker-十三水玩法产品需求文档-完整版.md) |
+| 后台 24 个验收场景校验记录 | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/cases.html) | [Markdown](./docs/TZPoker-十三水后台24个验收场景-校验记录.md) |
+| 运营统计校验记录 | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/statscheck.html) | [Markdown](./docs/TZPoker-十三水运营统计动态版-校验记录.md) |
 | 后台注单列表校验记录 | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/audit.html) | [Markdown](./docs/TZPoker-十三水后台注单列表-校验记录.md) |
 | 自动摆牌逻辑 | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/auto.html) | [Markdown](./docs/TZPoker-十三水自动摆牌逻辑-H5-V1.3.3.md) |
 | 验收清单 | [在线阅读](https://bala-luoluo.github.io/tzpoker-shisanshui/read/acceptance.html) | [Markdown](./docs/TZPoker-十三水验收清单.md) |
@@ -64,7 +70,7 @@ H5 V1.3.3 随机发牌与策略推荐版（玩家版 `aac82bf4cf19`、测试演�
 
 ## 历史评审资料
 
-以下四份文档及早期确认表保留评审时的设定。开发与验收请使用上方九份现行资料。旧版牌例的取数版本仅用于追溯。
+以下四份文档及早期确认表保留评审时的设定。开发与验收请使用上方现行资料。旧版牌例的取数版本仅用于追溯。
 
 | 文档 | 网页 | 源文件 |
 | --- | --- | --- |
@@ -81,6 +87,6 @@ H5 V1.3.3 随机发牌与策略推荐版（玩家版 `aac82bf4cf19`、测试演�
 
 ## 下载与归档
 
-- [V1.3.3 完整离线包](https://bala-luoluo.github.io/tzpoker-shisanshui/downloads/tzpoker-v1.3.3.zip) 包含牌局查询合并版后台、注单校验记录、九份现行 Markdown、两版 H5、配图、结算逻辑与配套表格。解压后从「00-阅读说明」开始。
+- [V1.3.3 完整离线包](https://bala-luoluo.github.io/tzpoker-shisanshui/downloads/tzpoker-v1.3.3.zip) 包含验收场景版后台、三份后台校验记录、九份现行 Markdown、两版 H5、配图、结算逻辑与配套表格。解压后从「00-阅读说明」开始。
 - [全部原始交付文件与版本归档](https://github.com/bala-luoluo/tzpoker-shisanshui/releases/tag/v1.3.3) 包括 38 份原始交付文件和历史压缩包。[原始 SHA-256 清单](./downloads/SHA256SUMS.txt) 仅适用于首次归档。本次修订请使用上面的最新版离线包。
 - 在线版将 Markdown 内嵌图保存至 [配图目录](./docs/images)，保留原文与可复算牌例。网页阅读版可单独打开插图和流程图。

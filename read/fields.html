@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>接入字段核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水接入字段核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-大厅入口">1 大厅入口</a><a href="#2-系统房">2 系统房</a><a href="#3-配置与发布">3 配置与发布</a><a href="#4-下注与预留">4 下注与预留</a><a href="#5-对局记录">5 对局记录</a><a href="#6-结算与流水">6 结算与流水</a><a href="#7-战绩与权限">7 战绩与权限</a><a href="#8-统计字段">8 统计字段</a><a href="#9-联调样例">9 联调样例</a><a href="#10-确认清单">10 确认清单</a><h3>全部资料</h3><a href="../admin/index.html">打开后台原型 ↗</a><a href="audit.html">后台注单列表校验记录</a><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a class="current" href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　后台配置、牌局与注单查询　2026-12-22　/　接入字段核对表</div><h1 id="tzpoker-十三水接入字段核对表">TZPoker 十三水接入字段核对表</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>接入字段核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水接入字段核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-大厅入口">1 大厅入口</a><a href="#2-系统房">2 系统房</a><a href="#3-配置与发布">3 配置与发布</a><a href="#4-下注与预留">4 下注与预留</a><a href="#5-对局记录">5 对局记录</a><a href="#6-结算与流水">6 结算与流水</a><a href="#7-战绩与权限">7 战绩与权限</a><a href="#8-统计字段">8 统计字段</a><a href="#9-联调样例">9 联调样例</a><a href="#10-确认清单">10 确认清单</a><h3>全部资料</h3><a href="../admin/index.html">打开后台原型 ↗</a><a href="cases.html">后台 24 个验收场景校验记录</a><a href="statscheck.html">运营统计校验记录</a><a href="audit.html">后台注单列表校验记录</a><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a class="current" href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　运营统计与 24 个后台验收场景　2026-12-22　/　接入字段核对表</div><h1 id="tzpoker-十三水接入字段核对表">TZPoker 十三水接入字段核对表</h1>
 <p><strong>V1.3.3 策略推荐版 · SSS1</strong>　普通牌默认预览第一列。每列按头、中、尾显示牌型。红色“推荐”角标固定在第一列右上角，黄框、勾选和黄字跟随当前选中列。方案列不显示策略名或点数，普通方案下方不显示选列提示。算法依次选出综合收益型、稳健防守型和进攻型，后两列从剩余候选中选取。切列只预览。到点未锁定时，只检查最后一次同步成功的草稿。完整合法就沿用。若没有同步稿，或最后一稿不完整、倒水，按综合收益型代摆，不自动报到。</p>
 <blockquote>
 <p><strong>复测入口</strong>　测试演示版进桌后用“演示工具 → 演示牌局 → P → 开始摆牌”。工具位于宽屏牌桌右侧，窄屏从顶部打开。四人默认规则、底注 1、费率 5% 时三列甲实记依次 +34.20、+34.20、+12.35。宽屏左侧 P1–P3 是固定摆法，依次 +34.20、+12.35、+2.85。D、E 的固定账本用“基准回放”核对，实时代摆另开局测。</p>
@@ -2291,6 +2291,289 @@
 </tr>
 </tbody></table></div>
 <p>待释放对应尚冻结的金额。文件中的已作废全额返还行保留派彩记录。复核页面派彩卡时只对已结算行求和，作废返还另算。其他详情字段如原预留凭据、释放凭据和上一局号不在当前 CSV 中。</p>
+<h3 id="86-运营统计查询与报表接入">8.6 运营统计查询与报表接入</h3>
+<p>对应 PRD §4.6.10、§7.6.2。沿用 §8.1 的统计定义。下列传输名为建议映射，需联调确认。原型采用本地同步计算。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>对象</th>
+<th>建议字段</th>
+<th>校验条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>请求</td>
+<td>request_id、query_seq、tier_id、room_id、timezone、from_at、to_at、section、page、page_size</td>
+<td>校验授权、时区、自然日和跨度。含起不含止，最长 366 天。玩家明细每页 10 人。其他表按完整分组返回</td>
+</tr>
+<tr>
+<td>同一时点</td>
+<td>snapshot_id、as_of、applied_filters、source_version</td>
+<td>返回实际生效条件和读取时点。开局按 started_at，结算按 settled_at，作废按 voided_at，在途按 started_at 和 as_of，不共用一个终态过滤器</td>
+</tr>
+<tr>
+<td>主卡与趋势</td>
+<td>settled_rounds、settled_seats、settled_bet_count、settled_bet_amount、valid_bet_amount、payout_amount、fee_total_points、daily[]</td>
+<td>按已结算整局汇总。有效投注占比取总有效投注除以总结算投注，不平均日比率。自然日缺项补零，金额精度为 0.01 分</td>
+</tr>
+<tr>
+<td>人数与场次</td>
+<td>player_count、rounds_by_size、pair_count、tiers[]</td>
+<td>仅 2/3/4 人，局数合计等于有效局数。平均人数用有效人次除以局数。各场次合计应与同快照主卡相符</td>
+</tr>
+<tr>
+<td>开局与异常</td>
+<td>started_rounds、bet_count、opened_bet_amount、active_rounds、pending_rounds、pending_by_state、voided_rounds、void_reasons</td>
+<td>opened_bet_amount 为 §8.1 原投注发生额。待处理按核对、复核、恢复、作废处理四项合计，不含进行中。作废原因只取终态</td>
+</tr>
+<tr>
+<td>玩法与玩家</td>
+<td>events[]、locks[]、players[]、player_id、net_water、gross_points、fee_points、final_net_points</td>
+<td>按 §8.1 统计打枪组、全垒打和报到人次。锁牌四类互斥。先按人逐局算费用，不能合并跨局输赢重新抽水</td>
+</tr>
+<tr>
+<td>版本及核对</td>
+<td>versions[]、round_rule_version、round_fee_version、fee_rate_bps、fee_verification_status、balance_delta、issues[]、unverified_round_ids</td>
+<td>单局差额 = 结算投注 − 含本金派彩 − 费用。返回异常局号、原因、金额与差额。旧账缺率但原账齐全时保留并标待核，不做费率回推</td>
+</tr>
+<tr>
+<td>更新事件</td>
+<td>round_id、round_version、event_id、old_state、new_state、settled_at、voided_at</td>
+<td>按事件去重、拒绝旧版本。重新拉取受影响的开局日与终态日。过期请求、条件已变的结果均丢弃</td>
+</tr>
+<tr>
+<td>导出</td>
+<td>snapshot_id、section、applied_filters、as_of</td>
+<td>同一授权和时点导出当前标签全部页，不含操作列。UTF-8 BOM、双引号转义。尾列依次为查询时点(UTC+8)、开始日、结束日(含)、筛选场次、旧账待核局数(筛选范围)。尾列是整份报表元数据，不按行累加</td>
+</tr>
+<tr>
+<td>失败与空值</td>
+<td>error_code、last_success_at、retryable</td>
+<td>区分无数据、无权限、读取失败和快照失效。失败不得返回假零。过期后重查，未授权不得提供明细、原局或下载地址</td>
+</tr>
+</tbody></table></div>
+<p>表头按 PRD §4.6.10 六个标签的字段顺序。前四个标签含合计行，汇总校验不能同时累加明细与合计。版本核算及玩家统计不额外追加合计行。运营统计报表与 §8.5 的 24 列逐笔注单 CSV 分开验收。</p>
+<h3 id="87-后台验收场景字段与隔离">8.7 后台验收场景字段与隔离</h3>
+<p>以下仅用于离线原型与验收记录，对应 PRD §4.6.11、§7.6.3。无需创建生产接口或增加资金、牌局和注单字段。正式服务仍按 §8.3 至 §8.6 等业务协议取数。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>本地字段</th>
+<th>类型及规则</th>
+<th>用途</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>code、key</td>
+<td>两个独立唯一的非空字符串，code 从 SC-01 到 SC-24，key 作为字符串处理</td>
+<td>code 做跨文档索引。key 只匹配本地预置入口，不接受任意局号执行操作</td>
+</tr>
+<tr>
+<td>group、title、ref、rule</td>
+<td>分类、显示标题、原验收代号、规则章节</td>
+<td>ref 可重复。不得用 ref 判断场景唯一性</td>
+</tr>
+<tr>
+<td>target、initial、steps、expected</td>
+<td>目标页面、初始条件、操作、断言，均为纯文本</td>
+<td>只展示和搜索，不能将预期结果写入实际账务</td>
+</tr>
+<tr>
+<td>scenario、scHome、scSeed</td>
+<td>当前条目、原工作区、失败场景上下文。无活动场景时为空</td>
+<td>第一次进入保存原工作区，失败继承已应用条件及结果，退出销毁本次副本。仅页面内存</td>
+</tr>
+<tr>
+<td>feed.start、feed.skip、offset</td>
+<td>毫秒起点、推进秒数、相对开局秒偏移</td>
+<td>单局进度取已过整秒加推进秒数再减偏移。终态停止跟踪，重置重新计时</td>
+</tr>
+<tr>
+<td>取证信息</td>
+<td>SC 编号、分支、业务编号、时区、查询条件、读取时间、期望、实测、附件</td>
+<td>写入验收记录。不得作为客户端指定状态、牌序、扣款或返还的入参</td>
+</tr>
+</tbody></table></div>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>编号</th>
+<th>入口键</th>
+<th>旧代号</th>
+<th>定位目标</th>
+<th>业务依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>SC-01</td>
+<td><code>feed</code></td>
+<td>动态</td>
+<td>运营统计 · 开局与异常</td>
+<td>§4.6.10</td>
+</tr>
+<tr>
+<td>SC-02</td>
+<td><code>old</code></td>
+<td>旧账</td>
+<td>运营统计 · 版本核算</td>
+<td>§4.6.10</td>
+</tr>
+<tr>
+<td>SC-03</td>
+<td><code>gap</code></td>
+<td>只读</td>
+<td>运营统计 · 版本核算</td>
+<td>§4.6.10</td>
+</tr>
+<tr>
+<td>SC-04</td>
+<td><code>down</code></td>
+<td>重试</td>
+<td>运营统计 · 读取失败</td>
+<td>§4.6.10</td>
+</tr>
+<tr>
+<td>SC-05</td>
+<td><code>rv</code></td>
+<td>RV</td>
+<td>结算复核 · 全部待处理</td>
+<td>§4.6.7</td>
+</tr>
+<tr>
+<td>SC-06</td>
+<td><code>10860</code></td>
+<td>D01</td>
+<td>结算复核 · #10860</td>
+<td>§4.6.7</td>
+</tr>
+<tr>
+<td>SC-07</td>
+<td><code>10861</code></td>
+<td>D02 · D03</td>
+<td>结算复核 · #10861</td>
+<td>§4.6.7</td>
+</tr>
+<tr>
+<td>SC-08</td>
+<td><code>10859</code></td>
+<td>G04</td>
+<td>结算复核 · #10859</td>
+<td>§4.6.7</td>
+</tr>
+<tr>
+<td>SC-09</td>
+<td><code>10862</code></td>
+<td>G04</td>
+<td>结算复核 · #10862</td>
+<td>§4.6.7</td>
+</tr>
+<tr>
+<td>SC-10</td>
+<td><code>10858</code></td>
+<td>G04</td>
+<td>结算复核 · #10858</td>
+<td>§4.6.7</td>
+</tr>
+<tr>
+<td>SC-11</td>
+<td><code>10870</code></td>
+<td>D05 · G05</td>
+<td>结算复核 · #10870</td>
+<td>§4.6.7</td>
+</tr>
+<tr>
+<td>SC-12</td>
+<td><code>rooms</code></td>
+<td>G01</td>
+<td>系统房列表 · 体验厅</td>
+<td>§4.6.1</td>
+</tr>
+<tr>
+<td>SC-13</td>
+<td><code>attempt</code></td>
+<td>G02</td>
+<td>牌局查询 · TRY-X806</td>
+<td>§4.6.8</td>
+</tr>
+<tr>
+<td>SC-14</td>
+<td><code>10866</code></td>
+<td>G03</td>
+<td>结算复核 · #10866</td>
+<td>§4.6.5</td>
+</tr>
+<tr>
+<td>SC-15</td>
+<td><code>10867</code></td>
+<td>G03</td>
+<td>结算复核 · #10867</td>
+<td>§4.6.7</td>
+</tr>
+<tr>
+<td>SC-16</td>
+<td><code>10868</code></td>
+<td>G03</td>
+<td>牌局查询 · #10868</td>
+<td>§4.6.5</td>
+</tr>
+<tr>
+<td>SC-17</td>
+<td><code>10871</code></td>
+<td>G03</td>
+<td>牌局查询 · #10871</td>
+<td>§4.6.5</td>
+</tr>
+<tr>
+<td>SC-18</td>
+<td><code>10869</code></td>
+<td>G05</td>
+<td>结算复核 · #10869</td>
+<td>§4.6.7</td>
+</tr>
+<tr>
+<td>SC-19</td>
+<td><code>batch</code></td>
+<td>G06</td>
+<td>固定牌例 · 12 月 8 日</td>
+<td>§4.6.3</td>
+</tr>
+<tr>
+<td>SC-20</td>
+<td><code>dynamic</code></td>
+<td>DQ</td>
+<td>牌局查询 · #12001</td>
+<td>§4.6.6</td>
+</tr>
+<tr>
+<td>SC-21</td>
+<td><code>betShow</code></td>
+<td>B01</td>
+<td>注单列表 · 局号 10386</td>
+<td>§4.6.9</td>
+</tr>
+<tr>
+<td>SC-22</td>
+<td><code>cross</code></td>
+<td>D04</td>
+<td>运营统计 · 12 月 21 日旗舰厅</td>
+<td>§4.6.2</td>
+</tr>
+<tr>
+<td>SC-23</td>
+<td><code>player</code></td>
+<td>D06</td>
+<td>牌局查询 · 玩家 P1050</td>
+<td>§4.6.2</td>
+</tr>
+<tr>
+<td>SC-24</td>
+<td><code>fail</code></td>
+<td>G07</td>
+<td>当前查询页 · 读取失败</td>
+<td>§4.6.6</td>
+</tr>
+</tbody></table></div>
+<p><strong>隔离核对</strong>　原局号、玩家号、注单号、开局尝试号须分开保存。SC-13 无正式局号与注单，SC-02 和 SC-16 共用 #10868。前端请求不得把“未知”序列化成金额 0、支付成功或未扣款。生产环境若收到测试控制参数，必须拒绝并留痕，不能执行任何账务动作。</p>
 <h2 id="9-联调样例">9 联调样例</h2>
 <p>本节用 #90386、#90387 演示四人局接三人局，用 #90401 演示四人费率复核。它们是独立接口样例。复验后台初始数据请使用样例表 §6.11 的局号和注单号。</p>
 <h3 id="91-用一个局号贯穿所有入口">9.1 用一个局号贯穿所有入口</h3>
@@ -3374,6 +3657,22 @@
 <td>待填</td>
 <td>待填</td>
 <td>待填</td>
+<td>待核对</td>
+</tr>
+<tr>
+<td>后台验收场景 · §8.7</td>
+<td>code、key、ref、target 和本地模拟上下文</td>
+<td>仅本地</td>
+<td>无生产接口</td>
+<td>SC-01 至 SC-24</td>
+<td>隔离待验</td>
+</tr>
+<tr>
+<td>运营统计 · §8.6</td>
+<td>snapshot_id、as_of、settled_bet_amount、opened_bet_amount、pending_by_state、balance_delta</td>
+<td>待填</td>
+<td>待填</td>
+<td>ST-01 至 ST-12</td>
 <td>待核对</td>
 </tr>
 <tr>

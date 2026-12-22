@@ -1,0 +1,41 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>后台 24 个验收场景校验记录 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水后台24个验收场景-校验记录.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><h3>全部资料</h3><a href="../admin/index.html">打开后台原型 ↗</a><a class="current" href="cases.html">后台 24 个验收场景校验记录</a><a href="statscheck.html">运营统计校验记录</a><a href="audit.html">后台注单列表校验记录</a><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　运营统计与 24 个后台验收场景　2026-12-22　/　后台 24 个验收场景校验记录</div><h1 id="十三水后台--24-个验收场景离线复测">十三水后台 · 24 个验收场景离线复测</h1>
+<p><a href="../admin/index.html">打开后台原型</a>　·　<a href="prd.html#4611-%E5%90%8E%E5%8F%B0%E9%AA%8C%E6%94%B6%E5%9C%BA%E6%99%AF%E4%B8%8E%E6%A8%A1%E6%8B%9F%E6%95%B0%E6%8D%AE%E8%A7%84%E5%88%99">查看完整版 PRD</a>　·　<a href="acceptance.html#59-%E5%90%8E%E5%8F%B0%E9%AA%8C%E6%94%B6%E5%9C%BA%E6%99%AF%E4%B8%93%E9%A1%B9">查看验收清单</a></p>
+<p>单文件 SHA-256 为 <code>c56a3f1b5ac57a8b2a8ddf49a4dcff2410fb6d9e6645cd5e88bfbad1c104caa8</code>。浏览器通过本地文件打开，模拟业务日 2026-12-22，UTC+8。核查范围为原型交互、内置数据和文档对应关系。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>检查范围</th>
+<th>本次观察</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>目录、检索与跳转</td>
+<td>24/24 进入目标，4、7、8、5 分组正确。检索 G03、#10868、唯一编号、无结果及清空通过。320、390、768、1440 像素宽度抽屉内容无整体横向溢出</td>
+</tr>
+<tr>
+<td>SC-01 至 04</td>
+<td>手动模式未提前入账，第 75 秒刷新得到 486,252.00。旧账查回 #10868，差额副本禁用导出且原账不变。模拟失败后保留读取时间，重试恢复</td>
+</tr>
+<tr>
+<td>SC-05 至 11</td>
+<td>复核工作区 9 局。核对缺组合、费用回执 3 种结果、超时转人工及告警、丁席补记、差额更正、撤回失败及迟到成功、作废二次确认。检查恢复后无重复补记入口</td>
+</tr>
+<tr>
+<td>SC-12 至 19</td>
+<td>覆盖关房预览、未占用与迟到回执、费率恢复、版本冲突、历史待核、零费率和原局恢复。独立复算 47 局、185 笔、274 组，投注 14,656.00，派彩 14,564.95，费用 91.05</td>
+</tr>
+<tr>
+<td>SC-20 至 24</td>
+<td>验证推送中断与恢复，手动推进单列第 65 秒揭牌，至第 74 秒结清。#10386 逐席下钻、#10855 跨日、P1050 查局。牌局、开局异常、复核、注单四类列表及默认回退均试过失败重读</td>
+</tr>
+<tr>
+<td>会话隔离</td>
+<td>普通工作区保存 2.50% 后进入场景，演示关房，检查取消、继续、确认重置、退出、重新加载。普通配置和页码正常恢复，场景内操作不写入原存储</td>
+</tr>
+<tr>
+<td>全量及文档</td>
+<td>1,178 个不同局号、3,919 笔唯一注单、1,164 局已结算。检查同人占用无重叠。原型、PRD、验收清单、样例和字段表的 24 个编号与入口对应。压缩包已检查文件完整性和本地链接</td>
+</tr>
+</tbody></table></div>
+<p>本次记录覆盖入口和上述操作路径。未穷举全部分支组合。真实登录、分权审批、并发写入、生产隔离、资金接口和终端兼容性仍须在联调环境另验。</p>
+<footer><a href="#top">返回顶部 ↑</a><a href="../index.html">资料首页</a><a href="https://github.com/bala-luoluo/tzpoker-shisanshui/blob/main/docs/TZPoker-十三水后台24个验收场景-校验记录.md">GitHub ↗</a></footer></article></main></body></html>

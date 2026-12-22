@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>运营统计校验记录 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水运营统计动态版-校验记录.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><h3>全部资料</h3><a href="../admin/index.html">打开后台原型 ↗</a><a href="cases.html">后台 24 个验收场景校验记录</a><a class="current" href="statscheck.html">运营统计校验记录</a><a href="audit.html">后台注单列表校验记录</a><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　运营统计与 24 个后台验收场景　2026-12-22　/　运营统计校验记录</div><h1 id="十三水运营统计动态版--离线校验记录">十三水运营统计动态版 · 离线校验记录</h1>
+<p><a href="../admin/index.html">打开最新版后台</a>。业务日 2026-12-22，UTC+8。本记录对应运营统计动态版，原测试文件 SHA-256 为 283f7b705e7fe6d001bd7ecb8d1512aa5640699840c79375a123ea5d8b42d153。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>核验对象</th>
+<th>测试结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>统计范围</td>
+<td>初始数据 1,178 个局号、3,919 笔注单。默认 7 天 593 局开局、579 局结清、1,905 人次。结算投注 3,014,128.00 − 派彩 2,993,481.35 − 费用 20,646.65 = 0.00</td>
+</tr>
+<tr>
+<td>更新</td>
+<td>使用模拟时钟核对 5、10、30、60 秒、手动、历史、隐藏与恢复、弹窗暂停、网络恢复、保留旧值和失败重试</td>
+</tr>
+<tr>
+<td>统计时点</td>
+<td>六个标签导出均附查询时间、日期、场次和旧账待核数。默认 7 天前四个标签各 6 行，玩家 76 行，版本 5 行，均不含表头。手动模式切换视图不提前纳入新结算</td>
+</tr>
+<tr>
+<td>业务状态</td>
+<td>9 个待处理可查原局，复核中单独查到 7 局。#10861 完成后有效局数变为 580，刷新不重计。#10868 旧账单列。#10386 报表副本模拟差额 −0.01，原账未改</td>
+</tr>
+<tr>
+<td>交互回归</td>
+<td>浏览器检查 320 至 1440 像素宽度的页面及牌局查询、开局异常、结算复核、注单详情、CSV 和动态查询。47 局固定批次的 185 笔注单、274 个对手组合复算通过</td>
+</tr>
+<tr>
+<td>验收边界</td>
+<td>模拟数据及本地浏览器测试。生产接口、运营时区、权限、并发乱序、快照有效期和真实资金回执仍待联调</td>
+</tr>
+</tbody></table></div>
+<p>按 PRD §4.6.10、§7.6.2 及样例表 §6.12 复测。打开“验收场景 → 运营统计”选择动态开局、历史费率、差额或失败场景。使用全新浏览器会话复算基准，避免混入先前演示产生的本地状态。</p>
+<footer><a href="#top">返回顶部 ↑</a><a href="../index.html">资料首页</a><a href="https://github.com/bala-luoluo/tzpoker-shisanshui/blob/main/docs/TZPoker-十三水运营统计动态版-校验记录.md">GitHub ↗</a></footer></article></main></body></html>

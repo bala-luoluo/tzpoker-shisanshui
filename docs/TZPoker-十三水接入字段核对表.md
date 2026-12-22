@@ -742,6 +742,67 @@ tags: [TZPoker, 十三水, 接入字段, 系统房, 竖屏 H5, 自动续局, 下
 
 待释放对应尚冻结的金额。文件中的已作废全额返还行保留派彩记录。复核页面派彩卡时只对已结算行求和，作废返还另算。其他详情字段如原预留凭据、释放凭据和上一局号不在当前 CSV 中。
 
+### 8.6 运营统计查询与报表接入
+
+对应 PRD §4.6.10、§7.6.2。沿用 §8.1 的统计定义。下列传输名为建议映射，需联调确认。原型采用本地同步计算。
+
+| 对象 | 建议字段 | 校验条件 |
+| --- | --- | --- |
+| 请求 | request_id、query_seq、tier_id、room_id、timezone、from_at、to_at、section、page、page_size | 校验授权、时区、自然日和跨度。含起不含止，最长 366 天。玩家明细每页 10 人。其他表按完整分组返回 |
+| 同一时点 | snapshot_id、as_of、applied_filters、source_version | 返回实际生效条件和读取时点。开局按 started_at，结算按 settled_at，作废按 voided_at，在途按 started_at 和 as_of，不共用一个终态过滤器 |
+| 主卡与趋势 | settled_rounds、settled_seats、settled_bet_count、settled_bet_amount、valid_bet_amount、payout_amount、fee_total_points、daily[] | 按已结算整局汇总。有效投注占比取总有效投注除以总结算投注，不平均日比率。自然日缺项补零，金额精度为 0.01 分 |
+| 人数与场次 | player_count、rounds_by_size、pair_count、tiers[] | 仅 2/3/4 人，局数合计等于有效局数。平均人数用有效人次除以局数。各场次合计应与同快照主卡相符 |
+| 开局与异常 | started_rounds、bet_count、opened_bet_amount、active_rounds、pending_rounds、pending_by_state、voided_rounds、void_reasons | opened_bet_amount 为 §8.1 原投注发生额。待处理按核对、复核、恢复、作废处理四项合计，不含进行中。作废原因只取终态 |
+| 玩法与玩家 | events[]、locks[]、players[]、player_id、net_water、gross_points、fee_points、final_net_points | 按 §8.1 统计打枪组、全垒打和报到人次。锁牌四类互斥。先按人逐局算费用，不能合并跨局输赢重新抽水 |
+| 版本及核对 | versions[]、round_rule_version、round_fee_version、fee_rate_bps、fee_verification_status、balance_delta、issues[]、unverified_round_ids | 单局差额 = 结算投注 − 含本金派彩 − 费用。返回异常局号、原因、金额与差额。旧账缺率但原账齐全时保留并标待核，不做费率回推 |
+| 更新事件 | round_id、round_version、event_id、old_state、new_state、settled_at、voided_at | 按事件去重、拒绝旧版本。重新拉取受影响的开局日与终态日。过期请求、条件已变的结果均丢弃 |
+| 导出 | snapshot_id、section、applied_filters、as_of | 同一授权和时点导出当前标签全部页，不含操作列。UTF-8 BOM、双引号转义。尾列依次为查询时点(UTC+8)、开始日、结束日(含)、筛选场次、旧账待核局数(筛选范围)。尾列是整份报表元数据，不按行累加 |
+| 失败与空值 | error_code、last_success_at、retryable | 区分无数据、无权限、读取失败和快照失效。失败不得返回假零。过期后重查，未授权不得提供明细、原局或下载地址 |
+
+表头按 PRD §4.6.10 六个标签的字段顺序。前四个标签含合计行，汇总校验不能同时累加明细与合计。版本核算及玩家统计不额外追加合计行。运营统计报表与 §8.5 的 24 列逐笔注单 CSV 分开验收。
+
+### 8.7 后台验收场景字段与隔离
+
+以下仅用于离线原型与验收记录，对应 PRD §4.6.11、§7.6.3。无需创建生产接口或增加资金、牌局和注单字段。正式服务仍按 §8.3 至 §8.6 等业务协议取数。
+
+| 本地字段 | 类型及规则 | 用途 |
+| --- | --- | --- |
+| code、key | 两个独立唯一的非空字符串，code 从 SC-01 到 SC-24，key 作为字符串处理 | code 做跨文档索引。key 只匹配本地预置入口，不接受任意局号执行操作 |
+| group、title、ref、rule | 分类、显示标题、原验收代号、规则章节 | ref 可重复。不得用 ref 判断场景唯一性 |
+| target、initial、steps、expected | 目标页面、初始条件、操作、断言，均为纯文本 | 只展示和搜索，不能将预期结果写入实际账务 |
+| scenario、scHome、scSeed | 当前条目、原工作区、失败场景上下文。无活动场景时为空 | 第一次进入保存原工作区，失败继承已应用条件及结果，退出销毁本次副本。仅页面内存 |
+| feed.start、feed.skip、offset | 毫秒起点、推进秒数、相对开局秒偏移 | 单局进度取已过整秒加推进秒数再减偏移。终态停止跟踪，重置重新计时 |
+| 取证信息 | SC 编号、分支、业务编号、时区、查询条件、读取时间、期望、实测、附件 | 写入验收记录。不得作为客户端指定状态、牌序、扣款或返还的入参 |
+
+| 编号 | 入口键 | 旧代号 | 定位目标 | 业务依据 |
+| --- | --- | --- | --- | --- |
+| SC-01 | `feed` | 动态 | 运营统计 · 开局与异常 | §4.6.10 |
+| SC-02 | `old` | 旧账 | 运营统计 · 版本核算 | §4.6.10 |
+| SC-03 | `gap` | 只读 | 运营统计 · 版本核算 | §4.6.10 |
+| SC-04 | `down` | 重试 | 运营统计 · 读取失败 | §4.6.10 |
+| SC-05 | `rv` | RV | 结算复核 · 全部待处理 | §4.6.7 |
+| SC-06 | `10860` | D01 | 结算复核 · #10860 | §4.6.7 |
+| SC-07 | `10861` | D02 · D03 | 结算复核 · #10861 | §4.6.7 |
+| SC-08 | `10859` | G04 | 结算复核 · #10859 | §4.6.7 |
+| SC-09 | `10862` | G04 | 结算复核 · #10862 | §4.6.7 |
+| SC-10 | `10858` | G04 | 结算复核 · #10858 | §4.6.7 |
+| SC-11 | `10870` | D05 · G05 | 结算复核 · #10870 | §4.6.7 |
+| SC-12 | `rooms` | G01 | 系统房列表 · 体验厅 | §4.6.1 |
+| SC-13 | `attempt` | G02 | 牌局查询 · TRY-X806 | §4.6.8 |
+| SC-14 | `10866` | G03 | 结算复核 · #10866 | §4.6.5 |
+| SC-15 | `10867` | G03 | 结算复核 · #10867 | §4.6.7 |
+| SC-16 | `10868` | G03 | 牌局查询 · #10868 | §4.6.5 |
+| SC-17 | `10871` | G03 | 牌局查询 · #10871 | §4.6.5 |
+| SC-18 | `10869` | G05 | 结算复核 · #10869 | §4.6.7 |
+| SC-19 | `batch` | G06 | 固定牌例 · 12 月 8 日 | §4.6.3 |
+| SC-20 | `dynamic` | DQ | 牌局查询 · #12001 | §4.6.6 |
+| SC-21 | `betShow` | B01 | 注单列表 · 局号 10386 | §4.6.9 |
+| SC-22 | `cross` | D04 | 运营统计 · 12 月 21 日旗舰厅 | §4.6.2 |
+| SC-23 | `player` | D06 | 牌局查询 · 玩家 P1050 | §4.6.2 |
+| SC-24 | `fail` | G07 | 当前查询页 · 读取失败 | §4.6.6 |
+
+**隔离核对**　原局号、玩家号、注单号、开局尝试号须分开保存。SC-13 无正式局号与注单，SC-02 和 SC-16 共用 #10868。前端请求不得把“未知”序列化成金额 0、支付成功或未扣款。生产环境若收到测试控制参数，必须拒绝并留痕，不能执行任何账务动作。
+
 ## 9 联调样例
 
 本节用 #90386、#90387 演示四人局接三人局，用 #90401 演示四人费率复核。它们是独立接口样例。复验后台初始数据请使用样例表 §6.11 的局号和注单号。
@@ -1175,6 +1236,8 @@ H 的四条路径需联查 `lock_method`、`declared_special_id`、`locked_rows`
 | 同版计分 | `round_rule_version`、`point_per_water`、`fee_rate_bps`、`opening_fee_ref`、`fee_verification_status`、`fee_verified_at` | 待填 | 待填 | 待填 | 待核对 |
 | 方案、草稿与锁牌 | `deal_order`、`draft_version`、`submitted_rows`、`lock_request_id`、`lock_method` | 待填 | 待填 | 待填 | 待核对 |
 | 原座展示与揭示范围 | `locked_seat_ids`、`seat_id`、`reveal_step`、`reveal_seq`、`revealed_at`、`skip_reveal`（本地）、`reveal_seq`、`visible_rows`、`final_net_points` | 待填 | 待填 | 待填 | 待核对 |
+| 后台验收场景 · §8.7 | code、key、ref、target 和本地模拟上下文 | 仅本地 | 无生产接口 | SC-01 至 SC-24 | 隔离待验 |
+| 运营统计 · §8.6 | snapshot_id、as_of、settled_bet_amount、opened_bet_amount、pending_by_state、balance_delta | 待填 | 待填 | ST-01 至 ST-12 | 待核对 |
 | 后台注单列表 · §8.5 | `bet_id`、`time_basis`、`bet_status`、`round_status`、`as_of`、`status_counts`、`summary`、`net_fee_points`、CSV 24 列 | 待填 | 待填 | BL-01 至 BL-12 | 待核对 |
 | 下注与占用 | `bet_id`、`bet_confirmed_at`、`bet_status`、`reservation_id`、`held_points` | 待填 | 待填 | 待填 | 待核对 |
 | 计费与归集 | `gross_points`、`fee_points`、`fee_record_id`、`fee_status` | 待填 | 待填 | 待填 | 待核对 |
