@@ -236,7 +236,7 @@ let db=readDB(),page='stats',room=0,section=0,metric=0,mode=0,statRoom='',range=
 function notify(t){clearTimeout(toastTime);$('#toast').textContent=t;toastTime=setTimeout(()=>$('#toast').textContent='',2900)}
 function latest(i,k='rule'){return db.rooms[i][k].at(-1)}
 function save(){if(scenario){db.rev++;if(page==='stats')stView.queued=true;return true}if(!cache&&readDB().rev!==db.rev){db=readDB();closeAll();edit=null;render();notify('版本已变化，已刷新当前值，请重新核对后提交');return false}
- db.rev++;if(page==='stats'){stView.queued=true;queueMicrotask(()=>{if(stView.queued)stNotify()})}try{localStorage.setItem(key,JSON.stringify(db))}catch{cache=true;notify('浏览器禁用存储，改动仅在当前页面保留')}return true}
+ db.rev++;if(page==='stats'){stView.queued=true;queueMicrotask(()=>{if(stView.queued)stNotify()})}try{localStorage.setItem(key,JSON.stringify(db));syncHall()}catch{cache=true;notify('浏览器禁用存储，改动仅在当前页面保留')}return true}
 const done='已结算',voided='已作废',live='进行中',review='复核中',holding='核对中',undoing='作废处理中',posting='恢复处理中',pending=[holding,review,undoing,posting],states=[done,live,...pending,voided],stateTag=s=>status(s,s===done?'':s===live?'blue':s===voided?'gray':s===review?'red':'warn')
 const rounds=[],failures=[],signals=['缺组','重复组','对向不符','个人合计不符','费用不符','实记差异'],lockTypes=['手动普通','确认报到','超时沿用草稿','超时自动代摆']
 function add(...a){rounds.push(makeRound(...a))}
@@ -560,7 +560,7 @@ const prefix=k=>k==='rule'?'V':'F',version=(k,i=room)=>prefix(k)+latest(i,k).v,r
 function roomList(){
  const view=names.map((n,i)=>{let c=latest(i).value,l=caps(c),f=latest(i,'fee'),a=progress(i),links=link('go:rule:'+i,'编辑')+link('go:fee:'+i,'抽水')+btn('toggle:'+i,c.open?'关闭':'重开','','link '+(c.open?'dangertext':''))
  return [`${hall(i)}<br><small>R0${i+1} · ${esc(c.name)}</small>`,c.open?status('开放中'):status('已关闭','gray'),version('rule',i)+' / '+version('fee',i),fmt(c.p)+' / '+fmt(c.m),pct(f.value),l.map(x=>fmt(x.t)).join(' / '),l.map(x=>fmt(x.min)).join(' / '),link('active:'+i,a.length+' 局'),'<div class="flex">'+links+'</div>']})
- return head(btn('go:fee','抽水设置','BadgePercent')+btn('go:rule','玩法配置','SlidersHorizontal','btn primary'))+`<div class="stack">${block('场次与系统房',table(['场次 / 系统房','状态','玩法 / 抽水','底注 / 门槛','抽水率','单人预留 · 2 / 3 / 4 人','实际准入 · 2 / 3 / 4 人','未结清','操作'],view),'<small>共 5 个场次 · 金额单位为分</small>')}${info('点击未结清局数可查看待准备、首局和续局倒计时、原局进度。关闭房间后停止新入座和下一局，已确认开局的牌桌继续按原配置结清。')}${block('固定玩法','<div class="pad">'+facts({'开局人数':'2 至 4 人','牌库':'单副 52 张','摆牌时长':'60 秒','留桌续局':'5 秒','打枪':'仅基础水 × 2','全垒打':'仅四人，基础水 × 4','预留':'最大扣水 × 底注','实际准入':'门槛与预留取较大值'})+'</div>')}</div>`
+ return head(btn('go:fee','抽水设置','BadgePercent')+btn('go:rule','玩法配置','SlidersHorizontal','btn primary'))+`<div class="stack">${block('场次与系统房',table(['场次 / 系统房','状态','玩法 / 抽水','底注 / 门槛','抽水率','单人预留 · 2 / 3 / 4 人','实际准入 · 2 / 3 / 4 人','未结清','操作'],view),'<small>共 5 个场次 · 金额单位为分</small>')}${info('点击未结清局数可查看待准备、首局和续局倒计时、原局进度。关闭房间后停止新入座和下一局，已确认开局的牌桌继续按原配置结清。')}${hallLinks()}${block('固定玩法','<div class="pad">'+facts({'开局人数':'2 至 4 人','未开局断线保座':'15 秒','换桌':'同场次其他桌','牌库':'单副 52 张','摆牌时长':'60 秒','留桌续局':'5 秒','打枪':'仅基础水 × 2','全垒打':'仅四人，基础水 × 4','预留':'最大扣水 × 底注','实际准入':'门槛与预留取较大值'})+'</div>')}</div>`
 }
 const draftId=()=>page+room
 function init(){
@@ -585,7 +585,7 @@ function config(){
  if(!edit)init()
  let c=latest(room).value,f=latest(room,'fee'),isFee=page==='fee',e=edit.val,old=latest(room,page),saved=db.drafts[draftId()]
  let title=head(roomSelect()+btn('history','历史版本','History')+btn('discard','还原当前值','RotateCcw'))
- const top=`<section class="card pad"><div class="between wrap"><div class="flex wrap">${hall(room)}${status(c.open?'开放中':'已关闭',c.open?'':'gray')}<small>R0${room+1} · ${esc(c.name)}</small></div><div class="flex wrap"><span class="pill">玩法 ${version('rule')}</span><span class="pill">抽水 ${version('fee')} · ${pct(f.value)}</span>${saved?'<span class="chip">有已存草稿</span>':''}<small>生效于 ${old.time} · UTC+8</small></div></div></section>`
+ const top=`<section class="card pad"><div class="between wrap"><div class="flex wrap">${hall(room)}${status(c.open?'开放中':'已关闭',c.open?'':'gray')}<small>TIER-0${room+1} · R0${room+1} · ${esc(c.name)}</small></div><div class="flex wrap"><span class="pill">玩法 ${version('rule')}</span><span class="pill">抽水 ${version('fee')} · ${pct(f.value)}</span>${saved?'<span class="chip">有已存草稿</span>':''}<small>生效于 ${old.time} · UTC+8</small></div></div></section>`
  const box=`<div class="stack smallgap sticky"><section class="card"><div class="subhead between"><h2>${isFee?'费后入账上限':'预留与准入试算'}</h2><small>当前 → 拟发布</small></div><div id="calc"></div><div class="split"></div><div class="formfoot stack smallgap"><div id="validation"></div><div class="controls">${btn('draft','保存草稿','Save')}${btn('preview','核对并发布','Send','btn primary')}</div></div></section>${info(isFee?'费率版本独立生效。当前对局、重连与撤回均沿用开局快照。只调抽水不改变预留、底注或推荐方案。':'固定规则　2 至 4 人 · 52 张 · 摆牌 60 秒。打枪与全垒打仅翻基础水。关闭奖励不改变牌型强弱，关闭报到项后重选可报项。')}<div class="card pad"><h3>平台限额 <small>演示值</small></h3><p class="muted" style="margin-top:8px">底注 ≤ 1,000　门槛 ≤ 100,000　单项 ≤ 100 水<br>预留 ≤ 50,000　费前赢分 ≤ 60,000　费后入账 ≤ 55,000 分</p></div></div>`
  const unit=(id,v,u='分')=>`<div class="unit">${input(id,v)}<span>${u}</span></div>`
  let left=''
@@ -662,6 +662,32 @@ function preview(val,k=page,i=room,base=edit?.base){
  let l=caps(latest(i).value,latest(i,'fee').value),n=caps(k==='rule'?val:latest(i).value,k==='fee'?val:latest(i,'fee').value)
  if(!closing&&pointErrors(n).length)return notify(pointErrors(n).join('，'))
  confirmBox(names[i]+' · 确认发布 '+prefix(k)+(base+1),'<p>'+diff.map(esc).join('<br>')+'</p>'+table(['人数','预留变化','准入变化','费前赢分','费后赢分','含本派彩上限'],n.map((x,j)=>[x.n+' 人',l[j].t+' → '+x.t,l[j].min+' → '+x.min,fmt(x.win),money(x.post),money(x.t*100+x.post)]))+(k==='rule'?q1Preview(val,true):'')+impact(i,k,closing,k==='rule'&&val.open&&!c.open),'publish','确认发布',closing,true)
+}
+// Only the published room parameters are shared with the prototype. No accounts, drafts or cases.
+const HALL_KEY='tzpoker.sss.published.rooms.v1'
+function hallSnapshot(source){
+ return source.rooms.map(({rule,fee},i)=>{
+  const {v,value:c}=rule.at(-1),f=fee.at(-1)
+  return {id:'TIER-'+pad(i+1),open:c.open,p:c.p,m:c.m,rev:v,fee:f.value,fv:f.v,on:c.on,water:c.v}
+ })
+}
+function syncHall(){
+ try{
+  const raw=JSON.stringify(hallSnapshot(db))
+  if(localStorage.getItem(HALL_KEY)!==raw)localStorage.setItem(HALL_KEY,raw)
+ }catch{notify('配置仅在当前页生效，请允许本地存储后重试')}
+}
+function hallLinks(){
+ if(scenario)return info('当前为验收场景。模拟操作与玩家大厅隔离，不会推送。')
+ const file=location.protocol==='file:',site=location.pathname.endsWith('/admin/index.html')||location.pathname.endsWith('/admin/')
+ const suffix=file?'#rooms='+encodeURIComponent(JSON.stringify(hallSnapshot(db))):''
+ const dest=(key,name)=> (site?'../'+key+'/index.html':'./'+name)+suffix
+ return `<section class="card pad stack smallgap"><div class="between wrap"><h2>大厅联动</h2><div class="controls"><a class="btn" href="${dest('play','TZPoker-十三水核心交互原型-H5版-V1.3.3.html')}" target="_blank" rel="noopener">打开玩家版 ↗</a><a class="btn" href="${dest('lab','TZPoker-十三水测试演示版-H5-V1.3.3.html')}" target="_blank" rel="noopener">打开演示版 ↗</a></div></div>
+ <small>${file?'离线文件通过以上入口携带最新发布快照。再次发布后请重新打开。':'同一浏览器、同一站点的两版 H5 自动读取已发布配置。草稿与验收场景不影响大厅。'} 仅供本地模拟，不跨设备。</small>
+ ${table(['匹配顺序','场次','开放状态','底注 / 准入','2 / 3 / 4 人最低积分'],hallSnapshot(db).map((a,i)=>[a.id,names[i],a.open?status('开放中'):status('已关闭','gray'),fmt(a.p)+' / '+fmt(a.m),caps(latest(i).value).map(x=>fmt(x.min)).join(' / ')]))}
+ <details><summary>匹配、断线与换桌规则</summary><p>先恢复原局、原座或候补。快速开始优先有人桌，同类按场次顺序匹配，高于体验厅底注时须本人确认。指定场次不跨档。</p>
+ <p>首局 3 秒，原桌优先续局 5 秒。续局计时前按同场候补、新匹配的顺序补位。入座按拟定人数核验全员。</p>
+ <p>开局前断线撤销准备并保座 15 秒。已开局保留至终态。换桌只在同场另配，原席释放后不自动回桌。关房停止新匹配与续局，原局照常处理。</p></details></section>`
 }
 function publish(){
  let reason=$('#reason').value.trim();if(!reason){$('#err').textContent='请填写变更原因';return}
@@ -1724,6 +1750,7 @@ document.addEventListener('input',e=>{if(e.target.id==='scSearch'){scWord=e.targ
 document.addEventListener('change',e=>{if(e.target.id==='statSync'){stView.sec=+e.target.value;if(stView.snap)stView.snap.sec=stView.sec;stUpdate()}if(e.target.id==='statRoom'){statRoom=e.target.value;pg=0;stView.demo=false;stUpdate()}if(e.target.id==='chooseRoom')go(page,e.target.value.slice(1));if(e.target.id==='rate'&&parseRate(e.target.value)!==null){e.target.value=(parseRate(e.target.value)/100).toFixed(2);calc()}})
 document.addEventListener('keydown',e=>{if(e.key==='Escape'){if(e.target.id==='scSearch'&&e.target.value)return;if(stack.length)closeOne();else document.body.classList.remove('show')}if(e.key==='Enter'&&e.target.closest('.filter')){if(page==='bets')betFind();else find()}})
 window.addEventListener('resize',()=>{if(innerWidth<=960)document.body.classList.remove('compact');else document.body.classList.remove('show')});
+syncHall()
 new ResizeObserver(()=>{if(chart)draw()}).observe($('#main'))
 render()
 

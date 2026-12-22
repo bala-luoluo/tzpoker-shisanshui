@@ -1066,7 +1066,7 @@ footer{background:#081b1b;border-top:1px solid #d3fff11f}
 .toolbody button:disabled{opacity:.46}
 .toolbody button:focus-visible{outline:2px solid #ffdb89}
 }
-</style></head>
+</style><script type="application/json" id="roomSnapshot">[{"id":"TIER-01","open":true,"p":1,"m":26,"rev":1,"fee":500,"fv":1,"on":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],"water":[2,1,7,9,4,5,26,13,12,18,16,10,10,10,6,5,3,3,3]},{"id":"TIER-02","open":true,"p":5,"m":130,"rev":1,"fee":500,"fv":1,"on":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],"water":[2,1,7,9,4,5,26,13,12,18,16,10,10,10,6,5,3,3,3]},{"id":"TIER-03","open":true,"p":20,"m":520,"rev":1,"fee":500,"fv":1,"on":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],"water":[2,1,7,9,4,5,26,13,12,18,16,10,10,10,6,5,3,3,3]},{"id":"TIER-04","open":true,"p":50,"m":1300,"rev":1,"fee":500,"fv":1,"on":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],"water":[2,1,7,9,4,5,26,13,12,18,16,10,10,10,6,5,3,3,3]},{"id":"TIER-05","open":true,"p":100,"m":2600,"rev":1,"fee":500,"fv":1,"on":[true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true,true],"water":[2,1,7,9,4,5,26,13,12,18,16,10,10,10,6,5,3,3,3]}]</script><style>.hcompact .hsub .hgold{margin:6px 4px}.hcompact .hsub .hgold+.hgold{background:#243b64;color:#fff}.hcompact .hsub h3{margin:6px 0;color:#ffd27d}.hcompact .hsub{line-height:1.6}.htierinfo{white-space:nowrap}</style></head>
 <body>
 <div id="app"></div>
 <div id="pop"></div>
@@ -1622,7 +1622,7 @@ function restore(){
  try{
   const v=JSON.parse(sessionStorage.getItem(saveKey));if(!v?.g)return false;
   ({g,log,balances,room,nextId,hp}=v);g.selected=[];
-  if(['ready','checking','preview'].includes(g.phase)&&g.hmin!==htier()[2]){
+  if(!hp.published&&['ready','checking','preview'].includes(g.phase)&&g.hmin!==htier()[2]){
     g.hmin=htier()[2];g.phase='ready';g.at=0;g.accept=false;
   }
   feeSetup();
@@ -1811,7 +1811,8 @@ function setup(n=0,phase='preview',seat=sceneSeat[n],continuing=null){
   const game=random?{cards:ids.slice(0,room.count).map(empty),sel:Array(room.count).fill(null)}:getCase(n,room.count);
   game.cards=game.cards.slice(0,room.count);
   game.sel=game.sel.slice(0,room.count);
-  const off=continuing?.off||(n===1?['J05']:(tests[n]?.off||[])),values=continuing?.values||tests[n]?.values||{};
+  const active=random?hallRules(room.tier):null;
+  const off=active?.off||continuing?.off||(n===1?['J05']:(tests[n]?.off||[])),values=active?.values||continuing?.values||tests[n]?.values||{};
 
   let deal=game.deals?.[me]||(me===0&&game.ordered)||([4,5].includes(n)?SETS[0]:game).cards[me].flat();
   let pick=random?null:Engine.pick(deal,off,values);
@@ -1825,8 +1826,8 @@ function ready(again=false){setup(again?17:g.n,'ready',g.me)}
 function admit(sameTable=false){
   if(room.missing||![2,3,4].includes(room.count)||g.cards.length!==room.count||g.sel.length!==room.count){notice('至少 2 人才能开局，人数变动后请重新准备');return false}
   if(g.diff){notice('先确认新规则，再准备');return false}
-  if(!sameTable&&hp.full[room.tier]){notice('场次已满，请选择其他场次');return false}
-  if(room.closed){notice('房间已关闭，暂时不能开局');return false}
+  if(!sameTable&&!g.resumeFive&&hp.full[room.tier]){notice('场次已满，请选择其他场次');return false}
+  if(g.offline||g.away||room.closed||hp.shut[room.tier]){notice('房间已关闭，暂时不能开局');return false}
   const {gap}=admissionFunds(hmin());
   if(gap){notice('可用积分不足，还差 '+money(gap)+' 分，未发牌');return false}
   if(opponentShort()){g.reconfirm=true;g.at=0;g.phase='ready';modal='';render();notice('有其他玩家积分不足，已清空准备，未预留积分');return false}
@@ -1834,7 +1835,7 @@ function admit(sameTable=false){
   return true;
 }
 function begin(instant=false,at=now(),sameTable=false){
-  if(!['preview','checking'].includes(g.phase)||!admit(sameTable))return false;
+  if(refreshRooms()||!['preview','checking'].includes(g.phase)||!admit(sameTable))return false;
   g.hmin=htier()[2];feeStamp(g);
   if(!validFee(g)){g.phase='ready';g.at=0;render();notice('场次费率待核实，请稍后重新准备');return false}
   g.id=nextId++;g.start=at;g.betAmount=reserve(g)*100;rememberOpeningFee(g);g.away=false;g.offline=false;g.phase='deal';g.at=at+DEAL_MS;
@@ -2628,7 +2629,8 @@ function finish(voided=false,at=now()){
     }catch(e){g.phase='review';g.at=0;g.issue=e.message;render();return}
   }
   const normal=!voided&&g.phase==='pending'&&!g.leftSeat;
-  const auto=normal&&!parked&&!g.away&&!g.offline&&!g.demo&&!room.closed;
+  const continuing=normal&&!parked&&!g.away&&!g.demo&&!room.closed&&!g.stopAfter
+  const auto=continuing&&!g.offline;
   delete g.feeLookupPaused;delete g.issue;
   g.phase=voided?'void':'done';g.at=0;g.settled=true;g.data=data;g.completed=at;
   g.before=balances.slice();
@@ -2638,6 +2640,8 @@ function finish(voided=false,at=now()){
   const record=cp(g);delete record.distribution;delete record.queue;
   log=[record,...log].slice(0,80);
   // 续局只属于当前在桌会话，回看战绩和示例均不携带它。
+  if(continuing&&g.offline&&!g.idleExit){g.resumeFive=true;g.holdUntil=now()+15000}
+  else if(g.offline&&!parked){g.offline=false}
   if(auto&&!g.idleExit){
     fillVacancies();
     g.next={id:g.id,table:g.table,at:0};
@@ -2741,7 +2745,10 @@ function driveNext(){
    if(now()-g.paidAt>=2800)returnAfterIdle();
    return
  }
- if(!g.next)return;
+ if(!g.next){
+  if((room.closed||g.stopAfter)&&!g.away&&!parked&&!g.demo&&now()-g.paidAt>=5000){leaveTable();render();notice('本局已结清，场次已关闭')}
+  return
+ }
  if(!parked&&!g.scooped&&now()-(g.paidAt??g.completed)>=2800){
    g.scooped=true;if(!g.away&&!g.offline){h5Paint();save()}
  }
@@ -2759,14 +2766,22 @@ function changeTable(){
   if(g.idleExit)return;
  if(!['done','ready','checking'].includes(g.phase)||g.away||g.offline)return;
  g.at=0; delete g.next;
- if(room.closed||hp.shut[room.tier]||hp.full[room.tier]){
-    leaveTable();render();notice('本场次暂不可入座，请重新选择');return
- }
- room={tier:room.tier,count:room.count,table:++hp.tableNo,p:hp.rates[room.tier],rev:hp.revs[room.tier],closed:false,low:room.low,delay:false};
- setup(17,'ready',g.me);
- notice('已换至 '+room.table+' 号桌，请重新准备')
+ const tier=room.tier;
+ leaveTable();render();requestMatch(tier,false,true)
+ if(!g.away)notice('已换至 '+room.table+' 号桌，请重新准备')
 }
 function tick(){
+ if(dropOffline())return
+ if(onHold()){
+  const el=document.querySelector('[data-hold-seconds]')
+  if(el)el.textContent=Math.max(0,Math.ceil((g.holdUntil-now())/1000))
+  return
+ }
+ if(hp.waiting&&g.away&&!modal&&findMatch([hp.waiting.i])){matchAction('matchCheck');return}
+ if(room.joinAt&&room.missing&&!g.away&&g.phase==='ready'&&now()>=room.joinAt&&canJoin(room.tier,2)){
+  delete room.joinAt;room.missing=false;g.at=0;render();notice('有玩家入座，请确认准备')
+ }
+
  if(g.phase==='done'){if(!document.hidden)driveNext();return}
  const t=now();
  for(let step=0;step<14;step++){
@@ -2846,7 +2861,7 @@ function pointRules(p,minimum,off,values,counts){
   return `<p class="hbk-calc point-limits"><strong>${n} 人局</strong>　最低需要 ${fmt(Math.max(minimum,t))} 分<br>预留 / 最多输 ${fmt(t)} 分 · 费前最多赢 ${fmt(W*p)} 分</p>`
  }).join('')
 }
-function hallBook(p=1,off=[],minimum=26,values={},cfg=inRound()?g:feeTierConfig()){
+function hallBook(p=room.p,off=[],minimum=htier()[2],values={},cfg=inRound()?g:feeTierConfig()){
   const sampleFee=knownFee(cfg)?feeDue(500*p,cfg.feeRateBps):null;
   const pip={
     H:'M0 9C-3 5-10 1-10-4C-10-10-3-12 0-6C3-12 10-10 10-4C10 1 3 5 0 9Z',
@@ -2935,7 +2950,7 @@ function hallBook(p=1,off=[],minimum=26,values={},cfg=inRound()?g:feeTierConfig(
   
   const fmt=n=>Number(n).toLocaleString('zh-CN');
   return `<article class="hbk">
-    <h3>一、基础规则</h3>
+    <h3>一、基础规则</h3><p>快速开始先恢复原局或原座，优先匹配有人的桌。高于体验厅底注时确认后入座。未开局断线保座 15 秒，回来须重新准备。开局后断线不暂停牌局。换桌只在同场另配，原座释放后不自动返回。</p>
     <p>1、2 至 4 人开局。每局用一副去掉大小王的 52 张牌重新洗牌，从参局玩家中随机选一人起发。顺时针跳过空位，每轮每人 1 张，共 13 轮。</p>
     <p>两人、三人、四人局分别留底 26、13、0 张。留底不补发、不参比。排序、断线重连不改变手牌。余额、历史输赢和抽水率不影响分牌。</p>
     <p>2、请在 60 秒内把牌摆成三墩。头墩 3 张，中墩 5 张，尾墩 5 张。</p>
@@ -2980,7 +2995,214 @@ function hallBook(p=1,off=[],minimum=26,values={},cfg=inRound()?g:feeTierConfig(
   </article>`;
 }
 
-const tiers=[['体验厅',1,26],['娱乐厅',5,130],['旗舰厅',20,520],['富豪厅',50,1300],['至尊厅',100,2600]];
+// H5 consumes only the last published snapshot, never the administrative work area.
+const hallKey='tzpoker.sss.published.rooms.v1',hallDefaults=JSON.parse(document.getElementById('roomSnapshot').textContent)
+const hallNames=['体验厅','娱乐厅','旗舰厅','富豪厅','至尊厅']
+let appliedRooms='',invalidHall=false
+function rawRooms(){
+ if(location.protocol==='file:'&&location.hash.startsWith('#rooms=')){
+   try{return decodeURIComponent(location.hash.slice(7))}catch{return 'invalid'}
+ }
+ try{return localStorage.getItem(hallKey)??JSON.stringify(hallDefaults)}catch{return JSON.stringify(hallDefaults)}
+}
+function decodeRooms(raw){
+ const a=JSON.parse(raw),nat=(v,n=1,m=Number.MAX_SAFE_INTEGER)=>Number.isSafeInteger(v)&&v>=n&&v<=m
+ if(!Array.isArray(a)||a.length!==hallNames.length)throw Error()
+ a.forEach((x,i)=>{
+   if(x.id!==hallDefaults[i].id||typeof x.open!=='boolean'||!nat(x.rev)||!nat(x.p,1,1000)||!nat(x.m,0,100000)||!nat(x.fee,0,10000)||!nat(x.fv)||!Array.isArray(x.on)||x.on.length!==19||x.on.some(v=>typeof v!=='boolean')||!Array.isArray(x.water)||x.water.length!==19||x.water.some(v=>!nat(v,1,100)))throw Error()
+ })
+ return a
+}
+let published=hallDefaults
+const tiers=hallNames.map((name,i)=>[name,published[i].p,published[i].m])
+function hallRules(i){
+ const r=published[i],keys=[...Object.keys(Engine.J),...Object.keys(Engine.S)]
+ return {off:keys.filter((_,j)=>!r.on[j]),values:Object.fromEntries(keys.flatMap((id,j)=>r.water[j]!==hallDefaults[i].water[j]?[[id,r.water[j]]]:[]))}
+}
+function readRooms(force=false){
+ if(parked)return false
+ const raw=rawRooms()
+ if(!force&&raw===appliedRooms)return false
+ appliedRooms=raw
+ try{published=decodeRooms(raw);invalidHall=false}
+ catch{published=hallDefaults.map(x=>({...x,open:false}));invalidHall=true}
+ const prev=hp.published||[]
+ feeSetup()
+ published.forEach((x,j)=>{
+   tiers[j]=[hallNames[j],x.p,x.m]
+   if(!labMode||prev[j]!==JSON.stringify(x)||!x.open){
+    hp.shut[j]=!x.open;hp.rates[j]=x.p;hp.revs[j]=x.rev;hp.fees[j]={feeRateBps:x.fee,feeVersion:x.fv}
+   }
+ })
+ hp.published=published.map(x=>JSON.stringify(x))
+ const i=room.tier,x=published[i],old=prev[i],changed=old!==hp.published[i]
+ if(hp.waiting&&hp.shut[hp.waiting.i]){delete hp.waiting;modal='';notice('该场次已关闭，候补已取消')}
+ if(candidate&&modal==='matchOffer'&&candidate.version!==hp.published[candidate.i]){candidate=null;modal='';notice('场次配置已更新，请重新匹配')}
+ if(!changed&&room.p===hp.rates[i]&&room.closed===hp.shut[i])return false
+ const diff=room.p!==hp.rates[i]||room.rev!==hp.revs[i]||g?.hmin!==x.m||room.closed!==hp.shut[i]||old&&JSON.stringify(JSON.parse(old).water)!==JSON.stringify(x.water)
+ Object.assign(room,{p:hp.rates[i],rev:hp.revs[i],closed:hp.shut[i]})
+ if(!g||g.away&&!inRound())return false
+ if(room.closed){
+   delete g.next;delete g.holdUntil
+   if(inRound()){g.stopAfter=true;save();return false}
+   g.offline=false;g.at=0;leaveTable()
+   return '该场次已关闭，已退出原桌'
+ }
+ if(inRound()){save();return false}
+ if(isFinal()){
+   if(g.next&&diff){delete g.next;g.needConfirm=true;return '规则已更新，请重新确认入座'}
+   if(g.next){g.next.at=0;return '费率已更新，续局重新计时'}
+   return false
+ }
+ if(!['ready','checking','preview'].includes(g.phase))return false
+ const oldMin=g.hmin,oldFee=g.feeRateBps
+ g.at=0;g.phase='ready';g.reconfirm=true
+ if(diff){
+   g.oldReserve=reserve();g.diff=[g.p,room.p];g.oldMinimum=oldMin;g.hmin=x.m;g.p=room.p;g.rev=room.rev
+   if(g.randomDeal)Object.assign(g,hallRules(i))
+ }else g.lastFee=oldFee
+ feeStamp(g)
+ return diff?'规则已更新，请确认后重新准备':'费率已更新，请重新准备'
+}
+function refreshRooms(){
+ if(!g||parked||rawRooms()===appliedRooms)return false
+ const msg=readRooms(true)
+ if(msg)modal=''
+ if(!inRound()||g.away)render()
+ if(msg)notice(msg)
+ return !!msg
+}
+function currentFunds(i,n){
+ const {off,values}=hallRules(i),t=Engine.limits(off,values,n).L*hp.rates[i]
+ return {t,need:Math.max(tiers[i][2],t)}
+}
+function onHold(){return !!g.holdUntil&&g.offline&&!inRound()}
+function dropOffline(){
+ if(!onHold()||now()<g.holdUntil)return false
+ delete g.holdUntil;g.offline=false;g.at=0;leaveTable();render();notice('保座已到期，原座已释放，请重新选场')
+ return true
+}
+function disconnect(){
+ if(g.offline||g.away||g.idleExit||!inRound()&&!['ready','checking','done'].includes(g.phase))return
+ if(!inRound()){
+  if(g.phase==='done'&&!g.next&&!g.needConfirm)return
+  g.resumeFive=g.phase==='done'||g.resumeFive;delete g.next
+  if(g.phase==='checking')g.phase='ready'
+  g.holdUntil=now()+15000;g.at=0;g.reconfirm=true
+ }
+ g.offline=true;g.selected=[];modal='';hist=null;render()
+}
+function reconnect(){
+ if(!g.offline||dropOffline())return
+ delete g.holdUntil;g.offline=false
+ if(inRound()||g.phase==='void'){resumeRound();return}
+ if(g.phase==='done'){
+  if(!g.resumeFive||room.closed||g.stopAfter||g.leftSeat||g.idleExit){leaveTable();render();return}
+  const streak=g.idleStreak
+  setup(RANDOM_CASE,'ready',g.me);g.idleStreak=streak;g.resumeFive=true
+ }
+ g.reconfirm=true;render();notice('已恢复原座，请重新准备')
+}
+
+
+
+let candidate=null,matchHint=''
+function canJoin(i,n){
+ const {need}=currentFunds(i,n)
+ return n>=Math.max(2,g.me+1)&&n<=4&&balances.slice(0,n).every(v=>v>=need*100)
+}
+// The prototype supplies waiting tables locally. Match against the proposed roster, not a fixed four-seat threshold.
+function findMatch(indices,onlyEmpty=false){
+ for(const empty of onlyEmpty?[true]:[false,true]){
+  for(const i of indices){
+   if(hp.shut[i]||hp.full[i])continue
+   const options=empty?[2]:hp.emptyTier===i?[]:[4,3,2]
+   for(const n of options){
+     if(!canJoin(i,n))continue
+     const {need,t}=currentFunds(i,n)
+     return {i,n,empty,p:hp.rates[i],m:tiers[i][2],rev:hp.revs[i],fee:nextTierFee(i),version:hp.published[i],need,t}
+   }
+  }
+ }
+ return null
+}
+function nextTierFee(i){return feeText(feeTierConfig(i))}
+function seatMatch(c){
+ const {i,n,empty}=c
+ delete hp.waiting;candidate=null
+ room={tier:i,count:n,table:++hp.tableNo,p:hp.rates[i],rev:hp.revs[i],closed:false,low:false,delay:false,missing:empty}
+ if(empty)room.joinAt=now()+3500
+ setup(RANDOM_CASE,'ready',g.me)
+}
+function failMatch(i,hint,switching=false){
+ matchHint=hint;candidate=null;hp.restoreTier=i;hp.retrySwitch=switching
+ openModal('matchError')
+}
+function requestMatch(i,quick=false,switching=false,low=false){
+ if(inRound()){resumeRound();return}
+ if(hp.waiting){openModal('matchWait');return}
+ if(!g.away&&!switching)return
+ if(invalidHall){failMatch(0,'场次配置暂不可用，请刷新后重试');return}
+ const ids=tiers.map((_,k)=>k).filter(k=>quick||k===i).filter(k=>!low||hp.rates[k]<=hp.rates[0])
+ const open=ids.filter(k=>!hp.shut[k])
+ if(!open.length){hp.restoreTier=ids[0]??0;openModal('hclosed');return}
+ const possible=open.filter(k=>balances[g.me]>=currentFunds(k,2).need*100)
+ if(!possible.length){
+  const least=open.sort((a,b)=>currentFunds(a,2).need-currentFunds(b,2).need)[0],need=currentFunds(least,2).need
+  failMatch(least,tiers[least][0]+'最低需要 '+hfmt(need)+' 分，当前可用 '+money(balances[g.me])+' 分，还差 '+money(need*100-balances[g.me])+' 分',switching);return
+ }
+ const found=findMatch(possible)
+ if(!found){
+  const k=possible[0]
+  if(!switching&&hp.full[k]){hp.restoreTier=k;openModal('hfull');return}
+  failMatch(k,switching?'暂无其他可加入的牌桌，原座已释放':'暂无合适牌桌，请稍后重试',switching);return
+ }
+ if(quick&&found.p>hp.rates[0]){candidate=found;openModal('matchOffer');return}
+ seatMatch(found)
+}
+function matchAction(k){
+ if(k==='matchAccept'){
+  if(!candidate||modal!=='matchOffer'||inRound()||!g.away)return true
+  const fresh=findMatch(candidate.queued?[candidate.i]:tiers.map((_,i)=>i))
+  if(fresh&&candidate.queued)fresh.queued=true
+  if(JSON.stringify(fresh)!==JSON.stringify(candidate)){
+   candidate=null;modal='';render();notice('场次或人数已变，请重新匹配');return true
+  }
+  seatMatch(fresh);return true
+ }
+ if(k==='matchLow'){candidate=null;modal='';requestMatch(0,false,false,true);return true}
+ if(k==='matchRetry'){modal='';requestMatch(hp.restoreTier,false,hp.retrySwitch);return true}
+ if(k==='matchQueue'){
+  const i=hp.restoreTier
+  if(!g.away||inRound()||hp.shut[i])return true
+  hp.waiting={i,since:now()};modal='matchWait';render();return true
+ }
+ if(k==='matchCancel'){delete hp.waiting;modal='';render();return true}
+ if(k==='matchVacancy'&&labMode&&hp.waiting){hp.full[hp.waiting.i]=false;k='matchCheck'}
+ if(k==='matchCheck'&&hp.waiting){
+   const i=hp.waiting.i,c=findMatch([i])
+   if(!c){notice('仍在候补中，可继续等待或取消');return true}
+   delete hp.waiting;c.queued=true;candidate=c;modal='matchOffer';render();return true
+ }
+ if(k==='matchRoom'){if(g.phase==='done'&&!g.away&&!room.closed&&!g.stopAfter&&(g.needConfirm||g.next&&room.rev!==g.rev)){const prior=g;setup(RANDOM_CASE,'ready',prior.me,prior);g.resumeFive=true;g.reconfirm=true;render()}return true}
+ return false
+}
+function matchSheet(w){
+ if(w==='matchOffer'){
+  if(!candidate)return ''
+  const c=candidate
+  return hwrap('确认入座',`<div class="hsub"><h3>${tiers[c.i][0]} · ${c.empty?'新桌候场':c.n+' 人桌'}</h3>
+   <p>底注 ${hfmt(c.p)} 分　准入 ${hfmt(c.m)} 分</p>
+   <p>${c.empty?'按双人预估，':''}每人预留 ${hfmt(c.t)} 分<br>最低需要 ${hfmt(c.need)} 分　抽水 ${c.fee}</p>
+   <p>入座后需手动准备，开局前不扣分。</p>${btn('matchAccept','确认入座','Check','hgold')}
+   ${!c.queued&&c.p>hp.rates[0]&&!hp.shut[0]&&balances[g.me]>=currentFunds(0,2).need*100?btn('matchLow','留在低档等候','','hgold'):''}</div>`,'hcompact')
+ }
+ const i=hp.waiting?.i??hp.restoreTier
+ if(w==='matchWait')return hwrap('同场候补',`<div class="hsub"><p>${tiers[i][0]} · 正在等候空位</p><p>候补不占座，不预留积分。</p>${btn('matchCheck','查看空位','','hgold')}${labMode&&hp.full[i]?btn('matchVacancy','模拟恢复空位','','hgold'):''}${btn('matchCancel','取消候补','','hgold')}</div>`,'hcompact')
+ return hwrap(hp.retrySwitch?'换桌未完成':'暂不可入座',`<div class="hsub"><p>${matchHint}</p>${btn('matchRetry','重新匹配','','hgold')}${hp.retrySwitch&&hp.full[i]?btn('matchQueue','同场候补','','hgold'):''}${btn('hclose','返回大厅','','hgold')}</div>`,'hcompact')
+}
+
+
 const hfmt=n=>n.toLocaleString('en-US'),htier=()=>tiers[room.tier||0],hmin=()=>Math.max(htier()[2],getLimits(g).L*room.p);
 let hp={tableNo:0,route:4,sound:true,level:80,music:false,musicLevel:50,full:tiers.map(()=>false),rates:tiers.map(r=>r[1]),revs:tiers.map(()=>1),shut:tiers.map(()=>false)},hOffset=0,hLast='',haCtx;
 const hallTime=(ts,full=false)=>{let t=new Date(ts+8*3600000).toISOString();return full?t.slice(5,10)+' '+t.slice(11,16):t.slice(11,16)};
@@ -3010,7 +3232,7 @@ function lobby(){
   <div class="hrooms">${tiers.map(hroom).join('')}<div class="hrnote">本地演示仅使用虚拟积分。</div></div>
   <div class="hfoot">${hclip(483,891,59,40,'inset:0')}
    <button type="button" class="hplayer" data-act="hcopy" title="复制玩家 ID">${hclip(259,871,70,70,'left:0;width:32%;top:-20%;height:126%')}<span>ID:${hID()} ${icon('Copy',15)}</span><b>${icon('Coins',17)} ${wallet(val)}</b></button>
-   <button class="hquick" data-act="hquick">${hclip(553,884,46,60,'left:0;width:20.2%')+hclip(602,885,2,58,'left:20%;width:80%')}<strong>${live?'返回牌局':'快速开始'}</strong>${icon('ChevronsRight',31)}</button>
+   <button class="hquick" data-act="hquick">${hclip(553,884,46,60,'left:0;width:20.2%')+hclip(602,885,2,58,'left:20%;width:80%')}<strong>${live?'返回牌局':hp.waiting?'查看候补':'快速开始'}</strong>${icon('ChevronsRight',31)}</button>
   </div>
   ${live?`<button class="hresume" data-act="hquick">${g.hname} · #\u200b${g.id}　${phaseLabel(g.phase)}${g.phase==='play'?`　<b data-time>${left()}</b>秒`:''}${icon('ArrowRight')}</button>`:''}
   <button type="button" class="hhome" data-act="hhome">${icon('House',29)}首页</button>
@@ -3036,15 +3258,16 @@ function hlog(){
  <div class="hcap">输赢为费后实记 · 最多查看2个月内20条记录</div>`
 }
 function hpop(w){
+ if(w.startsWith('match'))return matchSheet(w)
  switch(w){
  case 'hmore':return `<div class="hveil hmenumask ${g.away?'':'tableDrop'}" data-back="hclose"><div class="hdrop" role="dialog" aria-label="更多">${btn('hrecords','投注记录','FileClock')+btn('hbook','游戏规则','CircleHelp')+btn('haudio','音效设置','Music')}</div></div>`;
  case 'hnet':return hwrap('切换网络线路',`<div class="hlines">${[112,1664,134,117,77].map((ms,i)=>`<button type="button" class="hline" data-act="hline:${i}" aria-pressed="${hp.route===i}">${icon(ms>500?'SignalLow':'SignalHigh',26)}<span>网络 ${i+1}</span><b>${ms} MS</b><i>${hp.route===i?icon('Check',15):''}</i></button>`).join('')}</div><div class="hcap">当前网络 ${hp.route+1} · 网络 2 首次模拟失败，可重试</div>`,'hnetbox');
  case 'hrecords':return hwrap('投注记录',hlog(),'hrecordbox');
- case 'hbook':return hwrap('游戏规则','<div class="hroomtag">'+(inRound()?g.hname:htier()[0])+' · 每水 '+(inRound()?g.p:room.p)+' 分 · 抽水 '+(inRound()?feeText():nextFeeText())+'</div>'+hallBook(inRound()?g.p:room.p,inRound()?g.off:[],inRound()?g.hmin:htier()[2],inRound()?g.values:{}),'hbookbox');
+ case 'hbook':return hwrap('游戏规则','<div class="hroomtag">'+(inRound()?g.hname:htier()[0])+' · 每水 '+(inRound()?g.p:room.p)+' 分 · 抽水 '+(inRound()?feeText():nextFeeText())+'</div>'+hallBook(inRound()?g.p:room.p,inRound()?g.off:hallRules(room.tier).off,inRound()?g.hmin:htier()[2],inRound()?g.values:hallRules(room.tier).values),'hbookbox');
  case 'haudio':return soundWindow();
  case 'hcharge':return hwrap('充值',`<div class="hsub">${icon('Wallet',32)}<h3>可用积分　${wallet(available())}</h3><p>仅供离线演示，不能充值或提现。可为四个演示账户各补充 10,000 积分。</p>${btn('hadd',inRound()?'本局结束后可补充':'补充演示积分','Coins','hgold',inRound())}</div>`,'hcompact');
- case 'hfull':return hwrap('场次已满',`<div class="hsub"><p>${tiers[hp.restoreTier][0]}暂时没有空位，请尝试其他场次。</p>${btn('hfree','模拟恢复空位','Users','hgold')}</div>`,'hcompact');
- case 'hclosed':return hwrap('房间已关闭',`<div class="hsub"><p>请尝试其他场次，或在原型中恢复当前房间。</p>${btn('hreopen','模拟重新开放','RotateCcw','hgold')}</div>`,'hcompact');
+ case 'hfull':return hwrap('场次已满',`<div class="hsub"><p>${tiers[hp.restoreTier][0]}暂时没有空位，可候补或选择其他场次。</p>${btn('matchQueue','同场候补','','hgold')}${labMode?btn('hfree','模拟恢复空位','Users','hgold'):''}</div>`,'hcompact');
+ case 'hclosed':return hwrap('场次暂未开放',`<div class="hsub"><p>${invalidHall?'配置读取失败，请刷新后重试':hp.shut.every(Boolean)?'暂无开放场次':tiers[hp.restoreTier][0]+'已关闭，请选择其他场次'}</p>${btn('hclose','返回大厅','','hgold')}</div>`,'hcompact');
  default:return '';
  }
 }
@@ -3193,32 +3416,16 @@ function haction(k,i){
  if(k==='hhome'){notice('跳转回到包网首页');return true}
  if(k==='hdemo'&&modal==='hrecords'&&canShowExample()){hLast='hrecords';hist=sampleRecord();openModal('record');return true}
  if(['hmore','hbook','hrecords','haudio','hnet','hcharge'].includes(k)){if(!modal)hLast=k;openModal(k);return true}
- if(k==='hallroom'||k==='hquick'){
-   if(inRound()){resumeRound();return true}
-   if(k==='hquick'){
-     const eligible=(r,j)=>!hp.shut[j]&&balances[g.me]>=100*Math.max(r[2],Engine.limits([],{},2).L*hp.rates[j]);
-     i=tiers.findIndex((r,j)=>eligible(r,j)&&!hp.full[j]);
-     if(i<0){
-      if(hp.shut.every(Boolean)){hp.restoreTier=0;openModal('hclosed');return true}
-      const full=tiers.findIndex((r,j)=>!hp.shut[j]&&hp.full[j]&&(eligible(r,j)||hp.full.every((v,x)=>v||hp.shut[x])));
-      if(full>=0){hp.restoreTier=full;openModal('hfull');return true}
-      notice('积分不足，可在充值入口补充演示积分');return true
-     }
-   }
-   if(hp.shut[i]){hp.restoreTier=i;openModal('hclosed');return true}
-   if(hp.full[i]){hp.restoreTier=i;openModal('hfull');return true}
-   const count=[4,3,2].find(n=>g.me<n&&balances[g.me]>=100*Math.max(tiers[i][2],Engine.limits([],{},n).L*hp.rates[i]))||Math.max(2,g.me+1);
-   room={tier:i,count,table:++hp.tableNo,p:hp.rates[i],rev:hp.revs[i],low:false,closed:false,delay:false};
-   setup(RANDOM_CASE,'ready',g.me);return true
- }
+ if(matchAction(k))return true;
+ if(k==='hallroom'||k==='hquick'){requestMatch(i,k==='hquick');return true}
  if(k==='hline'){
    if(i===1&&hp.route!==1&&!hp.retryLine){hp.retryLine=true;notice('模拟连接失败，仍用网络 '+(hp.route+1)+'。再点网络 2 重试');return true}
    hp.route=i;renderPop();notice('已选择网络 '+(i+1)+' · 仅模拟切换');save();return true
  }
 
 
- if(k==='hfree'){hp.full[hp.restoreTier]=false;modal='';render();notice('已恢复空位，请重新选择');return true}
- if(k==='hreopen'){hp.shut[hp.restoreTier]=false;if(hp.restoreTier===room.tier)room.closed=false;modal='';render();return true}
+ if(labMode&&k==='hfree'){hp.full[hp.restoreTier]=false;modal='';render();notice('已恢复空位，请重新选择');return true}
+
  if(k==='hadd'){if(inRound())return true;balances=balances.map(n=>n+1000000);room.low=false;modal='';render();notice('演示积分已补充');return true}
  if(k==='hcopy'){const fallback=()=>notice('玩家 ID　'+hID());if(navigator.clipboard?.writeText)navigator.clipboard.writeText(hID()).then(()=>notice('玩家 ID 已复制'),fallback);else fallback();return true}
  if(k==='hclose'){if(hLast==='hrecords')hLast='hmore';closeModal();document.querySelector('[data-act="'+hLast+'"]')?.focus({preventScroll:true});return true}
@@ -3329,7 +3536,7 @@ function rules(q=g,fromRecord=false){
  <p>三组类需要找到一种 3、5、5 分组，免验倒水。特殊三张可认同花、顺子、同花顺，A23 最小，QKA 最大。计数类按实际分布，不拆四条。</p>${specialOrder(q.off,q.values).map(([id,x])=>entry(id+'　'+x.name,q.off.includes(id)?'已关闭':Engine.amount(id,q.values)+' 水')+'<p class="caption">'+DESC[id]+'</p>').join('')}`;
  return sheet(fromRecord?'当局规则 · #'+q.id:'本房规则',`<div class="tabs">${['玩法','普通牌与加水','特殊报到'].map((n,i)=>btn('tab:'+i,n,'',tab===i?'on':'')).join('')}</div>`+s,'','',fromRecord?'record':'close');
 }
-function hpopName(w){return ['hmore','hnet','hcharge','hbook','hrecords','haudio','hclosed','hfull'].includes(w)}
+function hpopName(w){return ['matchOffer','matchError','matchWait','hmore','hnet','hcharge','hbook','hrecords','haudio','hclosed','hfull'].includes(w)}
 const scrollMemory={};let lastPop='';
 function baseline(q){
  if(q.cards.length!==4||!knownFee(q)||q.feeRateBps!==500)return false;
@@ -3377,7 +3584,7 @@ function renderPop(){
  if(w==='idleExit'&&g.away&&g.idleReturned){
    html=sheet('已离开牌桌','<p>你已连续 5 局未操作。局号 '+g.id+' 已结清，座位已释放，未参加下一局。</p>',btn('close','知道了','','primary'),'compact')
  }else if((!g.offline||g.away)&&hpopName(w)){html=hpop(w)}else if(g.offline){
-   html=sheet('连接已断开',`<div class="centericon">${icon('WifiOff',36)}</div><p>${inRound()||isFinal()?'正在重连，牌局继续。重连后恢复本局最近一次同步的状态。':'开局前断线，准备已取消。恢复后请重新准备。'}</p>`,
+   html=sheet('连接已断开',`<div class="centericon">${icon('WifiOff',36)}</div><p>${onHold()?`准备已取消，原座还保留 <b data-hold-seconds>${Math.ceil((g.holdUntil-now())/1000)}</b> 秒。恢复后请重新准备。`:'本局继续，原倒计时不暂停。重连后恢复最新进度。'}</p>`,
     (g.phase==='play'?btn('timeout','模拟跨过截止'):'')+btn('net','恢复连接','Wifi','primary'),'compact','close',true)
  }else if(labMode&&w==='feeConfig'){html=feeWindow()
  }else if(w==='special'&&special()&&g.phase==='play'){
@@ -3477,7 +3684,7 @@ function h5Pre(){
 
  let title=g.diff?'规则已更新':room.closed?'房间已关闭':hp.full[room.tier]?'场次已满':miss?'等待其他玩家':pool<hmin()?'积分不足':busy?'游戏即将开始　<span data-first>'+Math.max(0,Math.ceil((g.at-now())/1000))+'</span>':'';
  return `<div class="tstart waitingRoom" aria-live="polite">${title?`<h2>${title}</h2>`:''}
- <p>${g.diff?'每水 '+g.diff[0]+' → '+g.p+' 分，预留 '+getLimits(g).L*g.diff[0]+' → '+reserve()+' 分':miss?'至少 2 人才能开局':g.reconfirm&&opponentShort()?'其他玩家积分不足，请重新准备':`已准备 ${g.reconfirm?0:busy?n:n-1} / ${n}　·　${groups(g)} 组比牌　·　${n===4?'可全垒打':'无全垒打'}`}</p>
+ <p>${g.diff?(g.oldMinimum!=null?'准入 '+g.oldMinimum+' → '+g.hmin+' 分，':'')+'每水 '+g.diff[0]+' → '+g.p+' 分，预留 '+(g.oldReserve??getLimits(g).L*g.diff[0])+' → '+reserve()+' 分':miss?'至少 2 人才能开局':g.reconfirm&&opponentShort()?'其他玩家积分不足，请重新准备':`已准备 ${g.reconfirm?0:busy?n:n-1} / ${n}　·　${groups(g)} 组比牌　·　${n===4?'可全垒打':'无全垒打'}`}</p>
  <div class="tfunds"><span>可用积分<b>${wallet(pool)}</b></span><span>入场至少<b>${hmin()}</b></span><span>本局预留<b>${miss?0:reserve()}</b></span></div>
  <p>${pool<hmin()?(room.low?'模拟 · ':'')+'还差 '+money(admissionFunds(hmin()).gap)+' 分，可回大厅补充':g.lastFee!=null?'净赢抽水 '+feeText({feeRateBps:g.lastFee})+' → '+feeText()+'，请重新准备':(configNote(g)||'摆牌 60 秒')+' · 净赢抽水 '+feeText()}</p></div>
  <div class="tbottom player-bottom"><p>符合条件时原桌 5 秒续局 · 连续 5 局未操作请离</p><div class="tcta">${btn('changeTable','换桌','','pone',room.closed||!!g.diff)+btn(busy?'cancelReady':g.diff?'agree':'ready',busy?'取消准备':g.diff?'确认新规则':'准备','','ptwo',room.closed||hp.full[room.tier]||!g.diff&&(pool<hmin()||miss))}</div>
@@ -3491,6 +3698,7 @@ function seatReturn(i){
 }
 function tableOutcome(){
  if(g.idleExit)return '<div class="idle-alert" role="status">本局已结清 · 连续 5 局未操作，即将返回大厅</div>'+h5Tally()+h5Breakdown();
+ if(g.needConfirm||g.next&&room.rev!==g.rev)return '<div class="fee-blocker">场次配置已更新，请重新确认</div>'+btn('matchRoom','核对原桌配置','','table-switch')
  const reason=g.next?.reason;
  let html='';
  if(g.scooped){
@@ -3755,6 +3963,10 @@ function render(){
 }
 const labActions=new Set('lab feeConfig feeTier feeDefault feePublish feeRecall scenes scene restart resetYes start prepare again size nextCount vacancy otherLow changeRate closeRoom funds hold low sample bad timeout net delay review fault feeLoss void voidYes allhelp stats statsMode'.split(' '));
 function action(a){
+ if(refreshRooms()||dropOffline())return
+ if(a==='net'&&g.offline){reconnect();return}
+ if(['matchAccept','matchRetry','matchLow','matchCheck','matchCancel','matchQueue'].includes(a)&&!g.away)return
+
  const [key,arg,arg2]=a.split(':'),i=Number(arg);
  if(g.idleExit&&!g.idleReturned&&!parked&&['exit','lobby','changeTable','net','prepare','again'].includes(key)){returnAfterIdle();return}
  if(parked&&['exit','lobby','changeTable'].includes(key)){exitResult();return}
@@ -3790,7 +4002,7 @@ function action(a){
    }
    modal='';notice('未开局桌更新为每水 '+room.p+' 分');break;
  case 'agree':g.diff=null;g.reconfirm=true;notice('已确认新规则，请重新准备');break;
- case 'ready':if(g.phase!=='ready'||!admit())return;if(g.settled)setup(RANDOM_CASE,'ready',g.me);g.reconfirm=false;delete g.lastFee;g.at=now()+3000;g.phase='checking';break;
+ case 'ready':if(g.phase!=='ready'||!admit())return;if(g.settled)setup(RANDOM_CASE,'ready',g.me);g.reconfirm=false;delete g.lastFee;g.at=now()+(g.resumeFive?NEXT_MS:3000);g.phase='checking';break;
  case 'cancelReady':g.at=0;g.phase='ready';notice('已取消准备，未发牌');break;
  case 'closeRoom':room.closed=!room.closed;hp.shut[room.tier]=room.closed;modal='';if(room.closed)delete g.next;
    if(room.closed&&!inRound()&&!isFinal()){g.phase='ready';g.away=true;g.at=0}
@@ -3863,12 +4075,7 @@ function action(a){
  case 'waiveLockYes':if(g.manual)commit('waive');else h5UsePlan('waive');return;
  case 'report':commit('special');return;
  case 'timeout':if(g.phase==='preview')begin(true);if(g.phase==='play'){g.end=now();commit('',true)}return;
- case 'net':
-  if(g.phase==='done')delete g.next;
-  if(g.offline){resumeRound();return}
-  if(!inRound()&&!['ready','checking','done'].includes(g.phase))return;
-  if(g.phase==='checking'){g.at=0;g.phase='ready';g.reconfirm=true}
-  g.offline=true;g.selected=[];modal='';hist=null;break;
+ case 'net':disconnect();return;
  case 'skip':
    if((g.phase==='show'||g.phase==='pending'&&g.fx)&&!g.skipMotion){g.skipMotion=true;render()}
    return;
@@ -3971,7 +4178,7 @@ function exitResult(){
    if(g.rivalAt)g.rivalAt=g.rivalAt.map(t=>t+elapsed)
  }
  if(g.next?.at)g.next.at+=elapsed;
- parked=null;chosenResult='';syncRail();save();tick();
+ parked=null;chosenResult='';syncRail();refreshRooms();save();tick();
  if(!g.away&&g.fx&&!g.offline)h5Paint();
  if(haCtx)syncAudio();
 }
@@ -4017,8 +4224,13 @@ function mountRail(){
 }
 
 mountRail();
-setInterval(()=>{if($('hclock'))$('hclock').textContent=hallTime(now())},10000);if(!restore()){loadMixerSettings();setup(RANDOM_CASE,'hall')}else{loadMixerSettings();hp.full??=tiers.map(()=>false);if((!labMode&&g.phase==='preview')||(!('randomDeal' in g)&&['checking','ready'].includes(g.phase)&&(g.n===17||!labMode||codes[g.n]==='P')))setup(RANDOM_CASE,'ready',g.me);tick();if(!g.away&&!g.offline&&g.phase==='play')resumeRound();else render()}
+setInterval(()=>{if($('hclock'))$('hclock').textContent=hallTime(now())},10000);if(!restore()){readRooms(true);loadMixerSettings();setup(RANDOM_CASE,'hall')}else{readRooms(true);loadMixerSettings();hp.full??=tiers.map(()=>false);if((!labMode&&g.phase==='preview')||(!('randomDeal' in g)&&['checking','ready'].includes(g.phase)&&(g.n===17||!labMode||codes[g.n]==='P')))setup(RANDOM_CASE,'ready',g.me);tick();if(!g.away&&!g.offline&&g.phase==='play')resumeRound();else render()}
 setInterval(tick,175);
+window.addEventListener('storage',e=>{if(e.key===hallKey||e.key===null)refreshRooms()})
+window.addEventListener('focus',()=>{refreshRooms();dropOffline()})
+window.addEventListener('offline',()=>{if(hp.waiting){delete hp.waiting;modal='';render()}disconnect()})
+window.addEventListener('online',()=>{refreshRooms();reconnect()})
+
 document.addEventListener('visibilitychange',()=>{
  if(g.phase==='done'&&g.next){
    // 页面卸载时的 hidden 不覆盖原截止。只有同一页面从后台恢复才重启离线演示时钟。

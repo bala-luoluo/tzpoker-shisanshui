@@ -4,7 +4,11 @@
 
 竖屏 H5 交互原型 V1.3.3，使用模拟积分，可体验 2 至 4 人摆牌、比牌、结算与原桌续局。桌面宽屏左侧提供 47 种结果演示。测试演示版另有指定牌例、人数及异常模拟工具。
 
-**本次更新**　Q2 已确认。体验厅、娱乐厅、旗舰厅、富豪厅、至尊厅的底注依次为 1、5、20、50、100 分，准入依次为 26、130、520、1,300、2,600 分。[查看积分与限额表](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#461-房间配置与积分预留) · [查看联调清单](https://bala-luoluo.github.io/tzpoker-shisanshui/read/pending.html)。
+**Q5 已确认**　各场次的开放状态、底注 p 和准入门槛 M 均读取后台已发布的生效配置。草稿、预览和验收场景不改变大厅。Q2 表内数值是首版基准，p 与 M 独立配置，改底注不自动改门槛。 [查看房间与匹配规则](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#412-大厅场次与快速开始) · [查看专项验收](https://bala-luoluo.github.io/tzpoker-shisanshui/read/acceptance.html#q5-房间与匹配专项)。
+
+**原型联动**　后台普通工作区在“玩法配置”修改后预览并发布，从“房间管理 → 系统房列表 → 大厅联动”打开玩家版或测试演示版。同浏览器、同站点且允许本地存储时共享已发布快照，未发布过时使用内置首版快照。离线包从后台入口打开时携带当时快照，再次发布后重新打开。后台验收场景、演示版临时设置与真实平台隔离。
+
+**积分与限额**　Q2 已确认。体验厅、娱乐厅、旗舰厅、富豪厅、至尊厅的底注依次为 1、5、20、50、100 分，准入依次为 26、130、520、1,300、2,600 分。[查看积分与限额表](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#461-房间配置与积分预留) · [查看联调清单](https://bala-luoluo.github.io/tzpoker-shisanshui/read/pending.html)。
 
 **玩法与奖励**　Q1 已确认。首版各场次的 2、3、4 人局统一开启 6 项赢墩奖励和 13 项特殊报到。[查看优先级与回退](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#431-识别和优先级) · [查看赢墩奖励](https://bala-luoluo.github.io/tzpoker-shisanshui/read/prd.html#441-普通牌的额外加水)。
 
