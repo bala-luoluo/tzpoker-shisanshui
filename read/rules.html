@@ -1,6 +1,6 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>玩法规则与结算表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水玩法规则与结算表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-锁牌条件">1 锁牌条件</a><a href="#2-普通牌型与同牌判定">2 普通牌型与同牌判定</a><a href="#3-逐墩计分与翻倍">3 逐墩计分与翻倍</a><a href="#4-特殊牌与报到">4 特殊牌与报到</a><a href="#5-普通局与异常摆牌">5 普通局与异常摆牌</a><a href="#6-奖励叠加与上界">6 奖励叠加与上界</a><a href="#7-报到牌局结算">7 报到牌局结算</a><a href="#8-积分预留与结算核对">8 积分预留与结算核对</a><a href="#9-验收速查表">9 验收速查表</a><a href="#10-四人基准账本">10 四人基准账本</a><a href="#11-补充牌局">11 补充牌局</a><a href="#12-界面与回归核对">12 界面与回归核对</a><h3>全部资料</h3><a href="../admin/index.html">打开后台原型 ↗</a><a href="pending.html">待确认与联调清单</a><a href="consistency.html">文档复核与勘误</a><a href="cases.html">后台 24 个验收场景校验记录</a><a href="statscheck.html">运营统计校验记录</a><a href="audit.html">后台注单列表校验记录</a><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a class="current" href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　原桌优先与连续未操作规则　2026-12-22　/　玩法规则与结算表</div><h1 id="tzpoker-十三水玩法规则与结算表">TZPoker 十三水玩法规则与结算表</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>玩法规则与结算表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水玩法规则与结算表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-锁牌条件">1 锁牌条件</a><a href="#2-普通牌型与同牌判定">2 普通牌型与同牌判定</a><a href="#3-逐墩计分与翻倍">3 逐墩计分与翻倍</a><a href="#4-特殊牌与报到">4 特殊牌与报到</a><a href="#5-普通局与异常摆牌">5 普通局与异常摆牌</a><a href="#6-奖励叠加与上界">6 奖励叠加与上界</a><a href="#7-报到牌局结算">7 报到牌局结算</a><a href="#8-积分预留与结算核对">8 积分预留与结算核对</a><a href="#9-验收速查表">9 验收速查表</a><a href="#10-四人基准账本">10 四人基准账本</a><a href="#11-补充牌局">11 补充牌局</a><a href="#12-界面与回归核对">12 界面与回归核对</a><h3>全部资料</h3><a href="../admin/index.html">打开后台原型 ↗</a><a href="pending.html">待确认与联调清单</a><a href="consistency.html">文档复核与勘误</a><a href="cases.html">后台 24 个验收场景校验记录</a><a href="statscheck.html">运营统计校验记录</a><a href="audit.html">后台注单列表校验记录</a><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a class="current" href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　Q1 玩法规则与奖励确认　2026-12-22　/　玩法规则与结算表</div><h1 id="tzpoker-十三水玩法规则与结算表">TZPoker 十三水玩法规则与结算表</h1>
 <p><strong>第 5 项　H5 V1.3.3 注单与账务核对稿　2026-12-22</strong></p>
-<p>本表用于复算 2、3、4 人系统房。界面示例以<a href="../play/index.html">H5 核心交互原型 V1.3.3</a>和<a href="prd.html">完整版 PRD</a> §4、§7.9、§9 为依据。本次依据 H5 V1.3.3 原桌优先与未操作提醒版（玩家版 <code>a4da4795b43e</code>、测试演示版 <code>c92368968160</code>，均为 SHA-256 前 12 位）。以下为模拟数据与验收预期，正式房参数、账户流水和业务签收待核。</p>
+<p>本表用于复算 2、3、4 人系统房。界面示例以<a href="../play/index.html">H5 核心交互原型 V1.3.3</a>和<a href="prd.html">完整版 PRD</a> §4、§7.9、§9 为依据。本次依据 H5 V1.3.3 Q1 规则确认版（玩家版 <code>57de34e2d872</code>、测试演示版 <code>670eac36630c</code>，均为 SHA-256 前 12 位）。以下为模拟数据与验收预期，正式房参数、账户流水和业务签收待核。</p>
 <p><strong>2026-12-22 注单修订</strong>　注单按 H5 V1.3.3 完整版 PRD §4.6.4 执行。<a href="prd.html#453-%E6%8A%95%E6%B3%A8%E8%AE%B0%E5%BD%95%E8%AF%A6%E6%83%85%E4%B8%8E%E6%9C%AC%E4%BA%BA%E6%B3%A8%E5%8D%95">投注详情 §4.5.3</a> · <a href="examples.html#73-%E9%80%90%E5%B8%AD%E6%B3%A8%E5%8D%95%E9%A2%84%E6%9C%9F">逐席金额 §7.3</a> · <a href="acceptance.html#39-%E6%B3%A8%E5%8D%95%E4%B8%8E%E6%8A%95%E6%B3%A8%E8%AF%A6%E6%83%85%E5%A4%8D%E9%AA%8C">验收分支 §3.9</a></p>
 <p><strong>先看一局</strong>　四人 A 局，底注 1，费率 5.00%。甲对三位对手各赢 16 水，合计 +48 水。费前 +48.00 分，费用 2.40 分，费后实记 <strong>+45.60 分</strong>。甲的 78 分预留全部释放。乙虽赢丙、丁各 6 水，但输给甲 16 水，整局净输 4 水，免收费用。</p>
 <p><strong>结算顺序</strong>　逐席预留 → 确认开局并登记参局下注 → 锁牌或确认报到 → 逐组判断胜负 → 核实打枪和全垒打 → 叠加赢墩奖励 → 按席汇总净水 → 乘底注 → 仅对每席整局正净赢计费一次 → 核对实记、平台费用与预留释放 → 正常结清后原桌续局。</p>
@@ -270,6 +270,8 @@
 </tbody></table></div>
 <p>每墩基础胜 +1、负 −1、平 0。任何一墩平或负，本人对该家均不能打枪。<strong>全垒打须四家均按普通牌结算，且同一人对其余三家全部打枪。</strong> 只有该人的三组基础水再翻倍，另外三组各自独立判断。 两人或三人即使打枪所有对手，每家基础仍为 6 水。</p>
 <h3 id="32-再叠加赢墩奖励">3.2 再叠加赢墩奖励</h3>
+<p><strong>Q1 已确认</strong>　首版各场次、各人数使用相同的 19 项开启配置。J01–J06 按编号依次额外加 2、1、7、9、4、5 水。S01–S13 按编号依次为 26、13、12、18、16、10、10、10、6、5、3、3、3 水。</p>
+<p><strong>关项复算</strong>　头墩冲三、中墩葫芦、尾墩铁支三墩全胜，额外 7 水。打枪赢 13 水，全垒打对每家赢 19 水。仅关 J05 后，分别为 9、15 水。头、中各赢 1 水，尾墩输给铁支，净水为 1 + 1 − 1 − 4 = −3，双方均未打枪。</p>
 <p>启用项目以<a href="prd.html#441-%E6%99%AE%E9%80%9A%E7%89%8C%E7%9A%84%E9%A2%9D%E5%A4%96%E5%8A%A0%E6%B0%B4">PRD §4.4.1 的 J01–J06 默认值表</a>为准，再应用本局配置。先根据赢墩位置查编号，同一牌型在中墩和尾墩的奖励可能不同。</p>
 <ul>
 <li>逐个对手、逐墩检查。只奖励该墩赢家，输家等额支付，输家的牌型不抵扣。平墩不奖励。</li>
@@ -308,6 +310,36 @@
 </tbody></table></div>
 <h2 id="4-特殊牌与报到">4 特殊牌与报到</h2>
 <h3 id="41-特殊牌表">4.1 特殊牌表</h3>
+<p>首版同手顺序为 S01 → S04 → S05 → S02 → S03 → S06 → S07 → S08 → S09 → S10 → S11 → S12 → S13。只在实际命中的开启项中重选。两名玩家分别报到时，编号不决定胜负。</p>
+<div class="scroll"><table>
+<thead>
+<tr>
+<th>同一手的实际命中</th>
+<th>调整开关或水数</th>
+<th>唯一可报结果</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>S01、S04、S08、S12、S13</td>
+<td>从全开起按左列依次累计关闭</td>
+<td>S01（26）→ S04（18）→ S08（10）→ S12（3）→ S13（3）→ 普通摆牌。S01 和杂色 S02 互斥</td>
+</tr>
+<tr>
+<td>S04、S02、S12、S13</td>
+<td>从全开起按左列依次累计关闭</td>
+<td>S04（18）→ S02（13）→ S12（3）→ S13（3）→ 普通摆牌</td>
+</tr>
+<tr>
+<td>S06、S08、S11</td>
+<td>只把 S08 从 10 调到 11</td>
+<td>同水先选 S06，新版本改选 S08</td>
+</tr>
+<tr>
+<td>S02、S12、S13，无同一分法满足 S04</td>
+<td>关闭 S02</td>
+<td>只可报 S12。不能合并不同分法认 S04</td>
+</tr>
+</tbody></table></div>
 <p>逐项识别条件及每位对手应付水数见<a href="prd.html#43-p3-%E7%89%B9%E6%AE%8A%E7%89%8C%E6%8A%A5%E5%88%B0">PRD §4.3 特殊牌表</a>。以下按识别方式归类，便于构造边界牌。</p>
 <p><strong>分组类。</strong> S04、S12、S13 只要存在符合要求的 3、5、5 分法即可，三组须用尽 13 张且不重复，免验倒水。三张组可认顺子、同花或同花顺，A23 最小，QKA 最大，不能跨 K 和 2。S12 与 S13 可以各自用不同的分法，S04 要求同一种分法中的三组都同花且连续。</p>
 <p><strong>计数类。</strong> S05、S09、S10、S11 依次要求 4+4+4+1、3+3+3+3+1、3+2+2+2+2+2、2+2+2+2+2+2+1。四张同点不拆成两对或三条。S08 中红桃与方块为红色，黑桃与梅花为黑色。</p>

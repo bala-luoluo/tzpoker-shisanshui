@@ -197,6 +197,12 @@ button.audit:hover{text-decoration:underline}
 .scBar{justify-content:space-between;padding:10px 3%;background:#f0f6ff;border-bottom:1px solid #ccdef7;font-size:14px}.scBar small{color:#316caa}.scBar .controls{gap:14px}
 .scDetails{margin-bottom:14px;border-radius:9px;background:#e9f1ff}.scDetails summary{cursor:pointer;color:#2155a9;font-size:14px;padding:12px 16px;font-weight:600}
 @media(max-width:650px){.scRow{padding:0 9px;gap:6px}.scRow summary{gap:7px;font-size:14px}.scRow small{font-size:12px}.scRow strong{font-size:11px;padding:4px}.scRow>.btn{font-size:12px;padding:5px 9px}.scGuide>div{grid-template-columns:1fr;gap:1px}.scGuide{padding:12px;font-size:13px}.scRow .scGuide{margin-right:-52px}#scTabs button{font-size:13px;padding:7px}.scHero{padding:14px}.scBar .controls{gap:8px}.scBar .btn,.scBar .link{padding:5px 7px;font-size:13px}.scRow summary .i{display:none}}
+</style><style>
+.q1box{display:grid;gap:12px;min-width:0;line-height:1.65}
+.q1box>*{min-width:0}.q1order{display:flex;flex-wrap:wrap;gap:6px}
+.q1order span{background:#f0f5ff;color:#294476;border-radius:6px;padding:4px 9px;font-size:12px}
+.q1box b{color:#194eae}.q1calc{padding:10px 12px;background:#f4f7fb;border-radius:8px;font-size:13px}
+.q1box td{white-space:normal;overflow-wrap:anywhere}
 </style></head>
 <body><aside><div class="logo flex"><svg viewBox="0 0 40 40"><rect width="23" height="30" x="5" y="6" fill="#739afc" rx="4" transform="rotate(-18 16 21)"/><rect width="24" height="31" x="13" y="5" fill="white" stroke="#101f3b" stroke-width="1.6" rx="4" transform="rotate(9 25 20)"/><path d="M26 11c-2 4-8 6-8 10a4 4 0 0 0 6 3l-2 4 6 1-1-5a4 4 0 0 0 6-3c0-3-5-7-7-10" fill="#3169ef"/></svg><b>TZPoker</b></div><nav id="nav"></nav><div class="asidebottom" id="bottom"></div></aside><div class="shade" data-a="menu"></div>
 <div class="frame"><header class="between" id="bar"></header><div id="sceneBar"></div><main id="main"></main></div><div id="modal"></div><div id="toast" role="status"></div><script>
@@ -548,6 +554,20 @@ function init(){
  const old=latest(room,page),d=db.drafts[draftId()]
  edit=d&&d.base===old.v?cl(d):{base:old.v,val:page==='rule'?cl(old.value):(old.value/100).toFixed(2)}
 }
+function q1Preview(c,compact=false){
+ const active=j=>c.on[j]?c.v[j]:0;
+ const ids=labels.map((_,i)=>i).slice(6).filter(i=>c.on[i]).sort((a,b)=>c.v[b]-c.v[a]||a-b);
+ const changed=def.filter((n,i)=>!c.on[i]||c.v[i]!==n).length;
+ const water=active(0)+active(1)+active(4);
+ const rank=ids.map(j=>`<span>${rid(j)} ${labels[j]} <b>${c.v[j]}</b></span>`).join('')||'全部关闭，按普通牌摆牌';
+ const result=hits=>{const j=ids.find(i=>hits.includes(rid(i)));return j===undefined?'普通摆牌':rid(j)+' '+labels[j]+' · '+c.v[j]+' 水'};
+ const rows=[['同花色 2 至 A',['S01','S04','S08','S12','S13']],['杂色龙兼三同花顺',['S04','S02','S12','S13']],['全大兼凑一色、六对半',['S06','S08','S11']]];
+ return `<div class="q1box"><div class="between wrap"><b>报到顺序 · ${ids.length} / 13</b><small>${changed?'与首版相差 '+changed+' 项':'首版 19 项全开 · 水数一致'}</small></div>
+ <div class="q1order">${rank}</div><small>只在本手实际命中的开启项中取第一项。同水取小编号。两人报到同水打平，异水由高者赢自身全额。</small>
+ ${compact?'':table(['示例牌','实际命中','拟发布后可报'],rows.map(([label,h])=>[label,h.join('、'),result(h)]))}
+ <div class="q1calc">冲三 / 葫芦 / 铁支三墩全胜　奖励 <b>+${water}</b>　打枪 <b>${6+water}</b>　全垒打每家 <b>${12+water}</b> 水</div>
+ <small>关闭保留原水数，生效值为 0。普通奖励不跨项替代，不参与翻倍。报到项关闭后重选，放弃则整手失去资格。新局按新版本重验，历史局沿用快照。</small></div>`
+}
 function config(){
  if(!edit)init()
  let c=latest(room).value,f=latest(room,'fee'),isFee=page==='fee',e=edit.val,old=latest(room,page),saved=db.drafts[draftId()]
@@ -559,7 +579,7 @@ function config(){
  if(isFee)left=block('场次抽水率',`<div class="pad stack"><div class="twocol">${field('当前生效值','<b class="out">'+pct(f.value)+'</b>')}${field('拟发布费率',unit('rate',e,'%'))}</div><small>0 至 100，最多两位小数。0 表示不抽水。仅按玩家每局正净赢收取，精确到 0.01 分。</small><div class="split"></div><h3>费用试算</h3>${field('玩家费前净分（支持负数）',unit('sample',edit.sample??'48'))}<div id="trial"></div></div>`)+block('生效范围',table(['牌桌阶段','发布后的处理'],[['首次准备','取消原倒计时，清空旧准备'],['已经开局','保留开局费率至结清'],['留桌续局','仅调费时复核后重新计满 5 秒'],['同时改玩法','全员重新确认玩法']]))
  else{
  let list=(from,to)=>table(['编号','牌型','当前','启用','拟发布水数'],labels.slice(from,to).map((l,j)=>{j+=from;return [rid(j),l,c.on[j]?c.v[j]:'关闭 · '+c.v[j],sw(j,e.on[j]),`<input id="water${j}" class="w90" aria-label="${rid(j)} 水数" value="${esc(e.v[j])}" ${e.on[j]?'':'disabled'}>`]}))
- left=block('基础配置',table(['参数','当前值','拟发布值'],[['系统房名称',esc(c.name),input('name',e.name)],['开放状态',c.open?'开放':'关闭',sw('open',e.open)],['每水分值',c.p,unit('price',e.p)],['最低入场积分',c.m,unit('floor',e.m)]]))+block('赢墩奖励 · J01–J06',list(0,6))+block('特殊牌报到 · S01–S13',list(6,19))
+ left=block('基础配置',table(['参数','当前值','拟发布值'],[['系统房名称',esc(c.name),input('name',e.name)],['开放状态',c.open?'开放':'关闭',sw('open',e.open)],['每水分值',c.p,unit('price',e.p)],['最低入场积分',c.m,unit('floor',e.m)]]))+block('赢墩奖励 · J01–J06',list(0,6))+block('特殊牌报到 · S01–S13',list(6,19))+block('拟发布规则试算 · 优先级与回退','<div class="pad" id="q1test"></div>')
  }
  return title+`<div class="stack">${top}<div class="config"><div class="stack">${left}</div>${box}</div></div>`
 }
@@ -579,6 +599,7 @@ function calc(){
  c=cl(e);c.name=e.name.trim();c.p=num('price',e.p,'每水分值',1,limits.p);c.m=num('floor',e.m,'入场门槛',0,limits.m)
  c.v=e.v.map((v,j)=>{e.v[j]=$('#water'+j).value;return num('water'+j,e.v[j],rid(j)+' 水数',1,limits.j)})
  }
+ if(!fee)$('#q1test').innerHTML=err.length?'<small>请修正配置后再查看试算</small>':q1Preview(c)
  let out='',L=caps(old,r),N=caps(c,newR)
  const diff=(a,b,price=false)=>{let fn=price?money:fmt;return a===b?fn(a):fn(a)+' → <b style="color:var(--blue)">'+fn(b)+'</b>'}
  if(!err.length){
@@ -611,7 +632,7 @@ function preview(val,k=page,i=room,base=edit?.base){
  change={i,k,base,val,diff}
  let a=progress(i),closing=k==='rule'&&!val.open
  let l=caps(latest(i).value,latest(i,'fee').value),n=caps(k==='rule'?val:latest(i).value,k==='fee'?val:latest(i,'fee').value)
- confirmBox(names[i]+' · 确认发布 '+prefix(k)+(base+1),'<p>'+diff.map(esc).join('<br>')+'</p>'+table(['人数','预留变化','准入变化','费后上限'],n.map((x,j)=>[x.n+' 人',l[j].t+' → '+x.t,l[j].min+' → '+x.min,money(x.post)]))+impact(i,k,closing,k==='rule'&&val.open&&!c.open),'publish','确认发布',closing,true)
+ confirmBox(names[i]+' · 确认发布 '+prefix(k)+(base+1),'<p>'+diff.map(esc).join('<br>')+'</p>'+table(['人数','预留变化','准入变化','费后上限'],n.map((x,j)=>[x.n+' 人',l[j].t+' → '+x.t,l[j].min+' → '+x.min,money(x.post)]))+(k==='rule'?q1Preview(val,true):'')+impact(i,k,closing,k==='rule'&&val.open&&!c.open),'publish','确认发布',closing,true)
 }
 function publish(){
  let reason=$('#reason').value.trim();if(!reason){$('#err').textContent='请填写变更原因';return}
@@ -690,7 +711,7 @@ function snapshotView(r){
   if(list.length)hits=block('本局报到判定',table(['席位','命中项与开关','优先项','实际锁牌'],list))
  }
  return block('开局配置快照','<div class="pad">'+facts({'版本':snapName(r),'底注 / 入场门槛':v.p+' / '+v.m,'单人预留':money(r.people[0].t),'单人最高赢分':fmt(z.win),'单组奖励上限':z.B+' 水','报到上限':z.S+' 水','最大扣水':z.l,'最大赢水':z.w})+'</div>',r.batch?status('基准 '+r.code,'blue'):'')+
- info('同一手牌先排除关闭项，取生效水数最高者，同水时编号小者优先。不同席位分别报到时只比水数，同水打平，异水取胜者全额。报到组不叠加普通奖励和倍数。')+hits+block('普通奖励 · J01–J06',line(0,6))+block('特殊牌 · S01–S13',line(6,19))
+ info('同一手牌先排除关闭项，取生效水数最高者，同水时编号小者优先。不同席位分别报到时只比水数，同水打平，异水取胜者全额。报到组不叠加普通奖励和倍数。')+hits+block('当局规则试算 · 非实际输赢','<div class="pad">'+q1Preview(v,true)+'</div>')+block('普通奖励 · J01–J06',line(0,6))+block('特殊牌 · S01–S13',line(6,19))
 }
 function groupsOf(r){
  let rows=r.f.result.pairs

@@ -2831,6 +2831,15 @@ function lane(k,checkup){
   <span class="tagline">${full&&bad?Engine.name(deck)+'<br>':''}${label}</span></div>`;
 }
 Object.assign(ICONS,{"PiggyBank":"<path d=\"M11 17h3v2a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3a3.16 3.16 0 0 0 2-2h1a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1h-1a5 5 0 0 0-2-4V3a4 4 0 0 0-3.2 1.6l-.3.4H11a6 6 0 0 0-6 6v1a5 5 0 0 0 2 4v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1z\"/><path d=\"M16 10h.01\"/><path d=\"M2 8v1a2 2 0 0 0 2 2h1\"/>","Music":"<path d=\"M9 18V5l12-2v13\"/><circle cx=\"6\" cy=\"18\" r=\"3\"/><circle cx=\"18\" cy=\"16\" r=\"3\"/>","Signal":"<path d=\"M2 20h.01\"/><path d=\"M7 20v-4\"/><path d=\"M12 20v-8\"/><path d=\"M17 20V8\"/><path d=\"M22 4v16\"/>","SignalLow":"<path d=\"M2 20h.01\"/><path d=\"M7 20v-4\"/>","SignalHigh":"<path d=\"M2 20h.01\"/><path d=\"M7 20v-4\"/><path d=\"M12 20v-8\"/><path d=\"M17 20V8\"/>","Wallet":"<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>","WalletMinimal":"<path d=\"M17 14h.01\"/><path d=\"M7 7h12a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14\"/>","Menu":"<path d=\"M4 5h16\"/><path d=\"M4 12h16\"/><path d=\"M4 19h16\"/>","Copy":"<rect width=\"14\" height=\"14\" x=\"8\" y=\"8\" rx=\"2\" ry=\"2\"/><path d=\"M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2\"/>","House":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\"/><path d=\"M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z\"/>","Volume2":"<path d=\"M11 4.702a.705.705 0 0 0-1.203-.498L6.413 7.587A1.4 1.4 0 0 1 5.416 8H3a1 1 0 0 0-1 1v6a1 1 0 0 0 1 1h2.416a1.4 1.4 0 0 1 .997.413l3.383 3.384A.705.705 0 0 0 11 19.298z\"/><path d=\"M16 9a5 5 0 0 1 0 6\"/><path d=\"M19.364 18.364a9 9 0 0 0 0-12.728\"/>","CircleHelp":"<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3\"/><path d=\"M12 17h.01\"/>","FileClock":"<path d=\"M16 22h2a2 2 0 0 0 2-2V8a2.4 2.4 0 0 0-.706-1.706l-3.588-3.588A2.4 2.4 0 0 0 14 2H6a2 2 0 0 0-2 2v2.85\"/><path d=\"M14 2v5a1 1 0 0 0 1 1h5\"/><path d=\"M8 14v2.2l1.6 1\"/><circle cx=\"8\" cy=\"16\" r=\"6\"/>"});
+function specialOrder(off,values){
+ return Object.entries(Engine.S).sort(([a],[b])=>Number(off.includes(a))-Number(off.includes(b))||Engine.amount(b,values)-Engine.amount(a,values)||a.localeCompare(b));
+}
+function rewardExample(off,values){
+ const j=id=>off.includes(id)?0:Engine.amount(id,values);
+ const extra=j('J01')+j('J02')+j('J05');
+ return `<p>关闭奖励只取消对应加水，牌力和打枪资格不变。奖励不翻倍。</p><p>头墩冲三、中墩葫芦、尾墩铁支全胜，额外得 ${extra} 水。打枪共赢 ${6+extra} 水，全垒打对每家赢 ${12+extra} 水。</p><p>若头、中各赢 1 水，尾墩输给铁支，合计 2 − ${1+j('J05')} = ${1-j('J05')} 水。</p>`;
+}
+const reportHelp='<p>下表按可报顺序排列，已关闭的牌型列在最后。一手只可报一项。先排除关闭项，再从实际命中项中取水数最高者，同水取编号最小者。没有可报项时按普通牌摆牌。</p><p>至尊青龙与杂色一条龙互斥。关闭至尊青龙后，同花色的 2 至 A 仍可按其他命中项报到。三同花顺必须用同一分组同时满足三顺子和三同花。</p>';
 function hallBook(p=1,off=[],minimum=10,values={},cfg=inRound()?g:feeTierConfig()){
   const sampleFee=knownFee(cfg)?feeDue(500*p,cfg.feeRateBps):null;
   const pip={
@@ -2913,7 +2922,7 @@ function hallBook(p=1,off=[],minimum=10,values={},cfg=inRound()?g:feeTierConfig(
     const more=rewards.map(id=>['头墩','中墩','中墩','中墩','尾墩','尾墩'][Number(id.slice(1))-1]+(j(id)?` +${j(id)} 水`:'奖励已关')).join('，');
     return `<div class="hbk-row"><p><strong>${name}</strong>　${desc}${more?`<span class="hbk-rank">${more}。</span>`:''}</p>${name==='顺子'?'<p class="hbk-note">顺子和同花顺中 A2345 最小，按 5 高算。10JQKA 最大，K、A、2 不能跨接。</p>':''}${deck(codes)}</div>`;
   }).join('');
-  const specials=Object.entries(Engine.S).map(([id,item])=>{
+  const specials=specialOrder(off,values).map(([id,item])=>{
     const idx=Number(id.slice(1))-1;
     return `<div class="hbk-row"><p><strong>${item.name}</strong><span class="hbk-mut">${id}</span>　<span class="hbk-rank">${off.includes(id)?'已关闭':`${Engine.amount(id,values)} 水 / 人`}</span><br>${details[idx]}</p>${deck(hands[idx],[3,11,12].includes(idx))}</div>`;
   }).join('');
@@ -2930,9 +2939,9 @@ function hallBook(p=1,off=[],minimum=10,values={},cfg=inRound()?g:feeTierConfig(
     <h3>二、牌型说明</h3>
     <h4>普通牌型</h4>
     <p>每赢一墩得 1 水。下方金色数字是赢得该墩时额外获得的奖励。每墩只认一种牌型。</p>
-    ${ordinaryHTML}
+    ${ordinaryHTML}${rewardExample(off,values)}
     <h4>特殊牌型</h4>
-    <p>系统用全部 13 张牌识别特殊牌。确认报到后免摆，以下水数按每名普通对手计算。</p>
+    <p>系统用全部 13 张牌识别特殊牌。确认报到后免摆，以下水数按每名普通对手计算。</p>${reportHelp}
     ${specials}
     <p>分组牌型按 3、5、5 张划分，免验倒水。三张连续牌中 A23 最小，QKA 最大。三顺子和三同花都允许同花顺。计数时，四条不能拆成对子或三条。</p>
     <h3>三、牌型大小</h3>
@@ -2947,7 +2956,7 @@ function hallBook(p=1,off=[],minimum=10,values={},cfg=inRound()?g:feeTierConfig(
     <p><strong>打枪</strong>　对一家三墩全胜，基础 3 水翻至 6 水。有平墩就不能打枪。</p>
     <p><strong>全垒打</strong>　仅限四人普通牌局，你对三家都打枪时，每家基础 6 水再翻至 12 水。奖励另加一次，不参与翻倍。</p>
     <h4>特殊牌</h4>
-    <p>收起提示可以重开，确认放弃后本局不能恢复。超时不会自动报到。</p>
+    <p>收起提示或手动摆牌仍可报到。二次确认放弃后，整手不能再报其他牌型。超时按最近同步的完整合法摆法锁牌，否则使用普通推荐列，不自动报到。</p>
     <p>报到者向普通对手收取对应水数。两家都报到，水数高的一方赢自己牌型的全额水数，同水即平，不再看编号。</p>
     <p>涉及报到的双方不比三墩，不加水、不打枪。全桌不能全垒打，其他普通玩家仍可互相打枪。</p>
     <h3>五、结算规则</h3>
@@ -3307,9 +3316,9 @@ function rules(q=g,fromRecord=false){
  <h4>如何摆牌</h4><p>先点选一列预览，按“确定”锁定。首次点“手动摆牌”时三墩为空，可按大小或花色整理手牌。点牌型可快速选牌，再点亮黄框的墩放入。拖动两张牌即可交换，点蓝色箭头撤回整墩。点“自动摆牌”回到方案页，默认预览推荐列。再次点“手动摆牌”可继续编辑原草稿。头墩 3 张，中墩、尾墩各 5 张。头墩 ≤ 中墩 ≤ 尾墩，相等合法。点击已放的牌可撤回。</p><p>倒水不能提交。依次提供综合收益型、稳健防守型、进攻型，后两列从剩余方案中选取。仅按模拟结果排序。切换模式不锁牌，倒计时照常进行。超时会锁定最近一次已同步的草稿。若该版不合法或未摆齐，则按综合收益型代摆。断线和打开规则都不暂停计时。</p>
  <h4>原桌续局</h4><p>首次全员准备后倒计时 3 秒，摆牌限时 60 秒。正常结清后原桌优先，计时前按顺序补入已准备的玩家，不等满桌，不因补位让原玩家积分不足。仅剩 1 人时等待，原桌无人时重新开桌。续局 5 秒内不加人，减员后重验并重新计时。查看明细时计时继续。换桌或返回大厅可取消。每局重新核验人数、规则和积分，再预留并重新洗牌。少于 2 人时等待。离线演示页面切到后台时暂停续局，返回后重新计时。</p><h4>连续未操作</h4><p>仅计正常结清的牌局。有效摆牌变更已同步、主动确认或报到可清零。仅查看、切换预览和系统代摆不算操作。连续 3 局提醒，第 5 局结清后请离。离桌或换桌重置。</p>
  <h4>如何计分</h4><p>与每名在局对手分别比较，每墩胜得 1 水、负扣 1 水、平为 0。三胜打枪，基础从 3 变 6 水。两人和三人局不会触发全垒打。四人局全员未报到且一人打枪另外三家即全垒打，每家基础变 12 水。只翻基础水，另加赢墩奖励。</p><p>各组净水合计乘以每水分值，得到费前积分。只对正数计费一次，净输、持平和作废不收费。积分精确到 0.01 分。</p>`;
- else if(tab===1)s=`<p>由弱到强排列，头墩仅有散牌（乌龙）、对子、冲三。所有比较项相同即平，不看花色。</p>${[['散牌','从最大点数逐张比'],['对子','先比对子，再比余牌'],['两对','大对、小对、单张'],['三条 / 冲三','三条点数、余牌'],['顺子','A2345 最小，10JQKA 最大'],['同花','从最大点数逐张比'],['葫芦','三条、对子'],['铁支','四条、单张'],['同花顺','按顺子最高点比较']].map(v=>entry(...v)).join('')}<p>点数 2 至 A，A 不能跨接 K 和 2。跨墩只比共有项。头墩同花、顺子按散牌。</p><h4>赢墩加水</h4><p>仅赢家加水。每墩最多一项，可跨墩相加，输家牌型不抵扣。</p>${Object.entries(Engine.J).map(([id,x])=>entry(id+'　'+x.name,q.off.includes(id)?'已关闭':'+'+Engine.amount(id,q.values)+' 水')).join('')}`;
- else s=`<p>检测命中后由本人确认，报到免摆。只展示启用项中水数最高的一项，同分取最小编号。对普通对手收全额。双方都报到时高者收自身全额，同水平局，不另加水。</p>
- <p>三组类需要找到一种 3、5、5 分组，免验倒水。特殊三张可认同花、顺子、同花顺，A23 最小，QKA 最大。计数类按实际分布，不拆四条。</p>${Object.entries(Engine.S).map(([id,x])=>entry(id+'　'+x.name,q.off.includes(id)?'已关闭':Engine.amount(id,q.values)+' 水')+'<p class="caption">'+DESC[id]+'</p>').join('')}`;
+ else if(tab===1)s=`<p>由弱到强排列，头墩仅有散牌（乌龙）、对子、冲三。所有比较项相同即平，不看花色。</p>${[['散牌','从最大点数逐张比'],['对子','先比对子，再比余牌'],['两对','大对、小对、单张'],['三条 / 冲三','三条点数、余牌'],['顺子','A2345 最小，10JQKA 最大'],['同花','从最大点数逐张比'],['葫芦','三条、对子'],['铁支','四条、单张'],['同花顺','按顺子最高点比较']].map(v=>entry(...v)).join('')}<p>点数 2 至 A，A 不能跨接 K 和 2。跨墩只比共有项。头墩同花、顺子按散牌。</p><h4>赢墩加水</h4><p>仅赢家加水。每墩最多一项，可跨墩相加，输家牌型不抵扣。</p>${rewardExample(q.off,q.values)}${Object.entries(Engine.J).map(([id,x])=>entry(id+'　'+x.name,q.off.includes(id)?'已关闭':'+'+Engine.amount(id,q.values)+' 水')).join('')}`;
+ else s=`<p>检测命中后由本人确认，报到免摆。对普通对手收全额。双方都报到时高者收自身全额，同水平局，不看编号。报到组不打枪、不另加水。有人报到时全桌无全垒打，普通玩家间仍能打枪。</p><p>收起或手动摆牌保留资格。二次确认放弃后不能改报其他项。超时按普通牌锁定。</p>${reportHelp}
+ <p>三组类需要找到一种 3、5、5 分组，免验倒水。特殊三张可认同花、顺子、同花顺，A23 最小，QKA 最大。计数类按实际分布，不拆四条。</p>${specialOrder(q.off,q.values).map(([id,x])=>entry(id+'　'+x.name,q.off.includes(id)?'已关闭':Engine.amount(id,q.values)+' 水')+'<p class="caption">'+DESC[id]+'</p>').join('')}`;
  return sheet(fromRecord?'当局规则 · #'+q.id:'本房规则',`<div class="tabs">${['玩法','普通牌与加水','特殊报到'].map((n,i)=>btn('tab:'+i,n,'',tab===i?'on':'')).join('')}</div>`+s,'','',fromRecord?'record':'close');
 }
 function hpopName(w){return ['hmore','hnet','hcharge','hbook','hrecords','haudio','hclosed','hfull'].includes(w)}
@@ -3402,7 +3411,7 @@ function renderPop(){
    const spec=Engine.S[g.pick],proof=Engine.proof(g.deal,g.pick);
    html=sheet('特殊牌报到',`<div class="specialtitle">${icon('Crown',37)}<h2>可报${spec.name}</h2><p>每名普通对手支付 <b>${Engine.amount(g.pick,g.values)} 水</b></p>
     <div class="proof">${(proof||[g.deal.slice(0,7),g.deal.slice(7)]).map(cardsmall).join('')}</div>
-    <p>${DESC[g.pick]}</p></div><p>确认后免摆且不可更改。遇到其他报到牌型时比水数。倒计时结束未确认，按普通牌处理。</p>`,
+    <p>${DESC[g.pick]}</p></div><p>本手只可报这一项。确认报到后免摆，不能更改。手动摆牌保留资格，确认放弃或超时则按普通牌处理。</p>`,
     btn('specManual','手动摆牌','','quiet')+btn('giveup','放弃报到')+btn('report','确认报到','Crown','primary'));
  }else if(w==='giveup')html=choice('确认放弃报到？','放弃后本局只能按普通牌结算，无法恢复报到资格。你仍可继续编辑普通摆法。','确认放弃','giveupYes','special');
  else if(w==='waiveLock')html=choice('放弃报到并确认摆牌？','你还有可报的'+Engine.S[g.pick].name+'。继续后将锁定当前普通摆法，不能再报到或改牌。','放弃报到并确认摆牌','waiveLockYes');
