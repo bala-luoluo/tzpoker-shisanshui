@@ -994,6 +994,53 @@ footer{background:#081b1b;border-top:1px solid #d3fff11f}
 .h5desk[data-phase=done][data-coin=true][data-skip-motion=false] .result-float{animation-delay:calc(var(--elapsed) + 383ms);animation-duration:2110ms}
 .h5desk[data-phase=done][data-coin=true][data-skip-motion=false] .paid-win .avatar:after{animation-delay:calc(var(--elapsed) + 355ms)}
 @media(prefers-reduced-motion:reduce){.h5desk .table-fireworks{display:none}.h5desk[data-phase=done] .result-float{opacity:1;animation:none!important}}
+/* 仅用于单局记录，列表和牌桌保持原布局 */
+.record-view .bet-meta{font-size:13px;color:var(--sub);line-height:1.65;font-variant-numeric:tabular-nums}
+.record-view .bet-meta>div:first-child{display:flex;align-items:center;justify-content:space-between;gap:6px;color:var(--text);font-size:15px}
+.record-view .bet-meta>div:first-child span{color:var(--gold);font-size:13px}
+.bet-summary{margin:12px 0 14px;border-radius:14px;border:1px solid #8ad3b84d;background:linear-gradient(120deg,#16453c,#123931);overflow:hidden}
+.bet-summary dl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));margin:0;padding:14px 0 12px;text-align:center}
+.bet-summary dl>div+div{border-left:1px solid var(--line)}
+.bet-summary dt{font-size:14px;line-height:1.45;color:#cce6dc}
+.bet-summary dd{margin:4px 0 0;font-size:clamp(17px,4.8vw,24px);line-height:1.25;font-weight:700;font-variant-numeric:tabular-nums}
+.bet-summary dl>div:last-child dd{color:var(--gold)}
+.bet-caption{display:flex;align-items:center;justify-content:space-between;gap:4px;border-top:1px solid var(--line);padding:5px 14px;font-size:12px;color:var(--sub)}
+@media(max-width:740px){
+ .record-view .sheetbody{padding:12px}
+ .record-view .bet-meta{font-size:12px}
+ .record-view .bet-meta>div:first-child{font-size:14px}
+ .bet-summary{margin:9px 0 10px}
+ .bet-summary dl{padding:10px 0}
+ .bet-summary dt{font-size:clamp(12px,3.5vw,14px)}
+ .bet-caption{padding:4px 10px}
+}
+@media(max-width:370px){
+ .record-view .sheetbody{padding:10px}
+ .bet-summary dd{font-size:15px}
+ .bet-caption,.record-view .bet-meta{font-size:11px}
+}
+@media (min-width:741px) {
+ .record-view{container-type:inline-size}
+ .record-view .versus{gap:6px;padding-inline:0}
+ @container (max-width:830px){
+  .record-view .sheetbody{padding:14px 18px}
+  .record-view .resdata{grid-template-columns:minmax(0,1fr);gap:10px}
+  .record-view .winbox{display:grid;grid-template-columns:1fr 1fr;text-align:center;gap:3px;padding:10px}
+  .record-view .winbox .minihead{justify-content:center}
+  .record-view .netlist{grid-area:1/2/4/3;margin:0;border:0;border-left:1px solid var(--line);padding:0 12px 0 20px;gap:3px}
+  .record-view .bigscore{font-size:32px}
+  .record-view .payout{font-size:13px;gap:1px}
+  .record-view .panelright{padding:10px 14px}
+  .record-view .versus{padding:8px 0}
+  .record-view .versus .who{min-width:76px}
+  .record-view .pairheader{margin-bottom:5px}
+  .record-view .bet-summary{margin:8px 0 10px}
+  .record-view .bet-summary dl{padding:10px 0}
+  .record-view .bet-summary dd{font-size:20px}
+  .record-view .sheetbuttons,.record-view .sheetbar{padding-block:10px}
+ }
+}
+
 </style>
 </head>
 <body>
@@ -1578,7 +1625,7 @@ function begin(instant=false,at=now(),sameTable=false){
   if(!['preview','checking'].includes(g.phase)||!admit(sameTable))return false;
   feeStamp(g);
   if(!validFee(g)){g.phase='ready';g.at=0;render();notice('场次费率待核实，请稍后重新准备');return false}
-  g.id=nextId++;g.start=at;rememberOpeningFee(g);g.away=false;g.offline=false;g.phase='deal';g.at=at+1550;
+  g.id=nextId++;g.start=at;g.betAmount=reserve(g)*100;rememberOpeningFee(g);g.away=false;g.offline=false;g.phase='deal';g.at=at+1550;
   g.original=g.cards.map(cardKey);g.selected=[];modal='';hist=null;
   if(instant)openPlay();else render();return true;
 }
@@ -2878,6 +2925,41 @@ function pairList(q,who=q.me){
    return `<button class="versus" data-act="pair:${me}:${i}"><span class="who">${av(i)}<strong>玩家${seats[i]}</strong></span><span class="summary"><span>${summary}</span><small>${info}</small></span><b class="flag">${label}</b><b class="net ${tone(sc)}">${sign(sc)} 水</b>${icon('ChevronRight')}</button>`
  }).join('')
 }
+// 按开局快照计算。历史版本没有保存 betAmount 时只使用该局的配置。
+function recordAmounts(q) {
+ const stake=q.betAmount??(Array.isArray(q.off)&&q.values&&[2,3,4].includes(q.cards.length)?reserve(q)*100:null);
+ const bet=Number.isSafeInteger(stake)&&stake>0?stake:null;
+ const amounts={bet,valid:null,payout:null};
+ // 本原型作废时全额解除本局预留，按全额返还展示，不再发放积分。
+ if(q.phase==='void')return {bet,valid:0,payout:bet};
+ if(bet===null||q.phase!=='done'||!q.data||!knownFee(q))return amounts;
+ const row=bill(q);
+ if(!row||!Number.isSafeInteger(row.gross)||!Number.isSafeInteger(row.net)||
+    !Number.isSafeInteger(bet+row.net)||row.net < -bet)return amounts;
+ return {bet,valid:Math.min(bet,Math.abs(row.gross)),payout:bet+row.net};
+}
+function recordAmountsView(q) {
+ const {bet,valid,payout}=recordAmounts(q);
+ const cell=(name,value)=>`<div><dt>${name}</dt><dd>${value===null?'待核实':money(value)}</dd></div>`;
+ const note=q.phase==='void'?'本局已作废，预留已全额释放':'派彩金额含本金';
+ return `<section class="bet-summary" aria-label="本人注单金额">
+   <dl>${cell('投注金额',bet)}${cell('有效投注金额',valid)}${cell('派彩金额',payout)}</dl>
+   <div class="bet-caption"><span>单位为分</span><span>${note}</span></div>
+ </section>`;
+}
+function recordDetail(q){
+ const viaBets=hLast==='hrecords';
+ const title=(viaBets?'投注详情':'我的战绩')+' · #'+q.id;
+ const meta=`<div class="bet-meta">
+   <div><b>${q.hname} · ${q.cards.length} 人 · 每水 ${q.p} 分</b><span>${phaseLabel(q.phase)}</span></div>
+   <div>开局 ${hallTime(q.start,true)}${q.completed?'　'+(q.phase==='void'?'作废':'结算')+' '+hallTime(q.completed,true):''} (UTC+8)</div>
+   <div>规则版本 ${q.rev}${configNote(q)?' · '+configNote(q):''}${q.demo?' · 示例数据，不计入战绩和积分':''}</div>
+ </div>`;
+ const body=q.data?summary(q):'<p>本局不计分，已核实撤回，账户净变动为 0.00 分。</p>';
+ const actions=(q.data?btn('allpairs',groupName(q),'ClipboardList'):'')+btn('oldrules','查看当局规则','BookOpen');
+ return sheet(title,meta+recordAmountsView(q)+body,actions,'wide record-view',viaBets?'hrecords':'history');
+}
+
 function summary(q){
  if(!knownFee(q))return feeWarning(q)+pairList(q);
  const total=q.data.total,score=total[q.me];
@@ -3020,7 +3102,7 @@ function renderPop(){
  else if(w==='history'){
    const list=log.filter(v=>v.me===g.me);
    html=sheet('我的战绩 · '+seats[g.me],`<p>展示本席最近对局的费后实记金额。</p>${inRound()?`<button class="hist" data-act="return"><strong>#${g.id}</strong><span>${phaseLabel(g.phase)}</span><b>返回本局</b>${icon('ChevronRight')}</button>`:''}${list.map(z=>`<button class="hist" data-act="record:${z.id}"><strong>#${z.id}</strong><span>${z.hname} · ${z.cards.length} 人 · ${phaseLabel(z.phase)}<small>${timeStr(z.start)}</small></span><b class="${tone(z.data?.total[z.me]||0)}">${z.data?postedText(z,' 分'):'不计分'}</b>${icon('ChevronRight')}</button>`).join('')}${!list.length&&!inRound()?'<p>还没有十三水对局</p>':''}`)
- }else if(w==='record'&&hist)html=sheet((q.demo?'结算示例 · #':'我的战绩 · #')+q.id,`<p>${q.demo?'示例数据，不计入战绩和积分。<br>':''}${q.hname} · ${q.cards.length} 人 · ${hallTime(q.start,true)} (UTC+8)　每水 ${q.p} 分 · 规则版本 ${q.rev}${configNote(q)?' · '+configNote(q):''}${q.completed?'<br>'+phaseLabel(q.phase)+'　'+hallTime(q.completed,true)+' (UTC+8)':''}</p>`+(q.data?summary(q):'<p>本局已作废，不计分。模拟异常记录无法恢复，已核实撤回并解除预留。</p>'),(q.data?btn('allpairs',groupName(q),'ClipboardList'):'')+btn('oldrules','查看当局规则','BookOpen'),'wide',hLast==='hrecords'?'hrecords':'history')
+ }else if(w==='record'&&hist)html=recordDetail(q);
  else if(w==='allpairs'&&q.data)html=sheet(q.cards.length+' 人 · '+groupName(q)+(hist?' · #'+q.id:''),`<p>以左侧玩家为视角，点击任一组查看牌型与加水。</p>${q.data.pairs.map(a=>`<button class="hist" data-act="pair:${a.i}:${a.j}"><b>${seats[a.i]} 对 ${seats[a.j]}</b><span>${a.delta.length?a.delta.map(v=>['负','平','胜'][v+1]).join(' · '):'报到结算'}</span><strong class="${tone(a.net)}">${sign(a.net)} 水</strong>${icon('ChevronRight')}</button>`).join('')}${ledgerTable(q)}<p class="caption">${configNote(q)||'使用默认规则'} · 每水 ${q.p} 分</p>`,'','audit',hist?'record':'close');
  else if(w==='pair'&&q.data)html=sheet((q.demo?'示例明细 · #':'比牌明细 · #')+q.id,details(q,...pairIdx),btn('flip','切换双方视角','ArrowDownUp'),'detail',fromList?'allpairs':hist?'record':'close')
  $('pop').innerHTML=html;
