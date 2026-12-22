@@ -1,10 +1,10 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>接入字段核对表 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水接入字段核对表.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-大厅入口">1 大厅入口</a><a href="#2-系统房">2 系统房</a><a href="#3-配置与发布">3 配置与发布</a><a href="#4-下注与预留">4 下注与预留</a><a href="#5-对局记录">5 对局记录</a><a href="#6-结算与流水">6 结算与流水</a><a href="#7-战绩与权限">7 战绩与权限</a><a href="#8-统计字段">8 统计字段</a><a href="#9-联调样例">9 联调样例</a><a href="#10-确认清单">10 确认清单</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a class="current" href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　自动摆牌、发牌与注单规则　2026-12-22　/　接入字段核对表</div><h1 id="tzpoker-十三水接入字段核对表">TZPoker 十三水接入字段核对表</h1>
-<p><strong>V1.3.3 策略推荐版 · SSS1</strong>　普通牌默认预览第一列。每列按头、中、尾显示牌型。红色“推荐”角标固定在第一列右上角，黄框、勾选和黄字跟随当前选中列。方案区不显示策略名和点数。算法依次选出综合收益型、稳健防守型和进攻型，后两列从剩余候选中选取。切列只预览。到点未锁定时，只检查最后一次同步成功的草稿。完整合法就沿用。若没有同步稿，或最后一稿不完整、倒水，按综合收益型代摆，不自动报到。</p>
+<p><strong>V1.3.3 策略推荐版 · SSS1</strong>　普通牌默认预览第一列。每列按头、中、尾显示牌型。红色“推荐”角标固定在第一列右上角，黄框、勾选和黄字跟随当前选中列。方案列不显示策略名或点数，普通方案下方不显示选列提示。算法依次选出综合收益型、稳健防守型和进攻型，后两列从剩余候选中选取。切列只预览。到点未锁定时，只检查最后一次同步成功的草稿。完整合法就沿用。若没有同步稿，或最后一稿不完整、倒水，按综合收益型代摆，不自动报到。</p>
 <blockquote>
 <p><strong>复测入口</strong>　测试演示版进桌后用“演示工具 → 演示牌局 → P → 开始摆牌”。工具位于宽屏牌桌右侧，窄屏从顶部打开。四人默认规则、底注 1、费率 5% 时三列甲实记依次 +34.20、+34.20、+12.35。宽屏左侧 P1–P3 是固定摆法，依次 +34.20、+12.35、+2.85。D、E 的固定账本用“基准回放”核对，实时代摆另开局测。</p>
 </blockquote>
 <p><strong>注单修订（2026-12-22）</strong>　按 H5 V1.3.3 完整版 PRD §4.6.4 确定生成时点与金额。见 <a href="#43-%E6%B3%A8%E5%8D%95%E9%87%91%E9%A2%9D%E4%B8%8E%E7%8A%B6%E6%80%81">§4.3 注单金额与状态</a> 和 §9 报文。正式场次、平台字段映射及回执待核。</p>
-<p><strong>第 9 项　界面对照 <a href="../play/index.html">H5 核心交互原型 V1.3.3</a> 和<a href="prd.html">完整版 PRD</a></strong>　核对日 2026-12-22。H5 V1.3.3 随机发牌与策略推荐版（玩家版 <code>cd2559bc9770</code>、测试演示版 <code>776e1a15f96d</code>，均为 SHA-256 前 12 位）。建议 2027 年 1 月 19 日完成字段核对，供 1 月 20 日大厅与后台接入使用。</p>
+<p><strong>第 9 项　界面对照 <a href="../play/index.html">H5 核心交互原型 V1.3.3</a> 和<a href="prd.html">完整版 PRD</a></strong>　核对日 2026-12-22。H5 V1.3.3 随机发牌与策略推荐版（玩家版 <code>aac82bf4cf19</code>、测试演示版 <code>9cd79c35d656</code>，均为 SHA-256 前 12 位）。建议 2027 年 1 月 19 日完成字段核对，供 1 月 20 日大厅与后台接入使用。</p>
 <p><a href="prd.html#453-%E6%8A%95%E6%B3%A8%E8%AE%B0%E5%BD%95%E8%AF%A6%E6%83%85%E4%B8%8E%E6%9C%AC%E4%BA%BA%E6%B3%A8%E5%8D%95">投注详情 §4.5.3</a> · <a href="examples.html#73-%E9%80%90%E5%B8%AD%E6%B3%A8%E5%8D%95%E9%A2%84%E6%9C%9F">逐席金额 §7.3</a> · <a href="acceptance.html#39-%E6%B3%A8%E5%8D%95%E4%B8%8E%E6%8A%95%E6%B3%A8%E8%AF%A6%E6%83%85%E5%A4%8D%E9%AA%8C">验收分支 §3.9</a></p>
 <p><strong>签收状态</strong>　五档正式参数和 13 类字段映射待补，6 项业务输入待确认，3 项待联调。下表列出本次同步涉及的接口和验收项。原型使用本地模拟数据，正式平台回执、权限和签收均待验证。</p>
 <div class="scroll"><table>
@@ -1547,10 +1547,10 @@
 <tr>
 <td>“自动摆牌”与提交</td>
 <td>两个回方案入口都以原始 13 张牌预览首列，恢复手动时取原稿。方案页“确定”提交当前列，手动区“确认摆牌”提交实际草稿</td>
-<td>回方案及切列不发草稿、不生成 <code>lock_request_id</code> 或 <code>lock_method</code>。主动锁普通牌成功才记 <code>manual</code>。到点只查服务端最后收到的一版，完整合法记 <code>timeout_draft</code>，否则记 <code>timeout_auto</code>，不回找更早合法稿</td>
+<td>回方案及切列不发草稿、不生成 <code>lock_request_id</code> 或 <code>lock_method</code>。主动锁普通牌成功才记 <code>manual</code>。到点只查截止前服务端最后成功接收的一版草稿，完整合法记 <code>timeout_draft</code>，否则记 <code>timeout_auto</code>，不回找更早合法稿</td>
 </tr>
 </tbody></table></div>
-<p><strong>截止与恢复</strong>　以系统收到有效提交的时刻严格早于 <code>deadline_at</code> 为条件。预览及未确认的提示不能延时。到点未锁时，最新已接收草稿完整且合法才用 <code>timeout_draft</code>，其余用 <code>timeout_auto</code>。断线重连废止旧编辑会话，先恢复原局实际阶段与同步稿，不能将缓存预览写入新会话。局号、账号或原始牌序改变时清空旧候选和暂存内容。候选失效只重算可见方案，不影响下注、预留、积分和锁牌次数。</p>
+<p><strong>截止与恢复</strong>　以系统收到有效提交的时刻严格早于 <code>deadline_at</code> 为条件。预览及未确认的提示不能延时。到点未锁时，最新已接收草稿完整且合法才用 <code>timeout_draft</code>，其余用 <code>timeout_auto</code>。断线重连废止旧编辑会话，先恢复原局实际阶段与同步稿。未到点且未锁牌时，编辑版本回到最后成功接收的版本，清除本地未同步修改和选牌，预览索引重置为 0。仅恢复不发新稿。旧会话、过期或校验失败的请求不能替换已接受版本。局号、账号或原始牌序改变时清空旧候选和暂存内容。候选失效只重算可见方案，不影响下注、预留、积分和锁牌次数。</p>
 <h3 id="55-原座揭牌与结算">5.5 原座揭牌与结算</h3>
 <div class="scroll"><table>
 <thead>

@@ -1,5 +1,6 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>自动摆牌逻辑 · 十三水 | TZPoker</title><link rel="stylesheet" href="../static/reader.css"></head><body id="top"><header><div><a class="brand" href="../index.html">♠ <b>TZPoker</b></a><nav><a href="../index.html">资料首页</a><a href="../play/index.html">玩家版</a><a href="../lab/index.html">测试版</a><a href="../docs/TZPoker-十三水自动摆牌逻辑-H5-V1.3.3.md" download>下载 MD</a></nav></div></header><main><aside><h3>本页目录</h3><a href="#1-玩家怎样使用自动摆牌">1. 玩家怎样使用自动摆牌</a><a href="#2-系统怎样生成三列">2. 系统怎样生成三列</a><a href="#3-截止时到底锁哪一套">3. 截止时到底锁哪一套</a><a href="#4-为什么有两列牌型相同">4. 为什么有两列牌型相同</a><a href="#5-异常提示">5. 异常提示</a><a href="#6-研发复现与核对">6. 研发复现与核对</a><h3>全部资料</h3><a href="prd.html">完整版 PRD</a><a class="current" href="auto.html">自动摆牌逻辑</a><a href="acceptance.html">验收清单</a><a href="scope.html">提测范围核对表</a><a href="release.html">验收结论与上线建议</a><a href="scoring.html">全部比牌结果与结算逻辑</a><a href="rules.html">玩法规则与结算表</a><a href="examples.html">结算验收样例与界面核对表</a><a href="fields.html">接入字段核对表</a><a href="revision.html">玩法规则与产品需求文档 · 修订稿</a><a href="review.html">规则与 PRD 审查清单</a><a href="verification.html">原型校验与补充记录</a><a href="initial.html">早期玩法需求文档</a></aside><article><div class="meta">H5 V1.3.3　自动摆牌、发牌与注单规则　2026-12-22　/　自动摆牌逻辑</div><h1 id="十三水自动摆牌逻辑">十三水自动摆牌逻辑</h1>
 <p>适用版本　H5 V1.3.3 · SSS1 · 玩家版与测试演示版 · 2 至 4 人</p>
+<p>文件校验（SHA-256 前 12 位）　玩家版 aac82bf4cf19，测试演示版 9cd79c35d656。</p>
 <p><strong>点“自动摆牌”回到第一列预览，点“确定”才提交当前列。</strong> 如果玩家一直没有确认，倒计时结束时先检查最后一次同步成功的手动草稿。该稿完整合法就沿用，否则系统按第一列代摆。停在哪一列不影响超时结果。</p>
 <h2 id="1-玩家怎样使用自动摆牌">1. 玩家怎样使用自动摆牌</h2>
 <div class="scroll"><table>
@@ -46,7 +47,8 @@
 <td>提交成功后锁定</td>
 </tr>
 </tbody></table></div>
-<p><strong>方案区的显示。</strong> 每列从上到下只显示头、中、尾墩牌型。界面把散牌称为“乌龙”，头墩三条称为“冲三”。第一列右上角固定显示红色“推荐”角标。黄框、勾选和黄字指示当前选中列。切换方案时角标留在第一列。方案区不显示策略名称、主要点数、模拟分值或策略说明按钮。普通牌提示“点选一列，预览三墩摆法”。两列文字相同时，点选后以上方实际牌面区分。</p>
+<p><strong>方案区的显示。</strong> 每列从上到下只显示头、中、尾墩牌型。界面把散牌称为“乌龙”，头墩三条称为“冲三”。第一列右上角固定显示红色“推荐”角标。黄框、勾选和黄字指示当前选中列。切换方案时角标留在第一列。方案区不显示策略名称、主要点数、模拟分值或策略说明按钮。普通方案下方不显示选列提示，保留“手动摆牌”和“确定”。仍可报到时，两按钮上方显示“可报…”入口。两列文字相同时，点选后以上方实际牌面区分。</p>
+<p><strong>断线重连。</strong> 在原截止前重连且尚未锁牌，H5 开启新编辑会话，清除未放入的选牌和未同步改动，恢复最后同步成功的草稿及版本。已有同步版本（即使未摆齐）、检测到特殊牌或断线时正在手动编辑，回到手动区。其余回到首列预览。重连本身不提交新稿。</p>
 <p><strong>计时。</strong> 进入摆牌阶段后共用 60 秒。切列、切换模式、打开报到窗、重新获取方案和断线重连都不重置截止时间。主动选用系统方案与手动摆好后确认均记为“手动普通”，H5 明细显示“手动摆牌”。</p>
 <h2 id="2-系统怎样生成三列">2. 系统怎样生成三列</h2>
 <h3 id="21-从-13-张牌筛出可用摆法">2.1 从 13 张牌筛出可用摆法</h3>
@@ -182,6 +184,7 @@
 </ul>
 <h2 id="4-为什么有两列牌型相同">4. 为什么有两列牌型相同</h2>
 <p>在<a href="../lab/index.html">测试演示版</a>进桌后，选择四人、默认规则、底注 1、费率 5%，打开“演示工具 → 演示牌局 → P → 开始摆牌”。宽屏工具在右侧，窄屏从顶部打开。左侧的 P1–P3 是固定回放，应与本例分开核对。</p>
+<p><strong>演示时注意入口。</strong> P 点“示例摆法”会把当前第一列写入手动区，正常同步后即使不点确认，到点也会记为“超时沿用草稿”。A 的同名按钮填入固定样例。要验证无稿代摆，请重新进入 P，点“开始摆牌”，只切换预览列，等到截止或点“模拟超时”。</p>
 <p>本例的 72,072 种分配中有 20,897 种满足普通牌顺序，六项去重后剩 4,779 种，剔除被全面超过的方案后剩 11 种。三列依次从 11、10、9 套中选出。</p>
 <div class="scroll"><table>
 <thead>
@@ -305,6 +308,6 @@
 <li>牌码按点数 <code>23456789TJQKA</code>、同点花色 <code>SHDC</code> 构造基础牌库。按字符顺序排列本人两字符牌码，拼成种子输入。本例为 <code>SSS1/4/2D2H3S4S5S6H7S8HACADAHKDQH</code>。原始发牌顺序为 <code>8H QH KD 3S 4S 5S 6H 7S AD AC AH 2D 2H</code>。</li>
 <li>用 FNV-1a 32 位生成初值，Mulberry32 连续取数。每局从原有序 39 张的副本开始做 Fisher–Yates 洗牌，取模前拒绝超出最大整倍数区间的随机数。模拟流与正式发牌随机源分离。</li>
 <li><a href="prd.html#426-%E8%87%AA%E5%8A%A8%E6%91%86%E7%89%8C%E4%B8%8E%E8%B6%85%E6%97%B6%E9%94%81%E7%89%8C">完整版 PRD §4.2.6 自动摆牌与超时锁牌</a>汇总实际锁牌路径与取证方法。</li>
-<li>复现依据为<a href="prd.html#424-%E6%8E%A8%E8%8D%90%E4%B8%8E%E4%BB%A3%E6%91%86">推荐与代摆</a>、<a href="prd.html#791-%E9%80%89%E6%96%B9%E6%A1%88%E4%B8%8E%E6%89%8B%E5%8A%A8%E6%93%8D%E4%BD%9C">选方案与手动操作</a>和<a href="https://github.com/bala-luoluo/tzpoker-shisanshui/blob/9ffd16289e7836aef4cdc1714ae821daf7964ab5/play/index.html#L1279-L1389">当前 H5 源码</a>。H5 在本地模拟同步和锁牌，正式端以服务端接收记录为准。</li>
+<li>复现依据为<a href="prd.html#424-%E6%8E%A8%E8%8D%90%E4%B8%8E%E4%BB%A3%E6%91%86">推荐与代摆</a>、<a href="prd.html#791-%E9%80%89%E6%96%B9%E6%A1%88%E4%B8%8E%E6%89%8B%E5%8A%A8%E6%93%8D%E4%BD%9C">选方案与手动操作</a>和<a href="https://github.com/bala-luoluo/tzpoker-shisanshui/blob/ae88f0b7af2a90a55510250a2e43fcf544af8e5c/play/index.html#L1279-L1389">候选生成与排序源码</a>。另见<a href="https://github.com/bala-luoluo/tzpoker-shisanshui/blob/ae88f0b7af2a90a55510250a2e43fcf544af8e5c/play/index.html#L3331-L3357">方案预览与推荐角标</a>、<a href="https://github.com/bala-luoluo/tzpoker-shisanshui/blob/ae88f0b7af2a90a55510250a2e43fcf544af8e5c/play/index.html#L1867-L1888">草稿接收与重连</a>及<a href="https://github.com/bala-luoluo/tzpoker-shisanshui/blob/ae88f0b7af2a90a55510250a2e43fcf544af8e5c/play/index.html#L1923-L1946">截止与锁牌</a>。H5 在本地模拟同步和锁牌，正式端以服务端成功接收的记录为准。</li>
 </ul>
 <footer><a href="#top">返回顶部 ↑</a><a href="../index.html">资料首页</a><a href="https://github.com/bala-luoluo/tzpoker-shisanshui/blob/main/docs/TZPoker-十三水自动摆牌逻辑-H5-V1.3.3.md">GitHub ↗</a></footer></article></main></body></html>
