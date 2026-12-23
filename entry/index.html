@@ -1147,29 +1147,33 @@ footer{background:#081b1b;border-top:1px solid #d3fff11f}
 .rpMeta small{display:block;font-size:clamp(10px,4cqw,14px);color:#a7b7b3;margin-top:5px}
 .rpMeta button{border-radius:50%;width:35px;height:35px;background:#263630;color:#87e2bc;font-size:23px;padding:0}
 .rpMeta button[aria-pressed=true]{background:#7ddbb4;color:#101d17}
-.rpGrid{display:grid;grid-template-columns:20% 16% 24% 24% 16%;align-items:center;text-align:center}
-.rpHead{background:#ffffff0b;padding:7px 0;color:#b6c4bf;font-size:clamp(10px,4cqw,14px);border-radius:5px}
-.rpPlayer{padding:12px 0;border-bottom:1px solid #ffffff17}
-.rpWho{display:grid;justify-items:center}
-#pop .rpWho .avatar{width:12cqw;height:12cqw;max-width:48px;max-height:48px}
-.rpStack>div{display:flex;justify-content:center}
-.rpStack b{display:flex;flex-direction:column;align-items:flex-start;padding:1cqw 0 0 .25cqw;background:#fffefa;color:#18202b;border-radius:1cqw;width:7.3cqw;height:12cqw;box-shadow:-1px 0 1px #0003;font:bold 4.25cqw/1.14 Arial;letter-spacing:-.38cqw}
-.rpStack b+b{margin-left:-3.25cqw}
-.rpStack i{font:normal 4.5cqw/1 Arial}
-.rpStack .rpD{color:#2456ba}.rpStack .rpC{color:#087b46}.rpStack .rpH,.rpWin{color:#e63342}
-.rpGrid small{display:block;color:#ced5d1;margin-top:4px;font-size:clamp(10px,3.85cqw,14px)}
-.rpGrid strong{font-size:4cqw;letter-spacing:-.13cqw;white-space:nowrap}.rpGrid strong.rpLarge{font-size:3.45cqw}
-.rpGrid .rpWin{color:#ff716b}.rpLoss{color:#54de90}
-.rpNote{justify-content:flex-start;gap:3px;flex-wrap:wrap;margin-top:8px;color:#b5c7be;font-size:clamp(10px,3.75cqw,14px)}
-.rpNote b{margin-left:auto;color:#eef6f3}
-.rpNote em,.rpTag{font-style:normal;padding:2px 4px;background:#184e61;border-radius:5px;color:#b6e9ff}
-.rpTag{width:fit-content;margin:6px auto 0;font-size:12px;color:#ffe096;background:#624421}
-.rpStack b.rpTen{font-size:3.55cqw;line-height:4.85cqw;letter-spacing:-.35cqw;padding-left:.1cqw}
-
-.rpGrid .rpWho small{font:3.85cqw Arial,sans-serif;white-space:nowrap}
-.rpNote span:first-child{flex-basis:100%;color:#d6e1dd;font-size:4.1cqw}
-.rpNote{row-gap:5px}
-.rpStack b+b{margin-left:-3.5cqw}
+.rpTag,.rpAwards span{color:#ffda89;background:#554326;border-radius:5px;font-size:clamp(10px,3.7cqw,14px);padding:3px 6px}
+.rpPlayer{background:#202725;border:1px solid #ffffff12;border-radius:13px;overflow:hidden;margin:0 0 12px;font-size:clamp(11px,4cqw,16px)}
+.rpPlayer.rpSelf{border-color:#72dbb478;background:#1a2b27}
+.rpGrid{display:flex;align-items:center;justify-content:space-between;gap:1.5cqw;background:#ffffff06;border-bottom:1px solid #ffffff12;padding:3cqw}
+.rpParts{display:flex;gap:2cqw 3cqw;flex-wrap:wrap;flex:1}
+.rpParts div{display:grid;gap:2px}
+.rpParts span,.rpLabel small{font-size:clamp(10px,3.75cqw,15px);color:#adbbb7}
+.rpParts b{font-size:4.75cqw}
+.rpGrid strong{font-size:6cqw;letter-spacing:-.15cqw;white-space:nowrap}
+.rpWin{color:#ff8278}.rpLoss{color:#67dc9e}
+.rpBody{display:grid;grid-template-columns:1fr 25%;padding:3cqw;align-items:center}
+.rpLane{display:grid;grid-template-columns:49cqw auto;align-items:center;gap:2cqw}
+.rpLane+.rpLane{margin-top:1.6cqw}
+.rpDeck{display:flex;gap:1cqw;flex-wrap:wrap}
+.rpDeck b{color:#18202b;background:#fffef9;border-radius:1cqw;display:grid;align-content:center;justify-items:center;width:9cqw;height:12.6cqw;font:700 5.4cqw/1 Arial}
+.rpDeck i{font:normal 5.9cqw/1 Arial}
+.rpDeck .rpD{color:#2456ba}.rpDeck .rpC{color:#087b46}.rpDeck .rpH{color:#db2538}
+.rpLabel,.rpWho{display:grid;gap:2px}
+.rpLabel b{font-size:4.25cqw}
+.rpWho{justify-items:center;gap:2cqw}
+#pop .rpWho .avatar{height:16cqw;width:16cqw}
+.rpWho small{font:4.2cqw Arial;white-space:nowrap;color:#e5efeb}
+.rpAwards{display:flex;gap:5px;flex-wrap:wrap;padding:0 3cqw 3cqw}
+.rpAwards span{color:#a5e5ff;background:#204554}
+.rpReport>b{display:block;margin-bottom:2.5cqw;color:#ffdb8b}
+.rpReport .rpDeck{max-width:69cqw}
+.rpReport .rpDeck b{width:8.7cqw}
 </style></head>
 <body>
 <style>#app:not(.intable)~:is(#resultRail,#labRail){display:none!important}</style><style>.h5desk[data-before=true] .tseat .addSeat{appearance:none;display:flex;flex-direction:column;justify-content:center;gap:.6cqh;padding:0;min-width:14cqw;line-height:1.2;color:#daeaff;letter-spacing:.05em;font-size:clamp(12px,3.1cqw,16px);text-shadow:0 1px 4px #013264;background:none}
@@ -3937,20 +3941,52 @@ function rvMove(to){
  }
  renderPop()
 }
-function rvPlayer(q,i){
- const id=k=>q.reviewPlayers?.[k]??k,account=k=>accountFor(id(k))
- const mine=i===q.me,score=q.data?.total[i],sp=q.sel?.[i],p=!mine&&q.data?pairFor(q,q.me,i):null
- const row=q.cards[i].map((hand,k)=>`<div class="rpStack"><div>${hand.map(c=>`<b class="rp${c[1]} ${c[0]==='T'?'rpTen':''}">${c[0]==='T'?'10':c[0]}<i>${suits[c[1]]}</i></b>`).join('')}</div><small>${sp?rows[k]:Engine.name(hand)}</small></div>`).join('')
- const tag=sp?Engine.S[sp].name:q.data?.sweep===i?'全垒打':''
- let note=''
- if(p){
-  const d=p.i===q.me?1:-1,bonus=p.bonuses.reduce((s,b)=>s+b.value*d,0)
-  const marks=p.delta.length?p.delta.map((v,k)=>rows[k][0]+['负','平','胜'][v*d+1]).join(' · '):'特殊牌'
-  const multi=p.mult===4?'全垒打':p.mult===2?'打枪':''
-  note=`<div class="rpNote"><span>${account(q.me)} 对 ${account(i)}</span><span>${marks}</span>${multi?'<em>'+(p.net*d<0?'被':'')+multi+'</em>':''}${bonus?'<em>奖励 '+sign(bonus)+'</em>':''}<b>${sign(p.net*d)} 水</b></div>`
+function rpBreakdown(q,i){
+ const lanes=[0,0,0],rewards=[0,0,0],items=[]
+ let ordinary=0,special=0,report=0,shot=0,hit=0,sweep=0
+ for(const p of q.data?.pairs||[]){
+  if(i!==p.i&&i!==p.j)continue
+  const d=i===p.i?1:-1
+  if(!p.delta.length){special++;report+=d*p.net;continue}
+  ordinary++
+  p.delta.forEach((v,k)=>lanes[k]+=v*d)
+  if(p.mult>=2){
+   const extra=p.base*d
+   if(extra>0)shot+=extra
+   else hit+=extra
+   if(p.mult===4)sweep+=2*extra
+  }
+  for(const b of p.bonuses){
+   const k=b.id==='J01'?0:['J05','J06'].includes(b.id)?2:1
+   rewards[k]+=b.value*d
+  }
  }
- return `<section class="rpPlayer"><div class="rpGrid"><div class="rpWho">${av(id(i))}<small>${account(i)}</small></div>${row}<strong class="${Math.abs(score)>=100?'rpLarge ':''}${score>0?'rpWin':score<0?'rpLoss':''}">${score==null?'—':sign(score)+' 水'}</strong></div>${tag?'<div class="rpTag">'+tag+'</div>':''}${note}</section>`
+ const add=(label,value,show=value!==0)=>{if(show)items.push([label,value])}
+ add('比牌',sum(lanes),ordinary>0)
+ add('打枪',shot);add('被打枪',hit)
+ add(sweep>0?'全垒打':'被全垒打',sweep)
+ add('奖励',sum(rewards),rewards.some(Boolean))
+ add('特殊牌',report,special>0)
+ return {items,lanes,rewards,ordinary}
 }
+function rvPlayer(q,i){
+ const id=q.reviewPlayers?.[i]??i,score=q.data?.total[i],sp=q.sel?.[i]
+ const {items,lanes,rewards,ordinary}=rpBreakdown(q,i)
+ const total=score==null?'不计分':sign(score)+' 水'
+ const top=items.map(([label,v])=>`<div><span>${label}</span><b>${sign(v)}</b></div>`).join('')
+ const cards=hand=>hand.map(c=>`<b class="rp${c[1]}">${c[0]==='T'?'10':c[0]}<i>${suits[c[1]]}</i></b>`).join('')
+ const specialPairs=sp&&q.data?q.data.pairs.filter(p=>p.i===i||p.j===i):[]
+ const specialRate=specialPairs.length?Engine.amount(sp,q.values||{}):0
+ const specialText=specialPairs.length&&specialPairs.every(p=>p.net*(p.i===i?1:-1)===specialRate)?' · '+specialRate+' 水 × '+specialPairs.length:''
+ const faces=sp?`<div class="rpReport"><b>${Engine.S[sp].name} · 报到${specialText}</b><div class="rpDeck">${cards(q.cards[i].flat())}</div></div>`:
+ q.cards[i].map((hand,k)=>`<div class="rpLane"><div class="rpDeck">${cards(hand)}</div><div class="rpLabel"><small>${rows[k]}${ordinary?' '+sign(lanes[k]):''}</small><b>${Engine.name(hand)}</b></div></div>`).join('')
+ const awards=rewards.map((v,k)=>v?`<span>${rows[k]}奖励 ${sign(v)}</span>`:'').join('')
+ return `<article class="rpPlayer${q.me===i?' rpSelf':''}" aria-label="玩家 ${accountFor(id)}">
+ <header class="rpGrid"><div class="rpParts">${top||'已作废'}</div><strong class="${score>0?'rpWin':score<0?'rpLoss':''}">${total}</strong></header>
+ <div class="rpBody"><div>${faces}</div><div class="rpWho">${av(id)}<small>${accountFor(id)}</small>${q.data?.sweep===i?'<span class="rpTag">全垒打</span>':''}</div></div>
+ ${awards?'<div class="rpAwards">'+awards+'</div>':''}</article>`
+}
+
 function roomExample(){
  const n=deskCap(),cards=SETS[0].cards.slice(0,n),sel=Array(n).fill(null)
  const q={demo:true,table:g.table,me:0,currency:g.currency,p:g.p,phase:'done',off:g.off||[],values:g.values||{},cards,sel,...unifiedFee()}
@@ -3965,7 +4001,7 @@ function historySheet(){
  const arrow=(key,label,path,disabled)=>`<button data-act="rvMove:${key}" aria-label="${label}" ${disabled?'disabled':''}><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="${path}"/></svg></button>`
  const nav=arrow('first','最新一局','M4 4h2v16H4zM20 4L8 12l12 8z',!rvIndex)+arrow('prev','上一局','M18 4L6 12l12 8z',!rvIndex)+`<b aria-live="polite">${rvIndex+1} / ${n}</b>`+arrow('next','下一局','M6 4l12 8-12 8z',rvIndex===n-1)+arrow('last','最早一局','M18 4h2v16h-2zM4 4l12 8-12 8z',rvIndex===n-1)
  const meta=`<div class="rpMeta"><div><b>底注 ${q.p}　${q.cards.length} 人 · ${phaseLabel(q.phase)}</b><small>${q.demo?'仅供预览，不计入战绩或余额':timeStr(q.start).split(' (')[0]+' (UTC+8)'}</small></div>${q.demo?'<span class="rpTag">示例</span>':`<button aria-label="${star?'取消收藏':'收藏本局'}" aria-pressed="${star}" data-act="rvMove:star">${star?'★':'☆'}</button>`}</div>`
- const grid=voided&&!q.publicCards?'':`<div class="rpGrid rpHead"><span>玩家</span><span>头墩</span><span>中墩</span><span>尾墩</span><span>净水</span></div>`+[q.me,...active(q).filter(i=>i!==q.me)].map(i=>rvPlayer(q,i)).join('')
+ const grid=voided&&!q.publicCards?'':[q.me,...active(q).filter(i=>i!==q.me)].map(i=>rvPlayer(q,i)).join('')
  const status=voided?'<p>本局已作废，不计分</p>':''
  return sheet('房间号 '+tableID(q),meta+grid+status,nav,'my-history')
 }
