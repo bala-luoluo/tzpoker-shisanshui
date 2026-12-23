@@ -1138,20 +1138,37 @@ footer{background:#081b1b;border-top:1px solid #d3fff11f}
 .scorePanel .scoreMain strong{font-weight:650}
 .scorePanel .scoreMain{gap:1.4cqw}
 @media(max-width:365px){.scorePanel .scoreFoot dl{padding:4cqw 2cqw 4cqw 3cqw;gap:2.5cqw 1cqw}.scorePanel .scoreMain .rankDetail{gap:1cqw 3.5cqw}}
-</style><style>#pop .my-history .my-item.rvRound{display:block;width:100%;font-size:14px;color:#f2f5f4;padding:12px 0 18px;border-top:1px solid #46524f;container-type:inline-size;cursor:default}
-.rvLine{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;margin:4px 0}
-.rvRound>.rvLine:first-child strong{font-size:16px}
-.rvRound>.rvLine:first-child span{color:#84d4b7;font-size:12px}
-.rvNote{font-size:12px;line-height:1.65;color:#afc1ba;margin:5px 0;overflow-wrap:anywhere}
-.rvHand{background:#1d2724;border-radius:10px;padding:7px 9px;margin-top:8px}
-.rvCards{display:grid;grid-template-columns:2.2em 1fr 3.2em;align-items:center;gap:3px;font-size:clamp(10px,4.4cqw,14px);color:#cbd8d3;margin-top:4px}
-.rvCards>span:last-child{text-align:right}
-.rvCards .minicards{min-height:0;gap:2px;justify-content:flex-start}
-.rvCards .minicards b{padding:4px 0;text-align:center;width:clamp(20px,11cqw,38px);font-size:clamp(10px,4.5cqw,15px);border-radius:4px}
-.rvRound .bet-summary{margin:8px 0;background:#19201f;border-color:#35423f}
-.rvRound .bet-summary dl{padding:8px 0}
-.rvRound .bet-summary dt,.rvRound .bet-caption{font-size:clamp(10px,3.9cqw,13px);color:#b6c8c2}
-.rvRound .bet-summary dd{font-size:clamp(12px,5cqw,17px);overflow-wrap:anywhere}
+</style><style>#pop .panelTrack .my-history .sheetbody{padding:0 3cqw 14px;container-type:inline-size;font-variant-numeric:tabular-nums}
+#pop .my-history .sheetbuttons{display:grid;grid-template-columns:1fr 1fr 2fr 1fr 1fr;gap:0;text-align:center;background:#ffffff0c;padding:4px 2% max(4px,env(safe-area-inset-bottom));flex:none}
+#pop .my-history .sheetbuttons button{padding:0;display:grid;place-items:center;background:none;color:white;min-width:0}
+#pop .my-history .sheetbuttons button:disabled{opacity:.25}
+.rpMeta,.rpResult,.rpNote{display:flex;align-items:center;justify-content:space-between}
+.rpMeta{padding:12px 2px;font-size:clamp(12px,4.6cqw,17px)}
+.rpMeta small,.rpFees{display:block;font-size:clamp(10px,4cqw,14px);color:#a7b7b3;margin-top:5px}
+.rpMeta button{border-radius:50%;width:35px;height:35px;background:#263630;color:#87e2bc;font-size:23px;padding:0}
+.rpMeta button[aria-pressed=true]{background:#7ddbb4;color:#101d17}
+.rpGrid{display:grid;grid-template-columns:16% 17% 25% 25% 17%;align-items:center;text-align:center}
+.rpHead{background:#ffffff0b;padding:7px 0;color:#b6c4bf;font-size:clamp(10px,4cqw,14px);border-radius:5px}
+.rpPlayer{padding:12px 0;border-bottom:1px solid #ffffff17}
+.rpWho{display:grid;justify-items:center}
+#pop .rpWho .avatar{width:12cqw;height:12cqw;max-width:48px;max-height:48px}
+.rpStack>div{display:flex;justify-content:center}
+.rpStack b{display:flex;flex-direction:column;align-items:flex-start;padding:1cqw 0 0 .25cqw;background:#fffefa;color:#18202b;border-radius:1cqw;width:7.3cqw;height:12cqw;box-shadow:-1px 0 1px #0003;font:bold 4.25cqw/1.14 Arial;letter-spacing:-.38cqw}
+.rpStack b+b{margin-left:-3.25cqw}
+.rpStack i{font:normal 4.5cqw/1 Arial}
+.rpStack .rpD{color:#2456ba}.rpStack .rpC{color:#087b46}.rpStack .rpH,.rpWin{color:#e63342}
+.rpGrid small{display:block;color:#ced5d1;margin-top:4px;font-size:clamp(10px,3.85cqw,14px)}
+.rpGrid strong{font-size:5.1cqw;letter-spacing:-.15cqw}
+.rpGrid .rpWin,.rpResult .rpWin{color:#ff716b}.rpLoss{color:#54de90}
+.rpNote{justify-content:flex-start;gap:3px;flex-wrap:wrap;margin-top:8px;color:#b5c7be;font-size:clamp(10px,3.75cqw,14px)}
+.rpNote b{margin-left:auto;color:#eef6f3}
+.rpNote em,.rpTag{font-style:normal;padding:2px 4px;background:#184e61;border-radius:5px;color:#b6e9ff}
+.rpTag{width:fit-content;margin:6px auto 0;font-size:12px;color:#ffe096;background:#624421}
+.rpResult{padding-top:14px;font-size:14px}.rpResult strong{font-size:17px}
+.my-history .bet-summary{background:#192320;border-color:#34473f;margin:10px 0}
+.my-history .bet-summary dt,.my-history .bet-caption{font-size:clamp(10px,3.8cqw,13px);color:#bac9c2}
+.my-history .bet-summary dd{font-size:clamp(12px,5cqw,17px);overflow-wrap:anywhere}
+.rpStack b.rpTen{font-size:3.55cqw;line-height:4.85cqw;letter-spacing:-.35cqw;padding-left:.1cqw}
 </style></head>
 <body>
 <style>#app:not(.intable)~:is(#resultRail,#labRail){display:none!important}</style><style>.h5desk[data-before=true] .tseat .addSeat{appearance:none;display:flex;flex-direction:column;justify-content:center;gap:.6cqh;padding:0;min-width:14cqw;line-height:1.2;color:#daeaff;letter-spacing:.05em;font-size:clamp(12px,3.1cqw,16px);text-shadow:0 1px 4px #013264;background:none}
@@ -3903,52 +3920,52 @@ function personalRows(t=now(),table=null){
  }
  return [...last.values()].filter(q=>['done','void'].includes(q.phase)&&recordFresh(q,t)).sort((a,b)=>b.start-a.start||b.id-a.id)
 }
-let historyLimit=20,historyOwner=null
-function reviewHand(q,i){
- const mine=i===q.me,score=q.data?.total[i],special=q.sel?.[i]
- const pair=!mine&&q.data?pairFor(q,q.me,i):null
- let note=''
- if(pair){
-  const d=pair.i===q.me?1:-1
-  const bonus=pair.bonuses.reduce((sum,b)=>sum+b.value*d,0)
-  const label=pair.mult===4?'全垒打':pair.mult===2?'打枪':''
-  note=`<div class="rvNote">我对该玩家 ${sign(pair.net*d)} 水 · ${pair.delta.length?(label+' 基础 '+sign(pair.base*d)+' × '+pair.mult+' · 奖励 '+sign(bonus)):'特殊牌结算'}</div>`
- }
- return `<section class="rvHand"><div class="rvLine"><b>${mine?'我':'玩家'+seats[i]} ${special?Engine.S[special].name:''}</b>${score==null?'':'<b class="'+tone(score)+'">'+sign(score)+' 水</b>'}</div>${q.cards[i].map((hand,k)=>`<div class="rvCards"><span>${rows[k]}</span>${cardsmall(hand)}<span>${special?'':Engine.name(hand)}</span></div>`).join('')}${note}</section>`
-}
-function reviewItem(q,live=false){
- const voided=q.phase==='void'
- const title=`<div class="rvLine"><strong>房间号 ${tableID(q)}</strong><span>${phaseLabel(q.phase)}</span></div><div class="rvNote">${timeStr(q.start).split(' (')[0]} · ${q.cards.length} 人 · 每水 ${q.p}</div>`
- if(live)return `<article class="my-item rvRound">${title}</article>`
- const body=voided?'<p>本局作废，不计分</p>':knownFee(q)?`<div class="rvLine">实际入账 <strong class="${tone(bill(q).net)}">${smoney(bill(q).net)} ${deskUnit(q)}</strong></div><div class="rvNote">费前 ${smoney(bill(q).gross)} · 费用 ${money(bill(q).fee)}</div>`:feeWarning(q)
- const hands=voided&&!q.publicCards?'':[q.me,...active(q).filter(i=>i!==q.me)].map(i=>reviewHand(q,i)).join('')
- return `<article class="my-item rvRound">${title}${body}${recordAmountsView(q)}${hands}</article>`
-}
-
+let rvIndex=0
 function currentRoomRows(){
  return Number.isSafeInteger(g.table)&&g.table>0?personalRows(now(),g.table):[]
 }
-function historySheet(){
- const owner=g.me+':'+g.table+':'+g.tier
- if(historyOwner!==owner){historyLimit=20;historyOwner=owner}
- const list=currentRoomRows(),live=inRound()
- if(!list.length&&!live)return emptyReview()
- const item=reviewItem
- return sheet('牌局回顾',`<div role="status" id="myStatus">${live&&list.length?'当前局置顶 · ':''}${list.length?'已展示 '+Math.min(list.length,historyLimit)+' / '+list.length+' 条历史记录':''}</div>${live?item(g,true):''}${list.slice(0,historyLimit).map(q=>item(q)).join('')}${list.length>historyLimit?btn('myMore','加载更多','','my-more'):''}`,'','my-history')
-}
-function loadMoreHistory(){
+const rvKey=q=>[saveKey,'star',q.me,q.table,q.id,q.start].join(':')
+function rvStarred(q){try{return !!sessionStorage.getItem(rvKey(q))}catch{return false}}
+function rvMove(to){
  if(modal!=='history')return
- const box=document.querySelector('#pop .sheetbody')
-  const more=box?.querySelector('.my-more')
-  if(!more)return
-  historyLimit+=20
-  const view=document.createElement('template')
-  view.innerHTML=historySheet()
-  const rows=view.content.querySelectorAll('.my-item')
-  more.replaceWith(...Array.from(rows).slice(box.querySelectorAll('.my-item').length),view.content.querySelector('.my-more')||'')
-  $('myStatus').textContent=view.content.querySelector('#myStatus').textContent
-  return
+ const a=currentRoomRows()
+ if(to==='star'){
+  const q=a[rvIndex]
+  if(!q)return
+  try{if(rvStarred(q))sessionStorage.removeItem(rvKey(q));else sessionStorage.setItem(rvKey(q),'1')}catch{notice('收藏暂不可用');return}
+ }else{
+  rvIndex=to==='first'?0:to==='last'?a.length-1:rvIndex+(to==='prev'?-1:1)
+  const box=document.querySelector('.my-history .sheetbody')
+  if(box)box.scrollTop=0
  }
+ renderPop()
+}
+function rvPlayer(q,i){
+ const mine=i===q.me,score=q.data?.total[i],sp=q.sel?.[i],p=!mine&&q.data?pairFor(q,q.me,i):null
+ const row=q.cards[i].map((hand,k)=>`<div class="rpStack"><div>${hand.map(c=>`<b class="rp${c[1]} ${c[0]==='T'?'rpTen':''}">${c[0]==='T'?'10':c[0]}<i>${suits[c[1]]}</i></b>`).join('')}</div><small>${sp?rows[k]:Engine.name(hand)}</small></div>`).join('')
+ const tag=sp?Engine.S[sp].name:q.data?.sweep===i?'全垒打':''
+ let note=''
+ if(p){
+  const d=p.i===q.me?1:-1,bonus=p.bonuses.reduce((s,b)=>s+b.value*d,0)
+  const marks=p.delta.length?p.delta.map((v,k)=>rows[k][0]+['负','平','胜'][v*d+1]).join(' · '):'特殊牌'
+  const multi=p.mult===4?'全垒打':p.mult===2?'打枪':''
+  note=`<div class="rpNote"><span>我对${seats[i]}　${marks}</span>${multi?'<em>'+(p.net*d<0?'被':'')+multi+'</em>':''}${bonus?'<em>奖励 '+sign(bonus)+'</em>':''}<b>${sign(p.net*d)} 水</b></div>`
+ }
+ return `<section class="rpPlayer"><div class="rpGrid"><div class="rpWho">${av(i)}<small>${mine?'我':'玩家'+seats[i]}</small></div>${row}<strong class="${score>0?'rpWin':score<0?'rpLoss':''}">${score==null?'—':sign(score)}</strong></div>${tag?'<div class="rpTag">'+tag+'</div>':''}${note}</section>`
+}
+function historySheet(){
+ const a=currentRoomRows(),n=a.length
+ if(!n)return emptyReview()
+ rvIndex=Math.max(0,Math.min(rvIndex,n-1))
+ const q=a[rvIndex],star=rvStarred(q),voided=q.phase==='void'
+ const arrow=(key,label,path,disabled)=>`<button data-act="rvMove:${key}" aria-label="${label}" ${disabled?'disabled':''}><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="${path}"/></svg></button>`
+ const nav=arrow('first','最新一局','M4 4h2v16H4zM20 4L8 12l12 8z',!rvIndex)+arrow('prev','上一局','M18 4L6 12l12 8z',!rvIndex)+`<b aria-live="polite">${rvIndex+1} / ${n}</b>`+arrow('next','下一局','M6 4l12 8-12 8z',rvIndex===n-1)+arrow('last','最早一局','M18 4h2v16h-2zM4 4l12 8-12 8z',rvIndex===n-1)
+ const meta=`<div class="rpMeta"><div><b>底注 ${q.p}　${q.cards.length} 人 · ${phaseLabel(q.phase)}</b><small>${timeStr(q.start).split(' (')[0]} (UTC+8)</small></div><button aria-label="${star?'取消收藏':'收藏本局'}" aria-pressed="${star}" data-act="rvMove:star">${star?'★':'☆'}</button></div>`
+ const grid=voided&&!q.publicCards?'':`<div class="rpGrid rpHead"><span>玩家</span><span>头墩</span><span>中墩</span><span>尾墩</span><span>净水</span></div>`+[q.me,...active(q).filter(i=>i!==q.me)].map(i=>rvPlayer(q,i)).join('')
+ const result=voided?'<p>本局已作废，不计分</p>':knownFee(q)?`<div class="rpResult">本人实记 <strong class="${bill(q).net>0?'rpWin':bill(q).net<0?'rpLoss':''}">${smoney(bill(q).net)} ${deskUnit(q)}</strong></div><div class="rpFees">费前 ${smoney(bill(q).gross)}　费用 ${money(bill(q).fee)}</div>`:feeWarning(q)
+ return sheet('房间号 '+tableID(q),meta+grid+result+recordAmountsView(q),nav,'my-history')
+}
+
 function ownedRecord(id){
  return (hLast==='hrecords'?personalRows():currentRoomRows()).find(q=>q.id===id)
 }
@@ -3961,14 +3978,6 @@ function backToRecord(){
 function publicGroups(q){
  return '<p class="caption">仅显示本局公开比牌结果。点击任一组核对牌面与水数，切换视角不改变本人实记。</p>'
 }
-
-document.addEventListener('scroll',e=>{
- const box=e.target
- if(modal==='history'&&box.matches?.('.my-history .sheetbody')&&box.scrollTop>0&&box.scrollHeight-box.clientHeight-box.scrollTop<=6){
-  loadMoreHistory()
- }
-},true)
-
 
 function hlog(){
  const d=new Date(now()+8*3600000),day=d.getUTCDate();d.setUTCDate(1);d.setUTCMonth(d.getUTCMonth()-2);d.setUTCDate(Math.min(day,new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth()+1,0)).getUTCDate()));
@@ -5188,8 +5197,8 @@ function action(a){
  case 'tab':tab=i;renderPop();return;
  case 'recordsFail':if(labMode&&!parked){failRecordsOnce=!failRecordsOnce;closeModal();notice(failRecordsOnce?'下次查战绩或投注记录将模拟读取失败':'已取消读取失败模拟')}return;
  case 'recordsRetry':if(modal==='history'&&retryReview())return;if(['history','hrecords'].includes(modal)){recordFailure='';renderPop()}return;
- case 'myMore':loadMoreHistory();return;
- case 'history':openModal('history');return;
+ case 'rvMove':rvMove(arg);return;
+ case 'history':rvIndex=0;openModal('history');return;
  case 'oldrules':if(hist){tab=0;openModal('oldrules')}return;
  case 'stats':statsMode=0;openModal('stats');return;
  case 'statsMode':statsMode=i;renderPop();return;
