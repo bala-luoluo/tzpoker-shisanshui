@@ -4,6 +4,10 @@
 
 [平台入口](https://bala-luoluo.github.io/tzpoker-shisanshui/entry/index.html) · [好友桌](https://bala-luoluo.github.io/tzpoker-shisanshui/friends/index.html) · [创建十三水牌局](https://bala-luoluo.github.io/tzpoker-shisanshui/create/index.html) · [原型和截图](https://bala-luoluo.github.io/tzpoker-shisanshui/downloads/prototypes.zip)
 
+生涯 · 十三水　[个人](https://bala-luoluo.github.io/tzpoker-shisanshui/entry/index.html?view=personal) · [位置](https://bala-luoluo.github.io/tzpoker-shisanshui/entry/index.html?view=pos) · [运势](https://bala-luoluo.github.io/tzpoker-shisanshui/entry/index.html?view=luck)
+
+仅统计本标签页内本人已结清的模拟牌局。位置按开局人数和座位分组，运势按 UTC+8 最近 30 天汇总。演示牌例与作废局不计入。
+
 好友桌可筛选积分、USDT 和空位。点“创建牌局”后选择十三水，确认后自动入座。复制邀请链接后，用同一浏览器的另一个标签页模拟加入。房间数据仅保存在本机。俱乐部与德州仅为界面示例。
 
 自建房与系统房使用同一实时排名。按累计净水排序，参局显示本人在本桌参与的已结清局数，胜率按其中净水为正的局数占比显示。全部流水为全桌有效投注额之和，平均流水为全部流水除以已结算局数。系统房按模拟入桌余额统计带入，自建房按初始带入及后续补码累计。系统房不限时，自建房从首次发牌开始计时。抽水在后台统一设置。
