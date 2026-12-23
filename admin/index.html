@@ -218,7 +218,7 @@ function caps(c,r=500){
  return [2,3,4].map(n=>{let l=n===4?Math.max(24+3*B,3*S):(n-1)*Math.max(6+B,S),w=n===4?3*Math.max(12+B,S):l,t=l*c.p;return {n,B,S,l,w,t,min:Math.max(+c.m,t),win:w*c.p,post:w*c.p*100-fees(w*c.p*100,r)}})
 }
 const baseline=i=>({name:names[i]+'系统房',open:true,p:[1,5,20,50,100][i],m:[26,130,520,1300,2600][i],v:[...def],on:def.map(()=>true)})
-const key='TZPoker-p6-review-3',startDB=()=>({q2:true,rev:0,drafts:{},ops:{},attempts:{},desks:{},rooms:names.map((x,i)=>({rule:[{v:1,time:day(1)+' 09:00',value:baseline(i),reason:'初始配置'}],fee:[{v:1,time:day(1)+' 09:00',value:500,reason:'初始费率'}]}))})
+const key='TZPoker-sss-globalfee-prototype-v2',startDB=()=>({q2:true,globalFees:[{v:1,time:day(1)+' 09:00',value:500,reason:'初始统一费率'}],rev:0,drafts:{},ops:{},attempts:{},desks:{},rooms:names.map((x,i)=>({rule:[{v:1,time:day(1)+' 09:00',value:baseline(i),reason:'初始配置'}]}))})
 let cache=false;function upgradeRooms(d){
  if(!d||d.q2)return d
  d.rooms.forEach(({rule},i)=>{
@@ -234,7 +234,22 @@ let cache=false;function upgradeRooms(d){
 function readDB(){try{return upgradeRooms(JSON.parse(localStorage.getItem(key)))||startDB()}catch{cache=true;return startDB()}}
 let db=readDB(),page='stats',room=0,section=0,metric=0,mode=0,statRoom='',range=[day(16),day(23)],chart=null,edit=null,filter={},pg=1,rowsForExport=[],currentId=0,detailTab=0,reviewPage=0,stack=[],toastTime
 function notify(t){clearTimeout(toastTime);$('#toast').textContent=t;toastTime=setTimeout(()=>$('#toast').textContent='',2900)}
-function latest(i,k='rule'){return db.rooms[i][k].at(-1)}
+function versions(i,k){return k==='fee'?db.globalFees:db.rooms[i].rule}
+function latest(i,k='rule'){return versions(i,k).at(-1)}
+const feeScope='十三水 · 全部牌桌'
+function globalLimits(rate){
+ const bad=[],rows=names.map((name,i)=>{
+  const c=latest(i).value,after=caps(c,rate),before=caps(c,latest(i,'fee').value)
+  bad.push(...pointErrors(after).map(t=>name+' '+t))
+  return [name,...after.map((v,j)=>before[j].post===v.post?money(v.post):money(before[j].post)+' → '+money(v.post))]
+ })
+ return {bad,html:table(['场次','2 人','3 人','4 人'],rows)}
+}
+function feeSummary(){
+ const f=latest(0,'fee')
+ return '<section class="card pad"><div class="between wrap"><b>十三水统一抽水　'+pct(f.value)+'</b><small>全部牌桌 · F'+f.v+' · 新开局生效</small></div></section>'
+}
+
 function save(){if(scenario){db.rev++;if(page==='stats')stView.queued=true;return true}if(!cache&&readDB().rev!==db.rev){db=readDB();closeAll();edit=null;render();notify('版本已变化，已刷新当前值，请重新核对后提交');return false}
  db.rev++;if(page==='stats'){stView.queued=true;queueMicrotask(()=>{if(stView.queued)stNotify()})}try{localStorage.setItem(key,JSON.stringify(db));syncHall()}catch{cache=true;notify('浏览器禁用存储，改动仅在当前页面保留')}return true}
 const done='已结算',voided='已作废',live='进行中',review='复核中',holding='核对中',undoing='作废处理中',posting='恢复处理中',pending=[holding,review,undoing,posting],states=[done,live,...pending,voided],stateTag=s=>status(s,s===done?'':s===live?'blue':s===voided?'gray':s===review?'red':'warn')
@@ -299,7 +314,7 @@ function go(k,i){queryViews={};resetQuery();failedPage=false;if(k==='stats')stVi
 function render(){
  if(page==='stats'&&stView.dirty)readStats()
  let waiting=page==='stats'&&stView.snap?stView.snap.waiting:data().filter(r=>pending.includes(r.state)).length
- $('#nav').innerHTML=Object.entries(menu).map(([k,[t,ic]])=>(k==='stats'?'<div class="groupname">数据中心</div>':k==='rooms'?'<div class="groupname">房间管理</div>':'')+`<button data-a="go:${k}" title="${t}" class="${queryMenu()===k?'on':''}">${I(ic)}<span>${t}</span>${k==='review'&&waiting?'<b class="badge">'+waiting+'</b>':''}</button>`).join('')
+ $('#nav').innerHTML=Object.entries(menu).map(([k,[t,ic]])=>(k==='stats'?'<div class="groupname">数据中心</div>':k==='rooms'?'<div class="groupname">房间管理</div>':k==='fee'?'<div class="groupname">全局配置</div>':'')+`<button data-a="go:${k}" title="${t}" class="${queryMenu()===k?'on':''}">${I(ic)}<span>${t}</span>${k==='review'&&waiting?'<b class="badge">'+waiting+'</b>':''}</button>`).join('')
  $('#bottom').innerHTML=`<button data-a="reset" title="重置演示">${I('RotateCcw')}<span>${scenario?"重置场景":"重置演示"}</span></button><div><i class="online"></i>本地模拟环境</div>`
  $('#bar').innerHTML=`<div class="crumb">${ib('menu','PanelLeft','展开或收起菜单')}<span class="sep"></span><b>十三水</b>${I('ChevronRight')}<span class="muted">${menu[queryMenu()][0]}</span></div><div class="crumb"> <span class="muted narrowhide">UTC+8</span>${btn('help','验收场景','BookOpenCheck','link')}<span class="sep narrowhide"></span>${ib('refresh','RefreshCw','刷新数据')}<span class="avatar">${I('UserRound')}</span></div>`
  chart=null
@@ -621,11 +636,11 @@ function detail(id,tab=0){
 
 const prefix=k=>k==='rule'?'V':'F',version=(k,i=room)=>prefix(k)+latest(i,k).v,roomSelect=()=>select('chooseRoom',rooms,'r'+room,'选择场次'),sw=(j,on)=>`<button type="button" class="switch" role="switch" aria-label="${j==='open'?'开放房间':labels[j]}" data-a="switch:${j}" aria-checked="${on}"></button>`,progress=i=>data().filter(r=>r.i===i&&![done,voided].includes(r.state))
 function roomList(){
- const view=names.map((n,i)=>{let c=latest(i).value,l=caps(c),f=latest(i,'fee'),a=progress(i),links=link('go:rule:'+i,'编辑')+link('go:fee:'+i,'抽水')+btn('toggle:'+i,c.open?'关闭':'重开','','link '+(c.open?'dangertext':''))
- return [`${hall(i)}<br><small>R0${i+1} · ${esc(c.name)}</small>`,c.open?status('开放中'):status('已关闭','gray'),version('rule',i)+' / '+version('fee',i),fmt(c.p)+' / '+fmt(c.m),pct(f.value),l.map(x=>fmt(x.t)).join(' / '),l.map(x=>fmt(x.min)).join(' / '),link('active:'+i,a.length+' 局'),'<div class="flex">'+links+'</div>']})
- return head(btn('go:fee','抽水设置','BadgePercent')+btn('go:rule','玩法配置','SlidersHorizontal','btn primary'))+`<div class="stack">${block('场次与系统房',table(['场次 / 系统房','状态','玩法 / 抽水','底注 / 门槛','抽水率','单人预留 · 2 / 3 / 4 人','实际准入 · 2 / 3 / 4 人','未结清','操作'],view),'<small>共 5 个场次 · 金额单位为分</small>')}${info('点击未结清局数可查看待准备、首局和续局倒计时、原局进度。关闭房间后停止新入座和下一局，已确认开局的牌桌继续按原配置结清。')}${hallLinks()}${block('固定玩法','<div class="pad">'+facts({'开局人数':'2 至 4 人','本人战绩':'终态后 180 天，每页 20 条','投注简表':'UTC+8，近两个日历月最多 20 条','复查明细':'终态后 366 天，未结争议除外','未开局断线保座':'15 秒','换桌':'同场次其他桌','牌库':'单副 52 张','摆牌时长':'60 秒','留桌续局':'5 秒','打枪':'仅基础水 × 2','全垒打':'仅四人，基础水 × 4','预留':'最大扣水 × 底注','实际准入':'门槛与预留取较大值'})+'</div>')}</div>`
+ const view=names.map((n,i)=>{let c=latest(i).value,l=caps(c),f=latest(i,'fee'),a=progress(i),links=link('go:rule:'+i,'编辑')+btn('toggle:'+i,c.open?'关闭':'重开','','link '+(c.open?'dangertext':''))
+ return [`${hall(i)}<br><small>R0${i+1} · ${esc(c.name)}</small>`,c.open?status('开放中'):status('已关闭','gray'),version('rule',i),fmt(c.p)+' / '+fmt(c.m),l.map(x=>fmt(x.t)).join(' / '),l.map(x=>fmt(x.min)).join(' / '),link('active:'+i,a.length+' 局'),'<div class="flex">'+links+'</div>']})
+ return head(btn('go:fee','抽水设置','BadgePercent')+btn('go:rule','玩法配置','SlidersHorizontal','btn primary'))+`<div class="stack">${feeSummary()}${block('场次与系统房',table(['场次 / 系统房','状态','玩法版本','底注 / 门槛','单人预留 · 2 / 3 / 4 人','实际准入 · 2 / 3 / 4 人','未结清','操作'],view),'<small>共 5 个场次 · 金额单位为分</small>')}${info('点击未结清局数可查看待准备、首局和续局倒计时、原局进度。关闭房间后停止新入座和下一局，已确认开局的牌桌继续按原配置结清。')}${hallLinks()}${block('固定玩法','<div class="pad">'+facts({'开局人数':'2 至 4 人','本人战绩':'终态后 180 天，每页 20 条','投注简表':'UTC+8，近两个日历月最多 20 条','复查明细':'终态后 366 天，未结争议除外','未开局断线保座':'15 秒','换桌':'同场次其他桌','牌库':'单副 52 张','摆牌时长':'60 秒','留桌续局':'5 秒','打枪':'仅基础水 × 2','全垒打':'仅四人，基础水 × 4','预留':'最大扣水 × 底注','实际准入':'门槛与预留取较大值'})+'</div>')}</div>`
 }
-const draftId=()=>page+room
+const draftId=()=>page==='fee'?'globalFee':page+room
 function init(){
  const old=latest(room,page),d=db.drafts[draftId()]
  edit=d&&d.base===old.v?cl(d):{base:old.v,val:page==='rule'?cl(old.value):(old.value/100).toFixed(2)}
@@ -647,12 +662,12 @@ function q1Preview(c,compact=false){
 function config(){
  if(!edit)init()
  let c=latest(room).value,f=latest(room,'fee'),isFee=page==='fee',e=edit.val,old=latest(room,page),saved=db.drafts[draftId()]
- let title=head(roomSelect()+btn('history','历史版本','History')+btn('discard','还原当前值','RotateCcw'))
- const top=`<section class="card pad"><div class="between wrap"><div class="flex wrap">${hall(room)}${status(c.open?'开放中':'已关闭',c.open?'':'gray')}<small>TIER-0${room+1} · R0${room+1} · ${esc(c.name)}</small></div><div class="flex wrap"><span class="pill">玩法 ${version('rule')}</span><span class="pill">抽水 ${version('fee')} · ${pct(f.value)}</span>${saved?'<span class="chip">有已存草稿</span>':''}<small>生效于 ${old.time} · UTC+8</small></div></div></section>`
- const box=`<div class="stack smallgap sticky"><section class="card"><div class="subhead between"><h2>${isFee?'费后入账上限':'预留与准入试算'}</h2><small>当前 → 拟发布</small></div><div id="calc"></div><div class="split"></div><div class="formfoot stack smallgap"><div id="validation"></div><div class="controls">${btn('draft','保存草稿','Save')}${btn('preview','核对并发布','Send','btn primary')}</div></div></section>${info(isFee?'费率版本独立生效。当前对局、重连与撤回均沿用开局快照。只调抽水不改变预留、底注或推荐方案。':'固定规则　2 至 4 人 · 52 张 · 摆牌 60 秒。打枪与全垒打仅翻基础水。关闭奖励不改变牌型强弱，关闭报到项后重选可报项。')}<div class="card pad"><h3>平台限额 <small>演示值</small></h3><p class="muted" style="margin-top:8px">底注 ≤ 1,000　门槛 ≤ 100,000　单项 ≤ 100 水<br>预留 ≤ 50,000　费前赢分 ≤ 60,000　费后入账 ≤ 55,000 分</p></div></div>`
+ let title=head((isFee?'':roomSelect())+btn('history','历史版本','History')+btn('discard','还原当前值','RotateCcw'))
+ const top=isFee?'<section class="card pad"><div class="between wrap"><div class="flex wrap">'+status('全局生效')+'<b>十三水 · 全部牌桌</b>'+(saved?status('有已存草稿','blue'):'')+'</div><small>当前 F'+f.v+' · '+f.time+' · UTC+8</small></div></section>':`<section class="card pad"><div class="between wrap"><div class="flex wrap">${hall(room)}${status(c.open?'开放中':'已关闭',c.open?'':'gray')}<small>TIER-0${room+1} · R0${room+1} · ${esc(c.name)}</small></div><div class="flex wrap"><span class="pill">玩法 ${version('rule')}</span><span class="pill">抽水 ${version('fee')} · ${pct(f.value)}</span>${saved?'<span class="chip">有已存草稿</span>':''}<small>生效于 ${old.time} · UTC+8</small></div></div></section>`
+ const box=`<div class="stack smallgap sticky"><section class="card"><div class="subhead between"><h2>${isFee?'各场费后入账上限':'预留与准入试算'}</h2><small>当前 → 拟发布</small></div><div id="calc"></div><div class="split"></div><div class="formfoot stack smallgap"><div id="validation"></div><div class="controls">${btn('draft','保存草稿','Save')}${btn('preview','核对并发布','Send','btn primary')}</div></div></section>${info(isFee?'所有房型共用一个费率版本。当前对局、重连与撤回均沿用开局快照。只调抽水不改变预留、底注或推荐方案。':'固定规则　2 至 4 人 · 52 张 · 摆牌 60 秒。打枪与全垒打仅翻基础水。关闭奖励不改变牌型强弱，关闭报到项后重选可报项。')}<div class="card pad"><h3>平台限额 <small>演示值</small></h3><p class="muted" style="margin-top:8px">底注 ≤ 1,000　门槛 ≤ 100,000　单项 ≤ 100 水<br>预留 ≤ 50,000　费前赢分 ≤ 60,000　费后入账 ≤ 55,000 分</p></div></div>`
  const unit=(id,v,u='分')=>`<div class="unit">${input(id,v)}<span>${u}</span></div>`
  let left=''
- if(isFee)left=block('场次抽水率',`<div class="pad stack"><div class="twocol">${field('当前生效值','<b class="out">'+pct(f.value)+'</b>')}${field('拟发布费率',unit('rate',e,'%'))}</div><small>0 至 100，最多两位小数。0 表示不抽水。仅按玩家每局正净赢收取，精确到 0.01 分。</small><div class="split"></div><h3>费用试算</h3>${field('玩家费前净分（支持负数）',unit('sample',edit.sample??'48'))}<div id="trial"></div></div>`)+block('生效范围',table(['牌桌阶段','发布后的处理'],[['首次准备','取消原倒计时，清空旧准备'],['已经开局','保留开局费率至结清'],['留桌续局','仅调费时复核后重新计满 5 秒'],['同时改玩法','全员重新确认玩法']]))
+ if(isFee)left=block('十三水统一抽水率',`<div class="pad stack"><div class="twocol">${field('当前生效值','<b class="out">'+pct(f.value)+'</b>')}${field('拟发布费率',unit('rate',e,'%'))}</div><small>0 至 100，最多两位小数。0 表示不抽水。仅按玩家每局正净赢收取，精确到 0.01 分。</small><div class="split"></div><h3>费用试算</h3>${field('玩家费前净分（支持负数）',unit('sample',edit.sample??'48'))}<div id="trial"></div></div>`)+block('生效范围',table(['牌桌阶段','发布后的处理'],[['首次准备','取消原倒计时，清空旧准备'],['已经开局','保留开局费率至结清'],['留桌续局','仅调费时复核后重新计满 5 秒'],['同时改玩法','全员重新确认玩法']]))+(scenario?'':block('联动验证','<div class="pad stack">'+clientLinks()+'<small>仅加载已发布配置。离线使用请将 4 个 HTML 放在同一目录，发布后从此处重新打开。</small></div>'))
  else{
  let list=(from,to)=>table(['编号','牌型','当前','启用','拟发布水数'],labels.slice(from,to).map((l,j)=>{j+=from;return [rid(j),l,c.on[j]?c.v[j]:'关闭 · '+c.v[j],sw(j,e.on[j]),`<input id="water${j}" class="w90" aria-label="${rid(j)} 水数" value="${esc(e.v[j])}" ${e.on[j]?'':'disabled'}>`]}))
  left=block('基础配置',table(['参数','当前值','拟发布值'],[['系统房名称',esc(c.name),input('name',e.name)],['开放状态',c.open?'开放':'关闭',sw('open',e.open)],['每水分值',c.p,unit('price',e.p)],['最低入场积分',c.m,unit('floor',e.m)]]))+block('赢墩奖励 · J01–J06',list(0,6))+block('特殊牌报到 · S01–S13',list(6,19))+block('拟发布规则试算 · 优先级与回退','<div class="pad" id="q1test"></div>')
@@ -693,7 +708,10 @@ function calc(){
  if(!fee)$('#q1test').innerHTML=err.length?'<small>请修正配置后再查看试算</small>':q1Preview(c)
  let out='',L=caps(old,r),N=caps(c,newR)
  const diff=(a,b,price=false)=>{let fn=price?money:fmt;return a===b?fn(a):fn(a)+' → <b style="color:var(--blue)">'+fn(b)+'</b>'}
- if(!err.length){
+ if(fee&&!err.length){
+ const check=globalLimits(newR);err.push(...check.bad)
+ out=check.html+'<div class="pad muted">所有场次统一调整，按每人整局正净赢计费。净输、打平和作废均不收费。</div>'
+ }else if(!err.length){
  let v=N[0];out='<div class="pad" style="padding-top:0"><small>单组奖励上限 B　'+v.B+' 水　 ·　报到上限 S　'+v.S+' 水</small></div>'
  out+=table(['人数','扣水 / 赢水上限','预留','实际准入'],N.map((x,i)=>[x.n+' 人',diff(L[i].l,x.l)+' / '+diff(L[i].w,x.w),diff(L[i].t,x.t),diff(L[i].min,x.min)]))
  out+=table(['人数','费前赢分上限','费后入账上限'],N.map((x,i)=>[x.n+' 人',diff(L[i].win,x.win),diff(L[i].post,x.post,true)]))
@@ -706,8 +724,8 @@ function calc(){
  return err.length||unchanged?null:value
 }
 function historyBox(){
- let k=page,hist=db.rooms[room][k].slice().reverse()
- modal(names[room]+' · '+menu[k][0]+'历史',`<div class="stack">${info('恢复历史配置需重新确认发布，将创建新版本。现有对局继续沿用各自的开局快照。')}${hist.map((z,j)=>`<section class="card pad stack smallgap"><div class="between"><b>${prefix(k)+z.v}　${k==='fee'?pct(z.value):esc(z.value.name)+' · 底注 '+z.value.p}</b>${j?link('rollback:'+z.v,'恢复此版'):status('使用中')}</div><small>${z.time} · ${z.v===1?'系统':'运营演示'} · ${esc(z.reason)}</small>${z.v>1?'<div class="muted">'+esc(z.diff.join('，'))+'</div>':''}</section>`).join('')}</div>`)
+ let k=page,hist=versions(room,k).slice().reverse()
+ modal((k==='fee'?feeScope:names[room])+' · '+menu[k][0]+'历史',`<div class="stack">${info('恢复历史配置需重新确认发布，将创建新版本。现有对局继续沿用各自的开局快照。')}${hist.map((z,j)=>`<section class="card pad stack smallgap"><div class="between"><b>${prefix(k)+z.v}　${k==='fee'?pct(z.value):esc(z.value.name)+' · 底注 '+z.value.p}</b>${j?link('rollback:'+z.v,'恢复此版'):status('使用中')}</div><small>${z.time} · ${z.v===1?'系统':'运营演示'} · ${esc(z.reason)}</small>${z.v>1?'<div class="muted">'+esc(z.diff.join('，'))+'</div>':''}</section>`).join('')}</div>`)
 }
 let change
 function preview(val,k=page,i=room,base=edit?.base){
@@ -721,44 +739,65 @@ function preview(val,k=page,i=room,base=edit?.base){
  }else add('抽水率',pct(c),pct(val))
  if(!diff.length)return notify('当前已使用这些配置')
  change={i,k,base,val,diff}
+ if(k==='fee'){
+  const check=globalLimits(val)
+  if(check.bad.length)return notify(check.bad.join('，'))
+  const open=names.map((_,j)=>j).filter(j=>latest(j).value.open)
+  const count=k=>open.reduce((n,j)=>n+deskState(j)[k],0)
+  confirmBox('十三水 · 发布统一费率 F'+(base+1),
+  '<p><b>'+pct(c)+' → '+pct(val)+'</b>　全部房型共用，关闭的场次重开后也使用此费率。</p>'+
+  info('已开局按原费率结清。首局倒计时 '+count('first')+' 桌需重新准备，续局倒计时 '+count('next')+' 桌重新核验并计满 5 秒。')+
+  '<h3>各场费后入账上限</h3>'+check.html,'publish','确认发布',false,true)
+  return
+ }
  let a=progress(i),closing=k==='rule'&&!val.open
  let l=caps(latest(i).value,latest(i,'fee').value),n=caps(k==='rule'?val:latest(i).value,k==='fee'?val:latest(i,'fee').value)
  if(!closing&&pointErrors(n).length)return notify(pointErrors(n).join('，'))
  confirmBox(names[i]+' · 确认发布 '+prefix(k)+(base+1),'<p>'+diff.map(esc).join('<br>')+'</p>'+table(['人数','预留变化','准入变化','费前赢分','费后赢分','含本派彩上限'],n.map((x,j)=>[x.n+' 人',l[j].t+' → '+x.t,l[j].min+' → '+x.min,fmt(x.win),money(x.post),money(x.t*100+x.post)]))+(k==='rule'?q1Preview(val,true):'')+impact(i,k,closing,k==='rule'&&val.open&&!c.open),'publish','确认发布',closing,true)
 }
 // Only the published room parameters are shared with the prototype. No accounts, drafts or cases.
-const HALL_KEY='tzpoker.sss.published.rooms.v1'
+const HALL_KEY='tzpoker.sss.published.global.v2'
 function hallSnapshot(source){
- return source.rooms.map(({rule,fee},i)=>{
-  const {v,value:c}=rule.at(-1),f=fee.at(-1)
-  return {id:'TIER-'+pad(i+1),open:c.open,p:c.p,m:c.m,rev:v,fee:f.value,fv:f.v,on:c.on,water:c.v}
+ return source.rooms.map(({rule},i)=>{
+  const {v,value:c}=rule.at(-1)
+  return {id:'TIER-'+pad(i+1),open:c.open,p:c.p,m:c.m,rev:v,on:c.on,water:c.v}
  })
+}
+function bundle(){
+ const f=latest(0,'fee')
+ return {feeRateBps:f.value,feeVersion:f.v,rooms:hallSnapshot(db)}
 }
 function syncHall(){
  try{
-  const raw=JSON.stringify(hallSnapshot(db))
+  const raw=JSON.stringify(bundle())
   if(localStorage.getItem(HALL_KEY)!==raw)localStorage.setItem(HALL_KEY,raw)
  }catch{notify('配置仅在当前页生效，请允许本地存储后重试')}
 }
+function clientLinks(){
+ if(scenario)return ''
+ const suffix=location.protocol==='file:'?'#rooms='+encodeURIComponent(JSON.stringify(bundle())):''
+ return '<div class="controls">'+['../entry/index.html', '../play/index.html', '../lab/index.html'].map((t,i)=>'<a class="btn" href="'+t+suffix+'" target="_blank" rel="noopener">'+['平台入口','打开玩家版','打开演示版'][i]+' ↗</a>').join('')+'</div>'
+}
 function hallLinks(){
- if(scenario)return info('当前为验收场景。模拟操作与玩家大厅隔离，不会推送。')
- const file=location.protocol==='file:',site=location.pathname.endsWith('/admin/index.html')||location.pathname.endsWith('/admin/')
- const suffix=file?'#rooms='+encodeURIComponent(JSON.stringify(hallSnapshot(db))):''
- const dest=(key,name)=> (site?'../'+key+'/index.html':'./'+name)+suffix
- return `<section class="card pad stack smallgap"><div class="between wrap"><h2>大厅联动</h2><div class="controls"><a class="btn" href="${dest('play','TZPoker-十三水核心交互原型-H5版-V1.3.3.html')}" target="_blank" rel="noopener">打开玩家版 ↗</a><a class="btn" href="${dest('lab','TZPoker-十三水测试演示版-H5-V1.3.3.html')}" target="_blank" rel="noopener">打开演示版 ↗</a></div></div>
- <small>${file?'离线文件通过以上入口携带最新发布快照。再次发布后请重新打开。':'同一浏览器、同一站点的两版 H5 自动读取已发布配置。草稿与验收场景不影响大厅。'} 仅供本地模拟，不跨设备。</small>
+ if(scenario)return info('验收场景与实际发布隔离。')
+ const file=location.protocol==='file:'
+ return `<section class="card pad stack smallgap"><div class="between wrap"><h2>直达牌桌</h2>${clientLinks()}</div>
+ <small>${file?'离线文件通过以上入口携带最新发布快照。再次发布后请重新打开。':'同一浏览器、同一站点的两版 H5 自动读取已发布配置。草稿与验收场景不影响牌桌。'} 仅供本地模拟，不跨设备。</small>
  ${table(['匹配顺序','场次','开放状态','底注 / 准入','2 / 3 / 4 人最低积分'],hallSnapshot(db).map((a,i)=>[a.id,names[i],a.open?status('开放中'):status('已关闭','gray'),fmt(a.p)+' / '+fmt(a.m),caps(latest(i).value).map(x=>fmt(x.min)).join(' / ')]))}
- <details><summary>匹配、断线与换桌规则</summary><p>先恢复原局、原座或候补。快速开始优先有人桌，同类按场次顺序匹配，高于体验厅底注时须本人确认。指定场次不跨档。</p>
+ <details><summary>匹配、断线与换桌规则</summary><p>先恢复原局、原座或候补。平台入口直达牌桌，优先匹配有人桌，同类按场次顺序匹配，高于体验厅底注时须本人确认。</p>
  <p>首局 3 秒，原桌优先续局 5 秒。续局计时前按同场候补、新匹配的顺序补位。入座按拟定人数核验全员。</p>
  <p>开局前断线撤销准备并保座 15 秒。已开局保留至终态。换桌只在同场另配，原席释放后不自动回桌。关房停止新匹配与续局，原局照常处理。</p></details></section>`
 }
 function publish(){
  let reason=$('#reason').value.trim();if(!reason){$('#err').textContent='请填写变更原因';return}
  let {i,k,base,val,diff}=change;if(base!==latest(i,k).v)return notify('版本过期，请刷新')
- applyDesks(i,k,val)
- db.rooms[i][k].push({v:base+1,time:now(),value:cl(val),reason,diff});delete db.drafts[k+i]
+ if(k==='fee'){
+  const check=globalLimits(val);if(check.bad.length)return notify(check.bad.join('，'))
+  names.forEach((_,j)=>{if(latest(j).value.open)applyDesks(j,k,val)})
+ }else applyDesks(i,k,val)
+ versions(i,k).push({v:base+1,time:now(),value:cl(val),reason,diff});delete db.drafts[k==='fee'?'globalFee':k+i]
  if(!save())return
- edit=null;closeAll();render();notify(names[i]+' · '+prefix(k)+(base+1)+' 已在本地发布')
+ edit=null;closeAll();render();notify((k==='fee'?feeScope:names[i])+' · '+prefix(k)+(base+1)+' 已在本地发布')
 }
 
 function deskState(i){
@@ -767,7 +806,7 @@ function deskState(i){
 function impact(i,k,closing=false,open=false){
  const d=deskState(i),active=progress(i),a=d.seated+d.first+d.next
  return table(['牌桌阶段','桌数','处理结果'],[
- ['待准备',d.seated,closing?'清准备并返回大厅':open?'重新开放入座':'展示新值，重新准备'],
+ ['待准备',d.seated,closing?'清准备并返回平台':open?'重新开放入座':'展示新值，重新准备'],
  ['首局倒计时',d.first,closing?'取消计时并撤回临时预留':open?'无旧计时':'停止计时，撤回临时预留，清准备'],
  ['续局倒计时',d.next,closing?'取消续局并撤回临时预留':open?'无旧计时':k==='fee'?'撤回临时预留，留桌复核后重计 5 秒':'取消旧计时，撤回临时预留，全员重备'],
  ['已开局未结清',active.length,'保留原局及开局快照']
@@ -1362,7 +1401,7 @@ function rvLog(id){
 function rvPlayer(r){
  let msg=r.state===holding?'正在核对本局结果':r.state===voided?'本局已作废，不计分':r.state===done?'已结算':r.state===live?r.stage:r.state===review&&rateMissing(r)?'费率复核中':r.state===review&&isDeal(r)?'发牌待复核':'本局正在复核，请稍后查看'
  let note=terminal(r)?(r.state===done?(oldRate(r)?'费率待核，保留原账':'甲席实记 '+signed(r.people[0].net)+' 分'):'原局核对未通过')+' · '+r.end:r.state===live?'沿用原局，不重新洗牌':(msg==='费率复核中'?'开局费率待核实，预留暂不释放':'暂不显示最终输赢，预留暂不释放')
- modal('玩家端提示预览',`<div class="rvplayer"><small>十三水　·　${names[r.i]}　·　局号 ${r.id}</small><b>${esc(msg)}</b><p>${esc(note)}</p><div>${terminal(r)?'查看战绩':r.state===live?'返回牌局':'刷新进度'}　｜　返回大厅</div></div>`+info('仅预览玩家可见内容。复核期间可从大厅返回原局，战绩保留进度，投注记录不新增。复核结清或作废均不自动续局。'))
+ modal('玩家端提示预览',`<div class="rvplayer"><small>十三水　·　${names[r.i]}　·　局号 ${r.id}</small><b>${esc(msg)}</b><p>${esc(note)}</p><div>${terminal(r)?'查看战绩':r.state===live?'返回牌局':'刷新进度'}　｜　返回平台</div></div>`+info('仅预览玩家可见内容。复核期间可从平台列表返回原局，战绩保留进度，投注记录不新增。复核结清或作废均不自动续局。'))
 }
 function rvPanel(r){
  const a=rvCfg(r)
@@ -1805,7 +1844,7 @@ document.addEventListener('click',e=>{
  case 'toggle':{let old=latest(j),v=cl(old.value);v.open=!v.open;preview(v,'rule',j,old.v);return}
  case 'preview':preview(calc());return
  case 'history':historyBox();return
- case 'rollback':{let v=db.rooms[room][page].find(x=>x.v===j);closeAll();edit={base:latest(room,page).v,val:page==='rule'?cl(v.value):(v.value/100).toFixed(2)};render();preview(calc());return}
+ case 'rollback':{let v=versions(room,page).find(x=>x.v===j);closeAll();edit={base:latest(room,page).v,val:page==='rule'?cl(v.value):(v.value/100).toFixed(2)};render();preview(calc());return}
  case 'publish':publish();return
  default:return
  }

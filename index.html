@@ -113,6 +113,11 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--dim);padding:
  .admin a{margin-left:auto;display:flex;gap:10px;align-items:center;justify-content:center;flex-shrink:0;color:#ffe2aa;font-size:15px;line-height:1.4;font-weight:600;padding:12px 18px;border-radius:9px;border:1px solid #f6cb8088;background:#ffc6600b}
  .admin a:hover{background:#ffd5861a}
  @media(max-width:720px){.admin{padding:17px;gap:13px;align-items:stretch;flex-direction:column;margin:0 0 24px}.admin .tile{display:none}.admin a{margin:0}.admin h2{font-size:17px}.admin p{font-size:13px}}
+.doors{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:5px 0 18px}
+.doors a{padding:18px 20px;background:#112641;border:1px solid #35506f;border-radius:14px;display:flex;flex-direction:column;gap:7px;color:#ffdc99;font-size:17px;font-weight:650}
+.doors a:hover{background:#1b3656;border-color:#deb86c}.doors a span{color:#c1d0e5;line-height:1.6;font-size:14px;font-weight:400}
+.doors b{display:flex;justify-content:space-between;align-items:center}.doors svg{width:18px;height:18px}
+@media(max-width:720px){.doors{grid-template-columns:1fr;gap:10px}.doors a{padding:14px 17px;gap:3px}.doors a span{font-size:13px}}
 </style>
 </head>
 <body>
@@ -133,7 +138,7 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--dim);padding:
   <div>
    <div class="eyebrow">H5 交互原型 · V1.3.3</div>
    <h1 id="title">十三水</h1>
-   <p class="lead">2 至 4 人随机发牌，<span>两版均使用模拟积分。</span></p>
+   <p class="lead">2 至 4 人随机发牌，<span>积分与 USDT 均为模拟余额。</span></p>
    <div class="actions">
     <div>
      <a class="play" href="./play/index.html" aria-describedby="play-desc">打开玩家版<svg aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -141,19 +146,20 @@ footer{border-top:1px solid var(--line);font-size:13px;color:var(--dim);padding:
     </div>
     <div>
      <a class="lab" href="./lab/index.html" aria-describedby="lab-desc">测试演示版<svg aria-hidden="true"><use href="#arrow"/></svg></a>
-     <p id="lab-desc">指定人数、牌例和<b>底注</b>，<span>调整抽水率，模拟<b>断线重连</b>。</span></p>
+     <p id="lab-desc">指定人数、牌例和<b>底注</b>，<span>模拟<b>断线重连</b>和异常结算。</span></p>
     </div>
    </div>
   </div>
   <div class="preview" aria-hidden="true"><img alt="" src="./static/deal.jpg" width="555" height="942"><img alt="" src="./static/auto.jpg" width="555" height="882"></div>
  </section>
+ <section class="doors" aria-label="平台与好友桌"><a href="./entry/index.html"><b>平台入口<svg aria-hidden="true"><use href="#arrow"/></svg></b><span>在大厅筛选十三水，点牌局进入系统房。</span></a><a href="./friends/index.html"><b>好友桌<svg aria-hidden="true"><use href="#arrow"/></svg></b><span>按货币和空位筛选，创建或加入牌局。</span></a><a href="./create/index.html"><b>创建十三水牌局<svg aria-hidden="true"><use href="#arrow"/></svg></b><span>设置底注、时长和人数，生成六位密码。</span></a></section>
  <section class="admin" aria-labelledby="admin-title">
   <div class="tile"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M3 9h18M10 9v12"/></svg></div>
-  <div><h2 id="admin-title">运营后台原型</h2><p>从右上角“验收场景”进入 24 个示例，核对运营统计、资金对账、开局规则与查局结果。</p></div>
+  <div><h2 id="admin-title">运营后台原型</h2><p>统一配置十三水抽水率，通过 24 个验收场景核对运营统计、开局与结算。</p></div>
   <a href="./admin/index.html">打开后台原型<svg aria-hidden="true"><use href="#arrow"/></svg></a>
  </section>
  <section class="docs" aria-labelledby="docs">
-  <div class="section-head"><h2 id="docs">项目资料</h2><span>在线阅读 · 表格下载</span></div>
+  <div class="section-head"><h2 id="docs">项目资料</h2><a style="color:#ffda93;font-size:14px" href="./downloads/prototypes.zip" download>下载原型与截图</a></div>
   <div class="columns">
    <div class="group">
     <h3><svg aria-hidden="true"><use href="#book"/></svg>需求与规则</h3>
