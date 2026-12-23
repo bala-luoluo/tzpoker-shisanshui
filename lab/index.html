@@ -1158,7 +1158,7 @@ footer{background:#081b1b;border-top:1px solid #d3fff11f}
 .rpStack i{font:normal 4.5cqw/1 Arial}
 .rpStack .rpD{color:#2456ba}.rpStack .rpC{color:#087b46}.rpStack .rpH,.rpWin{color:#e63342}
 .rpGrid small{display:block;color:#ced5d1;margin-top:4px;font-size:clamp(10px,3.85cqw,14px)}
-.rpGrid strong{font-size:5.1cqw;letter-spacing:-.15cqw}
+.rpGrid strong{font-size:4cqw;letter-spacing:-.13cqw;white-space:nowrap}.rpGrid strong.rpLarge{font-size:3.45cqw}
 .rpGrid .rpWin{color:#ff716b}.rpLoss{color:#54de90}
 .rpNote{justify-content:flex-start;gap:3px;flex-wrap:wrap;margin-top:8px;color:#b5c7be;font-size:clamp(10px,3.75cqw,14px)}
 .rpNote b{margin-left:auto;color:#eef6f3}
@@ -3945,9 +3945,9 @@ function rvPlayer(q,i){
   const d=p.i===q.me?1:-1,bonus=p.bonuses.reduce((s,b)=>s+b.value*d,0)
   const marks=p.delta.length?p.delta.map((v,k)=>rows[k][0]+['负','平','胜'][v*d+1]).join(' · '):'特殊牌'
   const multi=p.mult===4?'全垒打':p.mult===2?'打枪':''
-  note=`<div class="rpNote"><span>我对${seats[i]}　${marks}</span>${multi?'<em>'+(p.net*d<0?'被':'')+multi+'</em>':''}${bonus?'<em>奖励 '+sign(bonus)+'</em>':''}<b>${sign(p.net*d)} 水</b></div>`
+  note=`<div class="rpNote"><span>我对${seats[i]}　${marks}</span>${multi?'<em>'+(p.net*d<0?'被':'')+multi+'</em>':''}${bonus?'<em>奖励 '+sign(bonus)+' 水</em>':''}<b>${sign(p.net*d)} 水</b></div>`
  }
- return `<section class="rpPlayer"><div class="rpGrid"><div class="rpWho">${av(i)}<small>${mine?'我':'玩家'+seats[i]}</small></div>${row}<strong class="${score>0?'rpWin':score<0?'rpLoss':''}">${score==null?'—':sign(score)}</strong></div>${tag?'<div class="rpTag">'+tag+'</div>':''}${note}</section>`
+ return `<section class="rpPlayer"><div class="rpGrid"><div class="rpWho">${av(i)}<small>${mine?'我':'玩家'+seats[i]}</small></div>${row}<strong class="${Math.abs(score)>=100?'rpLarge ':''}${score>0?'rpWin':score<0?'rpLoss':''}">${score==null?'—':sign(score)+' 水'}</strong></div>${tag?'<div class="rpTag">'+tag+'</div>':''}${note}</section>`
 }
 function roomExample(){
  const n=deskCap(),cards=SETS[0].cards.slice(0,n),sel=Array(n).fill(null)
