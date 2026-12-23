@@ -1142,9 +1142,9 @@ footer{background:#081b1b;border-top:1px solid #d3fff11f}
 #pop .my-history .sheetbuttons{display:grid;grid-template-columns:1fr 1fr 2fr 1fr 1fr;gap:0;text-align:center;background:#ffffff0c;padding:4px 2% max(4px,env(safe-area-inset-bottom));flex:none}
 #pop .my-history .sheetbuttons button{padding:0;display:grid;place-items:center;background:none;color:white;min-width:0}
 #pop .my-history .sheetbuttons button:disabled{opacity:.25}
-.rpMeta,.rpResult,.rpNote{display:flex;align-items:center;justify-content:space-between}
+.rpMeta,.rpNote{display:flex;align-items:center;justify-content:space-between}
 .rpMeta{padding:12px 2px;font-size:clamp(12px,4.6cqw,17px)}
-.rpMeta small,.rpFees{display:block;font-size:clamp(10px,4cqw,14px);color:#a7b7b3;margin-top:5px}
+.rpMeta small{display:block;font-size:clamp(10px,4cqw,14px);color:#a7b7b3;margin-top:5px}
 .rpMeta button{border-radius:50%;width:35px;height:35px;background:#263630;color:#87e2bc;font-size:23px;padding:0}
 .rpMeta button[aria-pressed=true]{background:#7ddbb4;color:#101d17}
 .rpGrid{display:grid;grid-template-columns:16% 17% 25% 25% 17%;align-items:center;text-align:center}
@@ -1159,15 +1159,11 @@ footer{background:#081b1b;border-top:1px solid #d3fff11f}
 .rpStack .rpD{color:#2456ba}.rpStack .rpC{color:#087b46}.rpStack .rpH,.rpWin{color:#e63342}
 .rpGrid small{display:block;color:#ced5d1;margin-top:4px;font-size:clamp(10px,3.85cqw,14px)}
 .rpGrid strong{font-size:5.1cqw;letter-spacing:-.15cqw}
-.rpGrid .rpWin,.rpResult .rpWin{color:#ff716b}.rpLoss{color:#54de90}
+.rpGrid .rpWin{color:#ff716b}.rpLoss{color:#54de90}
 .rpNote{justify-content:flex-start;gap:3px;flex-wrap:wrap;margin-top:8px;color:#b5c7be;font-size:clamp(10px,3.75cqw,14px)}
 .rpNote b{margin-left:auto;color:#eef6f3}
 .rpNote em,.rpTag{font-style:normal;padding:2px 4px;background:#184e61;border-radius:5px;color:#b6e9ff}
 .rpTag{width:fit-content;margin:6px auto 0;font-size:12px;color:#ffe096;background:#624421}
-.rpResult{padding-top:14px;font-size:14px}.rpResult strong{font-size:17px}
-.my-history .bet-summary{background:#192320;border-color:#34473f;margin:10px 0}
-.my-history .bet-summary dt,.my-history .bet-caption{font-size:clamp(10px,3.8cqw,13px);color:#bac9c2}
-.my-history .bet-summary dd{font-size:clamp(12px,5cqw,17px);overflow-wrap:anywhere}
 .rpStack b.rpTen{font-size:3.55cqw;line-height:4.85cqw;letter-spacing:-.35cqw;padding-left:.1cqw}
 </style></head>
 <body>
@@ -3964,8 +3960,8 @@ function historySheet(){
  const nav=arrow('first','最新一局','M4 4h2v16H4zM20 4L8 12l12 8z',!rvIndex)+arrow('prev','上一局','M18 4L6 12l12 8z',!rvIndex)+`<b aria-live="polite">${rvIndex+1} / ${n}</b>`+arrow('next','下一局','M6 4l12 8-12 8z',rvIndex===n-1)+arrow('last','最早一局','M18 4h2v16h-2zM4 4l12 8-12 8z',rvIndex===n-1)
  const meta=`<div class="rpMeta"><div><b>底注 ${q.p}　${q.cards.length} 人 · ${phaseLabel(q.phase)}</b><small>${q.demo?'仅供预览，不计入战绩或余额':timeStr(q.start).split(' (')[0]+' (UTC+8)'}</small></div>${q.demo?'<span class="rpTag">示例</span>':`<button aria-label="${star?'取消收藏':'收藏本局'}" aria-pressed="${star}" data-act="rvMove:star">${star?'★':'☆'}</button>`}</div>`
  const grid=voided&&!q.publicCards?'':`<div class="rpGrid rpHead"><span>玩家</span><span>头墩</span><span>中墩</span><span>尾墩</span><span>净水</span></div>`+[q.me,...active(q).filter(i=>i!==q.me)].map(i=>rvPlayer(q,i)).join('')
- const result=voided?'<p>本局已作废，不计分</p>':knownFee(q)?`<div class="rpResult">${q.demo?'模拟实记':'本人实记'} <strong class="${bill(q).net>0?'rpWin':bill(q).net<0?'rpLoss':''}">${smoney(bill(q).net)} ${deskUnit(q)}</strong></div><div class="rpFees">费前 ${smoney(bill(q).gross)}　费用 ${money(bill(q).fee)}</div>`:feeWarning(q)
- return sheet('房间号 '+tableID(q),meta+grid+result+recordAmountsView(q),nav,'my-history')
+ const status=voided?'<p>本局已作废，不计分</p>':''
+ return sheet('房间号 '+tableID(q),meta+grid+status,nav,'my-history')
 }
 
 function ownedRecord(id){
