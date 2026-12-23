@@ -3945,7 +3945,7 @@ function rvPlayer(q,i){
   const d=p.i===q.me?1:-1,bonus=p.bonuses.reduce((s,b)=>s+b.value*d,0)
   const marks=p.delta.length?p.delta.map((v,k)=>rows[k][0]+['负','平','胜'][v*d+1]).join(' · '):'特殊牌'
   const multi=p.mult===4?'全垒打':p.mult===2?'打枪':''
-  note=`<div class="rpNote"><span>我对${seats[i]}　${marks}</span>${multi?'<em>'+(p.net*d<0?'被':'')+multi+'</em>':''}${bonus?'<em>奖励 '+sign(bonus)+' 水</em>':''}<b>${sign(p.net*d)} 水</b></div>`
+  note=`<div class="rpNote"><span>我对${seats[i]}　${marks}</span>${multi?'<em>'+(p.net*d<0?'被':'')+multi+'</em>':''}${bonus?'<em>奖励 '+sign(bonus)+'</em>':''}<b>${sign(p.net*d)} 水</b></div>`
  }
  return `<section class="rpPlayer"><div class="rpGrid"><div class="rpWho">${av(i)}<small>${mine?'我':'玩家'+seats[i]}</small></div>${row}<strong class="${Math.abs(score)>=100?'rpLarge ':''}${score>0?'rpWin':score<0?'rpLoss':''}">${score==null?'—':sign(score)+' 水'}</strong></div>${tag?'<div class="rpTag">'+tag+'</div>':''}${note}</section>`
 }
