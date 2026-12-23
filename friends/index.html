@@ -1147,7 +1147,7 @@ footer{background:#081b1b;border-top:1px solid #d3fff11f}
 .rpMeta small{display:block;font-size:clamp(10px,4cqw,14px);color:#a7b7b3;margin-top:5px}
 .rpMeta button{border-radius:50%;width:35px;height:35px;background:#263630;color:#87e2bc;font-size:23px;padding:0}
 .rpMeta button[aria-pressed=true]{background:#7ddbb4;color:#101d17}
-.rpGrid{display:grid;grid-template-columns:16% 17% 25% 25% 17%;align-items:center;text-align:center}
+.rpGrid{display:grid;grid-template-columns:20% 16% 24% 24% 16%;align-items:center;text-align:center}
 .rpHead{background:#ffffff0b;padding:7px 0;color:#b6c4bf;font-size:clamp(10px,4cqw,14px);border-radius:5px}
 .rpPlayer{padding:12px 0;border-bottom:1px solid #ffffff17}
 .rpWho{display:grid;justify-items:center}
@@ -1165,6 +1165,11 @@ footer{background:#081b1b;border-top:1px solid #d3fff11f}
 .rpNote em,.rpTag{font-style:normal;padding:2px 4px;background:#184e61;border-radius:5px;color:#b6e9ff}
 .rpTag{width:fit-content;margin:6px auto 0;font-size:12px;color:#ffe096;background:#624421}
 .rpStack b.rpTen{font-size:3.55cqw;line-height:4.85cqw;letter-spacing:-.35cqw;padding-left:.1cqw}
+
+.rpGrid .rpWho small{font:3.85cqw Arial,sans-serif;white-space:nowrap}
+.rpNote span:first-child{flex-basis:100%;color:#d6e1dd;font-size:4.1cqw}
+.rpNote{row-gap:5px}
+.rpStack b+b{margin-left:-3.5cqw}
 </style></head>
 <body>
 <style>#app:not(.intable)~:is(#resultRail,#labRail){display:none!important}</style><style>.h5desk[data-before=true] .tseat .addSeat{appearance:none;display:flex;flex-direction:column;justify-content:center;gap:.6cqh;padding:0;min-width:14cqw;line-height:1.2;color:#daeaff;letter-spacing:.05em;font-size:clamp(12px,3.1cqw,16px);text-shadow:0 1px 4px #013264;background:none}
@@ -2227,7 +2232,7 @@ function begin(instant=false,at=now(),sameTable=false){
   if(refreshRooms()||!['preview','checking'].includes(g.phase)||!admit(sameTable))return false;
   g.hmin=htier()[2];feeStamp(g);
   if(!validFee(g)){g.phase='ready';g.at=0;render();notice('配置待核实，请稍后重新准备');return false}
-  g.id=nextId++;g.start=at;g.betAmount=reserve(g)*100;rememberOpeningFee(g);g.away=false;g.offline=false;g.phase='deal';g.at=at+DEAL_MS;
+  g.reviewPlayers=active(g).map(i=>friendFor(i)||i);g.id=nextId++;g.start=at;g.betAmount=reserve(g)*100;rememberOpeningFee(g);g.away=false;g.offline=false;g.phase='deal';g.at=at+DEAL_MS;
   g.selected=[];modal='';hist=null;
   if(g.randomDeal){
     // 将开局与发牌状态分开。中断后只回查本局，禁止再次抽牌。
@@ -3530,7 +3535,7 @@ function matchSheet(w){
 const hfmt=n=>n.toLocaleString('en-US'),htier=()=>tiers[room.tier||0],hmin=()=>Math.max(htier()[2],getLimits(g).L*room.p);
 let hp={tableNo:0,route:4,sound:true,level:80,music:false,musicLevel:50,full:tiers.map(()=>false),rates:tiers.map(r=>r[1]),revs:tiers.map(()=>1),shut:tiers.map(()=>false)},hOffset=0,hLast='',haCtx;
 const hallTime=(ts,full=false)=>{let t=new Date(ts+8*3600000).toISOString();return full?t.slice(5,10)+' '+t.slice(11,16):t.slice(11,16)};
-const hID=()=>String(18566403+g.me);
+const accountFor=i=>String(18566403+i),hID=()=>accountFor(g.me);
 function hclip(x,y,w,h,pos=''){
  return `<i aria-hidden="true" class="hclip" style="background-size:${102800/w}% ${94400/h}%;background-position:${100*x/(1028-w)}% ${100*y/(944-h)}%;${pos}"></i>`;
 }
@@ -3892,7 +3897,7 @@ const recordEnd=q=>q.completed??q.paidAt??q.start
 const recordFresh=(q,t)=>recordEnd(q)>=t-180*recordDay&&recordEnd(q)<=t
 // History needs only the final public cards, the opening rules and this seat's posting.
 function playerCopy(q){
- const keys=['id','chairs','currency','recordVersion','start','completed','paidAt','table','tier','rev','p','hmin','hname','me','phase','feeRateBps','feeVersion','feeUnverified','betAmount','n','how','off','values','sel','cards','data','fixtureReplay','settled','refund','publicReason','dealIssue','randomDeal','demo']
+ const keys=['id','chairs','reviewPlayers','currency','recordVersion','start','completed','paidAt','table','tier','rev','p','hmin','hname','me','phase','feeRateBps','feeVersion','feeUnverified','betAmount','n','how','off','values','sel','cards','data','fixtureReplay','settled','refund','publicReason','dealIssue','randomDeal','demo']
  const r=cp(Object.fromEntries(keys.map(k=>[k,q[k]])))
  if(r.data?.ledger)r.data.ledger=r.data.ledger.map((v,i)=>i===r.me?v:null)
  if(r.phase==='void'){
@@ -3933,6 +3938,7 @@ function rvMove(to){
  renderPop()
 }
 function rvPlayer(q,i){
+ const id=k=>q.reviewPlayers?.[k]??k,account=k=>accountFor(id(k))
  const mine=i===q.me,score=q.data?.total[i],sp=q.sel?.[i],p=!mine&&q.data?pairFor(q,q.me,i):null
  const row=q.cards[i].map((hand,k)=>`<div class="rpStack"><div>${hand.map(c=>`<b class="rp${c[1]} ${c[0]==='T'?'rpTen':''}">${c[0]==='T'?'10':c[0]}<i>${suits[c[1]]}</i></b>`).join('')}</div><small>${sp?rows[k]:Engine.name(hand)}</small></div>`).join('')
  const tag=sp?Engine.S[sp].name:q.data?.sweep===i?'全垒打':''
@@ -3941,9 +3947,9 @@ function rvPlayer(q,i){
   const d=p.i===q.me?1:-1,bonus=p.bonuses.reduce((s,b)=>s+b.value*d,0)
   const marks=p.delta.length?p.delta.map((v,k)=>rows[k][0]+['负','平','胜'][v*d+1]).join(' · '):'特殊牌'
   const multi=p.mult===4?'全垒打':p.mult===2?'打枪':''
-  note=`<div class="rpNote"><span>我对${seats[i]}　${marks}</span>${multi?'<em>'+(p.net*d<0?'被':'')+multi+'</em>':''}${bonus?'<em>奖励 '+sign(bonus)+'</em>':''}<b>${sign(p.net*d)} 水</b></div>`
+  note=`<div class="rpNote"><span>${account(q.me)} 对 ${account(i)}</span><span>${marks}</span>${multi?'<em>'+(p.net*d<0?'被':'')+multi+'</em>':''}${bonus?'<em>奖励 '+sign(bonus)+'</em>':''}<b>${sign(p.net*d)} 水</b></div>`
  }
- return `<section class="rpPlayer"><div class="rpGrid"><div class="rpWho">${av(i)}<small>${mine?'我':'玩家'+seats[i]}</small></div>${row}<strong class="${Math.abs(score)>=100?'rpLarge ':''}${score>0?'rpWin':score<0?'rpLoss':''}">${score==null?'—':sign(score)+' 水'}</strong></div>${tag?'<div class="rpTag">'+tag+'</div>':''}${note}</section>`
+ return `<section class="rpPlayer"><div class="rpGrid"><div class="rpWho">${av(id(i))}<small>${account(i)}</small></div>${row}<strong class="${Math.abs(score)>=100?'rpLarge ':''}${score>0?'rpWin':score<0?'rpLoss':''}">${score==null?'—':sign(score)+' 水'}</strong></div>${tag?'<div class="rpTag">'+tag+'</div>':''}${note}</section>`
 }
 function roomExample(){
  const n=deskCap(),cards=SETS[0].cards.slice(0,n),sel=Array(n).fill(null)
