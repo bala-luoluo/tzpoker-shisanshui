@@ -3953,16 +3953,22 @@ function rvPlayer(q,i){
  }
  return `<section class="rpPlayer"><div class="rpGrid"><div class="rpWho">${av(i)}<small>${mine?'我':'玩家'+seats[i]}</small></div>${row}<strong class="${score>0?'rpWin':score<0?'rpLoss':''}">${score==null?'—':sign(score)}</strong></div>${tag?'<div class="rpTag">'+tag+'</div>':''}${note}</section>`
 }
+function roomExample(){
+ const n=deskCap(),cards=SETS[0].cards.slice(0,n),sel=Array(n).fill(null)
+ const q={demo:true,table:g.table,me:0,currency:g.currency,p:g.p,phase:'done',off:g.off||[],values:g.values||{},cards,sel,...unifiedFee()}
+ q.data=Engine.score(cards,sel,q.off,q.values)
+ return q
+}
 function historySheet(){
- const a=currentRoomRows(),n=a.length
- if(!n)return emptyReview()
+ const real=currentRoomRows()
+ const a=real.length?real:[roomExample()],n=a.length
  rvIndex=Math.max(0,Math.min(rvIndex,n-1))
  const q=a[rvIndex],star=rvStarred(q),voided=q.phase==='void'
  const arrow=(key,label,path,disabled)=>`<button data-act="rvMove:${key}" aria-label="${label}" ${disabled?'disabled':''}><svg viewBox="0 0 24 24" width="21" height="21" fill="currentColor"><path d="${path}"/></svg></button>`
  const nav=arrow('first','最新一局','M4 4h2v16H4zM20 4L8 12l12 8z',!rvIndex)+arrow('prev','上一局','M18 4L6 12l12 8z',!rvIndex)+`<b aria-live="polite">${rvIndex+1} / ${n}</b>`+arrow('next','下一局','M6 4l12 8-12 8z',rvIndex===n-1)+arrow('last','最早一局','M18 4h2v16h-2zM4 4l12 8-12 8z',rvIndex===n-1)
- const meta=`<div class="rpMeta"><div><b>底注 ${q.p}　${q.cards.length} 人 · ${phaseLabel(q.phase)}</b><small>${timeStr(q.start).split(' (')[0]} (UTC+8)</small></div><button aria-label="${star?'取消收藏':'收藏本局'}" aria-pressed="${star}" data-act="rvMove:star">${star?'★':'☆'}</button></div>`
+ const meta=`<div class="rpMeta"><div><b>底注 ${q.p}　${q.cards.length} 人 · ${phaseLabel(q.phase)}</b><small>${q.demo?'仅供预览，不计入战绩或余额':timeStr(q.start).split(' (')[0]+' (UTC+8)'}</small></div>${q.demo?'<span class="rpTag">示例</span>':`<button aria-label="${star?'取消收藏':'收藏本局'}" aria-pressed="${star}" data-act="rvMove:star">${star?'★':'☆'}</button>`}</div>`
  const grid=voided&&!q.publicCards?'':`<div class="rpGrid rpHead"><span>玩家</span><span>头墩</span><span>中墩</span><span>尾墩</span><span>净水</span></div>`+[q.me,...active(q).filter(i=>i!==q.me)].map(i=>rvPlayer(q,i)).join('')
- const result=voided?'<p>本局已作废，不计分</p>':knownFee(q)?`<div class="rpResult">本人实记 <strong class="${bill(q).net>0?'rpWin':bill(q).net<0?'rpLoss':''}">${smoney(bill(q).net)} ${deskUnit(q)}</strong></div><div class="rpFees">费前 ${smoney(bill(q).gross)}　费用 ${money(bill(q).fee)}</div>`:feeWarning(q)
+ const result=voided?'<p>本局已作废，不计分</p>':knownFee(q)?`<div class="rpResult">${q.demo?'模拟实记':'本人实记'} <strong class="${bill(q).net>0?'rpWin':bill(q).net<0?'rpLoss':''}">${smoney(bill(q).net)} ${deskUnit(q)}</strong></div><div class="rpFees">费前 ${smoney(bill(q).gross)}　费用 ${money(bill(q).fee)}</div>`:feeWarning(q)
  return sheet('房间号 '+tableID(q),meta+grid+result+recordAmountsView(q),nav,'my-history')
 }
 
