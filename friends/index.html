@@ -1138,6 +1138,20 @@ footer{background:#081b1b;border-top:1px solid #d3fff11f}
 .scorePanel .scoreMain strong{font-weight:650}
 .scorePanel .scoreMain{gap:1.4cqw}
 @media(max-width:365px){.scorePanel .scoreFoot dl{padding:4cqw 2cqw 4cqw 3cqw;gap:2.5cqw 1cqw}.scorePanel .scoreMain .rankDetail{gap:1cqw 3.5cqw}}
+</style><style>#pop .my-history .my-item.rvRound{display:block;width:100%;font-size:14px;color:#f2f5f4;padding:12px 0 18px;border-top:1px solid #46524f;container-type:inline-size;cursor:default}
+.rvLine{display:flex;align-items:center;justify-content:space-between;gap:4px;flex-wrap:wrap;margin:4px 0}
+.rvRound>.rvLine:first-child strong{font-size:16px}
+.rvRound>.rvLine:first-child span{color:#84d4b7;font-size:12px}
+.rvNote{font-size:12px;line-height:1.65;color:#afc1ba;margin:5px 0;overflow-wrap:anywhere}
+.rvHand{background:#1d2724;border-radius:10px;padding:7px 9px;margin-top:8px}
+.rvCards{display:grid;grid-template-columns:2.2em 1fr 3.2em;align-items:center;gap:3px;font-size:clamp(10px,4.4cqw,14px);color:#cbd8d3;margin-top:4px}
+.rvCards>span:last-child{text-align:right}
+.rvCards .minicards{min-height:0;gap:2px;justify-content:flex-start}
+.rvCards .minicards b{padding:4px 0;text-align:center;width:clamp(20px,11cqw,38px);font-size:clamp(10px,4.5cqw,15px);border-radius:4px}
+.rvRound .bet-summary{margin:8px 0;background:#19201f;border-color:#35423f}
+.rvRound .bet-summary dl{padding:8px 0}
+.rvRound .bet-summary dt,.rvRound .bet-caption{font-size:clamp(10px,3.9cqw,13px);color:#b6c8c2}
+.rvRound .bet-summary dd{font-size:clamp(12px,5cqw,17px);overflow-wrap:anywhere}
 </style></head>
 <body>
 <style>#app:not(.intable)~:is(#resultRail,#labRail){display:none!important}</style><style>.h5desk[data-before=true] .tseat .addSeat{appearance:none;display:flex;flex-direction:column;justify-content:center;gap:.6cqh;padding:0;min-width:14cqw;line-height:1.2;color:#daeaff;letter-spacing:.05em;font-size:clamp(12px,3.1cqw,16px);text-shadow:0 1px 4px #013264;background:none}
@@ -3875,9 +3889,10 @@ function playerCopy(q){
  }
  return r
 }
-function personalRows(t=now()){
+function personalRows(t=now(),table=null){
  const last=new Map()
  for(const a of log){
+  if(table!==null&&(a.table!==table||a.tier!==g.tier))continue
   if(a.me!==g.me||a.demo||!Number.isFinite(a.start)||a.start>t)continue
   const prev=last.get(a.id)
   if(!prev||(a.recordVersion||0)>(prev.recordVersion||0)||((a.recordVersion||0)===(prev.recordVersion||0)&&recordEnd(a)>recordEnd(prev)))last.set(a.id,a)
@@ -3885,12 +3900,37 @@ function personalRows(t=now()){
  return [...last.values()].filter(q=>['done','void'].includes(q.phase)&&recordFresh(q,t)).sort((a,b)=>b.start-a.start||b.id-a.id)
 }
 let historyLimit=20,historyOwner=null
+function reviewHand(q,i){
+ const mine=i===q.me,score=q.data?.total[i],special=q.sel?.[i]
+ const pair=!mine&&q.data?pairFor(q,q.me,i):null
+ let note=''
+ if(pair){
+  const d=pair.i===q.me?1:-1
+  const bonus=pair.bonuses.reduce((sum,b)=>sum+b.value*d,0)
+  const label=pair.mult===4?'全垒打':pair.mult===2?'打枪':''
+  note=`<div class="rvNote">我对该玩家 ${sign(pair.net*d)} 水 · ${pair.delta.length?(label+' 基础 '+sign(pair.base*d)+' × '+pair.mult+' · 奖励 '+sign(bonus)):'特殊牌结算'}</div>`
+ }
+ return `<section class="rvHand"><div class="rvLine"><b>${mine?'我':'玩家'+seats[i]} ${special?Engine.S[special].name:''}</b>${score==null?'':'<b class="'+tone(score)+'">'+sign(score)+' 水</b>'}</div>${q.cards[i].map((hand,k)=>`<div class="rvCards"><span>${rows[k]}</span>${cardsmall(hand)}<span>${special?'':Engine.name(hand)}</span></div>`).join('')}${note}</section>`
+}
+function reviewItem(q,live=false){
+ const voided=q.phase==='void'
+ const title=`<div class="rvLine"><strong>房间号 ${tableID(q)}</strong><span>${phaseLabel(q.phase)}</span></div><div class="rvNote">${timeStr(q.start).split(' (')[0]} · ${q.cards.length} 人 · 每水 ${q.p}</div>`
+ if(live)return `<article class="my-item rvRound">${title}</article>`
+ const body=voided?'<p>本局作废，不计分</p>':knownFee(q)?`<div class="rvLine">实际入账 <strong class="${tone(bill(q).net)}">${smoney(bill(q).net)} ${deskUnit(q)}</strong></div><div class="rvNote">费前 ${smoney(bill(q).gross)} · 费用 ${money(bill(q).fee)}</div>`:feeWarning(q)
+ const hands=voided&&!q.publicCards?'':[q.me,...active(q).filter(i=>i!==q.me)].map(i=>reviewHand(q,i)).join('')
+ return `<article class="my-item rvRound">${title}${body}${recordAmountsView(q)}${hands}</article>`
+}
+
+function currentRoomRows(){
+ return Number.isSafeInteger(g.table)&&g.table>0?personalRows(now(),g.table):[]
+}
 function historySheet(){
- if(historyOwner!==g.me){historyLimit=20;historyOwner=g.me}
- const list=personalRows(),live=inRound()
+ const owner=g.me+':'+g.table+':'+g.tier
+ if(historyOwner!==owner){historyLimit=20;historyOwner=owner}
+ const list=currentRoomRows(),live=inRound()
  if(!list.length&&!live)return emptyReview()
- const item=(z,here=false)=>`<button class="hist my-item" data-act="${here?'return':'record:'+z.id}"><span><strong>房间号 ${tableID(z)}</strong><small>${timeStr(z.start).split(' (')[0]} · ${z.cards.length} 人</small></span><span><b class="${!here&&z.data&&knownFee(z)?tone(bill(z).net):''}">${here?'返回本局':z.phase==='void'?'不计分':postedText(z,' '+deskUnit(z))}</b><small>${phaseLabel(z.phase)}</small></span>${icon('ChevronRight')}</button>`
- return sheet('牌局回顾',`<div role="status" id="myStatus">${live?'当前局置顶 · ':''}${list.length?'已展示 '+Math.min(list.length,historyLimit)+' / '+list.length+' 条历史记录':''}</div>${live?item(g,true):''}${list.slice(0,historyLimit).map(q=>item(q)).join('')}${list.length>historyLimit?btn('myMore','加载更多','','my-more'):''}`,'','my-history')
+ const item=reviewItem
+ return sheet('牌局回顾',`<div role="status" id="myStatus">${live&&list.length?'当前局置顶 · ':''}${list.length?'已展示 '+Math.min(list.length,historyLimit)+' / '+list.length+' 条历史记录':''}</div>${live?item(g,true):''}${list.slice(0,historyLimit).map(q=>item(q)).join('')}${list.length>historyLimit?btn('myMore','加载更多','','my-more'):''}`,'','my-history')
 }
 function loadMoreHistory(){
  if(modal!=='history')return
@@ -3906,7 +3946,7 @@ function loadMoreHistory(){
   return
  }
 function ownedRecord(id){
- return personalRows().find(q=>q.id===id)
+ return (hLast==='hrecords'?personalRows():currentRoomRows()).find(q=>q.id===id)
 }
 function backToRecord(){
  if(!hist)return false
