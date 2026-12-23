@@ -4530,13 +4530,13 @@ function rankPanel(){
    const idx=friendFor(i),count=played.length,total=sum(played.map(r=>r.data.total[i]))
    const wins=played.filter(r=>r.data.total[i]>0).length
    const carry=room.custom?Math.round(room.custom.carry*100)+(room.rankAdded?.[i]||0):(room.rankCarry?.[i]??100000)
-   return {i,name:i===g.me?hID():idx?friendNames[idx]:'玩家'+seats[i],avatar:av(idx||i),count,total,carry,rate:percent(wins,count),participation:percent(count,history.length),here:current.includes(i)}
+   return {i,name:i===g.me?hID():idx?friendNames[idx]:'玩家'+seats[i],avatar:av(idx||i),count,total,carry,rate:percent(wins,count),here:current.includes(i)}
  }).sort((a,b)=>b.total-a.total||a.i-b.i)
  const list=players.filter(r=>!seatedOnly||r.here)
  const rank=list.map(r=>{
   const pos=list.findIndex(x=>x.total===r.total)+1
   const state=!r.here?'已离桌':g.phase==='ready'&&!g.at?'等待中':''
-  return '<div class="scoreRow '+(r.i===g.me?'self':'')+'" role="listitem" aria-label="第 '+pos+' 名，'+r.name+'，累计净水 '+sign(r.total)+'，参局率 '+r.participation+'，胜率 '+r.rate+'，带入 '+fmt(r.carry)+'">'+r.avatar+'<div class="scoreMain"><div><strong>'+r.name+'</strong>'+(state?'<small>'+state+'</small>':'')+'<b title="累计净水" class="'+(r.total>0?'gain':r.total<0?'loss':'')+'">'+sign(r.total)+'</b></div><div class="rankDetail"><span>参局 '+r.participation+'</span><span>胜率 '+r.rate+'</span><span>带入 '+fmt(r.carry)+'</span></div></div></div>'
+  return '<div class="scoreRow '+(r.i===g.me?'self':'')+'" role="listitem" aria-label="第 '+pos+' 名，'+r.name+'，累计净水 '+sign(r.total)+'，参局 '+r.count+'，胜率 '+r.rate+'，带入 '+fmt(r.carry)+'">'+r.avatar+'<div class="scoreMain"><div><strong>'+r.name+'</strong>'+(state?'<small>'+state+'</small>':'')+'<b title="累计净水" class="'+(r.total>0?'gain':r.total<0?'loss':'')+'">'+sign(r.total)+'</b></div><div class="rankDetail"><span>参局 '+r.count+'</span><span>胜率 '+r.rate+'</span><span>带入 '+fmt(r.carry)+'</span></div></div></div>'
  }).join('')
  const flow=sum(history.map(r=>sum(r.data.total.map(v=>Math.min(r.betAmount??Infinity,Math.abs(v*r.p*100))))))
  const stats=[['全部流水',fmt(flow)],['全部带入',fmt(sum(players.map(r=>r.carry)))],['本桌局数',history.length],['平均流水',fmt(history.length?Math.round(flow/history.length):0)],['本桌时长','<time data-rank-elapsed>00:00:00</time>'],['剩余时间','<time data-rank-left>'+(room.custom?remainingDeskTime():'无限制')+'</time>']]
